@@ -47,6 +47,11 @@ if 'app' in parts:
  fromdir(app/'astro','*.mjs *.cjs *.js *.json *.md')
  fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md *.glsl src/* matches/*.json')
  fromdir(root/'Zandvoort','*.txt')
+if 'album' in parts:
+ install(app/'docs/README.md','README.md')
+ fromdir(app/'docs','*.md')
+ fromdir(app/'tools','checkpoint.py')
+ install(app/'release/Compare.html','apex/show/Compare.html')
 if 'media' in parts:
  m=app/'media'/'track';m.mkdir(exist_ok=True,parents=True)
  for j,(k,slug) in enumerate(zip(['area486','area510','area500','area547','track-57','area1287','area924'],['paddock','transporters','service','straight','finish-line','sunset','arena'])):

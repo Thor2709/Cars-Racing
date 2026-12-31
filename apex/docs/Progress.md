@@ -106,3 +106,7 @@ All times are UTC. Related entries appear in [the development report](Developmen
 ### 11:03 UTC · Front and rear details
 
 Validated 21 of the 35 planned road-car passes. Rebuilt the fascias and wired their physical light positions. Mean lamp offset 16.59 → 5.50 px. All 6,713 tested opening edges and 4,984 roof edges are paired. Found and corrected offsets into the GLB vertex data for two Astons and the G11. Exported the comparison with fixed cameras. See the [third pass](../media/road/05/03/README.md).
+
+### 11:33 UTC · Movie comparisons
+
+Published and tested the final Snot Rod references and portraits. Bundled the 16 finished renders and all eight playable model comparisons. The standalone viewer passed at 1,456 and 390 pixels wide.

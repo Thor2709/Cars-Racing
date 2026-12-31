@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 11:03 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 11:33 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -9,7 +9,8 @@ Updated 31 December 2026 at 11:03 UTC. The milestones below can be checked indep
 - [x] Integrate all eight as playable cars with separate wheel and body motion, suitable lighting, material response, exhausts, braking, suspension motion and an inspection mode.
 - [x] Build aligned front and rear before-and-after review sheets for each vehicle. Keep the same camera and lighting in each pair.
 - [x] Render all eight cars at 48 matching angles per stage, including a 24-stop orbit and close-up views. Verify the 1,152 4K studio images and deliver them on the main branch.
-- [ ] Finish the sixteen posed portraits. Review the three-stage, per-car comparison sets in the repository against separately labelled reference material. Iterate where a reference clearly disproves the shape.
+- [x] Finish the sixteen posed portraits. See the [eight-car viewer](../show/Compare.html).
+- [ ] Review the three-stage, per-car comparison sets in the repository against separately labelled reference material. Iterate where a reference clearly disproves the shape.
 - [ ] Check the remaining movie discrepancies by feature. Priorities include Boost's low body and wing, DJ's audio hardware and lighting, Wingo's wing sections, Snot Rod's pitch, McQueen's printed details and expression, Sally's trim, Doc's alternate equipment and The King's decals. Verify light response and the individual outlet positions.
 - [x] Process Zandvoort lidar, terrain, RGB imagery and building geometry. Reconstruct the circuit and the race-weekend surroundings in Three.js. Integrate a 120 Hz Rust simulation with tyre, surface, suspension, aerodynamic, driver and powertrain calculations.
 - [ ] Maintain measurable checks on driving behaviour, lighting and geometric fit. Keep the distinction between survey resolution and actual reconstruction accuracy.
@@ -73,7 +74,7 @@ Checkpoint 02 added the night sky. The Drive set and the single [GitHub ZIP](htt
 ## Studio and road-car work after checkpoint 03
 
 - [x] Supply all 384 Current 4K renders separately in Drive. Keep the three model generations aligned, with a downloadable comparison viewer for all eight characters.
-- [ ] Finish the higher-sample portraits in the repository. The 07:44 delivery change supersedes the earlier per-car upload plan.
+- [x] Finish the higher-sample portraits in the repository. The 07:44 delivery change supersedes the earlier per-car upload plan.
 - [x] Trace the seven side elevations, preserve the first geometry, construct the detailed bodies and compare their silhouettes against a second photographed angle. Record axle, rim, tyre and body-envelope checks from exported files.
 - [ ] Correct the additional details that these views reveal. Review the results against other views, including the back, then put 360° and close-up sets in the repository and issue the playable build. The normal checkpoint ZIP, image, report, repository and site procedures still apply.
 
@@ -129,3 +130,8 @@ The 19:59 owner note asks for smaller actual files. Do not postpone loading, low
 
 - [x] Third correction to every road car. Rebuild bumpers, grilles, lamps, recesses, tail sections and exhaust exits. Verify actual mesh positions and emitter wiring.
 - [ ] Finish fourth and fifth corrections, recheck the 2005 Vantage tail, inspect the remaining profile discrepancies and run daylight and night tests with the smaller build before publishing.
+
+#### 11:33 UTC · Movie comparisons
+
+- [x] Finish and validate the offline [combined film viewer](../show/Compare.html) and the eight native galleries on GitHub.
+- [ ] Revisit Snot Rod's blower, grille, wheels, mouth and ground splash. Preserve neutral stance and separate tests for the acceleration pose.

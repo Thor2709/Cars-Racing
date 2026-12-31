@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 11:03 UTC
+## Development build 05 · 31 December, 11:33 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -39,6 +39,12 @@ A sharp reflection on that car revealed a crease where the pillar joins the rear
 **Pass 3 of 5 is complete on all seven road cars.** The [nose, tail and lighting comparison](../media/road/05/03/README.md) includes eight renders per car, two overlays and the individual measurements. The centres of 31 beam and brake lights now miss the marked positions by a mean of 5.50 pixels in an 800-pixel-wide view, down from 16.59 on 04. These points guided the work. Other photographs can still reveal errors. The two largest offsets, 17.23 and 19.42 pixels, occur in the 2005 Vantage tail lights. That car’s rear silhouette improved from 91.1% in pass 2 to 92.4%, still below the 93.1% starting point. Both Porsches also lost some overall silhouette overlap. A closer lamp fit does not guarantee a better outline.
 
 The later Vantages and BMW now have 36 openings cut through curved front and rear panels. All 6,713 rim edges meet the return without a gap. The BMW common trim photographs show a pre-facelift 740d M Sport. The model retains a 730d badge and its own engine. Three isolated pixels of upholstery remained in the 238-view test, all on the BMW. This pass also fixed the GLB inspection data after panel trimming. The three affected exports retained identical binary data. All 4,984 roof edges were checked again. The live site and complete archive remain at checkpoint 04.
+
+### 11:33 UTC · Movie comparisons
+
+**All 16 posed portraits are now available.** Download the [combined viewer](https://raw.githubusercontent.com/Thor2709/Cars-Racing/main/apex/show/Compare.html) (93.4 MB) and open the saved file. Choose a car, then compare its game geometry in the studio with the original movie image or publicity artwork. The portraits use separate studio lighting and posed parts. They are not screenshots of the game. Camera estimates, animation timing, foreground objects and source resolution limit a direct match.
+
+The combined viewer includes 3,840-pixel portraits and 695-pixel previews. The [eight folders](../show/full) have 48 full-size views per stage per car, including the original, an intermediate revision and the race model. Tested all eight reference switches, the wipe, the angle controls and phone width. The [Snot Rod comparison](../show/full/3) still shows a difference in the blower position, wheel finish and light under the side pipes. Inspect those in the actual race and in the studio before accepting the match.
 
 ## Checkpoint 01 · Historical record
 
