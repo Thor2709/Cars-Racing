@@ -1,10 +1,18 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 22:11 UTC
+## Development build 05 · 31 December, 22:38 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
-**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [BMW](BMWStudy.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
+**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [Sally](SallyStudy.md) · [Doc Hudson](DocStudy.md) · [The King](KingStudy.md) · [BMW](BMWStudy.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
+
+### 22:38 UTC · Passing, braking and stopped-car tests
+
+I replayed the same 16 races with the old and revised Rust drivers. The earlier rules saw the nearest leader, even when a different car blocked the path. The revised rules check the other cars, account for their widths and speed, hold a passing side and leave room before turning in. Separate contact starts fell from 8,536 to zero. All 128 entries finished. Passes fell from 327 to 254 and the mean finish moved from 141.358 to 143.233 seconds.
+
+Across all four settings, 960 cars finished 3,840 individual laps with 3,172 passes, no body envelope overlaps, no road-edge violations and no recorded solver contacts. A stopped player facing forward was passed 9,800 times. With the player turned across the road, 1,110 drivers passed and 150 waited where there was too little space. A separate 72-lap mixed race at Expert pace finished with all eight cars, 19 changes of order, no contact corrections and no measured track excursions. Neutral manual steering produced zero rack command on all 15 cars. The camera test covered 8,192 frames, and all 22 Rust tests passed.
+
+These are repeatable test results for the 06 candidate. A human can still cause a collision. The test does not certify every scenario or a subjective driving feel. The owner site continues to run checkpoint 05. [Read the method, individual results and limitations](Traffic.md) or [see the controlled before-and-after cameras](../media/race/06/README.md).
 
 ### Current release · 05
 

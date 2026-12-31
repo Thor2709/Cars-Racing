@@ -54,6 +54,7 @@ pub unsafe extern "C" fn reset(len: f32) {
     CLOCK = 0.;
     DRIVER_MARGIN = 1.;
     reset_officials();
+    PASS.fill(Passing::default());
     INPUT = Human::default();
     HANDBRAKE=false;
     for i in 0..8 {
@@ -93,6 +94,7 @@ pub unsafe extern "C" fn tick(
     DRIVER_MARGIN = factory(grid_id(selected, 0)).map_or(1., Variant::speed_margin);
     CLOCK = STEPS as f32 / 120.;
     let prev = CARS;
+    battle(&prev,auto==0);
     for i in 0..8 {
         let c = &mut CARS[i];
         if c.finish > 0. {
@@ -119,7 +121,8 @@ pub unsafe extern "C" fn tick(
             i,
             ai,
             &rig,
-            steering,
+            selected,
+            auto == 0,
             &r,
             spec.map_or(1., Variant::speed_margin) * if i == 0 { 1. } else { CONFIG.field },
         );

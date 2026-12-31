@@ -1,6 +1,20 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 22:11 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 22:38 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+
+## What is ready to play
+
+[Checkpoint 05](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 15 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
+
+## Current work for 06
+
+- [x] Inspect and revise each of the eight film cars using the fixed photographic library. Retain the shape and lighting residuals with the before-and-after pairs.
+- [x] Reproduce the repeated AI contact issue, retest the new traffic rules and record the results under [Passing and braking](Traffic.md).
+- [ ] Integrate the revised meshes in both the race and inspection editions. Preserve the separate 05 and 06 comparisons. Repeat road, wheel, control, camera, visual, performance, compression and offline checks before updating the private site.
+- [ ] Continue the seven production-car studies, build the dark blue Volvo V70 R P2 and red Holden VF SS V Redline Sportwagon, verify engine and sound behaviour, and match more of the circuit to photographs. Track unresolved details in the individual study reports.
+- [ ] Deliver one compact comparison per subject every half hour during active work. Recheck Drive for instructions, update GitHub and put the full verified Three.js ZIP set in Drive at each numbered checkpoint.
+
+The dated entries below preserve the requests as they arrived. Later results supersede earlier targets.
 
 ## Original scope
 
@@ -22,7 +36,7 @@ Updated 31 December 2026 at 22:11 UTC. The milestones below can be checked indep
 - [x] Store the latest eight model comparison sheets, track pictures and initial reports in Drive. Update the collection after significant changes.
 - [x] Publish the runtime, core assets, current images, credits, reports and authoring scripts to the requested Cars-Racing repository.
 - [x] Add full-resolution source assets, supporting measurements and the latest comparison sets to the repository or its release assets. Keep sensitive data, credentials and local caches outside the public tree. For raw surveys above repository limits, provide retrievable source manifests and processed data.
-- [ ] Build each of the seven real cars below. Use traceable reference photographs, wheel centres and dimensions. Capture a before-and-after pair for each. The starting point for an original model is its first geometry pass. Do not imply a downloaded original where none was used.
+- [x] Build each of the seven real cars below. Use traceable reference photographs, wheel centres and dimensions. Capture a before-and-after pair for each. The starting point for an original model is its first geometry pass. Do not imply a downloaded original where none was used.
 - [x] Record horsepower units, torque and rpm, mass definition, drivetrain, wheelbase, tyre sizes, front/rear distribution and sources or uncertainties. Test the actual simulated outputs.
 
 | Vehicle | Requested finish | Scope of the reference |
@@ -100,9 +114,9 @@ Checkpoint 02 added the night sky. The Drive set and the single [GitHub ZIP](htt
 
 Checkpoint 04 was already live at the existing address when the new instruction was read. Finish the 04 archive verification and continue the existing checklist. Before the next site release complete the following work.
 
-- [ ] For each Porsche, Aston Martin and the BMW complete five substantial correction passes matched to independent photographs. Keep each stage testable. Cover profile and footprint, compound body and glass surfaces, front and rear fascia details, wheel and trim detail, material and lighting response. Revisit the order or emphasis to suit each model. Include the residual differences from real photographs.
+- [x] For each Porsche, Aston Martin and the BMW complete five substantial correction passes matched to independent photographs. Keep each stage testable. Cover profile and footprint, compound body and glass surfaces, front and rear fascia details, wheel and trim detail, material and lighting response. Revisit the order or emphasis to suit each model. Include the residual differences from real photographs.
 - [x] Make three measured reductions to build size and download requirements. Track the initial menu, first race, additional lighting, optional high-resolution data and complete offline project separately. Aim for 10–20× smaller downloads where possible. Keep the same visual content. Verify output against originals. Do not claim that deferring a download has reduced the complete data set.
-- [ ] After those checks publish the latest smaller build at the existing private site, repeat its link in the Drive report and in chat, archive the entire Three.js project and matching runtime on Drive, and update GitHub. Retain the limited Drive delivery rules from 07:44 UTC.
+- [x] After those checks publish the latest smaller build at the existing private site, repeat its link in the Drive report and in chat, archive the entire Three.js project and matching runtime on Drive, and update GitHub. Retain the limited Drive delivery rules from 07:44 UTC.
 
 ## 09:00 UTC · Size priority clarified
 
@@ -178,7 +192,7 @@ For each interval use one comparison image where practical. For every car touche
 
 - [x] Adopt the 00:43 and 01:00 instructions. Prepare one comparison file for each changed car, with several full views, magnified details and a short report. Use a separate file for work on the circuit. Continue half-hour reviews during active work and retain complete checkpoint ZIPs.
 - [x] Refit the seven road cars’ reflected lighting to the physical lens panels and check the emitter transforms, vehicle switches and 944 pod interlock. Record where a full independent photographic check remains necessary.
-- [ ] Assemble a new high-quality reference library. Check source, variant, camera, resolution and which surfaces are visible. Keep the originals separate from game distribution. Exclude toys, early concept designs and unrelated trim. Use only approved members of the new collection for future visual fit decisions.
+- [x] Assemble a new high-quality reference library. Check source, variant, camera, resolution and which surfaces are visible. Keep the originals separate from game distribution. Exclude toys, early concept designs and unrelated trim. Use only approved members of the new collection for future visual fit decisions.
 - [ ] Collect both profiles, front, rear, four corners, roof, underbody, cabin and opening panels for each vehicle. Record each lamp, seal, badge, graphic, vent, wheel, tyre, speaker, pipe, reflector, fastener and engine detail where visible. Fit cameras and measure landmarks, outline errors and visible parts. Audit every model before another body revision. Repeat with held-out views. A missing view is an open question.
 - [ ] Add Volvo V70 R P2 in very dark blue. Verify year, market, factory colour, AWD system, gearbox, suspension and running mass. Resolve early versus facelift differences.
 - [ ] Add Holden Commodore VF SS V Redline Sportwagon in Red Hot. Confirm series, motor, rear equipment and brakes using an actual Redline wagon. Distinguish the 6.0-litre VF and 6.2-litre VF II before fixing the specification.
@@ -284,3 +298,8 @@ Complete The King’s registered views, side graphics, front numbers, wheels and
 
 - [x] Inspect The King with the 19 selected sources. Verify the new detailed and race meshes, steering, expressions and 64,026 moving front wheel cases. Review all eight candidates on the same grids and record the separate car-contact test.
 - [ ] Improve AI braking, following and overtaking. Repeat the 16 races and check long races, track bounds, manual steering and contact physics. Keep the original contact results for comparison. Continue road-car corrections, Volvo and Holden, engine bays, audio, Zandvoort and file-size work. Revisit the unresolved film, paint and camera differences. Keep checking Drive for stop or steering notes and send one compact progress sheet per changed subject each half-hour. Deliver the entire verified Three.js ZIP set on Drive with the play link, GitHub source and reports at every playable checkpoint.
+
+#### 22:38 UTC · Passing, braking and stopped-car tests
+
+- [x] Compare the original and revised 16 races, four laps at all four difficulty levels, sideways and stopped obstacles, manual steering and the camera. Preserve measurements and matched images.
+- [ ] A 72-lap Expert mixed race passed on the simulation bench. Check manual-to-AUTO transitions and prolonged browser sessions. Validate the integrated 06 cars, all four light settings, road geometry, lighting cost and input latency. Repeat three lossless size checks on the new content, prepare the site, verify the full Three.js ZIP, place its parts and site link in Drive and update GitHub. Continue the production models, estate vehicles, cabin, engine, audio and circuit work. Keep reading Drive during development, respect a stop instruction and deliver the compact half-hour comparisons.

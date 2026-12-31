@@ -61,6 +61,7 @@ if 'updates' in parts:
  fromdir(app/'tools','interval.cjs checkpoint.py')
  fromdir(app/'media/updates','*.jpg')
  fromdir(app/'media/road/06','*.jpg *.svg *.md')
+ fromdir(app/'media/race/06','*.jpg *.png *.json *.md')
  fromdir(app/'media/film/06','**/*.jpg **/*.json **/*.md')
 if 'details' in parts:
  fromdir(app/'road','*.py *.json *.rs *.cjs textures/*.png')

@@ -8,6 +8,8 @@ Drive a surveyed reconstruction of Circuit Zandvoort in a browser. Three.js draw
 
 The 05 build updates the seven road cars, compresses the game assets losslessly and corrects the map on small screens. [Eight new film comparisons](apex/docs/FilmAngles.json) and [seven road-car comparisons](apex/docs/AngleReview.json) show where the meshes fit and where they still differ.
 
+**In development for 06** · [Traffic tests](apex/docs/Traffic.md) · [Earlier and revised drivers](apex/media/race/06/README.md) · [Film car studies](apex/docs/Development.md) · [Remaining work](apex/docs/Plan.md)
+
 **[Get the complete fifth checkpoint](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-05)**. Choose **Source code (zip)** and open `ThreeJS/play.html` after extraction. Keep `vehicles.js` in the same folder. Use the repository's [main branch](https://github.com/Thor2709/Cars-Racing/tree/main) to review the working files, tests and car studies.
 
 ![BMW 730d xDrive at dawn during an eight-car race](apex/media/race/04/bmw-dawn.jpg)

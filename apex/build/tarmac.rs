@@ -65,13 +65,183 @@ unsafe fn speeds(len: f32) {
         LIMIT[i] = vel;
     }
 }
+// A passing side is a short-lived intention. Car positions and velocity
+// are never overwritten by this logic. Only request steering and pedals.
+#[derive(Default, Copy, Clone)]
+struct Passing {
+    side: f32,
+    hold: f32,
+    mix: f32,
+}
+static mut PASS: [Passing; 8] = [Passing {
+    side: 0.,
+    hold: 0.,
+    mix: 0.,
+}; 8];
+
+fn lane_speed(a: &State) -> f32 {
+    a.v * a.heading.sin() + a.side * a.heading.cos()
+}
+// Treat a slow or stranded human separately. Form one queue on the
+// unobstructed side. An AI cannot infer that a stalled car will move.
+unsafe fn obstruction(c: &State, p: &State, manual: bool) -> Option<(f32, f32)> {
+    if !manual || p.finish > 0. || p.v.abs() > 4.6 {
+        return None;
+    }
+    let gap = race_gap(p.s - c.s);
+    if gap < -13. || gap > (c.v.max(0.).powi(2) / 10.8 + 58.).max(198.) {
+        return None;
+    }
+    let side = if p.lane > 0. { -1. } else { 1. };
+    Some((gap, side))
+}
+unsafe fn battle(prev: &[State; 8], manual: bool) {
+    let old = PASS;
+    for (i, c) in prev.iter().enumerate() {
+        if c.finish > 0. || (manual && i == 0) {
+            PASS[i] = Passing::default();
+            continue;
+        }
+        let mut intent = old[i];
+        let on_side = if c.lane.abs() > 0.18 {
+            c.lane.signum()
+        } else if i % 2 == 0 {
+            1.
+        } else {
+            -1.
+        };
+        if intent.side == 0. {
+            intent.side = on_side
+        }
+        let mut weight = 0f32;
+        let mut closest = 100.;
+        let mut opp_clear = true;
+        let mut catch = false;
+        let mut side_rival = 0.;
+        let mut overlap = 10.;
+        for (j, b) in prev.iter().enumerate() {
+            if j == i || b.finish > 0. {
+                continue;
+            }
+            let gap = race_gap(b.s - c.s);
+            let closing = (c.v - b.v) * gap.signum();
+            let distance = gap.abs();
+            let search = if gap >= 0. { 33. } else { 25. } + closing.clamp(0., 20.) * 1.9;
+            if distance > search + 5. {
+                continue;
+            }
+            weight = weight.max(((search - distance) / 12.).clamp(0., 1.));
+            let lat = b.lane - c.lane;
+            if distance < overlap && lat.abs() > 1.25 {
+                side_rival = -lat.signum();
+                overlap = distance;
+            }
+            let target = if old[j].mix > 0.15 {
+                old[j].side
+            } else {
+                b.lane.signum()
+            };
+            let near =
+                gap < 16.0 + (c.v - b.v).max(0.) * 1.25 && gap > -12. - (b.v - c.v).max(0.) * 1.25;
+            if near && (b.lane * intent.side < 0.61 || target * intent.side < 0.) {
+                opp_clear = false
+            }
+            if gap > 0.
+                && gap < closest
+                && (target * intent.side > 0. || b.lane * intent.side > 0.67)
+            {
+                closest = gap;
+                catch = (c.v - b.v) > 0.33 || gap < 11.2;
+            }
+        }
+        intent.hold = (intent.hold - DT).max(0.);
+        if side_rival != 0. {
+            intent.side = side_rival;
+            intent.hold = 0.75;
+        } else if intent.hold == 0. && intent.mix > 0.42 && opp_clear && catch && closest < 29. {
+            intent.side *= -1.;
+            intent.hold = 2.55;
+        }
+        intent.mix += clamp(
+            weight - intent.mix,
+            if weight > intent.mix {
+                2.9 * DT
+            } else {
+                1.18 * DT
+            },
+        );
+        if intent.mix < 0.01 {
+            intent.side = on_side;
+        }
+        if let Some((_, side)) = obstruction(c, &prev[0], manual) {
+            intent.side = side;
+            intent.hold = 0.56;
+            intent.mix = 1.;
+        }
+        PASS[i] = intent;
+    }
+}
+// A corner changes progress along the median even at constant road
+// speed. Allow 6.75 m/s² of relative braking and cap the small-gap
+// response to keep the speed demand continuous near equilibrium.
+fn following_speed(v: f32, lead: f32, gap: f32, length: f32) -> f32 {
+    let target = length + 1.2 + 0.078 * v;
+    let spare = gap - target;
+    let closing = if spare > 0. {
+        (spare * 0.80).min((lead * lead + 13.5 * spare).sqrt() - lead)
+    } else {
+        spare * 1.02
+    };
+    (lead + closing).max(0.)
+}
+
+#[cfg(test)]
+mod traffic_tests {
+    use super::*;
+    #[test]
+    fn close_the_gap_without_rear_ending_a_stationary_car() {
+        let length = 4.85;
+        for v in [4., 12., 25., 40., 64.] {
+            let reserve = length + 1.2 + 0.078 * v;
+            assert_eq!(following_speed(v, 0., length, length), 0.);
+            for extra in [1., 5., 20., 71.] {
+                let request = following_speed(v, 0., reserve + extra, length);
+                assert!(request > 0. && request * request <= 13.5 * extra + 0.001);
+            }
+        }
+    }
+    #[test]
+    fn match_the_speed_of_a_car_at_following_distance() {
+        let length = 4.64;
+        for v in [0., 10., 60.] {
+            let gap = length + 1.2 + 0.078 * v;
+            assert!((following_speed(v, v, gap, length) - v).abs() < 1e-4);
+            assert!(following_speed(v, v, gap + 4., length) > v);
+            if v > 0. {
+                assert!(following_speed(v, v, gap - 2., length) < v);
+            }
+        }
+    }
+    #[test]
+    fn account_for_sideslip_when_testing_lane_changes() {
+        let a = State {
+            v: 22.,
+            side: 1.5,
+            heading: -0.08,
+            ..Default::default()
+        };
+        assert!(lane_speed(&a) < 0.);
+        assert!(lane_speed(&State { heading: 0., ..a }) > 0.);
+    }
+}
 unsafe fn plan(
     c: &State,
     prev: &[State; 8],
     i: usize,
     ai: bool,
     rig: &[f32; 9],
-    _input: f32,
+    selected: usize,
+    manual: bool,
     r: &Section,
     margin: f32,
 ) -> (f32, f32, f32, f32, f32) {
@@ -85,16 +255,38 @@ unsafe fn plan(
         * [1., 0.982, 0.986, 0.933, 0.967, 0.969, 0.932, 0.938][i]
         * margin;
     let mut tow = 0f32;
-    let mut clearance = [100f32; 2];
-    let mut closest = 42.;
-    let mut occupy = 0.;
-    let mut leader_v = 0.;
-    let mut adjacent = 0.;
+    let intent = PASS[i];
+    let lane = intent.side * 2.08;
+    offset += (lane - offset) * intent.mix;
+    let lateral_speed = lane_speed(c);
+    let obstacle = obstruction(c, &prev[0], i > 0 && manual);
+    let mut bypass = None;
+    if let Some((gap, side)) = obstacle {
+        let p = &prev[0];
+        let other = DIMS[grid_id(selected, 0)];
+        let lateral = other[8] * p.heading.cos().abs() + other[7] * p.heading.sin().abs();
+        let room = (0.5 * (rig[8] + lateral) + side * p.lane).max(1.);
+        let edge = ROAD[idx(p.s)][5] - 0.5 * rig[8];
+        let target = room + (0.5 * (edge - room)).clamp(0.17, 0.86);
+        let available = r[5].min(anticipation[5]) - 0.5 * rig[8];
+        // Stay in the centre of the available pavement until it is
+        // time to move out. Ease back in after clearing the obstacle.
+        let enter = ((58. - gap) / 32.).clamp(0., 1.);
+        let exit = ((gap + 13.) / 7.).clamp(0., 1.);
+        let blend = enter * exit;
+        let near = target.min(available - 0.28).min(4.80).max(0.);
+        let line = 1.42f32.min(available - 1.03);
+        let aim = line + blend * (near - line);
+        let roll = if edge - room < 0.78 || p.heading.sin().abs() > 0.4 {
+            7.5
+        } else {
+            11.5
+        };
+        limit = limit.min((roll * roll + 11.4 * (gap - 19.).max(0.)).sqrt());
+        bypass = Some((side * aim, room, edge));
+    }
     for (j, p) in prev.iter().enumerate() {
-        if j == i {
-            continue;
-        }
-        if p.finish > 0. {
+        if i == j || p.finish > 0. {
             continue;
         }
         let gap = race_gap(p.s - c.s);
@@ -102,67 +294,47 @@ unsafe fn plan(
         if gap > 0. && gap < 39. && lat.abs() < 2.7 {
             tow = tow.max(0.245 * (1. - gap / 39.) * (1. - lat.abs() / 2.7));
         }
-        if gap.abs() < 12.6 {
-            let side = if lat > 0. { 1 } else { 0 };
-            clearance[side] = clearance[side].min(lat.abs() as f32);
+        if !ai || gap <= 0. || gap > 95. {
+            continue;
         }
-        if gap.abs() < 8.5 && lat.abs() > 1.01 && lat.abs() < 4.9 {
-            adjacent -= lat.signum() * (1. - (gap.abs() / 10.).powi(2));
+        if j == 0 {
+            if let (Some((_, side)), Some((_, need, max))) = (obstacle, bypass) {
+                if max - need
+                    < if prev[0].heading.sin().abs() > 0.40 {
+                        0.59
+                    } else {
+                        0.23
+                    }
+                {
+                    limit = limit.min(((gap - 6.) * 0.75).max(0.));
+                } else if c.lane * side < need + 0.07 || lateral_speed * side < -1.0 {
+                    limit = limit.min(((gap - 5.9) * 0.82).max(3.6));
+                }
+                continue;
+            }
         }
-        if gap > 0.2 && gap < closest {
-            closest = gap;
-            occupy = p.lane;
-            leader_v = p.v;
+        let other = DIMS[grid_id(selected, j)];
+        let width = 0.5 * (rig[8] + other[8]);
+        // While filing around an obstruction at walking speed,
+        // reserve space for the swept corners of the next car.
+        let length = 0.5 * (rig[7] + other[7]) + if bypass.is_some() { 0.95 } else { 0. };
+        let clearance = lat.abs();
+        let future = (lane_speed(p) - lateral_speed) * lat.signum();
+        let blocked = clearance + future.min(0.) * 0.42 < width + 0.40;
+        let crossing = PASS[j].side == intent.side && intent.mix > 0.2;
+        if !blocked && !crossing {
+            continue;
         }
+        let turn = (1. - k * c.lane) / (1. - k * p.lane).max(0.66);
+        let leader = p.v * turn.clamp(0.92, 1.08);
+        limit = limit.min(following_speed(v, leader, gap, length));
     }
-    // No AI brake, steering or throttle signal may reach a manual car.
-    // The physical wake behind the next car still changes its drag.
+    // An unassisted human only feels the wake.
     if !ai {
         return (0., 0., 0., tow, limit);
     }
-    if closest < 27. {
-        let lat = c.lane - occupy;
-        let side = if lat.abs() > 0.67 {
-            lat.signum()
-        } else if occupy > 0. {
-            -1.
-        } else {
-            1.
-        };
-        let escape = if side < 0. {
-            clearance[0]
-        } else {
-            clearance[1]
-        };
-        let shoulder=anticipation[5].min(r[5])-0.5*rig[8];
-        let blocked=occupy*side+rig[8]+0.51>shoulder;
-        let wait = (escape < 2.79||blocked) && lat.abs() < 2.31;
-        let target = if wait {
-            c.lane * 0.84
-        } else {
-            side * 1.76 + occupy * 0.39
-        };
-        let blend = ((27. - closest) / 13.).clamp(0., 1.) * (1. - (lat.abs() - 3.0).clamp(0., 1.));
-        offset += (target - offset) * blend;
-        // Eliminate a dive into a closing gap when there is no car width
-        // left. Include closing speed in the braking envelope.
-        if wait {
-            let aim=8.4+((v-leader_v).max(0.)*0.74).min(8.);
-            limit=limit.min((leader_v+(closest-aim)*0.95).max(2.));
-        }
-        if closest < 13. && lat.abs() < 2.23 {
-            limit = limit.min((leader_v + (closest - 6.82) * 1.43).max(1.51));
-        }
-    }
-    if adjacent != 0. {
-        let weight = (adjacent.abs() * 1.46).min(1.);
-        offset += (1.63 * adjacent.signum() - offset) * weight;
-    }
-    // Save some tyre capacity during an overtake. A rival can occupy the racing line.
-    if ai && (closest < 14. || adjacent != 0.) {
-        limit *= 1. - (k.abs() * 3.3).min(0.055);
-    }
-    if ai {
+    limit *= 1. - intent.mix * (k.abs() * 2.5).min(0.047);
+    {
         // Reduce passing speed and smooth out the lateral request before
         // a narrow shoulder. Never apply this guard to the human controls.
         let projected = c.lane + (v * c.heading.sin() + c.side) * 0.47;
@@ -176,13 +348,17 @@ unsafe fn plan(
         let quick = ((v - 29.) / 12.).clamp(0., 1.);
         limit *= 1. - quick * ((5.35 - narrow) * 0.028).clamp(0., 0.031);
     }
-    offset = clamp(offset, bound);
-    let desired = if c.s < 14. && SCORE[i][0] == 0. {
+    offset = if let Some((aim, _, _)) = bypass {
+        aim
+    } else {
+        clamp(offset, bound)
+    };
+    let desired = if c.s < 14. && SCORE[i][0] == 0. && bypass.is_none() {
         0.
     } else {
         let lane_change = clamp((offset - c.lane) / ahead, (2.91 / (v + 4.)).min(0.127));
         lane_change
-            * if SCORE[i][0] == 0. {
+            * if SCORE[i][0] == 0. && bypass.is_none() {
                 ((c.s - 14.) / 46.).clamp(0., 1.)
             } else {
                 1.
@@ -191,12 +367,11 @@ unsafe fn plan(
     let next = ROAD[idx(c.s + v * 0.137)][4];
     let k_ref = (0.37 * k + 0.63 * next) / (1. - k * c.lane).max(0.67);
     let yaw = k_ref * v;
-    let steer = ((rig[0] + 0.00031 * v * v) * k_ref).atan()
-        + (desired - c.heading) * (if ai { 0.618 } else { 0.82 })
+    let steer = ((rig[0] + 0.00031 * v * v) * k_ref).atan() + (desired - c.heading) * 0.618
         - c.side * 0.19 / v.max(8.)
         - 0.128 * (c.yaw - yaw);
-    let aim = steer;
+
     let gas = ((limit - v) * 0.79).clamp(0., 1.);
     let stop = ((v - limit) * 0.53).clamp(0., 1.);
-    (aim, gas, stop, tow, limit)
+    (steer, gas, stop, tow, limit)
 }

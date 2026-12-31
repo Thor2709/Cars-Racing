@@ -200,3 +200,7 @@ The five rows for slot 6 in [the film inspection index](../refs/film-checks.psv)
 ### 22:11 UTC · The King, number 43 and the first combined 06 tests
 
 The source is the supplied slot 7 model with its original GLB credit. [KingStudy](KingStudy.md) links the 19 checked films and promotional images in the frozen reference index. The 14 camera fits cover 00370, 00392, 01267, 01367, 01374, 01429, 01433 and 01438, plus promos 005, 015, 016, 053, 066 and 067. The oblique and motion-blurred views bound the precision of the redrawn livery. The public references are descriptions, measurements and links. Private image crops stay in the owner edition. The mixed and class grids use the same circuit and vehicle parameters as the candidate pack. The temporary contact counter is in [contact_probe.py](../tests/contact_probe.py).
+
+### Driving and traffic · 31 December 2026
+
+The [traffic audit](Traffic.md) uses the 06 candidate dimensions in [FilmLaps06.json](FilmLaps06.json), the existing fitted Zandvoort road and the original [contact measurements](FilmContacts06.json). The earlier Rust source is preserved at [8819b08](https://github.com/Thor2709/Cars-Racing/tree/8819b089ba9d7fd1d0a32cac5cfb174466a8a93a/apex/build). The [comparison frames](../media/race/06/README.md) come from the two local WebAssembly builds in the same Three.js scene. The scaled plots use the measured simulation states and body extents. The following reserves and passing rules are engineering decisions for this game. No new external imagery or vehicle specifications entered this test.

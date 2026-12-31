@@ -1,7 +1,7 @@
 // Bundle the real track scene in memory with the chosen local GLBs.
 // Only the embedded HTTP server in tests/capture.cjs can use this loader.
 const path=require('node:path'),fs=require('node:fs');
-module.exports=async(stage)=>{
+module.exports=async(stage,trial=null)=>{
  const app=path.resolve(__dirname,'..'),src=path.join(app,'build'),folder=path.resolve(app,'road',stage);
  if(!folder.startsWith(app+path.sep))throw Error('Expected a local model directory');
  const assets=new Map(),map=new Map();
@@ -12,10 +12,15 @@ module.exports=async(stage)=>{
   return url;
  }
  const fixture={name:'development-models',setup(build){
+  if(trial){
+   const candidate=path.resolve(trial);
+   if(!candidate.startsWith(path.join(app,'dev')+path.sep))throw Error('Missing local trial');
+   build.onLoad({filter:/engine\.wasm$/},()=>({loader:'binary',contents:fs.readFileSync(path.join(candidate,'engine.wasm'))}));
+  }
   build.onLoad({filter:/\.(webp|jpg|glb)$/},arg=>{
    const model=arg.path.endsWith('.glb');
    const basename=path.basename(arg.path);
-   const pick=model&&/^(?:8|9|1[0-4])\.glb$/.test(basename)?path.join(folder,basename):arg.path;
+   const pick=model&&trial ?path.join(trial,'packed',basename):model&&/^(?:8|9|1[0-4])\.glb$/.test(basename)?path.join(folder,basename):arg.path;
    const url=JSON.stringify(media(pick,model?'model/gltf-binary':arg.path.endsWith('.jpg')?'image/jpeg':'image/webp'));
    return {contents:'export default '+(model?'async()=>new Uint8Array(await (await fetch('+url+')).arrayBuffer())':url)};
   });
@@ -38,4 +43,3 @@ module.exports=async(stage)=>{
   res.setHeader('Content-Type',type);res.setHeader('Content-Length',fs.statSync(name).size);fs.createReadStream(name).pipe(res);
  };
 };
-
