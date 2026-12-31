@@ -10,10 +10,11 @@ Drive a surveyed reconstruction of Circuit Zandvoort in a browser. Three.js draw
 
 ![BMW 730d xDrive at dawn during an eight-car race](apex/media/race/04/bmw-dawn.jpg)
 
-Use a current browser with WebGL 2 and hardware acceleration. From `apex/build`, run these commands with a current Node.js LTS release.
+Use a current browser with WebGL 2 and hardware acceleration. To build the working branch, install current Node.js LTS, Rust stable and the XZ command-line tools. In `apex/build` run the following.
 
 ```sh
 npm ci
+cargo build --manifest-path transport/Cargo.toml --locked --release
 node bundle.cjs
 ```
 
@@ -25,6 +26,8 @@ To generate a static web directory, run `node site.cjs dist` from the same folde
 rustup target add wasm32-unknown-unknown
 sh build.sh
 ```
+
+The build includes a precompiled lossless WebAssembly decoder. Rebuild that file with `cargo build --manifest-path transport/Cargo.toml --locked --release --lib --target wasm32-unknown-unknown`, then copy `transport/target/wasm32-unknown-unknown/release/trackpack.wasm` to `transport.wasm`. Run `node ../tests/hosted.cjs dist` to compare the transported copies with the original GLBs and environment data. See [the byte comparison](apex/docs/Compression.json).
 
 ## Driving and race setup
 
@@ -75,3 +78,23 @@ Compare the [view above the garages](apex/media/track/03/02-Gerlach-comparison.j
 
 
 [Download the eight-car comparison viewer](https://raw.githubusercontent.com/Thor2709/Cars-Racing/main/apex/show/Geometry.html) and open the saved HTML in your browser. Switch between the supplied mesh, the earlier revision and the current shape. The viewer uses smaller copies of the 4K renders for comparison on phones and desktops.
+
+### Road-car studio
+
+![Aston Martin DB5 in evening light](apex/media/race/04/db5-sunset.jpg)
+
+The [road-car studio](apex/show/real) uses matched cameras for each early loft and its first playable model. The 672 stills include a full rotation in 15° steps, 12 close-ups at 30° intervals, front and rear, left and right sides, overhead views and the fitted photographic angle. The study includes 48 stills per model version, each 3,840 × 2,304.
+
+| Car | Compare in 4K | In a race |
+| --- | --- | --- |
+| 1988 Porsche 944 Turbo S | [Studio](apex/show/real/8) | [Midday](apex/media/race/04/944-midday.jpg) |
+| Porsche 911 Turbo S, 930 | [Studio](apex/show/real/9) | [Midday](apex/media/race/04/930-midday.jpg) |
+| Aston Martin DB5 | [Studio](apex/show/real/10) | [Sunset](apex/media/race/04/db5-sunset.jpg) |
+| 1977 Aston Martin V8 Vantage | [Studio](apex/show/real/11) | [Sunset](apex/media/race/04/v8-1977-sunset.jpg) |
+| 2005 Aston Martin V8 Vantage | [Studio](apex/show/real/12) | [Dawn](apex/media/race/04/v8-2005-dawn.jpg) |
+| Aston Martin Vantage | [Studio](apex/show/real/13) | [Night](apex/media/race/04/vantage-night.jpg) |
+| BMW 730d xDrive M Sport | [Studio](apex/show/real/14) | [Dawn](apex/media/race/04/bmw-dawn.jpg) |
+
+For an interactive, smaller comparison, [download Road-cars.html](https://raw.githubusercontent.com/Thor2709/Cars-Racing/main/apex/show/Road-cars.html) and open it locally. The portable viewer uses smaller previews. The original high-resolution JPEGs are in each studio folder.
+
+![Night start with the tuners](apex/media/race/04/tuners-night.jpg)

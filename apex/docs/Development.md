@@ -1,6 +1,28 @@
 # Development report · 31 December 2026
 
-## Checkpoint 01
+## Development build 05 · 31 December, 09:31 UTC
+
+**Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
+
+The new work is still in testing. We froze the delivered models and circuit to measure the size of the same game before changing the meshes. The owner asked for a 10–20× reduction without any quality change or postponed downloads. **The actual reduction is smaller.** The complete website now occupies 182.6 MB versus 226.5 MB. Across all three passes the eight-car race download fell 12.6%. Even after removing every other file, the existing WebP images alone use 25.85 MB of the 38.44 MB required for the grid. A tenfold reduction of the old grid size would allow just 4.11 MB total. These tests found no lossless way to reach that budget.
+
+| File bodies, decimal MB | Delivered 04 | Second pass | Third pass | Saved from 04 |
+| --- | ---: | ---: | ---: | ---: |
+| First visit to the grid | 41.09 | 39.17 | 38.44 | 6.4% |
+| Through the first eight-car race | 64.90 | 59.13 | 56.75 | 12.6% |
+| Further requests for Night and Sky | 0 | 0 | 0 | — |
+| Complete static site with every 4K option | 226.52 | 186.70 | 182.64 | 19.4% |
+| Offline game and vehicle files together | 139.20 | 92.53 | 87.09 | 37.4% |
+
+1. Tested lossless encoders on 66 files comprising the original 76.04 MB of vehicle, circuit, simulation and image assets in the web directory. The best per-file streams total 69.79 MB before including a decoder. The benchmark compares bytes for these streams only.
+2. Encoded the images inside the cars with Lepton and compressed the geometry and other data with LZMA2. The game uses a Rust decoder in a worker. The photo data is restored to the exact source JPEG. The 4K vehicle files remain available individually as in 04.
+3. Split vertex attributes into streams, stored integer differences and put the 630,756 plant records back in their original 719 tiles after decode. Tested all 15 full and 15 race GLBs, scene and simulation binaries and the newly separated course JSON. The reconstructed files matched the originals byte for byte. A browser test caught a startup fault in the initial candidate. The corrected build passed the cold grid, first race, night and telescope tests. It required 60 GETs at the grid versus 57. Both builds downloaded the same visual assets at each step.
+
+These are body sizes on a clean browser profile over loopback before any HTTP text compression, headers or caching. Decoding needs additional computation and temporary memory. Measurements do not predict download times over an individual connection. The offline pair excludes project source, the full master catalogue and the rest of the checkpoint ZIP. A [machine-readable comparison](Compression.json) includes per-file counts and original SHA-256 hashes.
+
+The next stage uses five rounds of measurements and visual review on each Porsche, Aston Martin and the BMW. The same locked lenses and the original checkpoint 04 models are retained. Model and track updates can change sizes and will be measured again before a new release. The camera studies, lighting checks, steering and suspension tests remain active. 35 road-car revisions are pending. The next publication will include the complete project ZIP, concise before-and-after comparisons and a refreshed private play link.
+
+## Checkpoint 01 · Historical record
 
 This is a playable development build. Eight film cars can be driven and inspected. All fourteen Zandvoort bends are connected. Daylight, sunset and a fictional night setup are available. Five stages still need work. They are matching character shape and materials across more views, adding the seven real vehicles, refining the circuit, validating vehicle dynamics, and profiling performance on real hardware.
 

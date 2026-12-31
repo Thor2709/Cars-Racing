@@ -39,12 +39,13 @@ fs.mkdirSync(folder,{recursive:true});
      await p.screenshot({path:folder+'/'+name+'.jpg',quality:95,timeout:320000});
      log("capture",name,await p.evaluate(()=>[review.chosen,review.mode,review.fleet.filter(Boolean).length,review.renderer.info.render.calls,review.renderer.info.render.triangles]));
    };
-   await p.goto("http://127.0.0.1:"+host.address().port+(web?"/":"/play.html")+"?review&stream&quick");
-   await gate(()=>document.querySelector('#load').hidden||document.querySelector('#load').textContent.includes('Unable to start'));
+   const visit=process.argv.includes('file')?require('node:url').pathToFileURL(path.resolve(__dirname,"../build/play.html")).href:"http://127.0.0.1:"+host.address().port+(web?"/":"/play.html");
+   await p.goto(visit+"?review&stream&quick");
+   await gate(()=>document.querySelector('#load').hidden||/Unable to start|could not load|failed|cannot read|retry|is not defined/i.test(document.querySelector('#load').textContent));
    assert.equal(await p.evaluate(()=>document.querySelector('#load').hidden),true,await p.evaluate(()=>document.querySelector('#load').textContent));
    await p.evaluate(()=>document.fonts.ready.then(()=>true));
-   const init=list.filter(x=>/\.glb(?:\.gz\.bin)?$/.test(x));log('initial car requests',init);
-   if(web)assert.equal(init.length,1);
+   const init=list.filter(x=>/\.glb(?:\.gz\.bin|\.ar)?$/.test(x));log('initial car requests',init);
+   if(web&&!process.argv.includes("file"))assert.equal(init.length,1);
    assert.equal(await p.evaluate(()=>review.fleet.filter(Boolean).length),1);
    const sel=async i=>{
       await p.evaluate(i=>review.select(i),i);
@@ -151,6 +152,7 @@ fs.mkdirSync(folder,{recursive:true});
    if(process.argv.includes('offline')){
       await sel(14);await click('start');await gate(()=>review.mode==="race");
       assert.equal(await p.evaluate(()=>review.grid.filter(i=>!!review.fleet[i]).length),8);
+      if(process.argv.includes("file"))assert.equal(list.length,0);
       log('offline verified',await p.evaluate(()=>review.grid),list,aborted);
       assert(!list.some(x=>!["/play.html","/vehicles.js","/favicon.ico"].includes(x)));
       return;

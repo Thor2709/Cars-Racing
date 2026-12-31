@@ -5,6 +5,7 @@ const source=path.join(__dirname,"../Hosted/masters"),dst=path.resolve(process.a
 const entries=JSON.parse(fs.readFileSync(path.join(source,"catalogue.json")));
 const names=['Boost','DJ','Wingo','Snot Rod','Lightning McQueen','Sally','Doc Hudson','The King'];
 fs.mkdirSync(dst,{recursive:true});
+let api;
 for(const [id,e] of entries.entries()){
  if(!e)throw Error("Missing model "+id);
  const blocks=e.blocks.map(([url,len])=>{
@@ -12,7 +13,11 @@ for(const [id,e] of entries.entries()){
    if(data.length!==len)throw Error("Incomplete block "+url);
    return data;
  });
- const glb=z.gunzipSync(Buffer.concat(blocks),{maxOutputLength:e.bytes});
+ let glb;
+ if(e.codec===2){
+    api??=require("./decode.cjs").decoder(new WebAssembly.Module(fs.readFileSync(path.join(__dirname,"transport.wasm"))));
+    glb=Buffer.from(api.restore(Buffer.concat(blocks),e.bytes));
+ }else glb=z.gunzipSync(Buffer.concat(blocks),{maxOutputLength:e.bytes});
  if(e.codec===1)require("./streams.cjs").meshStreams(glb,true);
  if(glb.length!==e.bytes||createHash("sha256").update(glb).digest('hex')!==e.sha256)throw Error("Corrupt model "+id);
  const file=path.join(dst,(names[id]||id)+".glb");

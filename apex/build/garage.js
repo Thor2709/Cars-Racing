@@ -21,8 +21,16 @@ async function getHD(id,signal){
   const m=full?.[id];
   if(!m)throw Error("Choose "+masterNames[id]);
   const data=await Promise.all(m.blocks.map(([url,len])=>globalThis.__apexBuffer(url,len,signal)));
-  const stream=new Blob(data).stream().pipeThrough(new DecompressionStream("gzip"));
-  const buf=await new Response(stream).arrayBuffer();
+  let buf;
+  if(m.codec===2){
+    if(signal.aborted)throw new DOMException('Cancelled','AbortError');
+    const packet=new Uint8Array(await new Blob(data).arrayBuffer());
+    const decode=await globalThis.__apexReader;
+    buf=(await decode(packet,m.bytes)).buffer;
+  }else{
+    const stream=new Blob(data).stream().pipeThrough(new DecompressionStream("gzip"));
+    buf=await new Response(stream).arrayBuffer();
+  }
   if(buf.byteLength!==m.bytes)throw Error("Incomplete 4K model");
   if(m.codec===1)meshStreams(new Uint8Array(buf),true);
   if(globalThis.crypto?.subtle){

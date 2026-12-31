@@ -10,10 +10,11 @@ Drive a surveyed reconstruction of Circuit Zandvoort in a browser. Three.js draw
 
 ![BMW 730d xDrive at dawn during an eight-car race](apex/media/race/04/bmw-dawn.jpg)
 
-Use a current browser with WebGL 2 and hardware acceleration. From `apex/build`, run these commands with a current Node.js LTS release.
+Use a current browser with WebGL 2 and hardware acceleration. To build the working branch, install current Node.js LTS, Rust stable and the XZ command-line tools. In `apex/build` run the following.
 
 ```sh
 npm ci
+cargo build --manifest-path transport/Cargo.toml --locked --release
 node bundle.cjs
 ```
 
@@ -25,6 +26,8 @@ To generate a static web directory, run `node site.cjs dist` from the same folde
 rustup target add wasm32-unknown-unknown
 sh build.sh
 ```
+
+The build includes a precompiled lossless WebAssembly decoder. Rebuild that file with `cargo build --manifest-path transport/Cargo.toml --locked --release --lib --target wasm32-unknown-unknown`, then copy `transport/target/wasm32-unknown-unknown/release/trackpack.wasm` to `transport.wasm`. Run `node ../tests/hosted.cjs dist` to compare the transported copies with the original GLBs and environment data. See [the byte comparison](apex/docs/Compression.json).
 
 ## Driving and race setup
 

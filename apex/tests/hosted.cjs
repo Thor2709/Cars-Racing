@@ -10,6 +10,10 @@ const std=new Set(),used=new Set(),walk=dir=>fs.readdirSync(dir,{withFileTypes:t
 const names=['Boost','DJ','Wingo','Snot Rod','Lightning McQueen','Sally','Doc Hudson','The King'];
 const index=load("index.html").toString(),script=load("launch.js").toString(),app=load("game.js").toString();
 const source=index+script+app;
+assert(!script.includes("await codec.ready"),"Build code escaped into browser startup");
+const transport=fs.existsSync(path.join(site,"transport.wasm.gz.bin"))?require("../build/decode.cjs").decoder(new WebAssembly.Module(z.gunzipSync(load("transport.wasm.gz.bin")))):null;
+(async()=>{
+await require("../build/decode.cjs").ready;
 let total=0,full=0,base=0,original=0;
 const map=JSON.parse(load("masters/catalogue.json"));
 assert.equal(map.length,15);
@@ -21,7 +25,7 @@ for(let [id,q] of map.entries()){
    assert(source.includes(ref));used.add(path.join(site,p));full+=len;
    return f;
  });
- const bytes=z.gunzipSync(Buffer.concat(blocks),{maxOutputLength:q.bytes});
+ const bytes=q.codec===2?Buffer.from(transport.restore(Buffer.concat(blocks),q.bytes)):z.gunzipSync(Buffer.concat(blocks),{maxOutputLength:q.bytes});
  if(q.codec===1)meshStreams(bytes,true);
  const src=path.resolve(root,id<8?'cars':'road','output',(names[id]||id)+'.glb');
  assert.equal(bytes.length,q.bytes);assert.equal(hash(bytes),q.sha256);
@@ -34,9 +38,9 @@ for(let f of walk(site)){
  if(rel.startsWith('masters/')){
     assert(used.has(f)||rel==='masters/catalogue.json','Unused '+rel);
  }else if(rel.startsWith('assets/')){
-    const work=rel.slice(7).replace(/\.gz\.bin$/,'');
+    const work=rel.slice(7).replace(/(?:\.gz\.bin|\.ar)$/,'');
     const b=fs.readFileSync(path.join(root,"build",work));
-    const d=load(rel),decoded=rel.endsWith('.gz.bin')?z.gunzipSync(d):d;
+    const d=load(rel),decoded=rel.endsWith('.ar')?Buffer.from(transport.restore(d,b.length)):rel.endsWith('.gz.bin')?z.gunzipSync(d):d;
     assert(decoded.equals(b),'Mismatch for '+rel);
     assert(source.includes('./'+rel+'?v='+hash(d).slice(0,14)),'Unreferenced '+rel);
     if(work.endsWith('.glb'))std.add(work);
@@ -46,3 +50,4 @@ for(let f of walk(site)){
 assert.equal(std.size,15);
 assert(total<255*1024**2);
 console.log("HOSTED_OK",JSON.stringify({bytes:total,standards:std.size,masters:map.length,assetBytes:base,masterTransferBytes:full,masterUncompressedBytes:original}));
+})().catch(e=>{console.error(e);process.exitCode=1});

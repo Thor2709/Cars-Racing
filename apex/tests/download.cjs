@@ -39,14 +39,15 @@ const host=require("node:http").createServer((req,res)=>{
  try{
   const p=await b.newPage({viewport:{width:810,height:506}});
   p.setDefaultTimeout(520000);
+  p.on('console',c=>{if(c.type()==="error")console.error(c.text().slice(0,512));});
   p.on('pageerror',e=>{console.error(e);faults.push(e.message)});
   p.on('requestfailed',r=>{if(r.method()!=='HEAD')faults.push([r.url(),r.failure()?.errorText])});
   const gate=async fn=>p.waitForFunction(fn,null,{polling:80});
   const settle=async()=>{await p.evaluate(()=>document.fonts.ready.then(()=>true));await p.waitForLoadState('networkidle')};
   await p.addInitScript(()=>{window.requestAnimationFrame=fn=>{window.doFrame=fn}});
   await p.goto("http://127.0.0.1:"+host.address().port+"/?review&stream");
-  await gate(()=>document.querySelector('#load').hidden||document.querySelector('#load').textContent.includes('Unable to start'));
-  assert.equal(await p.evaluate(()=>document.querySelector('#load').hidden),true);
+  await gate(()=>document.querySelector('#load').hidden||/Unable to start|could not load|failed|cannot read|retry|is not defined/i.test(document.querySelector('#load').textContent));
+  assert.equal(await p.evaluate(()=>document.querySelector('#load').hidden),true,await p.evaluate(()=>document.querySelector('#load').textContent));
   await settle();measure("grid");
   if(process.argv.includes('menu'))return;
   await p.evaluate(async()=>{if(window.review)await review.race(false);else document.getElementById("start").click()});

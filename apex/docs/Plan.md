@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 08:21 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 09:31 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -100,9 +100,15 @@ Checkpoint 02 added the night sky. The Drive set and the single [GitHub ZIP](htt
 Checkpoint 04 was already live at the existing address when the new instruction was read. Finish the 04 archive verification and continue the existing checklist. Before the next site release complete the following work.
 
 - [ ] For each Porsche, Aston Martin and the BMW complete five substantial correction passes matched to independent photographs. Keep each stage testable. Cover profile and footprint, compound body and glass surfaces, front and rear fascia details, wheel and trim detail, material and lighting response. Revisit the order or emphasis to suit each model. Include the residual differences from real photographs.
-- [ ] Make three measured reductions to build size and download requirements. Track the initial menu, first race, additional lighting, optional high-resolution data and complete offline project separately. Aim for 10–20× smaller downloads where possible. Keep the same visual content. Verify output against originals. Do not claim that deferring a download has reduced the complete data set.
+- [x] Make three measured reductions to build size and download requirements. Track the initial menu, first race, additional lighting, optional high-resolution data and complete offline project separately. Aim for 10–20× smaller downloads where possible. Keep the same visual content. Verify output against originals. Do not claim that deferring a download has reduced the complete data set.
 - [ ] After those checks publish the latest smaller build at the existing private site, repeat its link in the Drive report and in chat, archive the entire Three.js project and matching runtime on Drive, and update GitHub. Retain the limited Drive delivery rules from 07:44 UTC.
 
 ## 09:00 UTC · Size priority clarified
 
 The 19:59 owner note asks for smaller actual files. Do not postpone loading, lower texture resolution, omit the stars or change what the player receives to meet a size target. The earlier pilots for loading skies or the scene later are withdrawn. Use the 04 network profile at the same settings as the baseline. Keep the original on-demand 4K option. Complete at least three actual file-compression passes before publishing checkpoint 05, while retaining the five corrections per real car. Compare unchanged asset streams by byte count and decode hashes, and list any model revisions separately. Repeat the game link in the private Drive report and in chat after the verified deployment.
+
+## 09:31 UTC · Before the next publication
+
+- [x] Rebuild the same game with three rounds of measured, lossless compression. Reconstruct the complete source files and compare them. Confirm that the grid and the race still request the same sets of car and environment assets. The requested factor of ten to twenty remains out of reach in the tests. Report actual savings on each build.
+- [ ] Run the new seven-car body review with frozen reference cameras. Check a second angle and side drawings, correct contours, join the glazing and bodywork, rebuild front and rear details, refine the wheels and trim, then adjust the coatings under varied lighting. Report each phase and outstanding visual differences.
+- [ ] Recheck the final production web directory, archive, offline pair and compressed source tree after the car and circuit changes. Confirm the latest site revision and put the link at the top of the private Drive report and in chat. Preserve every numbered project ZIP and keep the detailed image libraries on GitHub.
