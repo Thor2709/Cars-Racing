@@ -1,0 +1,56 @@
+Car,Texture,Width,Height,Type
+Boost,Boost 0 base,4096,4096,image/jpeg
+Boost,Boost 0 metal,4096,4096,image/jpeg
+Boost,Boost 1 base,4096,2048,image/jpeg
+Boost,Boost 2 base,4096,4096,image/jpeg
+Boost,Boost 3 base,4096,4096,image/jpeg
+Boost,Boost 3 metal,4096,4096,image/jpeg
+Boost,Boost 5 base,4096,4096,image/jpeg
+DJ,DJ 0 base,4096,4096,image/jpeg
+DJ,DJ 0 metal,4096,4096,image/jpeg
+DJ,DJ 1 base,4096,4096,image/jpeg
+DJ,DJ 2 base,1024,4096,image/jpeg
+DJ,DJ 3 base,4096,4096,image/jpeg
+DJ,DJ 3 metal,4096,4096,image/jpeg
+DJ,DJ 5 base,4096,4096,image/jpeg
+Wingo,Wingo 0 base,4096,4096,image/jpeg
+Wingo,Wingo 1 base,4096,4096,image/jpeg
+Wingo,Wingo 3 base,4096,4096,image/jpeg
+Wingo,Wingo 4 base,4096,4096,image/jpeg
+Wingo,Wingo 4 metal,4096,4096,image/jpeg
+Wingo,Wingo 6 base,4096,2048,image/jpeg
+Wingo,Wingo 7 base,4096,2048,image/jpeg
+Wingo,Wingo 7 metal,4096,2048,image/jpeg
+Snot Rod,Snot Rod 0 base,4096,4096,image/jpeg
+Snot Rod,Snot Rod 0 metal,4096,4096,image/jpeg
+Snot Rod,Snot Rod 1 base,4096,4096,image/jpeg
+Snot Rod,Snot Rod 2 base,4096,4096,image/png
+Snot Rod,Snot Rod 3 base,4096,2048,image/jpeg
+Snot Rod,Snot Rod 3 metal,4096,2048,image/jpeg
+Snot Rod,Snot Rod 4 base,4096,4096,image/jpeg
+Lightning McQueen,Lightning McQueen 0 base,4096,4096,image/jpeg
+Lightning McQueen,Lightning McQueen 0 metal,4096,4096,image/jpeg
+Lightning McQueen,Lightning McQueen 2 base,4096,4096,image/jpeg
+Lightning McQueen,Lightning McQueen 4 base,4096,2048,image/jpeg
+Lightning McQueen,Lightning McQueen 5 base,4096,4096,image/jpeg
+Lightning McQueen,Lightning McQueen 5 metal,4096,4096,image/jpeg
+Sally,Sally 0 base,4096,4096,image/jpeg
+Sally,Sally 0 metal,4096,4096,image/jpeg
+Sally,Sally 2 base,4096,4096,image/jpeg
+Sally,Sally 4 base,4096,4096,image/jpeg
+Sally,Sally 6 base,4096,4096,image/jpeg
+Sally,Sally 7 base,4096,4096,image/jpeg
+Sally,Sally 8 base,4096,4096,image/jpeg
+Sally,Sally 8 metal,4096,4096,image/jpeg
+Doc Hudson,Doc Hudson 0 base,4096,2048,image/jpeg
+Doc Hudson,Doc Hudson 0 metal,4096,2048,image/jpeg
+Doc Hudson,Doc Hudson 2 base,4096,4096,image/png
+Doc Hudson,Doc Hudson 3 base,4096,4096,image/png
+Doc Hudson,Doc Hudson 4 base,4096,4096,image/jpeg
+Doc Hudson,Doc Hudson 4 metal,4096,4096,image/jpeg
+Doc Hudson,Doc Hudson 5 base,4096,1024,image/png
+The King,The King 0 base,4096,2048,image/jpeg
+The King,The King 0 metal,4096,2048,image/jpeg
+The King,The King 1 base,4096,4096,image/jpeg
+The King,The King 2 base,4096,1024,image/jpeg
+The King,The King 2 metal,4096,1024,image/jpeg
