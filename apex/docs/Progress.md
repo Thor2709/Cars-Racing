@@ -110,3 +110,7 @@ Validated 21 of the 35 planned road-car passes. Rebuilt the fascias and wired th
 ### 11:33 UTC · Movie comparisons
 
 Published and tested the final Snot Rod references and portraits. Bundled the 16 finished renders and all eight playable model comparisons. The standalone viewer passed at 1,456 and 390 pixels wide.
+
+### 11:48 UTC · Half-hour visual updates
+
+Added the owner's request for compact visual progress every 30 minutes. Saved and verified the first [comparison sheet](../media/updates/2026-12-31-1146.jpg). Next comparisons cover only changes in their interval.

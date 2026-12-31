@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 11:33 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 11:48 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -135,3 +135,8 @@ The 19:59 owner note asks for smaller actual files. Do not postpone loading, low
 
 - [x] Finish and validate the offline [combined film viewer](../show/Compare.html) and the eight native galleries on GitHub.
 - [ ] Revisit Snot Rod's blower, grille, wheels, mouth and ground splash. Preserve neutral stance and separate tests for the acceleration pose.
+
+#### 11:48 UTC · Half-hour visual updates
+
+- [x] Make the first short picture report with before-and-after images. The owner requested this in the 22:44 project note.
+- [ ] Continue with one concise sheet for each 30 minutes of active work. Use actual current renders and label test fixtures. Keep full galleries in the repository. Continue the separate complete ZIP, report and link at each release.

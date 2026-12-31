@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 11:33 UTC
+## Development build 05 · 31 December, 11:48 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -45,6 +45,12 @@ The later Vantages and BMW now have 36 openings cut through curved front and rea
 **All 16 posed portraits are now available.** Download the [combined viewer](https://raw.githubusercontent.com/Thor2709/Cars-Racing/main/apex/show/Compare.html) (93.4 MB) and open the saved file. Choose a car, then compare its game geometry in the studio with the original movie image or publicity artwork. The portraits use separate studio lighting and posed parts. They are not screenshots of the game. Camera estimates, animation timing, foreground objects and source resolution limit a direct match.
 
 The combined viewer includes 3,840-pixel portraits and 695-pixel previews. The [eight folders](../show/full) have 48 full-size views per stage per car, including the original, an intermediate revision and the race model. Tested all eight reference switches, the wipe, the angle controls and phone width. The [Snot Rod comparison](../show/full/3) still shows a difference in the blower position, wheel finish and light under the side pipes. Inspect those in the actual race and in the studio before accepting the match.
+
+### 11:48 UTC · Half-hour visual updates
+
+The 22:44 project note requests one brief before-and-after image for each 30 minutes of active development. Each update will identify the interval in UTC and distinguish test images from the live build. The [11:16 to 11:46 sheet](../media/updates/2026-12-31-1146.jpg) shows the driver view in the 944 Turbo S and the BMW's revised front wheel.
+
+Both the race and studio meshes passed the revolving brake tests after a pin on the high-detail calipers was moved. All seven models completed a lap in the instrumented test. The next task is to measure whether the tyres enter the liners and body under the recorded suspension movements. Driver camera position, moving instruments and the two modern central displays are in development. Checkpoint 04 remains live.
 
 ## Checkpoint 01 · Historical record
 

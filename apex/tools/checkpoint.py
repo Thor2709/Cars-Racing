@@ -47,6 +47,10 @@ if 'app' in parts:
  fromdir(app/'astro','*.mjs *.cjs *.js *.json *.md')
  fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md *.glsl src/* matches/*.json')
  fromdir(root/'Zandvoort','*.txt')
+if 'updates' in parts:
+ fromdir(app/'docs','*.md')
+ fromdir(app/'tools','interval.cjs checkpoint.py')
+ fromdir(app/'media/updates','*.jpg')
 if 'album' in parts:
  install(app/'docs/README.md','README.md')
  fromdir(app/'docs','*.md')
