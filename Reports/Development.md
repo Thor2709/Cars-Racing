@@ -49,7 +49,7 @@ All eight improve on their supplied outline. Snot Rod regresses from the interme
 
 ### Review outputs
 
-Each car has a front and rear matched-camera comparison. The larger review set targets 48 views per version, including a 15-degree orbit, close-ups around the body, the roof, details, and reference cameras. The three stages are the supplied model, the previous workshop pass and the current master. Dedicated portrait renders and the full native comparison sets are being rendered. Track screenshots are captured from the running engine. Staged images, calibration aids and renders from the game have separate purposes.
+Each car has a front and rear matched-camera comparison. The completed studio set has 48 views per version, including a 15-degree orbit, close-ups around the body, the roof, details, and reference cameras. The three stages are the supplied model, the previous workshop pass and the current master. Separate path-traced portraits are in production for the film and press poses. Track screenshots are captured from the running engine. Staged images, calibration aids and renders from the game have separate purposes.
 
 ### Next work
 
@@ -89,4 +89,29 @@ Open **Sky** on the grid or press **N**. Drag to aim and use a wheel, pinch or t
 The winter view is based on the paddock at 52.38885° N and 4.5408° E on 18 December 2026 at 23:00 CET. The lunar centre is 32.46° high at azimuth 240.64°. Its apparent diameter is 0.529°, with 67.3% of the disc lit. Orbital data controls light direction, limb and phase. The 8K celestial background derives from catalogues of 1.7 billion stars. A separate draw pass adds 2,497 above-horizon points, including planets. The 4K lunar camera colour map has a lower-resolution relief layer. Magnified fields include the Orion and Crab nebulae, the centre of the Triangulum Galaxy and Andromeda in ultraviolet. The exposure brings faint objects into view even with the track lights on. These processed observations are intended for visual exploration, with approximate field sizes and display brightness.
 
 Chromium tests covered the time cycle, the eight telescope targets, returning to the previous selection and phone layouts. A full race test and the remaining vehicle assignments are separate checks in [the plan](Plan.md). This revision includes the client-side web access cutoff. A hosted page can still display a closure message after 30 January. Only the hosting provider can determine the URL's continued availability.
+
+### Restoring checkpoint 02
+
+Use [one complete download](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-02) or fetch all three ordinary ZIPs under checkpoint 02 in the Drive archives. A contains the offline game (78,387,027 bytes compressed). B holds the project (93,004,336 bytes) and C holds the meshes and website (102,978,058 bytes). Extract all three into the same parent to restore 2,127 files. The release download was fetched again and compared against every file. The hosted time limit does not apply to this copy.
+
+## Checkpoint 03 · Tarzan and the paddock
+
+### What changed
+
+The first two corners now have fixed cameras matched to photographs by the circuit and Dutch Grand Prix. When you enter Tarzan, look left along the wall at the extended hospitality balconies, the dining terrace, the upper roof and its bracing. The straight has an uninterrupted line of sight from Tarzan to the start gantry. The bridge over the pit lane, timing clock, bays, flags, trolleys, tyre stacks, crew, hoses, work lines and wall paint now follow the event references. From above Gerlach the rear of the pit building has a shorter top deck, a control office, tents and a more detailed service road. We corrected van details that the previous geometry had placed out over the racing line. A clearance test sampled the vertices, edges and centres of 170,852 scenery triangles. None intruded into the tested driving envelope.
+
+Asphalt colour now varies according to a full lap of Dutch aerial imagery. At 32,512 stations the processor samples 160 positions across the paved width. It filters out road paint, vehicles and shadows and fills the gaps from their surroundings. About 88% of the samples passed. These are colour measurements and interpolations, not millions of independent height measurements. Tyre deposition, fine relief and the original survey profile work separately.
+
+### Camera alignment
+
+| Source frame | Reference size | Median offsets at fitted landmarks |
+|---|---|---|
+| Tarzan, looking down the start straight | 965 × 639 | 3.22 px left edge, 2.01 px right edge and 2.41 px at the outer shoulder |
+| Gerlach, looking back over the pit roof | 927 × 626 | 6.45 px outer edge, 7.54 px inner edge |
+
+The measurements use the same points that constrained the fit. They describe how well the chosen camera reproduces selected lines in a particular frame. They cannot certify absolute world position, millimetre measurements or an independent match to a second lens. The 1,448 × 968 game captures differ slightly in framing. The tower is still off by up to about 15 px in the aerial reference. The grandstands, atmospheric depth, terrain detail, spectator variety and race-day clutter visibly differ. The Ferris wheel follows the 2026 site plan. It appears elsewhere in the older photograph. The race grid, time, weather and event preparations also differ.
+
+### Car review
+
+There are 1,152 studio JPEGs across the eight cars. Each stage has 24 full-body views at 15° intervals, 12 close-ups at 30° intervals and 12 additional views. Each JPEG measures 3,840 × 2,304 pixels. These are purpose-made renders of the supplied and revised geometry. The separately credited film frames and publicity photographs have their original resolution. The 4K viewer can compare three modelling stages and their reference poses. Intermediate improvements to the outline do not establish final film accuracy.
 

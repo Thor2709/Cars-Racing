@@ -33,7 +33,7 @@ function backWall(b,d,g){
      if(i%4===1&&j===2)b.side(t+3.816,t+5.438,11.193,11.61,42.019,color,NEON,1.014);
    }
  }
- for(let t of [9.501,10.697,13.248,14.53,15.778])b.box(33.001,t,42.013,157.38,.077,.142,silver,ALLOY);
+ for(let t of [9.501,10.697,13.248,14.53,15.778])b.box(50.99,t,43.645,154.62,.084,.18,silver,ALLOY);
  rail(d,a,111.63,44.315,8.473,1,1.102);
  g.row(-44.36,108.624,8.498,42.867,.184,1,.69);
  b.box(-48.845,8.233,39.07,6.073,.388,9.211,steel,ALLOY);
@@ -54,19 +54,67 @@ function backWall(b,d,g){
  b.box(-51.216,10.913,29.346,9.255,3.219,5.489,0x383f49);
  d.box(-51.482,8.552,34.917,8.935,.162,.291,silver,ALLOY);
  for(let j=0;j<3;j++)d.side(-55.937+j*2.94,-53.238+j*2.94,5.215,7.167,34.915,0x273846,GLASS,j);
- // White tents and technical containers atop the secondary roofs.
- for(let t of [-54.6,-50.1]){
-   let h=t<-46?14.145:12.244;
-   if(t<-46){
-    b.box(t,h+1.316,31.21,4.416,2.775,5.081,white);
-    marquee(b,d,t-2.207,t+2.211,28.646,33.801,h+2.763,.817,1,true);
-   }
- }
  for(let t of [119.17,128.92,138.71,148.155,156.745]){
    let x=40.378;
    b.box(t,8.663,x,2.977,.646,2.59,steel,LOUVRE,4);
    d.box(t,9.037,x,3.16,.104,2.846,silver,ALLOY);
  }
+}
+function administration(b,d,g){
+ // Roof plant, enclosed stair heads, blue control room and paired white
+ // peaked awnings. Reconstructed against the operator's Gerlach aerial.
+ let a=-49.811,r=-26.327,x=28.577,z=43.896;
+ const white=0xe8e5db,enamel=0xadb2b4,surf=0x383c40,wall=0x313336,roof=0x23292e;
+ b.box((a+r)/2,8.414,(x+z)/2,r-a,7.535,z-x,wall,FRAME);
+ b.box((a+r)*.5,12.363,(x+z)/2,r-a+.061,.481,z-x+.147,roof,ALLOY);
+ for(let t of [a,r]){
+   b.box(t,12.891,(x+z)/2,.151,1.538,z-x+.24,black);
+   d.box(t,13.67,(x+z)/2,.185,.066,z-x+.44,silver,ALLOY);
+ }
+ for(let u of [x,z]){
+   b.box((a+r)*.5,13.013,u,r-a+.109,1.306,.19,black);
+   b.box((a+r)*.5,11.84,u,r-a+.079,.211,.248,0x657078,ALLOY);
+   d.box((a+r)*.5,13.697,u,r-a+.242,.077,.258,silver,ALLOY);
+   for(let i=0;i<6;i++){
+      let t=a+(i+.5)*(r-a)/6;
+      b.side(t-.896,t+.896,9.376,10.57,u+.113,0x1c232c,GLASS,i+17);
+      d.box(t,10.533,u+.16,1.904,.065,.157,black,ALLOY);
+      d.box(t,9.949,u+.155,.052,1.173,.093,silver,ALLOY);
+      if(i%2===0)b.side(t-1.512,t-.519,5.121,7.342,u+.126,0x151e27,GLASS,2*i);
+   }
+ }
+ b.box(-42.051,14.214,39.22,4.342,3.761,4.891,0x333e46,LOUVRE,25);
+ d.box(-42.048,16.119,39.217,4.719,.126,5.11,0x68717a,ALLOY);
+ for(let t of [-43.242,-41.053]){
+    d.box(t,16.521,38.144,1.294,.753,1.439,0xb1aca1,LOUVRE,7);
+    d.box(t,16.957,38.144,1.13,.093,1.11,0x262631);
+ }
+ for(let s of [-45.56,-39.8]){
+    d.box(s,13.747,30.884,4.07,2.32,4.253,0x52585e,LOUVRE,21);
+    d.box(s,14.962,30.887,4.15,.103,4.42,enamel,ALLOY);
+ }
+ b.box(-33.577,13.544,38.03,8.829,1.987,8.61,0xdad9d1,FRAME);
+ marquee(b,d,-38.026,-29.187,33.677,42.371,14.669,1.347,3,true);
+ rail(d,-46.291,-30.44,43.738,12.705,-1);
+ // Camera platform and small balcony on the paddock side of the media office.
+ b.box(-39.671,8.372,45.54,9.913,.213,3.412,0x1c2127,ALLOY);
+ rail(d,-44.615,-34.774,47.212,8.445,1,1.172);
+ rail(d,43.83,47.19,-44.583,8.445,1,1.172,true);
+ rail(d,43.83,47.19,-34.79,8.445,-1,1.172,true);
+ for(let t of [-44.38,-35.044])b.box(t,6.511,47.087,.196,4.141,.193,steel,ALLOY);
+ for(let h of [8.61,11.477])for(let k=0;k<2;k++){
+   let u=33.012+k*2.198;
+   b.across(a-.105,u,u+2.096,h,h+1.135,0x203035,GLASS,k*3);
+ }
+ // Control-line canopies outside the tower. Narrow flap and frame at each peak.
+ for(let s of [-72.346,-65.068]){
+    b.box(s,6.353,22.071,7.181,3.103,7.103,0xdedcd4,FRAME);
+    marquee(b,d,s-3.553,s+3.563,18.56,25.578,7.975,1.331,2,true);
+    d.box(s,6.566,25.688,.095,3.16,.059,steel,ALLOY);
+    d.box(s,5.24,25.693,7.233,.088,.077,steel,ALLOY);
+ }
+ for(let j=0;j<2;j++)g.row(-43.953,-35.566,8.438,45.651+j*.896,.42,1,.521);
+ g.row(-71.42,-61.77,4.65,26.274,.437,1,.673);
 }
 function casebox(b,t,y,x,w,depth,color,detail){
  let h=w*.82;
@@ -169,7 +217,7 @@ function bridge(b,d,g){
 }
 export function paddock(groups,m,fans){
  let rand=random(74178);
- for(let fn of [backWall,loadingBay,bridge]){
+ for(let fn of [backWall,administration,loadingBay,bridge]){
    const basis=axes();
    const b=new Builder(basis,"Paddock · "+fn.name);
    const d=new Builder(basis,b.name+" · fixtures");

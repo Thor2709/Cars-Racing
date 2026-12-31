@@ -1,4 +1,4 @@
-Apex Run    /    Zandvoort    /    Checkpoint 02
+Apex Run    /    Zandvoort    /    Checkpoint 03
 
 Extract the entire archive and open ThreeJS/play.html in a WebGL 2 browser.
 The offline game needs no network service. The separately hosted version lives

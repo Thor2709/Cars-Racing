@@ -53,102 +53,190 @@ export function rail(d,t,u,x,h,sign=1,height=1.04,across=false){
  for(let i=0;i<=n;i++)d.box(...to(t+i*(u-t)/n,h+height*.5),.04,height,.046,steel,ALLOY);
  for(let k of [1,.57,.3])d.beam(to(t,h+k*height),to(u,h+k*height),.047,.047,silver);
 }
+// Calibrated against the reverse straight photo and two transverse views.
+// The overhung end bay, taper of the voile and footprint of the open terraces
+// are deliberately separate. Dimensions are for the guest structure in event trim.
 function visitors(b,d,g){
- const a=179.8,r=242.2,x=20.87,z=59.8,h=4.83,dy=4.356,w=5.2;
- const cen=(a+r)/2,depth=(x+z)/2;
- // The central bar is set back to leave a terrace on all four facades.
- b.box(cen,4.37,depth,63.7,.92,40.7,0x686b6b);
- b.box(cen,10.681,depth,57.12,11.95,33.5,0x232933,FRAME);
- b.box(cen,h+dy*3-.114,depth,62.95,.33,39.48,white);
- marquee(b,d,a-.611,r+.711,x-.688,z+.687,h+dy*3+.52,1.239,12);
- for(let level=0;level<3;level++){
-   let y=h+level*dy;
-   let overhang=level===1?4.51:.745;
-   // End gallery looks out directly over the apex.
-   b.box((a+r+overhang)/2,y-.195,depth,r-a+overhang+.621,.403,z-x+1.166,0xadaeac,ALLOY);
-   b.box(r+overhang-.283,y-.31,depth,.708,.701,z-x+1.164,white);
-   for(let j=0;j<12;j++){
-     let t=a+j*w;
-     for(let sign of [-1,1]){
-       let side=sign>0?z:x,lip=side+sign*.482;
-       b.box(t+w/2,y+.162,lip,w,.808,.187,silver);
-       if(level>0)b.side(t,t+w,y-.122,y+.663,lip+sign*.11,white,INK,1,sign<0);
-       let gl=side-sign*2.587;
-       for(let i=0;i<3;i++){
-         let u=t+w*i/3;
-         b.side(u+.056,u+w/3-.028,y+.109,y+3.787,gl,glass,GLASS,j*6+i+level);
+ const a=178.44,r=252.28,x=22.415,z=58.49,h=4.843;
+ const wall=x+6.348, end=r+4.85, cen=(a+r)*.5,mid=(wall+z)*.5;
+ const boards=[h,9.75,15.0,20.482];
+ const n=14,w=(r-a)/n,nb=6,p=(z-wall)/nb;
+ const enamel=0xd6dadb,graphite=0x1b2226,deep=0x242626;
+ b.box(cen,4.224,(z+x)*.5,r-a+.46,1.214,z-x+1.54,0x393e42,FRAME);
+ // Backlit glass dining rooms are recessed behind the main line of columns.
+ b.box(cen,12.196,mid,r-a-5.27,15.26,z-wall-5.41,0x23252b,FRAME);
+ function cornerPost(t,u,top){
+    let H=top-h+.51;
+    b.box(t,h-.51+H/2,u,.243,H,.245,enamel,ALLOY);
+    d.box(t+.104,h-.51+H/2,u-.129,.112,H,.074,0x97a2a8,ALLOY);
+    for(let y of boards.slice(1,3)){
+      d.box(t+.139,y+.131,u,.08,.635,.291,silver,ALLOY);
+      for(let k of [0,.309])d.box(t+.192,y-.031+k,u,.026,.05,.055,graphite);
+    }
+ }
+ // Group silhouettes in depth. Rows along the two balustrades face different directions.
+ function people(a,r,h,x,z,light,extras=0){
+   g.row(a+.243,r-.315,h,x+.304,.945,-1,light);
+   g.row(a+.381,r-.523,h,x+.976,.813,-1,light*.871);
+   g.end(r-.966,h,x+1.36,z-.832,.91);
+   g.end(r-1.611,h,x+1.36,z-.671,.783);
+   if(extras){
+      g.row(a+1.11,r-.963,h,x+1.671,.712,-1,light*.779);
+      g.end(r-2.496,h,x+1.634,z-1.56,.67);
+   }
+ }
+ for(let i=0;i<3;i++){
+   const y=boards[i],next=boards[i+1];
+   const t=i===1?end:r+.147;
+   // The middle deck extends a full bay around the north and track faces.
+   b.box((t+a)*.5,y-.227,(z+x)*.5,t-a+.249,.433,z-x+.248,0xb6bdc0,ALLOY);
+   b.box((t+a)*.5,y-.12,x-.086,t-a+.393,.42,.112,white,ALLOY);
+   b.box(t+.095,y-.143,(x+z)*.5,.142,.389,z-x+.433,white,ALLOY);
+   if(i>0){
+      // Continuous sill boards have independent repeats on the two faces.
+      const count=i===1?10:11;
+      for(let j=0;j<count;j++){
+        let u=a+(t-a)*j/count;
+        b.side(u,u+(t-a)/count,y-.028,y+.785,x-.15,white,INK,17,true);
+      }
+      if(i===1){
+       for(let j=0;j<5;j++){
+         let u=x+(z-x)*j/5;
+         b.across(t+.187,u,u+(z-x)/5,y-.077,y+.85,white,INK,17,true);
        }
-       d.box(t+w/2,y+3.478,side-sign*1.45,3.27,.053,.161,warm,NEON,2.15);
-       if(level===2){
-         b.box(t+w/2,y+3.357,side,w,1.573,.185,white);
-         d.beam([t,y+3.492,side],[t+w/2,y+2.663,side-sign*1.25],.058,.06,steel);
-         d.beam([t+w/2,y+2.663,side-sign*1.25],[t+w,y+3.492,side],.058,.06,steel);
+      }
+      b.box(cen,y+.207,z+.055,r-a,.744,.185,white);
+      b.box(a-.065,y+.205,(x+z)/2,.164,.683,z-x,white);
+   }
+   // Clear glass around the stepped corner. The leading stainless handrail picks up the sun.
+   rail(d,a,t,x-.026,y,1,1.13);
+   rail(d,x,z,t,y,1,1.113,true);
+   rail(d,x,z,a,y,-1,1.143,true);
+   d.box((a+t)/2,y+1.135,x-.01,t-a,.081,.054,0xbfc2bd,ALLOY);
+   if(i===2){
+     // Club guests only have the trackside section at this level.
+     g.row(a+.45,r-.36,y,x+.248,.935,-1,.49);
+     g.row(a+.66,r-.27,y,x+.994,.751,-1,.368);
+     g.end(r-.781,y,x+1.62,wall-.267,.866);
+   }else people(a,t,y,x,z,i===1?.66:.458,i===1);
+   for(let j=0;j<n;j++){
+     let t0=a+j*w,s=t0+w/2;
+     for(let side of [wall,z-.235]){
+       let loc=side===wall?wall:z-2.663;
+       for(let k=0;k<3;k++){
+         let dist=t0+k*w/3;
+         b.side(dist+.053,dist+w/3-.032,y+.052,next-.763,loc,glass,GLASS,j*7+i+k*4);
+         d.box(dist,y+(next-y)*.5,loc-.048,.068,next-y,.098,steel,ALLOY);
        }
+       b.box(s,next-.77,loc,w,1.38,.244,white,FRAME);
+     }
+     d.box(s,next-.61,x+2.801,2.923,.065,.201,warm,NEON,1.04);
+     if(i===1){
+       // Square canopy loudspeakers hang in pairs above the crowd.
+       d.box(s,next-.655,x+1.25,.308,.558,.416,0x141617,FRAME);
+       d.beam([s-.13,next-.403,x+1.32],[s+.172,next-.947,x+1.129],.07,.066,graphite);
      }
    }
-   for(let sign of [-1,1]){
-     let side=sign>0?z:x;
-     rail(d,a-.37,r+overhang,side+.343*sign,y);
-     g.row(a,r+overhang,y,side-.328*sign,level===0?.51:.802,sign,.564);
-     if(level===1)g.row(a,r+overhang,y,side-sign*1.193,.773,sign,.433);
-     let face=sign>0?r:a,dist=sign>0?r+overhang:a-.582;
-     rail(d,x-.28,z+.28,dist,y,sign,1.032,true);
-     g.end(dist-sign*.876,y,x,z,level===0?.56:.81,sign);
-     if(level===1)g.end(dist-sign*1.787,y,x,z,.71,sign);
-     let df=(z-x+.975)/7;
-     for(let j=0;j<7;j++){
-       let e=x-.4875+j*df;
-       for(let sub=0;sub<3;sub++)b.across(face-2.719*sign,e+sub*df/3+.08,e+(sub+1)*df/3-.08,y,y+3.819,glass,GLASS,1+j+sub*level);
-       if(level===2){
-         b.box(face,y+3.284,e+df/2,.112,2.148,df,white);
-         b.across(face+.08*sign,e+.106,e+df-.106,y+2.498,y+4.071,white,sign>0?INK:LABEL,sign>0?1:46,sign>0);
+   for(let j=0;j<nb;j++){
+     let u=wall+j*p;
+     for(let face of [a,r]){
+       let at=face===r?r-1.59:a+1.59;
+       for(let k=0;k<4;k++){
+         let l=u+k*p/4;
+         b.across(at,l+.038,l+p/4-.035,y+.128,next-.749,glass,GLASS,j*2+i+k*4);
+         d.box(at+.01,(y+next)*.5,l,.177,next-y,.059,silver,ALLOY);
        }
-       if(level===1)b.across(dist+.047*sign,e,e+df,y-.58,y+.246,white,INK,1,sign>0);
-       if(level&&level!==1)b.box(face,y+.12,e+df/2,.211,.756,df,white);
-       d.box(face-sign*.63,y+3.445,e+df/2,.132,.051,3.14,warm,NEON,1.88);
+       const upper=next-(i===2?3.071:1.372);
+       b.box(face,(upper+next)/2,u+p/2,.181,next-upper,p-.088,white);
+       if(i===2)d.box(face+.105,upper+.133,u+p/2,.061,.043,p-.084,silver,ALLOY);
+       if(i===1)b.across(face+.128,u+.015,u+p-.015,y+.199,y+1.313,white,INK,17,true);
+       d.box(face-.414,next-1.2,u+.157,.301,.57,.268,0x141820,FRAME);
      }
    }
  }
- for(let j=0;j<=12;j++){
+ // Bay divisions continue up into a higher white advertising screen.
+ const top=22.621;
+ for(let j=0;j<=nb;j++){
+   let u=wall+j*p;
+   for(let t of [a,r])cornerPost(t,u,top+.247);
+   cornerPost(end,u,10.089);
+   if(j<nb){
+     for(let t of [a,r]){
+       b.box(t,21.183,u+p/2,.212,3.106,p-.069,white,ALLOY);
+       b.across(t+.119,u+.093,u+p-.098,19.806,22.477,white,INK,1,true);
+       d.box(t+.14,19.66,u+p/2,.092,.074,p,steel,ALLOY);
+     }
+   }
+ }
+ b.box(cen,20.376,mid,r-a,.189,z-wall,white);
+ marquee(b,d,a+.084,r-.148,wall-.177,z+.268,21.203,1.216,n);
+ for(let j=0;j<=n;j++){
    let t=a+w*j;
-   for(let side of [x,z]){
-     b.box(t,11.087,side,.243,14.32,.236,white,ALLOY);
-     d.box(t,11.09,side+(side===x?-.13:.13),.101,14.36,.079,steel);
+   cornerPost(t,z,21.444);
+   cornerPost(t,wall,21.22);
+   // Triangulated brackets under the deep rain canopy.
+   let tip=x-.287+1.672*(1-j/n);
+   b.beam([t,21.295,wall],[t,21.65,tip],.125,.137,white,ALLOY);
+   b.beam([t,19.29,wall],[t,21.605,tip],.136,.179,0x637282,ALLOY);
+   b.beam([t,19.42,wall],[t,21.532,tip+2.381],.079,.091,steel,ALLOY);
+   d.beam([t,21.31,wall-.622],[t,20.46,tip+3.529],.064,.086,steel,ALLOY);
+   if(j===n)continue;
+   b.slab(t,t+w,wall+.086,tip,21.501,21.834,canvas);
+   d.box(t+w/2,21.58,tip,w,.218,.219,silver,ALLOY);
+   b.box(t+w/2,19.921,wall-.041,w,2.798,.18,white,ALLOY);
+   b.box(t+w/2,17.613,wall-.211,w,.073,.095,white);
+   for(let col of [x+.346,z-.237]){
+     cornerPost(t,col,14.885);
+     d.beam([t+.164,9.277,col],[t+1.248,8.832,col],.079,.128,silver,ALLOY);
    }
  }
- for(let j=1;j<7;j++){
-   let u=x-.4875+(z-x+.975)*j/7;
-   for(let face of [a,r])b.box(face,11.22,u,.225,14.611,.241,white,ALLOY);
-   b.box(r+3.867,6.354,u,.308,5.415,.315,silver,ALLOY);
+ for(let [t,u] of [[r,x+.345],[end,x+.345],[end,z]])cornerPost(t,u,t===r?14.935:9.942);
+ // Close the cutaway at the first-floor overhang with beam faces and visible fasteners.
+ b.box(end+.112,9.254,(x+z)/2,.36,.389,z-x,0xa9b0ba,ALLOY);
+ for(let j=0;j<=23;j++){
+   let u=x+.434+j*(z-x-.81)/23;
+   d.box(end+.317,9.269,u,.071,.083,.079,0x374245,ALLOY);
  }
- // Lounge on the apron with square umbrellas, tables and spectators.
- for(let j=0;j<7;j++){
-   let u=x+2.433+j*5.365,t=249.6+Math.sin(j*5.1)*1.41;
-   d.box(t,5.835,u,.08,2.967,.08,steel,ALLOY);
-   d.box(t,5.545,u,1.286,.087,1.286,chars);
-   d.box(t,4.545,u,.639,.37,.66,chars,ALLOY);
-   const ring=[[-2,-2],[-2,2],[2,2],[2,-2],[-2,-2]];
-   for(let k=0;k<4;k++){
-     let [i,l]=ring[k],[o,p]=ring[k+1];
-     b.plane([t+i,6.925,u+l],[t+o,6.925,u+p],[t+o*.123,7.453,u+p*.123],[t+i*.123,7.453,u+l*.123],k%2?canvas:blue);
-     d.beam([t+i,6.925,u+l],[t,7.517,u],.041,.049,steel);
-   }
-   d.box(t,7.461,u,.503,.063,.503,blue);
-   for(let k=0;k<5;k++){
-     let angle=2*Math.PI*k/5;
-     g.person(t+1.168*Math.cos(angle),4.46,u+1.18*Math.sin(angle),Math.cos(angle),Math.sin(angle));
-   }
+ // Guest terrace between the face and the apex. Safety clearance follows the inner loop.
+ const lane0=258.29,lane1=266.7,pool0=22.228,pool1=56.812;
+ b.box(261.07,4.306,39.55,11.35,1.37,35.47,0x6f7073);
+ b.box(261.14,5.014,39.55,11.4,.056,35.56,0x57585b);
+ b.box(265.539,5.063,39.55,2.635,.079,35.49,0x27562c);
+ rail(d,pool0,pool1,lane1,5.108,1,1.155,true);
+ rail(d,lane0-1.12,lane1,pool0,5.108);
+ g.end(lane1-.874,5.111,pool0+.088,pool1,.98);
+ g.end(lane1-1.458,5.099,pool0+.193,pool1,.837);
+ g.end(lane1-2.107,5.096,pool0+.093,pool1,.732);
+ g.row(lane0,lane1,5.074,pool0+.222,.845,-1,.636);
+ const ring=[[-1.69,-1.69],[-1.69,1.69],[1.69,1.69],[1.69,-1.69],[-1.69,-1.69]];
+ for(let j=0;j<6;j++){
+    let u=pool0+3.011+j*5.677,t=261.184+.781*Math.sin(2.07*j);
+    b.box(t,6.641,u,.064,3.295,.066,steel,ALLOY);
+    for(let k=0;k<4;k++){
+      let [i,l]=ring[k],[o,p]=ring[k+1];
+      b.plane([t+i,7.567,u+l],[t+o,7.567,u+p],[t+o*.084,8.32,u+p*.084],[t+i*.084,8.32,u+l*.084],(k+j)%2?canvas:blue);
+      d.beam([t+i,7.566,u+l],[t,8.342,u],.043,.043,steel);
+      d.beam([t+i*.633,7.834,u+l*.633],[t,7.365,u],.028,.019,steel);
+    }
+    b.box(t,8.33,u,.277,.043,.288,blue);
+    for(let e of [0,2.17]){
+      let h=u+e,s=t-e*.884;
+      d.box(s,5.593,h,.119,1.098,.107,steel,ALLOY);
+      d.box(s,6.138,h,.918,.097,.952,0xb1a486);
+      d.box(s,5.092,h,.62,.085,.621,steel,ALLOY);
+      for(let i=0;i<5;i++){
+        let a=1.257*i+.508*e;
+        g.person(s+.937*Math.cos(a),5.055,h+.928*Math.sin(a),Math.cos(a),Math.sin(a),.671);
+      }
+    }
  }
- g.end(254.89,4.394,x+.41,z,.664);g.end(253.97,4.396,x+.41,z,.483);
- rail(d,x,z,255.65,4.39,1,1.23,true);
- b.box(254.2,4.387,depth,4.99,.09,z-x,0x487844);
 }
 function topDeck(b,d,g){
- const a=-45.5,r=111.7,x=20.986,z=41.91;
+ const a=-26.38,r=128.27,x=22.83,z=43.76;
  const bay=(r-a)/28;
  const h=12.305;
- b.box((a+r)*.5,12.11,31.718,r-a,.376,z-x+.775,0xa7a8a8);
- b.box((a+r)*.5,13.865,32.074,r-a-.38,3.12,15.837,chars,FRAME);
+ b.box((a+r)*.5,12.11,33.315,r-a,.376,z-x+.775,0xa7a8a8);
+ b.box((a+r)*.5,13.865,33.91,r-a-.38,3.12,15.837,chars,FRAME);
  marquee(b,d,a-.322,r+.321,x-.718,z+.249,16.013,1.387,28);
  for(let i=0;i<28;i++){
    let t=a+bay*i,s=t+bay/2;
@@ -160,7 +248,7 @@ function topDeck(b,d,g){
    }
    for(let j=0;j<4;j++){
      let u=t+j*bay/4;
-     b.side(u+.035,u+bay/4-.03,12.451,15.639,24.119,glass,GLASS,i*3+j);
+     b.side(u+.035,u+bay/4-.03,12.451,15.639,25.114,glass,GLASS,i*3+j);
      b.side(u+.035,u+bay/4-.03,8.212,15.74,z-.163,0x283746,GLASS,i+j*3);
    }
    b.box(t,10.11,z,.173,11.625,.284,white,ALLOY);

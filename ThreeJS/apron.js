@@ -18,7 +18,7 @@ vec3 serviceLane(float t,float x,float hr,float edge,vec2 aa,float grit,out floa
  float merge=filletRamp(t,298.,350.);
  float taper=filletRamp(t,361.,443.);
  float inside=1.34+11.148*entry-3.4*narrow+1.053*bypass-3.58*merge-2.05*taper;
- float outside=inside+4.969+.49*split-.82*bypass+.41*merge;
+ float outside=inside+4.969+.49*split-.82*bypass+.41*merge+1.223*filletRamp(t,51.,113.)*(1.-filletRamp(t,130.,149.));
  float wall=inside-1.263;
  float start=filletRamp(t,-281.,-261.);
  float exit=filletRamp(t,293.,340.);
@@ -32,7 +32,7 @@ vec3 serviceLane(float t,float x,float hr,float edge,vec2 aa,float grit,out floa
  // White border of the transit lane and pit speed limit line.
  float white=max(inkline(x-inside,.091,aa.y),inkline(x-outside,.087,aa.y));
  float parallel=inkline(x-inside-.231,.053,aa.y)*smoothstep(-143.,-104.,t)*(1.-smoothstep(187.,203.,t));
- float speed=max(inkline(t+129.1,.118,aa.x),inkline(t-182.28,.117,aa.x));
+ float speed=max(inkline(t+129.1,.118,aa.x),inkline(t-129.63,.092,aa.x));
  white=max(white,max(parallel,speed*wet));
  float worn=exp(-3.9*pow(abs(abs(x-(inside+outside)*.5)-.91),2.));
  float bayTint=step(.65,x-outside)*shopFront;
@@ -40,6 +40,38 @@ vec3 serviceLane(float t,float x,float hr,float edge,vec2 aa,float grit,out floa
  tar*=1.-worn*.268*wet;
  float limit=smoothstep(-81.,-70.,t)*(1.-smoothstep(150.,167.,t));
  float red=inkline(x-outside-.302,.204,aa.y)*limit;
+ // F1 configuration of the pit exit. The clock is substantially upstream
+ // from the ordinary track-day speed line. Extend only the relevant lane paint.
+ float before=smoothstep(-75.,-69.,t)*(1.-smoothstep(126.6,129.6,t));
+ float trackpad=max(.0,step(outside+.427,x)-step(21.633,x))*before;
+ float oil=exp(-2.17*abs(x-17.859+.134*sin(t*1.671)));
+ float kernel=clamp(1.+.719*grit+.091*sin(t*.763+x*13.)*sin(t*3.166),.481,1.32);
+ vec3 pad=vec3(.215,.21,.207)*kernel*(1.-.387*oil-.161*exp(-2.*abs(19.251-x)));
+ tar=mix(tar,pad,trackpad);
+ float deck=inkline(x-outside-.277,.371,aa.y+.002);
+
+ float vdeck=1.-clamp((x-outside+.097)/.736,0.,1.);
+ vec3 band=lettering(6.,vec2((t+45.52)/4.96,vdeck));
+ tar=mix(tar,band*.877+vec3(.042),deck*before);
+ white=max(white,inkline(t-129.81,.123,aa.x)*wet);
+ float drain=inkline(x-19.38,.097,aa.y)*before;
+ float grille=smoothstep(.188,.232,fract(t*22.71))*(1.-smoothstep(.015,.045,aa.x));
+ tar=mix(tar,vec3(.113-.084*grille),drain);
+ float atExit=smoothstep(243.39,253.16,t)*(1.-smoothstep(318.,328.,t));
+ float diverge=filletRamp(t,251.,289.);
+ float paintEdge=hr+.49+2.7*diverge;
+ float run=step(hr-.16,x)*(1.-smoothstep(paintEdge-.07,paintEdge+.049,x))*atExit;
+ float edgeLine=inkline(x-hr-.046,.102,aa.y+.003);
+ float hatch=smoothstep(.383,.611,fract((t-.231*x)*.444))*(1.-smoothstep(.36,.798,aa.x));
+ float layers=.334+.365*grit+.38*clamp(sin(t*38.1+x*19.)*sin(t*9.5-x*29.4),-.42,.42);
+ vec3 grass=mix(vec3(.018,.183,.076),vec3(.411,.469,.387),hatch*clamp(.57*layers,0.,.625));
+ tar=mix(tar,grass*kernel,run);
+ white=max(white,run*edgeLine);
+ amount=max(amount,run);
+ // Slender white return-lane line, widening into orange apex blocks.
+ float blend=smoothstep(281.,288.,t)*(1.-smoothstep(310.,317.,t));
+ float blocks=inkline(x-hr-.267,.261,aa.y)*blend;
+ tar=mix(tar,mix(vec3(.68,.67,.61),vec3(.918,.18,.019),smoothstep(.441,.497,fract((t-.17)*.279))),blocks);
  // Box outlines, short centre alignment bars and anti-slip crew marks.
  float i=(t+45.75-step(112.045,t)*6.31)/5.64;
  float v=fract(i);
@@ -57,7 +89,7 @@ vec3 serviceLane(float t,float x,float hr,float edge,vec2 aa,float grit,out floa
  float checker=mod(floor((t+55.74)/.209)+floor(x/.209),2.);
  tar=mix(tar,mix(vec3(.711),vec3(.028),checker),timing*(1.-smoothstep(.09,.33,aa.x)));
  tar=mix(tar,vec3(.739,.762,.706),white*.943);
- tar=mix(tar,vec3(.701,.027,.012),red);
+ tar=mix(tar,vec3(.701,.027,.012),red*(1.-before));
  tar=mix(tar,vec3(.865,.658,.085),gold);
  tar*=.958+.648*grit;
  return tar;

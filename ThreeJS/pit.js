@@ -1,6 +1,8 @@
 // The pit apron lies at roughly 4.8 m NAP. Stations on this straight are signed from the start stripe.
+import {guests} from "./hospitality";
+import {random} from "./audience";
 import {Builder,axes} from "./construct";
-import {ALLOY,GLASS,NEON,INK,DOOR,LABEL,FRAME,LOUVRE,SCREEN,FABRIC,squad} from "./facades";
+import {ALLOY,GLASS,NEON,INK,DOOR,LABEL,FRAME,LOUVRE,DIODE,SCREEN,FABRIC,squad} from "./facades";
 const ink=0x1f2735,blue=0x324762,steel=0x87919b,white=0xe6e9e9,ivory=0xcfcfc7;
 function control(b,trim){
  const a=-57.35,r=-45.86;
@@ -77,7 +79,7 @@ function garages(b,trim){
       trim.box(l,10.061,21.308,.054,3.29,.211,0x818a90,ALLOY);
     }
     b.box(s,top-.121,20.601,bay+.011,.946,.24,0x282c37,ALLOY);
-    b.side(t+.055,t+bay-.055,top-.494,top+.216,20.471,white,INK,[1,6,1,2][Math.floor(j/3)%4],true);
+    b.side(t+.055,t+bay-.055,top-.494,top+.216,20.471,white,INK,j<28?3:17,true);
     trim.box(s,top+.343,20.687,bay,.106,.482,0xcbd1d3,ALLOY);
     for(let z=0;z<5;z++)trim.box(t+z*1.128,9.145,20.352,.038,1.32,.05,steel,ALLOY);
     trim.box(s,9.758,20.355,bay,.041,.056,steel,ALLOY);
@@ -125,10 +127,91 @@ function consoles(b){
    for(let z of [-2.64,2.64])b.box(s+z,6.21,7.491,.106,2.71,.11,steel,2);
  }
 }
-export function pit(group,m){
+// Overhead service booms, hoses and pit wall cameras. The fast lane stays clear.
+function service(b,d,people){
+ const silver=0xb5babc,fog=0x838c93,carbon=0x191c21;
+ function hose(path,color,r=.025){
+   for(let k=1;k<path.length;k++)d.beam(path[k-1],path[k],r,r,color,FRAME);
+ }
+ for(let id=0;id<10;id++){
+   let n=3*id+(id>3?4:3);
+   if(n>27)break;
+   let s=-45.75+(n+.5)*5.64;
+   let [,color]=squad(n);
+   b.box(s,6.871,20.985,.228,3.976,.31,carbon,ALLOY);
+   b.box(s,7.976,18.27,.446,.265,6.551,carbon,ALLOY);
+   b.box(s,8.191,18.42,.25,.173,5.72,color,FRAME);
+   b.box(s,7.795,15.146,.515,.356,.421,carbon,ALLOY);
+   for(let q of [-1,1]){
+     let t=s+q*2.212;
+     d.beam([s,7.95,17.312],[t,7.95,17.312],.189,.173,carbon,ALLOY);
+     d.beam([s+q*.335,8.267,18.913],[t,8.051,17.35],.054,.05,silver,ALLOY);
+     d.box(t,7.821,17.319,.233,.362,.41,fog,ALLOY);
+     d.box(t,7.756,17.526,.202,.112,.091,0xffdec1,NEON,1.13);
+     d.box(s+q*.24,7.958,17.973,.033,.178,4.959,color);
+     d.beam([s,7.46,21.197],[s,7.81,19.271],.097,.147,carbon);
+     hose([[s,8.284,19.4],[s+.313*q,8.274,18.118],[t,8.148,17.387],[t+.205*q,7.743,17.611],
+       [t+.265*q,6.764,18.222],[t+.086*q,5.461,18.735],[t-.224*q,5.124,18.822],
+       [t-.416*q,4.956,18.645],[t-.974*q,4.911,18.398],[t-1.012*q,4.924,18.841],
+       [t-.517*q,5.053,19.255],[t,5.23,20.436]],0x15171b,.033);
+     // Trolley, instrument face and four caster wheels.
+     let u=s+q*3.649;
+     b.box(u,5.611,19.836,1.067,1.26,1.09,carbon,FRAME);
+     d.box(u,5.966,19.267,.887,.348,.068,0x303544,SCREEN,1);
+     d.box(u,5.451,19.247,.977,.487,.077,color);
+     d.box(u,6.236,19.873,1.081,.042,1.183,silver,ALLOY);
+     for(let j of [-1,1])for(let k of [-1,1])d.box(u+j*.43,4.934,19.811+k*.378,.118,.183,.139,0x222429);
+     for(let k=0;k<2+(id%2);k++){
+       const phase=u*2.014+k*1.463;
+       people.person(u+q*(.598+.674*k+.141*Math.sin(phase)),4.852,17.839+.573*(k%2)+.428*Math.cos(phase),-q*.627,-.784,.78,52+(id%4));
+     }
+     if(id%4!==3)people.person(t+.641*q,4.849,16.174+.382*Math.sin(s),-q,.041,.784,56+(id%4));
+     d.box(t,7.974,17.23,.302,.142,.331,color);
+   }
+   // Narrow extension under the team logo. Directional cones in front of each pit.
+   for(let j=0;j<2;j++){
+     d.box(s+(j-.5)*.149,7.671,15.087,.118,.192,.138,j?0xf02e10:0x029e54,DIODE,j?6:-1);
+   }
+ }
+ for(let a=-41;a<117;a+=5.64){
+   for(let u of [15.781,18.04]){
+     // Low guide marks and hose reels clear of the transit lane.
+     let m=a+(u>16?-.136:.466);
+     d.box(m,4.815,u,.271,.023,.094,0xf4c65b);
+   }
+ }
+ for(let j=0;j<9;j++){
+    let t=135+j*8.734;
+    let x=17.398+Math.max(0.,t-155)*-.0131;
+    if(t<145)people.person(t+1.24,4.786,x+.824,.72,-.634,.793,48+j%4);
+    if(t>163&&t<173)people.person(t+.29,4.776,x+1.314,.74,-.634,.794,51);
+    d.box(t,4.916,x,.304,.092,.292,carbon);
+    d.box(t,5.058,x,.172,.241,.158,0xe94517);
+    d.box(t,5.184,x,.114,.143,.104,white);
+    d.box(t,5.283,x,.079,.101,.083,0xeb591d);
+ }
+ // Net-mounted and low race cameras, including the one guarding the exit.
+ for(let [t,h,x] of [[132,6.38,7.32],[272.15,6.614,12.38]]){
+   b.box(t,h+.121,x,.356,.493,.224,0xd4d4ca,ALLOY);
+   b.box(t-.016,h+.382,x,.187,.164,.174,0x202326,ALLOY);
+   b.box(t+.087,h+.512,x,.342,.213,.289,0x121519);
+   b.box(t-.188,h+.526,x,.183,.143,.139,0x1f2229,ALLOY);
+   b.box(t-.283,h+.529,x,.019,.128,.117,0x15232f,GLASS,6);
+   d.beam([t+.271,h+.56,x-.088],[t+.107,h+.22,x-.151],.022,.022,carbon);
+   d.box(t,h-.532,x,.083,1.073,.08,steel,ALLOY);
+ }
+}
+export function pit(group,m,fans){
  const basis=axes(),box=new Builder(basis,"Pit building and control tower");
  const detail=new Builder(basis,"Windows, bay furniture and flagpoles");
  const stands=new Builder(basis,"Timing stations");
+ const fixtures=new Builder(basis,"Service arms and rear signal repeaters");
+ const small=new Builder(basis,"Air lines, cameras and tool trolleys");
+ const people=guests(fixtures,random(14488),fans);
+ service(fixtures,small,people);
+ people.finish("Service crews");
+ group.save(fixtures,m,435);
+ group.save(small,m,206);
  control(box,detail);garages(box,detail);consoles(stands);
  group.save(box,m,690);
  group.save(detail,m,199);

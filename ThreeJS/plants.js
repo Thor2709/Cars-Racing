@@ -39,6 +39,9 @@ export async function foliage(scene){
       vec3 toward=cameraPosition-base;
       float z=length(toward);
       float fade=1.-smoothstep(0.731*viewRadius,viewRadius,z);
+      vec2 dq=base.xz-vec2(408.71,796.778);
+      vec2 gate=vec2(dot(dq,vec2(.391785,-.920057)),dot(dq,vec2(.920057,.391785)));
+      if(gate.x>134. && gate.x<266. && gate.y>13.35 && gate.y<66.)fade=0.;
       if(fade<=0.){
         gl_Position=vec4(0.,0.,2.,1.);
         return;

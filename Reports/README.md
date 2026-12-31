@@ -43,3 +43,10 @@ Use **T** or the time button to switch between Day, Sunset, Night and Dawn. On t
 
 [Download a ready-to-play checkpoint](https://github.com/Thor2709/Cars-Racing/releases). Choose **Source code (zip)** under the desired release. Extract it, then open **ThreeJS/play.html**. The repository's main branch contains the authoring work and source data. The individual release tags contain the runnable project snapshots.
 
+
+## Visual review
+
+![Turn one, photo and two development builds](apex/media/track/03/01-Tarzan-comparison.jpg)
+
+Compare the [view above the garages](apex/media/track/03/02-Gerlach-comparison.jpg) and [individual game frames](apex/media/track/03). The [studio sets](apex/show/full) contain 1,152 4K views. Folders 0 to 7 hold Boost, DJ, Wingo, Snot Rod, Lightning McQueen, Sally, Doc Hudson and The King in that order. Open matching filenames in Original, Workshop and Current to compare the same angle across three stages. The [development report](apex/docs/Development.md) explains how the car outlines and camera fits were measured and where they still differ.
+

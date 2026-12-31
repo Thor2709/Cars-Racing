@@ -41,7 +41,7 @@ function guardMaterial(ink){
       float joint=smoothstep(.001,.016+alongAA*.11,picket);
       float salt=sin(course*7.31+sin(course*6.45))*sin(course*29.);
       float wash=.898+.091*var0+.05*salt;
-      base=vec3(.444,.443,.405)*wash*(.55+.45*joint);
+      base=(profile.y>7.?vec3(.013,.122,.043):vec3(.444,.443,.405))*wash*(.55+.45*joint);
       float strip=abs(v.y-.913);
       base*=.63+.37*smoothstep(.012,.292,v.y);
       base*=.86+.14*smoothstep(.001,.006+metalAA,strip);
@@ -69,7 +69,7 @@ function guardMaterial(ink){
       base=vec3(.257,.293,.316)*(.696+.3*step(.54,profile.y));
       metal=.452;gloss=.487;
     }else if(style<6.5){
-      base=vec3(.43,.42,.392)*var0;
+      base=(profile.y>1.5?vec3(.085,.376,.138):vec3(.43,.42,.392))*var0;
     }else{
       base=lettering(profile.y,v);
       float eyelet=length(vec2(min(fract(v.x),1.-fract(v.x))*5.,abs(abs(v.y-.5)-.464)));
