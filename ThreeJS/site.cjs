@@ -30,7 +30,11 @@ const assets={name:"site-assets",setup(build){
  const packed=await require('esbuild').build({absWorkingDir:__dirname,entryPoints:["main.js"],target:"es2022",bundle:true,format:"esm",write:false,minify:true,plugins:[assets]});
  const url=put("game.js",packed.outputFiles[0].contents);
  const data=JSON.stringify([...files].sort((a,b)=>b[1].len-a[1].len));
- const start=`
+ const start=fs.readFileSync('window.js','utf8')+`
+ if(await siteClock()){
+ globalThis.__apexWindow=inWindow;
+ document.addEventListener('visibilitychange',inWindow);
+ window.addEventListener('pageshow',inWindow);
  const todo=`+data+`;
  const wrap=document.getElementById("load");
  const line=document.getElementById("loadline");
@@ -62,16 +66,17 @@ const assets={name:"site-assets",setup(build){
  try{
    update();
    await Promise.all(Array.from({length:6},next));
-   await import(`+JSON.stringify(url)+`);
+   if(inWindow())await import(`+JSON.stringify(url)+`);
    store.clear();delete globalThis.__buffers;
  }catch(e){
     wrap.style.flexDirection="column";
     wrap.textContent="The game could not load. "+e.message;
     const b=document.createElement("button");b.textContent="Retry";b.onclick=()=>location.reload();wrap.append(b);
     console.error(e);
+ }
  }`;
  const boot=put("launch.js",start);
- const credits=["Three-LICENSE","Barlow-LICENSE","Meshopt-LICENSE"].map(f=>fs.readFileSync(f,"utf8")).join("\n");
+ const credits=["Three-LICENSE","Barlow-LICENSE","Meshopt-LICENSE","Sky-LICENSE"].map(f=>fs.readFileSync(f,"utf8")).join("\n");
  put("licences.txt",credits);
  let html=fs.readFileSync('index.html','utf8')
    .replace(/(body|title)\.woff2/g,x=>put(x,fs.readFileSync(x)))
