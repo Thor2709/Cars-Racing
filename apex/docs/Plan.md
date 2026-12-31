@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 12:13 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 12:44 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -151,3 +151,11 @@ The 19:59 owner note asks for smaller actual files. Do not postpone loading, low
 
 - [x] Complete the fourth correction, 28 of 35 planned road-car revisions. Verify disc, tyre, caliper, wheel well, steering, instrument and pillar geometry in the exported files.
 - [ ] Address the 69 interior pixels, the tail script, fitting outliers and the finish and light response in pass five. Repeat the actual compressed runtime tests and the complete packaging process.
+
+#### 12:43 UTC · Body seams and metal badges
+
+The fifth correction remains open. Review the wider camera results, the new car materials and the day and night appearance before releasing. Keep all cumulative comparison media in GitHub and the compact interval sheet in Drive.
+
+#### 12:44 UTC · Full-car views in interval comparisons
+
+For each interval use one comparison image where practical. For every car touched, show the complete vehicle from a few matched angles before and after, plus detail views. Include the affected parts of the circuit when changed. Continue to cover all other work in short test notes. Archive the complete ThreeJS project ZIP at each checkpoint separately.

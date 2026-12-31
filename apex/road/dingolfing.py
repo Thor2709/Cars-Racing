@@ -135,11 +135,6 @@ def seven(b):
   seamtop(b,0,1045.,868.,sg,b.wind[0]+6.,.86)
   # Inner crease above the bulge in the bonnet.
   m.seam('Shadow',open_cv([(0.,799.),(293.,804.),(457.,778.),(655.,775.),(793.,804.),(966.,867.)],33.),1.64,1.3,11.)
-  side=flank(b,sg)
-  side.art('mark',b.fa+524.,754.,83.,29.,11.)
-  x=b.fa+504.
-  for t,m0 in [(0,'Paint'),(1,'Steel'),(2,'Flag')]:
-   side.seam(m0,[(x+t*9.,735.),(x+t*9.+9,756.)],3.,13.)
  g11_rear(b)
 def g11_rear(b):
  p=b.press[1];f=p.field
@@ -147,7 +142,7 @@ def g11_rear(b):
  plate=cv([(-394.,906.),(-358.,768.),(-321.,746.),(321.,746.),(358.,768.),(394.,906.)],26.)
  p.pocket(plate,33.,wall='Paint',base='Paint',axis=[1,0,0],taper=.837,label='rear licence panel')
  numberplate(p,0.,831.,508.,114.,-17.,False,'Gloss')
- f.art('crest',0.,1008.,146.,94.,4.5,20)
+ f.art('crest',0.,997.,146.,94.,4.5,20)
  f.art('script',427.,999.,291.,54.,4.3,22)
  f.art('lettering',-426.,994.,466.,48.,4.8,29)
  f.seam('Paint',[(-646.,1055.),(0.,1052.),(646.,1055.)],4.31,3.66,11.)

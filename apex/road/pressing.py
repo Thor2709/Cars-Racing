@@ -113,6 +113,16 @@ class Press:
   L=np.interp(sideY,self.sideH(a),a)
   count=3 if b.detail==1 else 4
   q=np.interp(np.linspace(0.,sideN-1,(sideN-1)*count+1),np.arange(sideN),L)
+  if b.slot==14 and self.index:
+   # The height parameter runs onto the nearly flat boot. Uniformly
+   # stepping along the wing height misses the sharp return above the
+   # G11 roundel. Keep the wing stations and sample the bend itself.
+   extra=np.r_[np.arange(944.,1024.,10.),np.arange(1024.,1075.,4.),1086.,1101.,1121.,1167.]
+   q=np.sort(np.r_[q,extra[np.min(abs(extra[:,None]-q),axis=1)>.42]])
+  self.sideKnots=np.searchsorted(q,L)
+  assert np.allclose(q[self.sideKnots],L)
+  rowParameter=np.interp(q,L,np.arange(sideN))
+  def flankInterp(line):return np.stack([np.interp(rowParameter,np.arange(sideN),z)for z in line.T],axis=1)
   S,H=np.meshgrid(sign,q)
   g=self.sample(S,H)
   fine=self.normal_at(S,H)
@@ -125,10 +135,10 @@ class Press:
   dt=b.top(seam,edge+.00009)-b.top(seam,edge-.00009)
   fine[-1]=unit(interp(unit(np.cross(dt,dx)),n))
   for k,sg in [(0,-1),(-1,1)]:
-   g[:,k]=interp(b.wall(seam,sideY,sg),count)
+   g[:,k]=flankInterp(b.wall(seam,sideY,sg))
    dx=b.wall(seam+.5,sideY,sg)-b.wall(seam-.5,sideY,sg)
    dy=b.wall(seam,sideY+.5,sg)-b.wall(seam,sideY-.5,sg)
-   fine[:,k]=unit(interp(sg*unit(np.cross(dx,dy)),count))
+   fine[:,k]=unit(flankInterp(sg*unit(np.cross(dx,dy))))
    fine[-1,k]=unit(P(-b.half(seam,1),0.,sg))
   # Use panel-space tangents for consistent specular highlights at
   # the shoulder and oriented triangle winding on the two ends.
@@ -212,8 +222,8 @@ class Press:
    wallbatch=len(b.geo['Shell',wall])
    b.sheet(wall,skin,surface.mean(0)[None,None,:]-skin,loop=[1])
    if base:
-    panel=shapely.Polygon(bottom)
-    region(b,base,panel,inner,normal.mean(0),step=22 if b.detail>1 else 27)
-   self.inspection.append(dict(assembly=label or 'recess',edges=int(len(j)-1),depthMM=depth,returnMaterial=wall,batch=wallbatch))
+    from flanges import backing
+    backing(b,base,bottom,floor,inner,normal.mean(0),22 if b.detail>1 else 27)
+   self.inspection.append(dict(assembly=label or 'recess',floorMaterial=base,edges=int(len(j)-1),depthMM=depth,returnMaterial=wall,batch=wallbatch))
 
 

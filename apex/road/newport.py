@@ -63,18 +63,6 @@ def chrome_bar(b,front):
    b.lathe('Lens',p,n,[(-12,18),(-4,21),(-1,21),(3,15),(4,.001)],32)
    b.lathe('Red glass',p,n,[(0,21),(5,14),(6,.001)],35)
    b.rod('Steel',p-P(27,0,0),position,17,12)
-def vantage_badge(b,front,Y,D):
- # Owners' club badge carried by both early reference cars: a red
- # medallion in a gold bezel above the winged motif and crossbar.
- def pin(y,r,depth,m):
-  cx=front.pts(P(0.,y),D+depth);end=front.pts(P(0.,y),D+depth+3.3)
-  b.rod(m,cx,end,r,32)
- pin(Y+21,30.,0.,'Gold');pin(Y+21,27.,3.4,'Flag')
- for k in [-1.,1.]:
-  front.seam('Gold',[[k*13.,Y+2.],[k*13.,Y+40.],[k*4.,Y+22.],[0.,Y+37.]],1.7,D+7.4,4.,5)
-  front.fill('Gold',cv([(0,Y-20),(k*66,Y-9.),(k*58,Y-18.),(k*23,Y-29.),(k*8,Y-29.)],4),D+5.,1)
- front.bar('Gold',0.,Y-26,11,49,3,D+5.)
- front.bar('Gold',0.,Y-46,54,8,3,D+5.)
 def classic(b):
  # Continuous front pressing all the way from the lower air inlet up
  # to the leading edge of the bonnet. The lower corners are round in
@@ -183,7 +171,6 @@ def classic(b):
  front.seam('Shadow',loop,4.1,12.,19.)
  front.seam('Bright',loop,6.7,20.,15.,10)
  front.seam('Steel',loop,2.4,27.,15.)
- vantage_badge(b,front,579.,38.)
  lower=rect(0,305,458,93,44)
  front.plaque('Well',lower,14.,.0,3.9,'Bright')
  for side in [-1,1]:
@@ -294,7 +281,14 @@ def classic_tail(b):
  b.tube('Shadow',[p+[17,-4,0],p+[17,4,0]],1.61,5)
  b.ball('Bright',p+[5,0,0],[18,14,69],21,6)
  F.art('script',372,649,136,67,8)
- F.art('crest',0,796,152,86,10)
+ # The upright pressing ends at 766 mm. Project the badge onto the
+ # actual turning boot lid above the handle, following both directions.
+ from scipy.interpolate import RectBivariateSpline
+ across,lift=uvgrid(18,10)
+ vv=.214+(lift-.5)*.257
+ tt=(across-.5)*.214
+ grid=P(*[RectBivariateSpline(v[:,0,0],t,slab[:,:,j]).ev(vv,tt)for j in range(3)])
+ b.art('crest',grid+P(1.25,3.,0.),[.45,1.,0.])
  chrome_bar(b,False)
  # Original dual pipes, together on the left below the bumper guard.
  silencer(b,[-523.,-414.],308.,44.,4513.,-.056,'Steel')
@@ -373,7 +367,7 @@ def v540(b):
  cam.seam('Shadow',bezel,6.7,4.4,17.)
  cam.fill('Paint',bezel*[.986,.934]+P(0,37.8),9.,1.,11,8.,19)
  cam.seam('Bright',bezel,3.43,10.,15.)
- vantage_badge(b,cam,574.,18.)
+ cam.art('crest',0.,588.,167.,78.,13.42,22)
  polished_blade(b,True)
  for sg in (-1.,1.):
   # The outer pair are recessed within the wings. The auxiliary pair
@@ -415,7 +409,6 @@ def v540(b):
   p=.5*(floor[0,j]+hump[0,j])+P(-2.,0,0)
   b.rod('Bright',p,p-P(3,0,0),2.97,8)
   b.tube('Shadow',[p-P(3.15,0,1.8),p-P(3.15,0,-1.8)],.49,4)
- crest(b,289,166)
  for sg in (-1.,1.):
   q=np.linspace(0.,1.,51)
   p=b.top(356.+1167.*q,sg*(.617-.035*q**4),1.4)

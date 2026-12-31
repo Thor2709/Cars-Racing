@@ -181,10 +181,15 @@ class Body(Forms):
     self.sheet("Rubber",np.stack([curve,liner]),[0,-1,0])
     inside=liner.copy();inside[:,1]=np.minimum(self.rock(a),b-10)
     self.sheet("Well",np.stack([liner,inside]),[0,0,side])
-   A=np.linspace(lo,hi,67 if self.detail else 24);U=np.full_like(A,cut*side)
+   A=xi[(xi>=lo)&(xi<=hi)] if self.detail else np.linspace(lo,hi,24)
+   U=np.full_like(A,cut*side)
    sill=forming.deck(self,A,U) if self.detail else self.top(A,U)
    base=sill.copy();base[:,2]=side*(self.rail0-45);base[:,1]=447
-   if self.detail:forming.padding(self,side,A,sill)
+   if self.detail:
+    op=sill-P(0.,10.4,side*3.5)
+    self.sheet('Paint',np.stack([sill,op]),[0,0,-side])
+    sill=op
+    forming.padding(self,side,A,sill)
    # Subdivide before pulling trim around the wheelhouses. A single
    # straight chord from the new sill to the floor crosses the tyre.
    u=np.linspace(0.,1.,17 if self.detail else 2)[:,None,None]
@@ -195,6 +200,11 @@ class Body(Forms):
   for xx,sign in ((lo,1),(hi,-1)):
    v=np.r_[-t[(t<=cut)&(t>0)][::-1],t[t<=cut]]
    edge=forming.deck(self,xx,v) if self.detail else self.top(xx,v)
+   if self.detail:
+    folded=edge+P(4.*sign,-5.,0.)
+    lip=edge+P(4.*sign,-16.,0.)
+    self.sheet('Paint',np.stack([edge,folded,lip]),[sign,1,0])
+    edge=lip+P(-4.*sign,-.2,0.)
    base=edge.copy();base[:,1]=431
    self.sheet('Leather',lerp(edge,base,u),[sign,0,0])
    self.tube('Leather',edge,11,6)

@@ -198,7 +198,6 @@ def am6(b):
    hoodfield.seam('Gunmetal',[(k+3.,z-33.),(k-12.,z+18.)],2.83,7.,18.)
   side=flank(b,sg)
   side.seam('Gloss',open_cv([(b.fa+454,684),(b.fa+486,599),(b.fa+584,560),(b.fa+748,558)],27),8.8,11.,17)
-  side.art('mark',b.fa+608,737,61,26,22)
  am6_rear(b)
 def am6_rear(b):
  import shapely

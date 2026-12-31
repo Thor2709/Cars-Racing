@@ -51,6 +51,11 @@ if 'updates' in parts:
  fromdir(app/'docs','*.md')
  fromdir(app/'tools','interval.cjs checkpoint.py')
  fromdir(app/'media/updates','*.jpg')
+if 'details' in parts:
+ fromdir(app/'road','*.py *.json *.rs *.cjs textures/*.png')
+ fromdir(app/'media/road/05/details','**/*.jpg *.json *.md')
+ fromdir(app/'tools','checkpoint.py edge-report.py')
+ fromdir(app/'docs','*.md')
 if 'album' in parts:
  install(app/'docs/README.md','README.md')
  fromdir(app/'docs','*.md')

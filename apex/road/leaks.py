@@ -14,23 +14,41 @@ def raster(slot,stage):
   offset+=len(v)
  v=np.ascontiguousarray(np.vstack(positions),'f')
  f=np.ascontiguousarray(np.vstack(faces),'u4')
+ return project_mesh(v,f),colors
+def project_mesh(v,f):
+ assert v.dtype==np.float32 and f.dtype==np.uint32
+ assert v.flags.c_contiguous and f.flags.c_contiguous
  api=ctypes.CDLL(str(root.parent/'dev/road05/inspect.so')).inspect
  P=ctypes.c_void_p;S=ctypes.c_size_t
  api.argtypes=[P,S,P,S,P,S,S,P]
  api.restype=ctypes.c_int
- def screen(c,width=1000):
+ def screen(c,width=1000,detail=False):
   cam=np.ascontiguousarray(c,'f')
   b=np.empty((round(width*.6),width),np.uint8)
-  assert api(v.ctypes.data,len(v),f.ctypes.data,len(f),cam.ctypes.data,width,len(b),b.ctypes.data)
+  args=[v.ctypes.data,len(v),f.ctypes.data,len(f),cam.ctypes.data,width,len(b),b.ctypes.data]
+  if detail:
+   hits=np.zeros((*b.shape,3),'f')
+   trace=ctypes.CDLL(str(root.parent/'dev/road05/inspect.so')).inspect_detail
+   trace.argtypes=api.argtypes+[P];trace.restype=api.restype
+   assert trace(*args,hits.ctypes.data)
+   yy,xx=np.where(b>2)if detail is True else (np.asarray(detail[0]),np.asarray(detail[1]));data=hits[yy,xx]
+   faces=data[:,0].astype(int);cc=data[:,1:]
+   wt=np.c_[cc,1-cc.sum(1)]
+   tri=v[f[faces,:3]]*[-1000.,1000.,-1000.]
+   xyz=np.sum(tri*wt[:,:,None],1)[:,::-1]
+   return b,np.c_[xx,yy,b[yy,xx],faces,xyz]
+  assert api(*args)
   return b
- return screen,colors
+ return screen
+def exterior(k):
+ return k.startswith('Orbit') or k in ('Front','Rear','Profile','Reverse','Roof','Top','Photo','Oblique','Nose','Tail')
 def study(i,stage,dst):
  dst.mkdir(exist_ok=True,parents=True)
  screen,colors=raster(i,stage)
  table=angles(i)
  counts=[];area=0;largest=0
  for k,c in table.items():
-  if not (k.startswith('Orbit') or k in ('Front','Rear','Profile','Reverse','Roof','Top','Photo','Oblique','Nose','Tail')):continue
+  if not exterior(k):continue
   img=screen(c)
   mask=np.uint8(img>2)
   n,lab,stats,cn=cv2.connectedComponentsWithStats(mask,8)

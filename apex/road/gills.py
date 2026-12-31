@@ -52,9 +52,9 @@ def cut(b,side,loop,depth,tag,wall='Paint',slope=.936,base='Well'):
  j=len(b.geo['Shell',wall])
  b.sheet(wall,arc,rim[:-1].mean(0)[None,None,:]-arc,loop=[1])
  if not hasattr(b,'sideCuts'):b.sideCuts=[]
- b.sideCuts.append(dict(assembly=tag,edges=len(seq)-1,depthMM=depth,returnMaterial=wall,batch=j))
- from upper import region
- region(b,base,shapely.Polygon(basepts),lambda x,y:b.wall(x,y,side,-depth),[0,0,side],step=19.)
+ b.sideCuts.append(dict(assembly=tag,floorMaterial=base,edges=len(seq)-1,depthMM=depth,returnMaterial=wall,batch=j))
+ from flanges import backing
+ backing(b,base,basepts,foot,lambda x,y:b.wall(x,y,side,-depth),[0,0,side],19.)
 def intakes(b,sg):
  from fittings import note
  F=flank(b,sg)
@@ -93,7 +93,7 @@ def intakes(b,sg):
   cut(b,sg,opening,38.,'wing gill','Shadow',.856)
   F.seam('Paint',opening,2.,.95)
   F.seam('Bright',[(x-194.,y),(x+193.,y)],9.12,8.,12.,10)
-  F.seam('Gloss',[(x-57.,y),(x+56.,y)],9.71,12.,9.)
+  F.fill('Gloss',rect(x,y,119.,19.5,6.),21.24,.19,8,12.,8.)
   F.art('script',x,y,112.,18.,22.7)
  if i==12:
   opening=cv([(1228.,711.),(1262.,650.),(1299.,637.),(1484.,637.),(1514.,651.),(1506.,715.),(1488.,730.),(1267.,729.)],23.)

@@ -164,6 +164,7 @@ def region(b,label,polygon,mapper,facing,cross=None,step=None,edge=None):
   sign,locate=edge
   register(b,len(b.geo['Shell','Paint']),locate(*xy),sign)
  b.add(label,v,n,ix)
+ return p,v,ix
 
 def fillet(controls,radius):
  # Bezier arcs with line tangency at both endpoints. Preserve the measured
@@ -227,10 +228,12 @@ def roof(b):
   sheet=sheet.difference(polygon)
  coords=np.r_[np.arange(0,470,31 if b.detail>1 else 45),478.,497.,523.,548.,570.,586.,595.,599.,600.002]
  cuts=np.r_[-coords[:0:-1],coords]
- region(b,'Paint',sheet,rail,[0,1,0],cuts,edge=(0,lambda x,z:{s:np.flatnonzero(s*z>599.99995)for s in [-1,1]}))
+ roof_patch=region(b,'Paint',sheet,rail,[0,1,0],cuts,edge=(0,lambda x,z:{s:np.flatnonzero(s*z>599.99995)for s in [-1,1]}))
  for j,(loop,polygon,slot) in enumerate(zip(paths,boundaries,slots)):
   label='Privacy' if j and b.slot in (8,12,13,14) else 'Glass'
-  region(b,label,polygon,laminated,[0,1,0],cuts)
+  from weatherstrip import close
+  pane=region(b,label,polygon,laminated,[0,1,0],cuts)
+  close(b,roof_patch,pane,polygon,label,'Backlight' if j else 'Windscreen')
   seal(b,loop,rail,[0,1,0],'Bright' if b.slot in (10,11) else 'Gloss',major=True)
   if j:
    a,c,w1,w2,ga,gc,_=slot
@@ -256,8 +259,10 @@ def roof(b):
    if b.slot in (10,11):b.tube('Bright',roofline,3.,6,axis=[0,0,1])
    if b.slot in (8,9,10,11):b.tube('Rubber',roofline+[0,-4,0],4.,5,axis=[0,0,1])
  for x,sg in [(b.roofStart,-1),(b.roofEnd,1)]:
-  t=np.linspace(-1.,1.,63)
-  lip=b.roof_skin(x,t)
+  pts,vertices,_=roof_patch
+  subset=np.where(np.abs(pts[:,0]-x)<.0001)[0]
+  lip=vertices[subset[np.argsort(pts[subset,1])]]
+  assert len(lip)>15 and np.ptp(lip[:,2])>b.rail0
   q=lip.copy()
   q[:,1]=np.minimum(q[:,1]-13,b.hood(q[:,0],q[:,2]/b.half(q[:,0]))-21.)
   b.sheet('Paint',np.stack([lip,q]),[sg,0,0])
@@ -290,7 +295,7 @@ def sides(b):
   def casting(x,y):return b.pane_side(x,y,side)
   def pane(x,y):return b.pane_side(x,y,side,-5.2)
   facing=[0,0,side]
-  region(b,'Paint',outline,casting,facing,edge=(side,lambda x,y:np.flatnonzero(abs(y-np.interp(x,xs,top))<.00005)))
+  surround=region(b,'Paint',outline,casting,facing,edge=(side,lambda x,y:np.flatnonzero(abs(y-np.interp(x,xs,top))<.00005)))
   # Padded inner face of the windscreen pillar.
   lining=outline.intersection(shapely.box(b.wind[0]+89.,b.waist+11.,b.wind[1]+89.,b.H-35.))
   region(b,'Dash',lining,lambda x,y:b.pane_side(x,y-9.,side,-13.),[0,0,-side],step=29.)
@@ -301,7 +306,9 @@ def sides(b):
    if side==1:b.window_curves.append(casting(*path.T))
    if j and b.slot in (8,12,13,14):label='Privacy'
    else:label='Glass'
-   region(b,label,w,pane,facing)
+   from weatherstrip import close
+   glass=region(b,label,w,pane,facing)
+   close(b,surround,glass,w,label,('Right'if side>0 else'Left')+' '+str(j+1))
    seal(b,path,casting,facing,rail,True)
    if b.slot==14 and j:
     # Fixed rear quarter pane ahead of the return in the C pillar.

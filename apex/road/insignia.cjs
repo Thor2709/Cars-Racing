@@ -50,16 +50,32 @@ function shield(){
  s+=line('M255 455 L278 404 Q249 378 258 352 L239 327 L222 357 L236 316 L279 335 Q283 305 315 311 L345 291 L340 312 L372 339 L358 355 L329 338 Q342 389 303 404 L326 450 L309 459 L285 419 L265 463 Z M270 382 Q219 361 230 413 Q241 432 215 450',K,8,K);
  return s;
 }
-function wings(){
- let s=line('M45 205 L432 158 L582 87 Q600 80 634 102 L756 158 L1155 205 L1122 298 L1055 327 L982 326 L917 383 L738 376 L600 415 L459 376 L283 383 L218 326 L145 327 L78 298 Z','#222c2b',15,W);
- for(let sg of [-1,1]){
-  for(let j=0;j<11;j++){
-   let dx=sg*(170+j*31);
-   s+=line('M'+(600+sg*(22+j*7))+' 264 L'+(600+dx)+' '+(369-j*7)+' L'+(600+sg*(219+j*30))+' '+(182+j*3),'#2d3a35',4);
-  }
+function wings(i){
+ // The near-frontal VH photograph shows a shallow notch at both ends
+ // of the centre line. Wing tips step in after every horizontal rib.
+ const edge=i<4?'#8b6b3d':'#273130', modern=i===5;
+ const shape=modern ?
+  'M42 84 H551 Q592 86 600 117 Q608 86 649 84 H1158 C1150 230 932 319 773 344 L732 395 H468 L427 344 C268 319 50 230 42 84 Z':
+  'M46 88H550 Q583 88 600 124 Q617 88 650 88H1154 L1133 139 H1114 L1091 190 H1072 L1042 240 H1026 L941 284 L907 289 L881 321 L663 401 L600 363 L537 401 L319 321 L293 289 L259 284 L174 240 H158 L128 190 H109 L86 139 H67 Z';
+ let s=line(shape,edge,14,W);
+ const rays=modern?[[1040,88],[935,88],[865,88],[813,88],[769,88],[740,88],[688,88]]:[[929,88],[858,88],[796,88],[741,88],[670,88]];
+ for(let sign of [-1,1]){
+  const high=modern?[[681,232,910,302],[756,209,998,260],[804,178,1071,213],[823,145,1126,160]]:
+   [[678,229,863,327],[731,220,933,283],[791,207,1033,239],[831,181,1087,188],[840,142,1129,139]];
+  let r=high.map(([x,y,a,b])=>line('M'+x+' '+y+' L'+a+' '+b,edge,5)).join('');
+  for(let [x,y] of rays)if(x>851)r+=line('M'+x+' '+y+' L'+(x-51)+' 154',edge,4);
+  r+=line('M603 219L663 398 M652 219L736 369 M710 219L803 346 M761 219L872 317',edge,5);
+  if(!modern)r+=line('M941 89 Q882 298 600 319',edge,6);
+  s+='<g transform="translate(600 0) scale('+sign+' 1) translate(-600 0)">'+r+'</g>';
  }
- s+=rect(351,157,498,119,'#1d3029',10)+rect(357,163,486,107,'#164333',6)+title(602,234,'ASTON MARTIN',56,W,500,serif,1);
- return s;
+ s+=rect(354,127,492,106,edge,6)+rect(361,134,478,92,modern?'#0e1111':'#193f32',4);
+ s+=title(602,200,'ASTON MARTIN',55,W,500,sans,1);
+ return s+line(shape,edge,12);
+}
+function turbo(){
+ // Joined, sloped strokes on the 944 and 930 lids.
+ const p='M99 145H277M212 69L114 265Q100 302 155 302H194Q224 301 262 252L319 144L254 269Q244 300 281 302H330Q366 300 398 268L461 144L397 264Q376 307 443 301L494 299L574 145L543 209Q604 143 678 145H722 M854 53L742 262Q719 303 784 302H848C942 300 992 146 908 146H860Q834 147 797 176M1196 207Q1216 145 1149 145H1124C1036 144 965 302 1060 302H1096C1162 302 1193 236 1196 207ZM1610 88Q1560 56 1464 84C1367 112 1401 160 1468 183C1610 232 1483 343 1305 282';
+ return '<g transform="translate(250 11) scale(1.18 1)"><path d="'+p+'" fill="none" stroke="#131516" stroke-width="43" stroke-linejoin="round" stroke-linecap="round"/></g>';
 }
 function roundel(){
  let s=circ(256,256,239,K,W,11)+circ(256,256,147,W,W,4);
@@ -81,7 +97,7 @@ function stamp(key,i,circle=false){
   let seal=shield().replaceAll(G,'#b4b5b6').replaceAll(K,'#696969').replaceAll('#9c1a20','#656565').replaceAll('#75542a','#58595b').replaceAll('#271f18','#555657');
   s=circ(600,600,590,'#bbbec1','#68686a',16)+'<g transform="translate(223 146) scale(1.23)">'+seal+'</g>'
  } else if(i<2)s+='<g transform="translate(201 98) scale(1.33)">'+shield()+'</g>';
- else if(i<6)s+='<g transform="translate(0 356)">'+wings()+'</g>';
+ else if(i<6)s+='<g transform="translate(0 356)">'+wings(i)+'</g>';
  else s+='<g transform="scale(2.344)">'+roundel()+'</g>';
  return patch(key,s,1200,1200);
 }
@@ -133,11 +149,11 @@ async function one(i){
  let a=plate('front',px,i)+plate('back',px,i)+stamp('hub',i,true)+stamp('crest',i)+dial(i,false)+dial(i,true);
  let font=i===2?serif:sans;
  let size=[227,227,253,202,183,185,246][i],ital=i<4;
- let o=title(1212,311,script,size,K,700,font,2,ital?'italic':'normal')+title(1200,300,script,size,W,700,font,2,ital?'italic':'normal');
+ let o=i<2?turbo():title(1200,300,script,size,W,i===6?600:700,font,2,ital||i===6?'italic':'normal');
  a+=patch('script',o,2400,412);
  a+=patch('mark',title(600,262,i===6?'M':i<2?'S':'V8',238,W,700,sans,4,'italic'),1200,340);
  let clr=i===1?K:W;
- a+=patch('lettering',title(2016,213,letters,220,clr,700,sans,58),4032,292);
+ a+=patch('lettering',title(2016,213,letters,220,clr,i===5?500:700,sans,i===6?5:58,i===6?'italic':'normal'),4032,292);
  for(const [k,key] of [[0,'frontTyre'],[3,'rearTyre']]){
    const rubber=tyre[k]+' / '+tyre[k+1]+' R '+tyre[k+2];
    a+=patch(key,title(998,228,rubber,196,'#4a4846',700,sans,19),1996,306);

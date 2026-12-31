@@ -10,8 +10,12 @@ struct Pixel {
     r: f32,
 }
 impl Pixel {
-    fn edge(&self, b: Pixel, x: f32, y: f32) -> f32 {
-        (b.x - self.x) * (y - self.y) - (b.y - self.y) * (x - self.x)
+    // Evaluate both orientations of a shared edge from the same sample.
+    // Subtracting the other two weights magnifies error on thin triangles.
+    fn edge(&self, b: Pixel, x: f32, y: f32) -> f64 {
+        let (x, y) = (x as f64, y as f64);
+        (self.x as f64 - x) * (b.y as f64 - y)
+            - (self.y as f64 - y) * (b.x as f64 - x)
     }
 }
 fn project(v: &[[f32; 3]], cam: &[f32], w: usize) -> Vec<Pixel> {
@@ -49,6 +53,24 @@ pub unsafe extern "C" fn inspect(
     h: usize,
     output: *mut u8,
 ) -> i32 {
+    unsafe { inspect_detail(v, n, f, m, camera, w, h, output, std::ptr::null_mut()) }
+}
+
+/// As inspect, with optional original face indices and camera-space
+/// perspective-correct barycentric weights at each visible fragment.
+/// The optional ninth pointer must accommodate w * h samples.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn inspect_detail(
+    v: *const [f32; 3],
+    n: usize,
+    f: *const [u32; 4],
+    m: usize,
+    camera: *const f32,
+    w: usize,
+    h: usize,
+    output: *mut u8,
+    hit: *mut [f32; 3],
+) -> i32 {
     if v.is_null()
         || f.is_null()
         || camera.is_null()
@@ -71,13 +93,21 @@ pub unsafe extern "C" fn inspect(
     let points = project(data, camera, w);
     let mut depth = vec![0f32; w * h];
     out.fill(0);
-    for &[i, j, k, mat] in faces {
+    let mut detail = if hit.is_null() {
+        None
+    } else {
+        if m >= 1 << 24 {
+            return 0;
+        }
+        Some(unsafe { slice::from_raw_parts_mut(hit, w * h) })
+    };
+    for (face, &[i, j, k, mat]) in faces.iter().enumerate() {
         if i.max(j).max(k) as usize >= n {
             return 0;
         }
         let (a, b, c) = (points[i as usize], points[j as usize], points[k as usize]);
         let area = a.edge(b, c.x, c.y);
-        if area.abs() < 1e-6 {
+        if area == 0.0 {
             continue;
         }
         let inv = 1.0 / area;
@@ -91,15 +121,19 @@ pub unsafe extern "C" fn inspect(
                 let x = col as f32 + 0.5;
                 let wa = b.edge(c, x, y) * inv;
                 let wb = c.edge(a, x, y) * inv;
-                let wc = 1.0 - wa - wb;
-                if wa.min(wb).min(wc) < -0.00001 {
+                let wc = a.edge(b, x, y) * inv;
+                if wa.min(wb).min(wc) < 0.0 {
                     continue;
                 }
+                let (wa, wb, wc) = (wa as f32, wb as f32, wc as f32);
                 let z = a.r * wa + b.r * wb + c.r * wc;
                 let index = row * w + col;
                 if z > depth[index] {
                     depth[index] = z;
                     out[index] = mat as u8;
+                    if let Some(target) = &mut detail {
+                        target[index] = [face as f32, a.r * wa / z, b.r * wb / z];
+                    }
                 }
             }
         }

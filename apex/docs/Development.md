@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 12:13 UTC
+## Development build 05 · 31 December, 12:44 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -71,6 +71,19 @@ The nine additional [multi-lap races](Suspension-races.json) covered 208 car-lap
 The 12 side vents have 1,612 checked boundary edges. Roof joins passed on all 4,984 standard and 6,064 HD edges. Brake clearances at every rotation were positive, with a minimum 0.82 mm between rotating discs and stationary brake parts on the HD mesh. The [HD instrument and travel tests](Wheel-sweep-HD.json) also passed. The first seven pre-release cockpit comparisons are available in the review folders. Checkpoint 04 is unchanged.
 
 With opaque windows, the interior test still picked up 69 pixels across 238 views, including a group of five at the foot of the 1977 Aston windscreen. This is a high-priority fix for pass five, alongside badging, paint and lighting. The steering corrections above are independent of the remaining exterior work.
+
+### 12:43 UTC · Body seams and metal badges
+
+[Open the detail comparisons](../media/road/05/details) for 26 matched close-ups across all seven production cars. The fifth correction is in progress. Checkpoint 04 remains on Sites.
+
+- The geometry check now identifies the actual triangle behind an exposed trim pixel. With the glass treated as opaque, 69 interior pixels were visible in the 238 original views. The revised model showed zero at 1,000 × 600 and 1,920 × 1,152. A high-resolution check found a small joint on the 2005 car before the fix.
+- Fitted the 42 window seals to 14,762 edges. The 48 recesses now have 8,345 paired inner edges. Improved the triangulation of their liners and joined another 1,272 edge segments around the ends of the two modern Vantages and BMW.
+- Reversed three Porsche graphics, moved the early V8 emblem to match the grey reference car and removed extra side graphics. Added solid badges with shaped edges. Checked the direction of 46 graphics. The Rust contact test measured 4,508 locations on 26 raised marks. The projected perimeter matches its chosen depth within 0.001 mm. That tolerance is internal to the mesh. Badge dimensions are estimates.
+- The 930 wing naturally obscures the script when seen from high above. All 7,655 isolated face samples were visible from the rear at 22°. This assembly still needs a final material and lighting review.
+
+### 12:44 UTC · Full-car views in interval comparisons
+
+The owner’s 23:42 instruction adds full-car views from several angles to the existing half-hour comparisons. The [12:46 sheet](../media/updates/2026-12-31-1246.jpg) pairs three whole-car views per model with the changed details and test results. It covers all seven affected production cars. There was no circuit revision in this interval.
 
 ## Checkpoint 01 · Historical record
 

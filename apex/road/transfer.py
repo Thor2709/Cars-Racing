@@ -10,6 +10,10 @@ def prepare(b):
   normal=np.cross(du,dv)
   if forward is None:forward=normal
   if np.sum(dot(normal,forward))>0:u=1-u
+  if b.part in ('Shell','Fittings') and name in ('crest','script','lettering','mBadge','mark'):
+   from enamel import fit
+   fit(b,name,xyz[::-1,::-1]if u[0,0]>.5 else xyz[::-1],(x,y,w,h))
+   return
   uv=P(x+u*w,y+(1-v)*h)/4096.
   b.sheet('Art',xyz,forward,uv=uv)
  def badge(name,origin,u,v):
@@ -29,7 +33,7 @@ def crest(b,x,size):
  # Physical crest size. The central square occupies 1034px of 1600.
  m=hood(b);w=size*1600/1034.
  u,v=uvgrid(14,12)
- z=(.5-u)*w;X=x+(.5-v)*size
+ z=(.5-u)*w;X=x+(v-.5)*size
  P0=b.top(X,z/b.half(X),2.5)
  b.art('crest',P0,[0,1,0])
 

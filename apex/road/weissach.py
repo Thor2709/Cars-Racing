@@ -519,5 +519,5 @@ def tea_tray(b):
   x=np.linspace(3604.,4084.,25)
   b.tube('Gloss',P(x,948.-25*(x-3521)/640,st),6.45,7)
  u,v=uvgrid(14,6)
- X=4080.+(v-.5)*75.
+ X=4080.+(.5-v)*65.
  b.art('script',b.top(X,326.*(u-.5)/b.half(X),3.5),[0,1,0])

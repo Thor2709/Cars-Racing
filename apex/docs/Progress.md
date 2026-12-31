@@ -122,3 +122,11 @@ The 22:53 project note requests all changed topics in the fewest possible files.
 ### 12:13 UTC · Fourth correction on all seven road cars
 
 Completed pass four on all seven production cars. [70 views and metrics](../media/road/05/04) plus [HD checks](Wheel-sweep-HD.json). Both resolutions cleared the wheel and gauge tests. The fifth pass still needs seam repairs, correct badge orientation, surface finishes, lighting and a new game build.
+
+### 12:43 UTC · Body seams and metal badges
+
+Verified [26 matched detail pairs](../media/road/05/details). Both exterior test sizes passed. Corrected the 944 and 930 script and crests, Aston wing graphics and BMW badges. The 3,840 px verification is under way.
+
+### 12:44 UTC · Full-car views in interval comparisons
+
+Added full car views to the compact progress images as requested in the 23:42 Drive note. The new layout has paired wide views, detail crops and the results of each test in one file.

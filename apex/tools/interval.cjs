@@ -19,6 +19,15 @@ function side(file){
    return '<figure><img src="'+data(img)+'" style="width:'+zoom*100+'%;left:'+(-x*(zoom-1))+'%;top:'+(-y)+'%"><legend>'+E(caption)+'</legend></figure>';
  }).join('')+'</div>';
 }
+function whole(rows){
+ if(!rows?.length)return '';
+ const both=rows.map(([name,a,b])=>{
+  const views=v=>'<div class="cars">'+v.map(img=>'<img src="'+data(img)+'">').join('')+'</div>';
+  if(a.length!==b.length || a.length<2 || a.length>4)throw Error('Full views need matching pairs');
+  return '<div class="model">'+E(name)+'</div><article>'+views(a)+views(b)+'</article>';
+ });
+ return '<div class="full">'+both.join('')+'</div><div class="bar"><div>Before · Details</div><div>After · Details</div></div>';
+}
 function table(c){
  if(!c)return '';
  const [top,...values]=c.rows;
@@ -48,6 +57,10 @@ aside{border-top:2px solid #33434d;padding-top:21px;margin-top:8px;align-items:f
 aside strong{font:normal 42px/1.05 Head;display:block;margin-right:20px}
 aside>div{flex:1 1 0;color:#d3deea;font-size:26px;line-height:1.2}
 aside>div+div{border-left:2px solid #304450;padding-left:24px}
+.full{margin:5px 0 25px}
+.model{font-size:23px;font-weight:650;letter-spacing:1px;color:#dbe2ee;margin:14px 0 7px}
+.cars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;align-items:center}
+.cars img{display:block;min-width:0}
 .frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 figure{margin:0;width:100%;position:relative;overflow:hidden;aspect-ratio:1.625;background:#0f1726}
 figure img{position:absolute;height:auto}
@@ -65,6 +78,7 @@ footer{margin-top:29px;color:#9db2c4;font-size:24px}
 <header><span><i></i><i></i>APEX RUN &nbsp; / &nbsp; ZANDVOORT</span><span>${E(d.date)} &nbsp; · &nbsp; ${E(d.range)} UTC</span></header>
 <h1>${E(d.title)}</h1>
 <div class=bar><div>${E(d.first||'Before')}</div><div>${E(d.last||'After')}</div></div>
+${whole(d.whole)}
 ${d.rows.map(([x,y,name,txt])=>'<section class="row"><article>'+[x,y].map(side).join('')+'</article><div class=caption><span>'+E(name)+'</span>'+E(txt)+'</div></section>').join('')}
 ${table(d.chart)}
 <aside>${d.notes.map(([x,y])=>'<div><strong>'+E(x)+'</strong>'+E(y)+'</div>').join('')}</aside><footer>${E(d.footer)}</footer>`;

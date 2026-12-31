@@ -132,8 +132,14 @@ def export(b,path):
  parts=list(b.flatten())
  if hasattr(b,'rolling'):d['asset']['extras']['rollingAssembly']=b.rolling
  if hasattr(b,'rig'):
+  from closures import zipper
+  zipper(b,parts)
+  if hasattr(b,'zipJoints'):d['asset']['extras']['panelJoints']=b.zipJoints
   from envelope import calibrate
   calibrate(b,parts)
+  if hasattr(b,'mounts'):
+   from contact import fit
+   fit(b,parts)
   d['asset']['extras']['originalDeviationsMm']=b.before_mm
   if hasattr(b,'fittings'):d['asset']['extras']['fittingsMM']=b.fittings
   if hasattr(b,'press') or hasattr(b,'sideCuts'):
@@ -142,9 +148,23 @@ def export(b,path):
     batches=b.geo['Shell',token]
     obj['firstVertex']=sum(len(r[0])for r in batches[:obj.pop('batch')])
     obj['material']='Pearl base and lacquer' if token=='Paint' else token
+    if obj.get('floorMaterial')=='Paint':obj['floorMaterial']='Pearl base and lacquer'
     return obj
    if hasattr(b,'sideCuts'):d['asset']['extras']['wingVents']=[opening(x)for x in b.sideCuts]
    if hasattr(b,'press'):d['asset']['extras']['openings']=[[opening(x) for x in p.inspection] for p in b.press]
+  if hasattr(b,'inlays'):
+   labels=d['asset']['extras']['inlays']=[]
+   for entry in b.inlays:
+    data0=entry.copy();j=data0.pop('batch')
+    groups=b.geo[data0['part'],data0['material']]
+    data0['first']=sum(len(k[0])for k in groups[:j])
+    labels.append(data0)
+  if hasattr(b,'windowJoints'):
+   groups=b.geo['Shell','Rubber'];d['asset']['extras']['windowJoints']=[]
+   for joint in b.windowJoints:
+    j=joint.copy();idx=j.pop('batch')
+    j['start']=sum(len(row[0])for row in groups[:idx])
+    d['asset']['extras']['windowJoints'].append(j)
   if hasattr(b,'rails'):
    base=sum(len(batch[0])for batch in b.geo['Shell','Paint'][:b.railBatch])
    d['asset']['extras']['roofRailJoin']=[[base+i,k,g]for i,k,g in b.rails]
