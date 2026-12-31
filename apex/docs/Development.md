@@ -62,3 +62,8 @@ Each car has a front and rear matched-camera comparison. The larger review set t
 ### Evidence limits
 
 The four supplied YouTube references were inaccessible in the working environment. Their contents have not been reviewed. The project uses the operator and Dutch GP material, other linked public sources, the aerial surveys and the supplied models. Timing of the data captures varies. The circuit is unsuitable for engineering, safety, drainage or racing homologation work. No claim of complete film identity or full photorealism is made.
+## Assignment history and hosting
+
+The [active plan](Plan.md) gives the vehicle list, finishes, measurement requirements, review criteria, distribution channels and latest circuit brief. The [dated progress log](Progress.md) records additions and completed checks. The private game address is available from the start document in Drive. The intended last access day is 30 January 2027 in Amsterdam. During an active session the owner can supply instructions in Drive and a clear stop instruction halts development. Work does not continue unattended after a session ends.
+
+[OpenAI's Sites documentation](https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites) explains plan limits. Eligible paid plans include the Sites feature. Building and editing count towards Codex usage. Hosting traffic and storage are tracked separately. There is no assumption of unlimited free hosting.

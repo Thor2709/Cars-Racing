@@ -1,0 +1,24 @@
+# Progress log
+
+All times are UTC. Related entries appear in [the development report](Development.md) and [the active plan](Plan.md).
+
+## 30 December 2026
+
+- The original brief called for an accessible Rust and Three.js driving game with a high-detail Circuit Zandvoort, the four tuners, Lightning McQueen, Sally, Doc Hudson and The King. The preferred evidence is the film, professional publicity imagery, laser surveys and other 3D data. Toy photography was rejected. The current work uses the eight GLBs supplied to the project.
+- The review scope calls for 4K paint work, silhouette correction, movie-reference comparisons, high-resolution views around each car, close-ups, detailed lighting, flames and fine body and decal revisions. Direct measurements are preferred. Inferences must remain identifiable.
+- 23:36. Began the current revision pass alongside an untouched copy of the previous build.
+
+## 31 December 2026
+
+- 00:00–02:15. Integrated car and circuit work. Surveyed track profiles, added registration and validation tools, connected road and terrain geometry, reconstructed barriers and pit architecture, mapped crowd and marshal zones and added regional scenery and light effects.
+- 02:15–03:50. Refined mechanical and visual details across the eight models. Updated active equipment, wheel attachment, exhaust response, reflections, gestures, tyre pickup and materials. Produced alternate mesh levels, game files and 4K master exports.
+- 03:52. Began rendering the 1,152-view high-resolution comparison set. Each camera is repeated on three model stages.
+- 04:14. Began full-resolution posed portraits under lighting derived from the corresponding references.
+- 04:26. Verified all eight 4K game switches after correcting the previous graphics-resource error. Added the coastal horizon, sea, town and 3D grass. The terrain boundary joined with all tested edges present.
+- 04:31–04:36. Matched the paddock to a race-weekend aerial and the georeferenced apron. Added transporters, access, service details and the rear gallery. Corrected an exposed sunset boundary. Generated a circuit-scale light map with an offline Rust program. The first seven views show the track and structures under review.
+- 04:36. The scope expanded to seven real cars, variant-specific power and torque, kerb mass and distribution, a private Site, pricing clarification, Drive updates, public GitHub checkpoints and a complete report. Variant choices and the full assignment list are in the plan.
+- 04:38–04:43. Registered the private Site and created the Drive review folders. Confirmed the current npm version of Three.js and upgraded from 0.170.0 to 0.188.0. Split the static website into a small bootstrap and independent cached resources. Kept an offline single-file build.
+- 04:47. Sites confirmed private deployment. The managed preview relay had timed out. The corresponding offline game rendered in Chromium. All eight paired comparison sheets and initial track review images were sent to Drive. The first development and sources reports followed.
+- 04:50. The brief now gives reference-matched surfaces, scenery and structures the same priority as car modelling. It also adds an end date of 30 January 2027, a Drive link, instructions and a stop signal during active work, and durable records of previous and current assignments.
+- 04:51. Created a native start page in Drive and verified the game link and instructions folder. Checked the remote main branch against the first two Git commits. The game, images, tools, attribution and initial reports are present at 71de5b2.
+- 04:52. Prepared separate asset transfers for the large masters, earlier model stages and geographical data. Kept the original survey archive links in the source register. The next track pass will use camera-by-camera comparisons to identify corrections.

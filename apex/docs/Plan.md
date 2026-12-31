@@ -1,0 +1,46 @@
+# Cars Racing development plan
+
+Updated 31 December 2026 at 04:51 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+
+## Original scope
+
+- [x] Collect usable original models and genuine film and publicity references for Boost, DJ, Wingo, Snot Rod, Lightning McQueen, Sally, Doc Hudson and The King. Keep toy references out of the comparison set.
+- [x] Preserve originals. Recover the supplied DJ asset as far as possible, keeping a note about the damaged image. Trace reference outlines, calibrate cameras, rework geometry, add details and prepare higher-resolution materials.
+- [x] Integrate all eight as playable cars with separate wheel and body motion, suitable lighting, material response, exhausts, braking, suspension motion and an inspection mode.
+- [x] Build aligned front and rear before-and-after review sheets for each vehicle. Keep the same camera and lighting in each pair.
+- [ ] Complete a more extensive full-circle review of all eight. Include close-ups, 4K views of three revisions and separately labelled reference poses. Iterate where a reference clearly disproves the shape.
+- [ ] Check the remaining movie discrepancies by feature. Priorities include Boost's low body and wing, DJ's audio hardware and lighting, Wingo's wing sections, Snot Rod's pitch, McQueen's printed details and expression, Sally's trim, Doc's alternate equipment and The King's decals. Verify light response and the individual outlet positions.
+- [x] Process Zandvoort lidar, terrain, RGB imagery and building geometry. Reconstruct the circuit and the race-weekend surroundings in Three.js. Integrate a 120 Hz Rust simulation with tyre, surface, suspension, aerodynamic, driver and powertrain calculations.
+- [ ] Maintain measurable checks on driving behaviour, lighting and geometric fit. Keep the distinction between survey resolution and actual reconstruction accuracy.
+
+## Added scope recorded at 04:36 UTC
+
+- [x] Report current progress, outstanding work and ChatGPT Sites plan limits. Explain which items are verified and which are estimates.
+- [x] Install the latest verified Three.js version, 0.188.0, and publish a private development build. Keep the agreed URL for subsequent checkpoints.
+- [x] Store the latest eight model comparison sheets, track pictures and initial reports in Drive. Update the collection after significant changes.
+- [x] Publish the runtime, core assets, current images, credits, reports and authoring scripts to the requested Cars-Racing repository.
+- [ ] Add full-resolution source assets, supporting measurements and the latest comparison sets to the repository or its release assets. Keep sensitive data, credentials and local caches outside the public tree. For raw surveys above repository limits, provide retrievable source manifests and processed data.
+- [ ] Build each of the seven real cars below. Use traceable reference photographs, wheel centres and dimensions. Capture a before-and-after pair for each. The starting point for an original model is its first geometry pass. Do not imply a downloaded original where none was used.
+- [ ] Record horsepower units, torque and rpm, mass definition, drivetrain, wheelbase, tyre sizes, front/rear distribution and sources or uncertainties. Test the actual simulated outputs.
+
+| Vehicle | Requested finish | Scope of the reference |
+|---|---|---|
+| Porsche 944 Turbo S | Classic red | 1988 model |
+| Porsche 911 Turbo S, type 930 | Classic red | Late European high-output version, identify exact body and option codes |
+| Aston Martin DB5 | Classic grey | Standard production coupe |
+| Aston Martin V8 Vantage | Classic grey | 1977 production specification |
+| Aston Martin V8 Vantage | Classic grey | 2005 4.3-litre production specification |
+| Aston Martin Vantage | Standard green | Current standard coupe |
+| BMW 730d xDrive M Sport | Grey | 2016 G11, short-wheelbase sedan |
+
+## Direction recorded at 04:50 UTC
+
+- [ ] Apply the same camera matching and reference-driven process to the whole circuit and its surroundings. Prioritise concrete landmarks, material variation, real lighting and local wear to address the smooth toy-like appearance. Review all 14 corners, both ends of the straight, the pit lane, paddock, banking, grandstands, skyline, roads, vegetation and distant coast. Directly compare viewpoints and document residuals and missing evidence.
+- [x] Place a clickable private Site link in Drive. Leave workspace URLs and account-specific identifiers out of the public repository.
+- [ ] Keep the hosted game accessible through 30 January 2027, local circuit time. Enforce an access cutoff for the web edition at the start of 31 January in Amsterdam. The offline archive is separate. Record any limits on the ability to unpublish the hosting provider's page.
+- [ ] During active development read project instructions deposited by the owner in Drive. Stop work on an unambiguous stop instruction. Keep private instructions out of public files unless they are project requirements intended for documentation.
+- [ ] Keep the plan, dated log and report synchronized with each significant checkpoint. Repeat the Drive, GitHub and Site checks after publishing. No autonomous monitoring continues when the active session ends.
+
+## Acceptance checks
+
+An image set must open, have the claimed dimensions and show the claimed model. Each comparison needs identical camera settings within a pair. The game must load its complete asset manifest, render from the actual geometry, allow model changes, start a race and finish a lap. Check all roster entries for finite simulation values and stable wheel loads. Inspect the primary public sources for each real vehicle. Track images should expose the same physical landmarks as their references. Record view, crop and lighting differences. Unverified details stay on the open list.
