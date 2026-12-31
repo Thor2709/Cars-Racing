@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 10:09 UTC
+## Development build 05 · 31 December, 11:03 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -33,6 +33,12 @@ Both views are held fixed. Overlap on the first angle ranges from 94.0 to 95.5%.
 **Pass 2 of 5 is complete on all seven road vehicles.** The [glass and pillar review](../media/road/05/02/README.md) shows the two reference views with the new roof sections, seals, screens and side windows. Mean overlap with hand-traced side glass increased from 66.5% to 92.6%. The front or rear screen seen in the second photograph rose from 62.1% to 83.7%. These are averages of the seven individual scores. The 2005 Vantage rear screen is still the least accurate at 68.3%, and the outer silhouette at that angle fell from 93.1% to 91.1%. The rear quarter and bumper need further work.
 
 A sharp reflection on that car revealed a crease where the pillar joins the rear wing. Smoothed the profile and joined all fourteen roof rails. Before joining, two different mesh spacings produced discrepancies of up to 5.02 mm along the corresponding samples. All 4,984 edges on these joins now have exactly two triangles in the exported GLBs, both oriented correctly. The same upholstery check as in pass 1 found sixteen isolated pixels in 238 images.
+
+### 11:03 UTC · Front and rear details
+
+**Pass 3 of 5 is complete on all seven road cars.** The [nose, tail and lighting comparison](../media/road/05/03/README.md) includes eight renders per car, two overlays and the individual measurements. The centres of 31 beam and brake lights now miss the marked positions by a mean of 5.50 pixels in an 800-pixel-wide view, down from 16.59 on 04. These points guided the work. Other photographs can still reveal errors. The two largest offsets, 17.23 and 19.42 pixels, occur in the 2005 Vantage tail lights. That car’s rear silhouette improved from 91.1% in pass 2 to 92.4%, still below the 93.1% starting point. Both Porsches also lost some overall silhouette overlap. A closer lamp fit does not guarantee a better outline.
+
+The later Vantages and BMW now have 36 openings cut through curved front and rear panels. All 6,713 rim edges meet the return without a gap. The BMW common trim photographs show a pre-facelift 740d M Sport. The model retains a 730d badge and its own engine. Three isolated pixels of upholstery remained in the 238-view test, all on the BMW. This pass also fixed the GLB inspection data after panel trimming. The three affected exports retained identical binary data. All 4,984 roof edges were checked again. The live site and complete archive remain at checkpoint 04.
 
 ## Checkpoint 01 · Historical record
 

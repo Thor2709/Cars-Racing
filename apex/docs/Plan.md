@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 10:09 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 11:03 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -124,3 +124,8 @@ The 19:59 owner note asks for smaller actual files. Do not postpone loading, low
 - [x] Complete the glazing and roof stage on seven vehicles and check the exported joins. Fourteen of the 35 vehicle stages are complete.
 - [ ] Compare the actual emitting centres to 31 photographed locations. Rebuild the housings, rear surrounds, bumpers and running lights, then inspect with lights on and off. Revisit the 2005 Vantage rear profile.
 - [ ] Recheck all fourteen joins on the 4K masters and on the race build after all changes.
+
+#### 11:03 UTC · Front and rear details
+
+- [x] Third correction to every road car. Rebuild bumpers, grilles, lamps, recesses, tail sections and exhaust exits. Verify actual mesh positions and emitter wiring.
+- [ ] Finish fourth and fifth corrections, recheck the 2005 Vantage tail, inspect the remaining profile discrepancies and run daylight and night tests with the smaller build before publishing.

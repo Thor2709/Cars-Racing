@@ -133,6 +133,9 @@ class Body(Forms):
   xi=np.unique(np.r_[sl,lo,hi,self.opening(0),self.opening(1)])
   keep=~(((np.abs(xi-self.fa)<self.arch[0]+7)|(np.abs(xi-self.ra)<self.arch[1]+7))&np.isin(xi,sl))
   xi=xi[keep]
+  import pressing
+  bounds=pressing.joints(self)
+  if bounds:xi=np.unique(np.r_[bounds,xi[(xi>bounds[0]+.12)&(xi<bounds[1]-.12)]])
   theta=np.linspace(0,pi/2,[5,8,11][self.detail])
   cut=.54
   t=np.unique(np.r_[np.linspace(0,self.spinewidth,self.bands),cut,self.spinewidth+(1-self.spinewidth)*np.sin(theta)])
@@ -183,6 +186,9 @@ class Body(Forms):
    self.tube('Leather',edge,11,6)
   self.box('Well',[(self.tail+self.nose)*.5,265,0],[self.tail-self.nose-537,67,self.W*.495],18)
   self.box('Well',[self.axis,259,0],[self.wb-self.rad.sum()-131,140,self.W*.699],21)
+  if bounds:
+   pressing.attach(self,t)
+   return
   for front in [True,False]:
    xx=self.nose if front else self.tail;d=-1 if front else 1
    lo=self.rock(xx)

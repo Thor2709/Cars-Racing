@@ -98,7 +98,7 @@ def exterior(b):
    mat='Bright' if idx==11 else 'Gloss' if idx==9 else 'Paint'
    b.sheet(mat,line,[0,0,sg]);b.tube('Gloss' if idx in (9,13,14) else 'Steel',line[0],8,6,axis=[0,0,1])
    b.tube('Shadow',line[-1],2,5,axis=[0,0,1])
-   if idx==13:b.tube("Lime",line[0]+[0,-3,sg*5],4,7,axis=[0,0,1])
+   if idx==13:b.tube("Gloss",line[0]+[0,-3,sg*5],4,7,axis=[0,0,1])
    if idx==14:
     s.seam('Bright',np.c_[x,y+91],7.6,12,23,6)
     s.seam('Gloss',np.c_[x,y+77],6.,11.,23,6)
@@ -108,9 +108,20 @@ def exterior(b):
    s.seam('Bright',[(b.fa+529,y+3),(b.ra-470,y+3)],3.4,14)
    s.fill('Amber',rect(b.fa+410,y-4,61,23,8),5.,5)
   if idx==9:
-   # Rubber stone guards ahead of the wide rear arches.
-   x=b.ra-380
-   s.fill('Gloss',cv([(x-217,290),(x-82,470),(x+73,597),(x+5,440),(x-3,265),(x-228,266)],17),4,0,6,0,15)
+   # The vented Special Wishes quarter has a recessed opening and
+   # three horizontal guide vanes in place of the stone-guard decal.
+   x=b.ra-433
+   m=cv([(x-187,293),(x-164,630),(x-103,657),(x+24,620),(x+71,554),(x+15,339),(x-12,283)],31)
+   s.plaque('Well',m,6.4,0.,4.6,'Paint')
+   for n in range(3):
+    y=380.+91.*n
+    u=np.linspace(-1,1,17)
+    q=x-65+u*(99.+(2-n)*5)
+    p=b.wall(q,y+8*u+7*(1-u*u),sg,11.)
+    g=b.wall(q+9,y+6*u,sg,38.+10.*(1.-u**2))
+    blade=np.stack([p+[0,-8,0],g+[0,-3,0],g+[0,2,0],p+[0,8,0]])
+    b.sheet('Gloss',blade,[0,0,sg])
+    b.tube('Gunmetal',g+[0,3,0],2.2,5)
    s.fill('Amber',rect(b.fa+349,639,63,23,7),6.,4)
   if idx in (10,11,12,13):
    start=b.fa+b.arch[0]+43
@@ -143,6 +154,7 @@ def exterior(b):
    s.seam('Shadow',shape,2,1.,11)
    if idx==10:s.fill('Bright',shape,4.,6.)
  # Bonnet panel divisions.
+ if hasattr(b,'press'):return
  for sg in (-1,1):
   m=hood(b,sg);x=np.linspace(b.nose+12,b.wind[0]+3,43)
   r=[.59,.61,.648,.65,.796,.82,.7][slot]

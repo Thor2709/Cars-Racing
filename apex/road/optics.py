@@ -1,24 +1,73 @@
 """Physical reflectors, lenses and light wiring."""
 from panels import *
 def roundlamp(b,p,axis,r,lit=True,metal='Bright',glass=True,flute=True,depth=.64):
- # The banded parabolic reflector sits behind a separate convex cover.
- # The lamp assembly can be mounted on a separate, hinged housing.
- p=np.float64(p);d,u,v=normal_frame(axis);N=56 if b.detail>1 else 36
+ # Deep-drawn bucket, separate mounting ring, lens, reflector and shield.
+ # d is the optical axis. Align the moulded ribs with the road even on
+ # the strongly inclined lamp of the 930 and the DB5.
+ p=np.float64(p);d=unit(np.float64(axis))
+ u=unit(np.cross(d,[0.,1.,0.]));v=unit(np.cross(u,d))
+ N=64 if b.detail>1 else 38
  def cast(mat,shape,n=N):b.lathe(mat,p,d,np.array(shape)*r,n)
- cast('Shadow',[(-depth,.61),(-.091,1.05),(-.04,1.073),(.031,1.058),(.046,.96),(.02,.94)])
- cast(metal,[(-depth,.72),(-.128,1.021),(-.01,1.02),(.071,.979),(.089,.932),(.037,.876),(-.05,.866)])
- cast('Shadow',[(-.002,.902),(.04,.894),(.061,.872),(.035,.844)])
- cast('Bright',[(-.042,.88),(.018,.854),(.031,.83),(-.113,.736),(-.27,.516),(-.36,.257),(-.37,.01)])
- cast('Lamp' if lit else 'Light',[(-.186,.788),(-.075,.71),(.003,.572),(.041,.411),(.064,.134),(.062,.001)])
- if glass:cast('Clear',[(.045,.857),(.102,.749),(.152,.49),(.177,.21),(.183,.001)])
+ def point(x,y,s):return p+r*(P(x,x,x)*u+P(y,y,y)*v+P(s,s,s)*d)
+ cast('Well',[(-depth,.55),(-.37,.81),(-.27,1.042),(-.049,1.063),(.024,1.039),(.028,.906)])
+ cast(metal,[(-.125,1.037),(-.083,1.063),(-.016,1.054),(.052,1.026),(.093,.963),(.101,.948),(.084,.914),(.062,.903),(.018,.895)])
+ cast('Shadow',[(.018,.916),(.068,.918),(.091,.892),(.084,.866),(.05,.856)])
+ # Reflector at different depth to the cover. A chrome ring picks up
+ # grazing light even when the bulb is off.
+ cast('Alloy',[(.07,.872),(.09,.845),(.074,.818),(.054,.809),(.047,.744)])
+ # The lower facets redirect light upwards and the upper facets
+ # fill the near field. Keep the cut-off on the shield horizontal.
+ a=np.linspace(0.,2*pi,61 if b.detail>1 else 41)[:,None]
+ rho=np.array([.104,.211,.312,.468,.587,.691,.788,.834])[None,:]
+ h=.068-.394*(1.-(rho/.834)**2)
+ step=.012*np.cos(a*(23 if b.detail>1 else 15))*(.611+.389*rho)
+ surf=point(rho*np.cos(a),rho*np.sin(a),h+step)
+ b.sheet('Lamp' if lit else 'Light',surf,d,loop=[0])
+ cast('Bright',[(-.33,.161),(-.185,.165),(-.159,.114),(-.146,.102)],22)
+ cast('Light',[(-.17,.102),(-.094,.135),(-.035,.137),(.017,.112),(.051,.069),(.054,.001)],22)
+ cast('Gunmetal',[(.022,.087),(.059,.091),(.077,.068),(.094,.018),(.096,.001)],22)
+ for sign in (-1,1):
+  b.tube('Steel',point([sign*.122,sign*.163,sign*.431],[0,-.096,-.23],[.009,-.038,-.234]),1.45,5)
+ def convex(x,y):return .203-.164*(x*x+y*y)
+ if glass:
+  rr=np.linspace(.863,.001,10)
+  cast('Clear',np.c_[convex(rr,0.),rr])
  if flute:
-  for k in np.linspace(-.74,.74,13 if b.detail>1 else 9):
-   h=np.linspace(-1,1,9)*np.sqrt(.83**2-k*k)
-   arc=.176-.173*(h*h+k*k)
-   q=r*(u*k+v*h[:,None]+d*arc[:,None])
-   b.tube('Light',p+q,1.1,4)
-  b.tube('Alloy',[p+r*(u*.79+d*.069),p+d*r*.178,p+r*(-u*.79+d*.069)],1.17,4)
- if lit:wire(b,True,p+d*.16*r,.038*np.sign(p[-1]))
+  # Work in the lens plane. Give the outer Fresnel prisms a nonuniform
+  # pitch, a shallow lower step and four fine horizontal zoning breaks.
+  for k in np.linspace(-1,1,33 if b.detail>1 else 19):
+   x=.784*np.sin(1.39*k)
+   height=np.sqrt(.825**2-x*x)
+   y=np.linspace(-height,height,11 if b.detail>1 else 7)
+   q=point(x,y,convex(x,y)-.012)
+   b.tube('Bright' if abs(k)>.413 else 'Steel',q,.69 if b.detail>1 else .87,4)
+  for y in [-.33,-.214,.123,.471]:
+   lim=np.sqrt(.827**2-y*y)
+   x=np.linspace(-lim,lim,17)
+   b.tube('Bead',point(x,y,convex(x,y)-.006),1.0,4)
+ for s in [0.,2.094,-2.094]:
+  h=unit(u*np.sin(s)-v*np.cos(s));q=p+r*(.963*h+.091*d)
+  b.rod('Steel',q-.01*r*d,q+.014*r*d,2.74,8)
+  b.tube('Shadow',[q+.016*r*d+u*1.9,q+.016*r*d-u*1.9],.56,4)
+ if lit:wire(b,True,p+d*.171*r,.038*np.sign(p[-1]))
+
+def chamber(b,F,m,x,y,w,h,base,rad=7,div=8,metal='Gloss',edge=True):
+ # Individual reflector chamber with a raised, translucent prismatic cover.
+ shape=rect(x,y,w,h,rad)
+ F.plaque(metal,shape,base,1.,1.86,'Shadow',4)
+ W=w-5.3;H=h-5.3
+ area=rect(x,y,W,H,max(rad-2,1))
+ F.fill(m,area,base+2.6,3.7,5,2.8,17)
+ ink={'Lens':'Red glass','Light':'Bright','Lamp':'Bead','Amber':'Amber'}.get(m,'Steel')
+ for u in np.linspace(-.426,.426,div+(3 if b.detail>1 else 0)):
+  v=.398 if abs(u)<.4 else .32
+  F.seam(ink,[(x+W*u,y-v*H),(x+W*u,y+v*H)],1.06,base+6.1,21.,4)
+ for s in (-.196,.014,.197):
+  F.seam('Steel' if m=='Light' else ink,[(x-W*.41,y+H*s),(x+W*.41,y+H*s)],.81,base+6.32,23.,4)
+ F.fill('Red glass' if m=='Lens' else 'Amber glass' if m=='Amber' else 'Clear',area,base+5.8,4.9,6)
+ if edge:F.seam(metal,area,1.273,base+5.7,17.,5)
+ return F.pts(P(x,y),base+11.6)
+
 def silencer(b,positions,Y,radius=39,outlet=None,angle=0,mat='Bright'):
  for z in positions:
   high=b.L-28 if outlet is None else outlet

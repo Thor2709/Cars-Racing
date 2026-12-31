@@ -35,6 +35,9 @@ def collect(num):
   if num>=3:
    d['opticsBefore']=read(first/'lights.json')
    d['optics']=read(path/'lights.json')
+   if i>=12:
+    d['openings']=read(path/'apertures.json')
+    assert all(not k['unmatched'] and k['sameWinding']==0 for k in d['openings']),d['openings']
   d['renders']=[]
   target=out/f'{i:02}';target.mkdir(exist_ok=True)
   for f in sorted(path.glob('*.jpg')):
@@ -84,6 +87,26 @@ def collect(num):
    '', '| Model | Mean offset before | This pass | Largest residual |','| --- | ---: | ---: | ---: |']
   for car,d in zip(specs,diffs):
    lines.append(f"| {car['name']} | {d['opticsBefore']['mean']:.2f} | {d['optics']['mean']:.2f} | {d['optics']['worst']:.2f} |")
+  errs=lambda key:[e for d in diffs for item in d[key]['views']for e in item['error']]
+  gaps=[k for d in diffs for k in d.get('openings',[])]
+  lines+=['',
+     f"All {len(errs('optics'))} measured light centres together moved from {statistics.mean(errs('opticsBefore')):.2f} to {statistics.mean(errs('optics')):.2f} pixels of mean error. Centres have equal weight here. Their alignment with the marked photographs is a fit measurement, not an independent test.",
+     '',
+     '### Front and rear changes',
+     '',
+     '- **944 Turbo S**. Retractable glass and reflectors, separate signal and fog chambers, bumper corners and rubber inserts, six rear lens sections, wiper, spoiler, undertray and bent single pipe.',
+     '- **930 Turbo S**. New raised lamps, flared bonnet shoulders, cooler and fog lamps, rubber bellows, wraparound lamp band, turbo grille and the thick perimeter of the tea tray tail. Special editions differ in the lower valance and vents.',
+     '- **DB5**. Fairings over the lamp buckets, indicator housings, revised oval intake, chrome bumper, separate rear lamps at three heights, boot and paired pipes to the left.',
+     '- **1977 V8 Vantage**. Four front lenses, blanked grille, raised intake, boot spoiler, rear light chambers and new apron. The first cars and later revisions have different wings and intakes.',
+     '- **2005 V8 Vantage**. Seven steel louvres, enclosed reflectors, U-shaped rear lenses and body inserts, inset registration plate and individual rear exhaust openings.',
+     '- **Current Vantage**. Three projector modules per side and two light guides per cluster, scalloped intake, corner brake ducts, split tail light housings, outer air exits and carbon lower panel.',
+     '- **730d xDrive**. Eleven blades in each kidney, paired projectors in both clusters, lower mesh, corner lamps, L-shaped rear lights, inset diffuser and trapezoidal finishers. The detail comparison uses shared pre-facelift 740d M Sport trim. Engine and badges remain 730d.',
+     '',
+     '### Recessed panels',
+     '',
+     f"The later two Astons and the BMW have {len(gaps)} cut openings in six front and rear panels. Measured all {sum(k['edges']for k in gaps):,} rim edges in the exported GLBs. Exactly two faces meet at each edge with matching coordinates and opposite order. This is an exact float32 position check on the contact between panel and return. It does not test the rest of the mesh. The individual records include the design depth and minimum, median and maximum distance from the opening to the back of its tapered wall, in millimetres. Run `python presscheck.py draft verify`.",
+     '',
+     'Use [motor24](../../../../refs/motor24) for additional Porsche photographs. The two cameras in the [local comparison tool](../../../../tools/match-board.cjs) use the original photo files when present. Only the renders, traces, measurements and source links are published here.']
  lines+=['','### Reproduce the measurements','',
   'Use the commit that first contains this folder. The hashes in [sources.json](sources.json) identify the modelling and review files. To produce the body, use Python with NumPy, SciPy, Shapely 2.1 or later, Pillow and the project’s native visibility tracer. The comparison scripts also use OpenCV, ModernGL with EGL and the native silhouette scanner. Run these checks from the road source folder after rebuilding the corresponding GLBs.','',
  'Use `python progression.py draft verify` and `python leaks.py draft verify` after compiling the local Rust helper as described in [leaks.py](../../../../road/leaks.py). Each path under `dev/road05/verify` is a fresh measurement. Published checkpoint masters are available separately in the [game releases](https://github.com/Thor2709/Cars-Racing/releases).']

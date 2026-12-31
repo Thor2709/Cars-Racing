@@ -36,4 +36,5 @@ def dress(b):
  if b.slot==14:
   from dingolfing import seven
   seven(b)
+ for p in getattr(b,'press',[]):p.finish()
  running(b)

@@ -33,6 +33,7 @@ MATS={
 'Amber':('f57a11',.163,.43,.77),
 'Lamp':('c7d4df',.17,.39,.74),
 'Clear':('c9d1dc',.084,.16,.86,.36),
+'Amber glass':('fa6606',.106,.29,.94,.31),
 'Red glass':('dc1016',.149,.22,.84,.55),
 }
 def diffuse(hex):
@@ -40,7 +41,7 @@ def diffuse(hex):
 def visibility(parts,b):
  groups={};offset=0;triangles=[]
  for j,(name,m,v,n,uv,f) in enumerate(parts):
-  if m not in ('Glass','Privacy','Clear','Red glass','Art','Letters'):triangles.append(f+offset)
+  if m not in ('Glass','Privacy','Clear','Red glass','Amber glass','Art','Letters'):triangles.append(f+offset)
   groups[j]=slice(offset,offset+len(v));offset+=len(v)
  P=np.vstack([a[2] for a in parts])*.001;N=np.vstack([a[3] for a in parts])
  p=np.ascontiguousarray(P,'f');n=np.ascontiguousarray(N,'f')
@@ -119,7 +120,17 @@ def export(b,path):
   from envelope import calibrate
   calibrate(b,parts)
   d['asset']['extras']['originalDeviationsMm']=b.before_mm
-  if hasattr(b,'rails'):d['asset']['extras']['roofRailJoin']=b.rails
+  if hasattr(b,'press'):
+   def opening(info):
+    obj=info.copy();token=obj.pop('returnMaterial')
+    batches=b.geo['Shell',token]
+    obj['firstVertex']=sum(len(r[0])for r in batches[:obj.pop('batch')])
+    obj['material']='Pearl base and lacquer' if token=='Paint' else token
+    return obj
+   d['asset']['extras']['openings']=[[opening(x) for x in p.inspection] for p in b.press]
+  if hasattr(b,'rails'):
+   base=sum(len(batch[0])for batch in b.geo['Shell','Paint'][:b.railBatch])
+   d['asset']['extras']['roofRailJoin']=[[base+i,k,g]for i,k,g in b.rails]
  shade=visibility(parts,b)
  tri=0
  for j,(node,mat,p,n,uv,indices) in enumerate(parts):

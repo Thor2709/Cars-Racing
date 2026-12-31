@@ -85,7 +85,8 @@ for num,key in enumerate(['body1','glass2','faces3','hardware4','finish5'],1):
    assert hashlib.sha256(src.read_bytes()).hexdigest()==expected
    install(src,Path('apex/road')/name)
   fromdir(proofs,'**/*.jpg **/*.png **/*.md **/*.json')
-  fromdir(app/'tools','coach-stage.py checkpoint.py')
+  fromdir(app/'tools','coach-stage.py checkpoint.py match-board.cjs')
+  if num>=3:fromdir(app/'refs','motor24')
   fromdir(app/'docs','*.md')
 print('Prepared',*sorted(parts),flush=True)
 

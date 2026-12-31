@@ -14,13 +14,13 @@ stations={
 # 944. A shallow waist under a nearly straight belt. The outer shoulder
 # rises to the edge of the wraparound glass, below the rubber lip.
 8:[
- (36,543,532,1424,259),(109,587,588,1512,198),(248,657,670,1591,179),
- (440,714,749,1663,170),(654,759,803,1716,169),(840,791,836,1735,168),
+ (36,532,531,1407,282),(109,564,561,1503,238),(248,625,650,1581,208),
+ (440,705,731,1663,191),(654,759,803,1716,169),(840,791,836,1735,168),
  (1120,838,866,1726,173),(1380,871,879,1681,177),(1580,892,878,1653,179),
  (1960,897,874,1640,180),(2410,899,875,1642,181),(2680,904,878,1668,180),
  (2990,909,885,1721,181),(3240,912,890,1735,188),(3490,910,893,1724,224),
- (3730,905,891,1709,249),(3900,895,884,1693,278),(4070,875,868,1632,310),
- (4176,847,820,1515,326)],
+ (3730,905,891,1709,249),(3900,895,884,1693,278),(4040,869,859,1632,310),
+ (4176,834,811,1515,341)],
 # 930. The pronounced rear flare grows *behind* the door and rolls away
 # toward a narrow engine cover. Keep the pronounced trough below the lamps.
 9:[
@@ -29,8 +29,8 @@ stations={
  (1470,841,850,1545,203),(1675,866,848,1515,200),(1975,868,843,1501,199),
  (2220,860,839,1499,198),(2420,851,834,1512,197),(2600,840,831,1546,196),
  (2810,833,831,1675,199),(3020,830,834,1752,207),(3204,829,834,1775,217),
- (3440,816,813,1744,237),(3620,798,778,1712,242),(3830,750,723,1663,246),
- (4030,660,640,1570,260),(4170,564,558,1454,284)],
+ (3440,855,826,1744,229),(3620,853,805,1725,243),(3830,816,765,1699,256),
+ (4030,762,717,1632,277),(4170,661,651,1482,284)],
 # DB5. The headlamp housings are proud of the lower front. A broad
 # curving bonnet runs between them, then a rising fin flanks the boot.
 10:[
@@ -122,6 +122,15 @@ def overhang(b,x,y,z):
  a,c=b.turn
  f=1.-soften((x-b.nose)/(b.fa-b.arch[0]-b.nose-12))
  r=1.-soften((b.tail-x)/(b.tail-b.ra-b.arch[1]-13))
+ if b.slot==8:return x+f*(curl(a)+25.)-r*(curl(c)+92.+16.*q*q)
+ if b.slot==10:
+  # Headlamp recess in the pressed wing and a very slight undercut at the rear.
+  xx=x+f*(curl(a)+59.)-r*curl(c)
+  ph=np.maximum(.0,1.-((np.abs(z)-642.)/170.)**4-((y-687.)/207.)**4)
+  return xx+np.maximum(355.-xx,0.)*soften(ph)
+ if b.slot==11:
+  # The four light bowls and painted centre blank occupy the overhang.
+  return x+f*(curl(a)+109.+28.*(1.-soften((y-531.)/141.)))-r*curl(c)
  face={12:65.,13:63.,14:92.}.get(b.slot,0.)
  return x+f*(curl(a)+face)-r*(curl(c)+(34.+54.*q*q if b.slot==12 else 0.))
 

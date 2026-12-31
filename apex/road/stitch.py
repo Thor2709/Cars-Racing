@@ -82,8 +82,10 @@ def stitch(b):
  used=np.zeros(len(v),bool);used[f]=True
  index=np.cumsum(used)-1
  for k in sorted(ids,reverse=True):pts.pop(k)
- start=sum(len(a)for a,*_ in pts)
- b.rails=[[start+int(index[k]),j,round(g,4)]for k,j,g in groups]
+ # End panels may still be trimmed after the rail is stitched. Retain
+ # the batch number until the final vertex count of earlier panels is known.
+ b.railBatch=len(pts)
+ b.rails=[[int(index[k]),j,round(g,4)]for k,j,g in groups]
  b.add('Paint',v[used],n[used],index[f])
 def report(slot,stage):
  from audit import decode,batches

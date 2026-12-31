@@ -1,260 +1,522 @@
-"""The transaxle coupe and European raised-lamp 930.
-The engine-cover top, lifting headlamps and rubber lips are discrete parts.
+"""Transaxle Turbo S and the 330 PS Type 930 WLS.
+Dimensions are millimetres. Movable lamp housings pivot as a unit.
 """
 from optics import *
 from transfer import plate,crest
 def popups(b):
- # An entire moving optical assembly pivots around each hinge. Its
- # contact outline is also drawn on the closed front deck.
  for sg in (-1,1):
   A=hood(b,sg)
-  cut=cv([(88,379),(95,620),(386,667),(414,415)],18)
-  A.seam('Shadow',cut,2.7,1.2)
-  pivot=b.top(399,sg*.678)
+  cut=cv([(91,407),(90,621),(164,660),(376,684),(406,406)],15)
+  A.seam('Shadow',cut,2.03,1.32)
+  A.seam('Shadow',[(119,412),(117,634)],1.6,1.21)
+  pivot=b.top(405,sg*.668)
   b.part='PodL' if sg<0 else 'PodR'
   b.origins[b.part]=pivot
-  p=P(135,716,sg*529)
-  # Refer the top of the swept housing to the two hinge points.
-  border=P(151,707,sg*529)
-  R=rot(2,-.112)
-  b.box('Gloss',border-P(0,14,0),[70,249,232],21,R,2)
-  side=np.linspace(-1,1,13)
-  X=np.array([105,113,159,236,318,410.])[:,None]
-  y=np.array([826.,833.,831.,816.,781.,731.])[:,None]-8.*side**2
-  z=sg*529+side*122
-  g=P(X,y,z)
-  base=P(X,b.hood(X,z/b.half(X))-19,z)
+  # The near-square buckets have clipped feet, a rolled brow, a sloping
+  # return at the rear and a black seal under each painted cover.
+  slope=.031
+  def mount(z,y,h):
+   return P(111.+(y-709)*slope-h,y,sg*(528.+z))
+  M=Field(b,mount,[-1,0,0])
+  border=cv([(-112,582),(-107,823),(-79,835),(87,833),(114,815),(111,612),(91,587),(74,580)],19)
+  M.plaque('Well',border,1.,3.4,2.4,'Gloss')
+  Q=mount(*border.T,0)
+  A0=np.array([.0,.28,.67,1.])[:,None,None]
+  rear=Q+[111,0,0]
+  rear[:,1]=np.minimum(rear[:,1],798.)
+  b.sheet('Gloss',lerp(Q,rear,A0),Q[None,:,:]-[111,705,sg*528],loop=[1])
+  X=np.asarray([101,105,116,149,206,265,322,376,404,409.])[:,None]
+  U=np.linspace(-1,1,18)[None,:]
+  w=111.+17.*soften((X-114.)/255.)
+  z=sg*(528+11*soften((X-156)/210)+w*U)
+  y=np.asarray([834,839,841,840,833,811,780,744,721,709.])[:,None]-9.*U**2-5*U
+  g=P(X+6.*U**2,y,z)
   b.sheet('Paint',g,[0,1,0])
-  b.sheet('Shadow',g+[0,-7,0],[0,-1,0])
-  for i,h in [(0,-1),(-1,1)]:
-   b.sheet('Gloss',np.stack([g[:,i],base[:,i]]),[0,0,h])
-   b.tube('Paint',g[:,i],3.1,6)
-  b.tube('Paint',g[0],3,6)
-  roundlamp(b,P(97,717,sg*528),[-1,.053,sg*.02],98,True,'Bright',depth=.43)
+  b.sheet('Gloss',g+[0,-5.8,0],[0,-1,0])
+  b.sheet('Paint',np.stack([g[0],g[0]-[0,5.8,0]]),[-1,0,0])
+  for j,h in [(0,-1),(-1,1)]:
+   xx=X[:,0]
+   zz=z[:,j]
+   foot=P(xx+16.,b.hood(xx,zz/b.half(xx))-15.,zz-5*h*sg)
+   lip=g[:,j]
+   b.sheet('Gloss',np.stack([lip-[0,2.,0],lip+[2,-11,-sg*h*1.7],foot]),[0,0,sg*h])
+   b.tube('Paint',lip,3.15,7)
+   b.tube('Shadow',lip+[1,-5,0],2.9,6)
+  b.tube('Paint',g[0],3.22,7)
+  for x,y in [(-89,628),(88,632),(90,803),(-87,811)]:
+   c=mount(x,y,4.6)
+   b.rod('Steel',c-P(2,0,0),c-P(5,0,0),3.3,9)
+  roundlamp(b,P(98,705,sg*526),[-1,.034,sg*.012],94.,True,'Bright',depth=.39)
   b.part='Shell'
 def transaxle(b):
  popups(b)
- # A full-depth body-colour nose with a smooth continuous chin and
- # the two narrow lower cooling slots of the Turbo, not the NA wedge.
+ # The one-piece Turbo nose has two high narrow slots and an almost
+ # flush plate. The outer corners of both lamps follow the rounded shell.
  def skin(z,y,d):
   z,y,d=np.broadcast_arrays(z,y,d)
-  n=z/754.;q=abs(n)
-  shift=20+43*q**2+57*q**6+28*q**12+43*(1.-soften((y-189)/239))
-  return P(shift-d,y,z)
+  q=abs(z)/776.
+  bow=26.+38.*q**2+56.*q**6+49*q**12
+  curve=34*(1.-soften((y-207.)/156.))+13*soften((y-462.)/94.)
+  return P(bow+curve-d,y+5.7*q**3,z)
  area=Field(b,skin,[-1,0,0])
- q=np.linspace(-1,1,72)[None,:]
- y=np.array([172.,183,196,215,264,339,415,501,523])[:,None]
- w=np.array([696,719,738,753,766,772,766,734,722])[:,None]
+ q=np.linspace(-1,1,77)[None,:]
+ y=np.array([208,215,228,254,306,361,431,481,509,535,551])[:,None]
+ w=np.array([708,738,751,766,775,782,784,779,770,755,738])[:,None]
  g=skin(w*q,y,0)
  b.sheet('Paint',g,[-1,0,0])
  for k,s in [(0,-1),(-1,1)]:
-  rim=g[:,k];next=b.wall(np.full(len(y),296.),y[:,0],s)
-  next[:,1]=np.maximum(next[:,1],b.rock(272))
-  p=lerp(rim,next,.405);p[:,2]+=s*12
-  b.sheet('Paint',np.stack([rim,p,next]),[0,0,s])
-  b.sheet('Paint',np.stack([next,b.wall(362,np.maximum(b.rock(362),next[:,1]),s)]),[0,0,s])
- upper=b.top(96,np.linspace(-.954,.954,g.shape[1]))
- b.sheet('Paint',np.stack([g[-1],upper]),[-1,1,0])
- b.tube('Shadow',g[-2],2.3,6)
- b.tube('Gloss',g[0],4.8,7)
- bottom=g[0]+[244,20,0]
- b.sheet('Well',np.stack([g[0],bottom]),[0,-1,0])
- area.plaque('Well',rect(0,392,564,171,31),7.7,1.4,4.7,'Steel')
- for yy in (235,277):
-  ring=rect(0,yy,1196,31,14)
-  area.fill('Well',ring,5.1,1.,4,1)
-  area.seam('Gunmetal',ring,2.5,7.4,20)
-  for pos in [-406,-188,188,406]:area.bar('Steel',pos,yy,5,33,2,9)
+  rim=g[:,k];wall=b.wall(345,y[:,0],s)
+  v=np.linspace(0.,1.,11)[:,None,None]
+  bridge=lerp(rim,wall,v)
+  bridge[:,:,2]+=s*(v*(1-v))[:,:,0]*31.
+  bridge[:,:,0]-=29.*np.sin(v[:,:,0]*pi)
+  b.sheet('Paint',bridge,[0,0,s])
+  tag=b.wall(404,np.maximum(y[:,0],b.rock(404)),s)
+  b.sheet('Paint',np.stack([wall,tag]),[0,0,s])
+  b.tube('Shadow',[rim[-2],*bridge[1:,-2],tag[-2]],1.48,5)
+ upper=b.top(191+47*q[0]**4,q[0]*.965)
+ below=g[-1]
+ grid=lerp(below,upper,np.linspace(0.,1.,10)[:,None,None])
+ grid[:,:,1]+=10.*np.sin(np.linspace(0.,pi,10))[:,None]
+ b.sheet('Paint',grid,[0,1,0])
+ b.tube('Shadow',g[-2]+[-1,0,0],1.92,6)
+ b.tube('Gloss',g[0],3.,7)
+ b.sheet('Well',np.stack([g[0],g[0]+[247,15,0]]),[0,-1,0])
+ area.plaque('Well',rect(0,420,557,162,28),8.,.7,4.,'Steel')
+ for x in [-231,-133,-38,38,133,231]:
+  area.bar('Gunmetal',x,421,6,144,2,10)
+ for yy in (252,290):
+  ring=rect(0,yy,1158,26,11)
+  area.fill('Well',ring,6.5,.91,4,1)
+  area.seam('Gunmetal',ring,1.25,8.,15)
+  for pos in [-437,-230,0,230,437]:area.bar('Steel',pos,yy,6.,28,2,9)
  for sg in [-1,1]:
   pos=sg*492.
-  lensband(b,area,pos,454,327,45,13,'Amber','Gunmetal',11,13,6)
-  lensband(b,area,pos,362,344,96,14,'Light','Gunmetal',17,12,8)
-  area.fill('Lamp',rect(pos-sg*55,366,172,71,9),23.,2.)
-  area.seam('Steel',[(pos+sg*41,322),(pos+sg*41,409)],3.,28)
-  for i in np.linspace(-.445,.445,18):
-   area.seam('Bright',[(pos+i*328,333),(pos+i*328,398)],1.22,26.,22,5)
-  for h in [343,361,378,395]:area.seam('Bead',[(pos-147,h),(pos+147,h)],1.,26.4,23,4)
-  p=skin(sg*507,508,3);b.ball('Gloss',p,[23,18,38],12,6)
- # A nameplate similar to the studio reference.
- area.plaque('Ink',rect(0,391,455,104,8),17.,0.,2.4,'Gunmetal')
- area.art('front',0,392,450,94,19.6)
- A=hood(b)
- x=np.linspace(-1,1,44)
- b.tube('Shadow',b.top(339+36*x*x,x*.59,1.),2,7)
- crest(b,235,86)
- # Hinge line, rear wiper and black upper spoiler surrounding the glass.
+  chamber(b,area,'Amber',pos,484,322,42,9.,11,13,'Shadow')
+  for dx in [-127,128]:
+   center=skin(pos+dx,484,19.4)
+   b.rod('Gloss',center,center+P(-2,0,0),4.4,8)
+   b.rod('Steel',center+P(-2,0,0),center+P(-3,0,0),2.6,8)
+  area.plaque('Shadow',rect(pos,394,331,104,11),7.,1.,3.,'Steel')
+  chamber(b,area,'Lamp',pos-sg*72,394,177,95,11.,7,11,'Bright')
+  chamber(b,area,'Light',pos+sg*88,394,146,95,11.,7,16,'Steel')
+  area.seam('Gloss',[(pos+sg*17,347),(pos+sg*17,441)],2.,21.)
+  p=skin(sg*532,534,3.)
+  b.ball('Gloss',p,[26,17,34],14,7,pow=.678)
+  b.rod('Gunmetal',p+[-10,2,0],p+[-15,1,0],4,8)
+ area.plaque('Ink',rect(0,412,468,112,7),26.,.0,1.9,'Gunmetal')
+ area.art('front',0,412,464,104,28.62)
+ x=np.linspace(-1,1,55)
+ b.tube('Shadow',b.top(370+34*x*x,x*.524,1.),1.68,6)
+ crest(b,254,89)
+ hatch(b)
+ transaxle_rear(b)
+def hatch(b):
  c=b.wind[2];d=b.back_lt
- b.tube('Gloss',b.roof_skin(d-27,np.linspace(-.73,.47,20),27),6,7)
- b.rod('Gloss',b.roof_skin(d-5,.39),b.roof_skin(d-15,.39,35),13,9)
- rim=b.roof_skin(d,np.linspace(-.97,.97,37))
- for sg in [-1,1]:
-  x=np.linspace(c+94,d,34)
-  a=b.roof_skin(x,sg)
-  b.tube('Gloss',a,14.,8)
-  b.tube("Rubber",b.roof_skin(x,sg*.932,4.),8.3,7)
-  p=b.roof_skin(np.linspace(c+39,d-25,23),sg*.92,-7.)
-  b.sheet('Gloss',np.stack([p,p+[0,-26,14*sg]]),[0,0,sg])
- # Ducktail of the 1988 car. Only the very last edge is visible end-on.
- W=np.linspace(-1,1,53)
- cross=[(b.L-315,941,611),(b.L-242,929,651),(b.L-176,959,686),(b.L-19,947,682),(b.L-3,940,686),(b.L-24,906,676),(b.L-151,886,670),(b.L-254,875,651),(b.L-315,941,611)]
- blade0=np.stack([P(x-104*W**6,y-W**2*22,W*w) for x,y,w in cross])
- b.sheet('Gloss',blade0,[0,1,0],loop=[0])
+ # Parked wiper, spindle, carrier and a rubber lip following the rear glass.
+ t=np.linspace(-.74,.159,37)
+ x=lerp(d-137,d-63,(t+.74)/.899)
+ guide=b.roof_skin(x,t,13.)
+ b.tube('Rubber',guide,4.1,7)
+ b.tube('Steel',guide[2:-2]+[0,4,0],2.9,5)
+ pivot=b.roof_skin(d-6,.203,43.)
+ b.tube('Gloss',[pivot,lerp(pivot,guide[19],.43)+[0,13.,0],guide[19]+[0,10,0]],7.4,7)
+ b.rod('Gloss',b.roof_skin(d-26,.203),pivot,14.6,14)
+ for sg in (-1,1):
+  xx=np.linspace(c+103,d-16,48)
+  q=b.roof_skin(xx,sg)
+  b.tube('Rubber',q+[0,4,0],13.5,9)
+  b.tube('Gloss',b.roof_skin(xx,sg*.935,5.),8.9,7)
+  bottom=q.copy();bottom[:,1]=np.maximum(b.sash(q[:,0]),q[:,1]-43.)
+  b.sheet('Gloss',np.stack([q,bottom]),[0,0,sg])
+ # Low sloping one-piece rubber wing with turned ends. The innermost
+ # strip under the overhang is also visible from low rear views.
+ z=np.linspace(-1,1,81);a=abs(z)
+ ramp=[(3918,960,664),(3948,987,697),(4062,970,726),(4191,988,752),(4207,982,756),(4201,963,754),(4160,941,754),(4123,896,718),(4127,861,696),(4006,855,678),(3918,960,664)]
+ finish=np.stack([P(x-115*a**5,y-23*a**4,z*w)for x,y,w in ramp])
+ b.sheet('Rubber',finish,[0,1,0],loop=[0])
+ b.tube('Gloss',finish[2],3.5,6)
  for k,sg in [(0,-1),(-1,1)]:
-  end=blade0[:,k]
-  b.sheet('Gloss',np.stack([end,np.tile(end.mean(0),(len(end),1))]),[0,0,sg])
-  b.tube('Gloss',[b.roof_skin(d-87,sg,8),end[0],end[2]],26,9)
- tail=cap(b,False)
- # Impact strip, reverse lamps, reflector band and underbody.
- tail.seam('Shadow',[(-686,741),(686,741)],3.,2.)
- tail.fill('Gloss',rect(0,514,1380,183,15),12.)
- impact(b,False,1476,430,[('Paint',[(136,-50),(62,-47),(27,-38),(14,31),(37,62),(151,63)]),('Gloss',[(26,-8),(9,-14),(6,13),(24,17)])],105)
- plate(b,False,633,38,479)
+  end=finish[:,k]
+  b.sheet('Rubber',np.stack([end,np.tile(end.mean(0),(len(end),1))]),[0,0,sg])
+  b.tube('Rubber',[b.roof_skin(d-146,sg,6),end[1],end[3]],[15.,25.,14.],10)
+ b.rod('Gloss',[4156,898,0],[4173,898,0],14.,12)
+ b.rod('Steel',[4173,898,0],[4176,898,0],7.,9)
+def transaxle_rear(b):
+ # The 1988 Turbo S uses a red recess, a body-coloured bumper and
+ # a separate, open lower apron in the rear photographs of the red car.
+ # Recess the clusters under the lip instead of stacking them on the boot.
+ def lens(z,y,d):
+  a=abs(z)/753.
+  return P(4117.+d-73*a*a-51.*a**8-.121*(y-641),y+12.-9*a**4,z)
+ face=Field(b,lens,[1,0,0])
+ z=np.linspace(-1,1,87)[None,:]
+ y=np.array([468,523,551,565,607,668,716,738,747,758,773,792,818,851])[:,None]
+ plate0=lens(z*756,y,-1.)
+ plate0[9:,:,0]+=np.array([8.,13.,15.,11.,-5.])[:,None]
+ b.sheet('Paint',plate0,[1,0,0])
+ for sign,k in [(-1,0),(1,-1)]:
+  rim=plate0[:,k]
+  side=b.wall(3921.,y[:,0],sign)
+  v=np.linspace(0,1,9)[:,None,None]
+  g=lerp(rim,side,v)
+  g[:,:,0]+=33*np.sin(v[:,:,0]*np.pi)
+  g[:,:,2]+=sign*18*np.sin(v[:,:,0]*np.pi)
+  b.sheet('Paint',g,[0,0,sign])
+  b.tube('Paint',g[:,3],1.41,6)
+ b.sheet('Paint',np.stack([plate0[-1],b.top(4020,z[0]*.931)]),[0,1,0])
+ b.tube('Gloss',plate0[8]+[1.2,0,0],2.33,6)
+ # Six individual cells with the long amber outer lens above the red array.
  for sg in [-1,1]:
-  x=491*sg;f=cap(b,False,sg)
-  lensband(b,f,486,658,411,142,28.,'Lens','Gloss',15,9)
-  f.fill('Amber',rect(604,688,152,55),35.,2.)
-  f.fill('Light',rect(348,684,111,57),35.,2.)
-  f.seam("Gloss",[(279,650),(693,650)],3.,38)
-  for x0 in [411,519]:f.seam('Shadow',[(x0,592),(x0,722)],2.4,39)
-  wire(b,False,f.pts(P(493,656),41))
- tail.art('lettering',0,536,1069,72,18)
- tail.art('script',392,790,261,56,23)
- # Three low slats beneath the rear apron.
- blade(b,False,'Paint',[(299,324,.94),(155,250,.87),(110,249,.91),(97,262,.94),(71,389,1.),(153,403)],1392,102)
- valance=Field(b,lambda z,y,d:P(b.L-90.-.23*(339-y)-94.*(z/696.)**4+d,y,z),[1,0,0])
- valance.bar('Well',58,310,947,71,10,29)
- for y in [283,310,337]:valance.bar('Paint',58,y,958,10,4,33)
- silencer(b,[-515],267,49.,b.L-29)
- b.box('Shadow',[b.L-241,302,-436],[321,145,262],38)
+  surround=cv([(312,570),(315,745),(728,745),(762,573)],14.)*P(sg,1.)
+  face.plaque('Shadow',surround,2.5,.44,3.,'Gloss')
+  for strip,yy in enumerate([621,702]):
+   for j,(o,width) in enumerate([(382,122),(523,145),(677,155)]):
+    if j==2 and strip==1:o=663;width=128
+    m=['Lens','Light','Amber'][j]if strip else 'Lens'
+    q=chamber(b,face,m,sg*o,yy,width,79.,5.,7,8,'Gloss')
+    if not strip and j==1:wire(b,False,q,.126*sg)
+  face.seam('Gloss',[(314*sg,659),(750*sg,659)],2.5,16.1)
+ # Bumper impact face and chamfer. The valance is open above the lower bar.
+ # Treat the outer return as the last part of the same pressing. Sweep
+ # the whole row from the centre line until it is tangent to the quarter
+ # panel. Each distinct radius turns through the same plan arc.
+ def sweep(x,y,w,shoulder=0.):
+  dist=[0,315,619,740,797,851,949,1091,1191]
+  height=y+shoulder
+  point=b.wall(3846,height,1.)
+  stop=b.wall(3712,height,1.,-2.)
+  controls=np.array([[x,y,0],[x-9.,y,314],[x-36.,y+2.,612],[x-71.,y+4.,727.],
+   [x-112.,y+5.,w-14.],[x-163.,y+shoulder*.57+4.,w],
+   [x-251.,height,w+3.],point,stop])
+  u=np.linspace(-1191.,1191.,131)
+  right=CubicSpline(dist,controls,bc_type=((1,[0,0,1]),'natural'))(abs(u))
+  right[:,2]*=np.sign(u)
+  return right
+ rows=[(4114,353,775,-7),(4175,357,792,-17),(4201,373,802,-23),
+       (4216,402,806,-25),(4223,476,811,-21),(4219,497,813,-21),
+       (4211,505,814,-17),(4209,513,813,-18),(4214,522,815,-16),
+       (4212,538,815,-11),(4204,548,814,-8),(4157,553,806,-5),
+       (4113,561,790,-3)]
+ stamped=np.stack([sweep(*r) for r in rows])
+ b.sheet('Paint',stamped,[1,0,0])
+ b.tube('Shadow',stamped[7]+[.7,0,0],1.63,6)
+ b.tube('Paint',stamped[6],2.43,6)
+ face.plaque('Paint',rect(0,655,579,179,9),6.7,4.1,3.4,'Shadow')
+ face.plaque('Gloss',rect(0,657,511,124,8),12.5,.86,2.4,'Paint')
+ face.art('back',0,657,505,110,16)
+ face.art('script',365,811,404,67,29)
+ for sg in [-1,1]:
+  p=lens(233*sg,654,18)
+  b.rod('Steel',p,p+[2,0,0],4.,9)
+ # Metal rear end, undertray, supports and central vane.
+ # The slot is deepest inboard of the rounded corners and follows the
+ # single outlet. Curve the closing panels into the lower side seam.
+ bottom=[(4072.,268.,777.,-13.),(4142.,266.,789.,-15.),(4162.,274.,794.,-17.),
+         (4167.,289.,801.,-17.),(4165.,297.,801.,-15.),(4150.,302.,794.,-10.)]
+ lip=np.stack([sweep(*r) for r in bottom])
+ pocket=np.exp(-((lip[:,:,2]+455.)/106.)**6)
+ lip[:,:,1]+=57.*pocket+32.*soften((abs(lip[:,:,2])-613.)/185.)
+ b.sheet('Paint',lip,[1,-.5,0])
+ b.sheet('Well',np.stack([lip[0],lip[0]+[-149,15,0]]),[0,-1,0])
+ a=lip[-1];r=stamped[0]
+ A=np.linspace(0.,1.,13)[:,None,None]
+ cross=lerp(a,r,A)
+ # Dark mesh recess above the exhaust valance, with a painted continuation
+ # over each return. Two stays rather than a black cap at either end.
+ l=(len(a)-1)//2
+ for k,sg in [(slice(None,l-40),-1),(slice(l+41,None),1)]:
+  out=cross[:,k,:].copy()
+  out[:,:,0]+=np.sin(pi*A[:,:,0])*6.
+  out[:,:,2]+=np.sin(pi*A[:,:,0])*sg*9.
+  b.sheet('Paint',out,[0,0,sg])
+ cover=cross.copy()
+ cover[:,:,0]-=59*np.sin(pi*A[:,:,0])*np.minimum(1.,1.1-soften((abs(a[:,2])-698.)/73.))
+ b.sheet('Well',cover,[1,0,0])
+ for k in (0,-1):
+  b.sheet('Paint',np.stack([stamped[:,k],stamped[:,k]+[-5,1,-14*np.sign(k+.5)*-1]]),[0,0,1 if k else -1])
+ b.box('Paint',[4078.,292.,93],[85,99,13],5)
+ silencer(b,[-455],247.,51.,4204.,-.047,'Gunmetal')
+ b.box('Steel',[3927,286,-476],[379,131,256],47,cuts=3)
 
-
+def bellows(b,sg,front):
+ # Bellows fit between the body and the impact bar. Each is one pleated
+ # rubber casting with rolled ends instead of independent vertical blocks.
+ n=7 if front else 9
+ u=np.linspace(0.,1.,n*8+1)[:,None]
+ v=np.linspace(-1.,1.,17)[None,:]
+ x0,x1=(196.,335.) if front else (4045.,3838.)
+ z0,z1=(763.,768.) if front else (808.,822.)
+ centre=418 if front else 426
+ width=79. if front else 93.
+ r=.5-.5*np.cos(u*np.pi*n*2)
+ g=P(lerp(x0,x1,u)+v*v*(-8 if front else 9),centre+width*v,sg*(lerp(z0,z1,u)+12.*r+12.*np.sin(u*pi)-12*v**8))
+ b.sheet('Rubber',g,[0,0,sg])
+ for k in [0,-1]:
+  turn=g[:,k]
+  b.sheet('Gloss',np.stack([turn,turn+[0,6. if k else -6.,-48.*sg]]),[0,1 if k else -1,0])
+  b.sheet('Rubber',np.stack([g[k],g[k]+[14 if front else -14,0,sg*-69.]]),[-1 if front else 1,0,sg])
 def flat_six(b):
- # Conventional Type 930 with the WLS engine option. The Turbo SE
- # slantnose uses very different wings and is not this reconstruction.
+ # Standard high headlamps plus the SOW 021 centre oil cooler and
+ # supplementary fog lamps seen on the red LC25. Keep the WLS outlets.
  nose=b.nose
  for sg in (-1,1):
-  # Upright bucket fades into the swollen front wing.
-  t=np.linspace(0,2*pi,54);s=np.linspace(0,1,23)[:,None]
-  ctr=P(283,681,sg*604)
-  ang=.341
-  inn=P(0,0,1)
-  h=P(np.sin(ang),np.cos(ang),0.)
-  w=P(-np.cos(ang),np.sin(ang),0)
-  arc=ctr+(np.sin(t)[:,None]*h+np.cos(t)[:,None]*inn)*135.
-  x=lerp(arc[:,0],921.,s)
-  zz=sg*(606.+31.*s)+(1.+.08*s)*np.cos(t)*143.
-  z=lerp(arc[:,2],zz,soften(s*2.))
-  y0=b.hood(x,clamp(z/b.half(x),-.991,.991))
-  raw=lerp(arc[:,1],y0,s)
-  y=raw+np.sin(t)*35.*np.sin(pi*s)-soften((s-.486)/.514)*13.
-  p=P(x,y,z)
-  b.sheet('Paint',p,p-P(x,652,sg*605),loop=[1])
-  inner=ctr+(arc-ctr)*.812-w*7.
-  b.sheet('Paint',np.stack([arc,inner]),[-1,0,0])
-  b.tube('Paint',arc,8.,8,True,w)
-  roundlamp(b,ctr+w*6,w,121.,True,'Bright')
- crest(b,427,85.)
- # The narrow black smile over the aluminium impact bar.
- r=np.linspace(-1,1,48)
- x=nose+7+24*r*r
- b.tube('Shadow',b.top(x,r*.717,6.),6.6,6)
- hood0=b.top(nose,np.linspace(-.986,.986,59))
- n=P(89+130*r**4,512-np.abs(r)*5,733*r)
- bridge=P(84+146*np.abs(hood0[:,2]/685)**3,518,hood0[:,2]*1.051)
- b.sheet('Paint',np.stack([bridge,hood0]),[0,1,0])
- b.tube('Gloss',bridge,11.,8)
- impact(b,True,1524.,405,[
- ('Paint',[(277,-96,.946),(110,-92,.979),(39,-80),(26,-62),(27,52),(30,69),(57,81),(251,92,.963)]),
- ('Gloss',[(43,-37),(8,-31),(2,-19),(2,22),(7,30),(43,33)]),
- ('Paint',[(273,-231,.884),(114,-228,.916),(90,-217,.93),(115,-103,.951),(125,-74,.956),(269,-64,.927)]),
- ('Gloss',[(337,-232,.943),(178,-229,.964),(78,-228,.96),(76,-205,.965),(112,-181,.951),(331,-174,.951)])],186.)
- # The positions are on the curved bumper arc, separate from the bonnet.
- def projected(z,y,offset=0):
-  q=abs(z)/762.
-  return P(135+186*(.24*q*q+.39*q**6+.37*q**14)-offset,y,z)
- f=Field(b,projected,[-1,0,0])
+  t=np.linspace(0,2*pi,67 if b.detail>1 else 47)
+  h=unit(P(.368,.931,0.))
+  axis=unit(P(-h[1],h[0],.012*sg))
+  w=unit(np.cross(h,axis));centre=P(283.,674.,sg*614.)
+  # A deep elliptical pod with a rolled transition into the haunch.
+  ring=centre+(np.sin(t)[:,None]*h*138.+np.cos(t)[:,None]*w*133.)
+  c=np.linspace(0.,1.,34 if b.detail>1 else 25)[:,None]
+  end=944.-90.*np.sin(t)
+  X=lerp(ring[:,0],end,c)
+  sz=sg*(618.+24.*c)
+  Z=lerp(ring[:,2],sz+153.*np.cos(t),soften(c*1.42))
+  Y0=b.hood(X,clamp(Z/b.half(X),-.99,.99))
+  lift=np.maximum(0.,np.sin(t))
+  target=lerp(ring[:,1],Y0-9.,soften(c))
+  Y=target+(12.+15.*lift)*np.sin(c*pi)*np.sin(t)
+  b.sheet('Paint',P(X,Y,Z),P(0.,np.sin(t),np.cos(t)),loop=[1])
+  inner=centre+(ring-centre)*.794-axis*6.
+  b.sheet('Paint',np.stack([ring,inner]),[-1,0,0])
+  b.tube('Paint',ring,6.4,8,True,axis)
+  # Body-coloured headlight fenders surround a black retaining ring
+  # with a single lower fixing, as on the Turbo S photograph.
+  b.tube('Rubber',centre+(ring-centre)*.952+axis*6.,8.2,8,True,axis)
+  roundlamp(b,centre+axis*3.4,axis,118.,True,'Gloss')
+  c=centre-h*129.+axis*12.
+  b.rod('Bright',c,c+axis*5,4.3,9)
+  b.tube('Shadow',[c+axis*5.3-w*2,c+axis*5.3+w*2],.91,4)
+ crest(b,434,83.)
+ # Bonnet grille and the shallow trough under the windscreen.
+ grille0=hood(b)
+ box=cv([(1338,-241),(1427,-235),(1427,235),(1338,241)],11)
+ grille0.plaque('Well',box,5.,0,3.5,'Shadow')
+ for x in [1371.,1386.,1401.,1416.]:
+  grille0.seam('Gloss',[(x,-244),(x,244)],2.29,8.,25.)
+ grille0.seam('Paint',[(1431,-247),(1431,247)],4.,11.)
+ # Forward edge of the fresh-air inlet curves out from the bonnet.
+ uu=np.linspace(-1,1,39)
+ X=np.linspace(1348,1420,11)[:,None]
+ scoop=b.top(X,uu*249./b.half(X),5.)
+ scoop[:,:,1]+=21.*(1-uu**10)*soften((1420.-X)/72.)
+ b.sheet('Paint',scoop,[0,1,0])
+ b.sheet('Well',np.stack([scoop[0],b.top(1348,uu*249/b.half(1348))]),[-1,0,0])
+ b.tube('Paint',scoop[0],3.1,6)
+ for sg in [-1.,1.]:
+  # The outer edge stops just short of the light bowl on either side.
+  x=np.linspace(264.,1356.,63)
+  b.tube('Shadow',b.top(x,sg*(.599-.079*soften((x-304.)/597.)),1.21),1.61,6)
+ u=np.linspace(-1.,1.,97)
+ rim=P(83+142*u**4,506.-7.*u**4,745*u)
+ top=b.top(b.nose+65*u**4,.977*u)
+ yy=np.linspace(0.,1.,12)[:,None,None]
+ spline=lerp(rim,top,yy)
+ spline[:,:,1]+=11*(1-yy[:,:,0])*yy[:,:,0]
+ b.sheet('Paint',spline,[0,1,0])
+ b.tube('Rubber',rim+[-3.,4.,0],12.,9)
+ b.tube('Gloss',rim+[-5.,8.,0],5.3,8)
+ # Fold the front bumper into the corner bellows.
+ impact(b,True,1538.,414.,[
+ ('Paint',[(257,-82,.94),(115,-83,.983),(51,-75),(30,-61),(26,-39),(23,36),(29,58),(49,69),(65,77),(137,87,.949),(263,87,.896)]),
+ ('Rubber',[(41,-36),(14,-34),(1,-22),(2,18),(7,26),(16,29),(48,31)]),
+ ('Gloss',[(11,20),(4,19),(4,25),(12,26)])],198.)
+ def skin(z,y,d):
+  n=abs(z)/765.
+  bow=74.+194.*(.369*n*n+.631*n**8)
+  return P(bow+16.*np.cos((y-212.)*.013)-d,y,z)
+ f=Field(b,skin,[-1,0,0])
+ # Deep central cooler. The opening, screen, vanes and its two external
+ # fog lights are separate surfaces on the glass-fibre apron.
+ z=np.linspace(-1,1,91)[None,:]
+ ys=np.array([167.,174.,182.,190.,206.,257.,320.,343.,354.])[:,None]
+ widths=np.array([722.,743.,751.,753.,750.,746.,747.,757.,752.])[:,None]
+ offsets=np.array([-8,16,34,41,21,0,4,13,-30])[:,None]
+ g=skin(z*widths,ys,offsets)
+ b.sheet('Paint',g,[-1,0,0])
+ for k,sg in [(0,-1),(-1,1)]:
+  # Sweep the lip back down the side of the valance to its mounting
+  # points at the arch. The first five rows control the turned section.
+  xx=np.linspace(421.,509.,len(ys))
+  side=b.wall(xx,np.maximum(ys[:,0],b.rock(xx)+8.),sg,-4)
+  corner=P(329.+.087*(ys[:,0]-263.),ys[:,0]+7.,sg*(749.+7*(ys[:,0]-176.)/172.))
+  U=np.linspace(0.,1.,21)[:,None,None]
+  R=lerp(lerp(g[:,k],corner,U),lerp(corner,side,U),U)
+  R[:,:,2]+=13*sg*np.sin(pi*U[:,:,0])
+  b.sheet('Paint',R,[0,0,sg])
+  rail=R[:,-2]
+  middle=rail+(np.float64([22.,83.,0])+(U[:,0]*[8.,-19.,0.]))
+  middle[:,2]+=7.*sg
+  over=rail+[25.,154.,0.]
+  over[:,2]-=1.*sg
+  b.sheet('Paint',np.stack([rail,middle,over]),[0,0,sg])
+  b.tube('Paint',R[:,3],4.1,6)
+ b.sheet('Rubber',np.stack([g[0],g[0]+[156,8,0]]),[0,-1,0])
+ opening=cv([(-362,195),(-339,331),(339,331),(362,195)],13)
+ f.plaque('Well',opening,21,.9,4.5,'Rubber',9)
+ for y in np.linspace(204,321,10):
+  W=351.-.167*(y-204.)
+  f.seam('Gunmetal',[(-W,y),(W,y)],1.17,24.,28.,4)
+ for i in np.linspace(-327.,327.,38):
+  f.seam('Steel',[(i,204),(i*.969,321)],.94,23.7,33.,4)
  for sg in (-1,1):
-  f.plaque('Amber',rect(576*sg,402,164,45,7),132,4,3,'Gloss')
-  f.plaque('Gloss',rect(472*sg,263,184,87,6),38.,1,3.4,'Gloss')
-  # Optional hidden oil cooler. Leave the standard valance in place
-  # and turn both fog lamp positions into air intakes.
-  f.plaque('Well',rect(472*sg,263,160,71,5),44.,1.,3.,'Shadow')
-  for k in range(5):
-   f.seam('Gunmetal',[(389*sg,236+13.5*k),(551*sg,236+13.5*k)],2.1,49.,11,5)
-  for k in range(7):
-   f.seam('Steel',[((411+20*k)*sg,234),((411+20*k)*sg,289)],1.1,47.,18,4)
-  b.box('Steel',P(353.,264.,sg*473.),[81,104,219],7)
-  # Flexible bumper bellows and end caps.
-  for isfront in [True,False]:
-   X=171 if isfront else b.L-178
-   for i in range(8):
-    x=X+(1 if isfront else -1)*i*19.
-    z=(722+i*7 if isfront else 756+i*6)*sg
-    b.box('Gloss',P(x,408 if isfront else 476,z),[25,161,48],7,rot(1,-sg*(.27 if isfront else -.31)))
- platebody=rect(0,269,522,119,7)
- f.plaque('Gloss',platebody,62.,1,4.1,'Gloss')
- f.art('front',0,269,515,107,65.)
- impact(b,False,1636.,442.,[
- ('Paint',[(284,-99,.932),(88,-94,.97),(44,-75),(40,73),(80,91),(257,85,.937)]),
- ('Gloss',[(109,-27),(34,-27),(19,-15),(19,25),(26,32),(63,32)]),
- ('Paint',[(281,-146,.884),(122,-142,.904),(88,-87,.946),(202,-67,.942)])],152.)
- T=cap(b,False)
- T.plaque('Lens',rect(0,614,1491,119,7),17.,4.1,6.5,'Gloss')
- T.art('lettering',0,613,833,78,26)
- for sg in (-1,1):
-  q=cap(b,False,sg)
-  x=lensband(b,q,584,620,318,105,28,'Lens','Gloss',13)
-  lensband(b,q,684,620,115,97,36,'Amber','Gunmetal',7)
-  lensband(b,q,473,620,69,91,36,'Light','Gloss',5)
-  wire(b,False,x,.109*sg)
-  z=388*sg
-  b.box('Gloss',P(b.L-74,444,z),[147,208,128],26,cuts=2)
-  b.box('Shadow',P(b.L-12,433,z),[22,148,104],9,cuts=2)
-  b.box('Light',P(b.L-51,482,z-sg*63),[66,63,9],2)
- plate(b,False,452,112.,498)
- b.box('Shadow',[b.L-207,303,0],[291,125,1110],34)
- # 330 PS WLS equipment routes two staggered metal tips to each side.
- for sg in (-1.,1.):
-  b.box('Well',P(b.L-148,283,sg*589.),[128,119,206],36,cuts=2)
-  for x,z in [(35.,535.),(52.,627.)]:
-   silencer(b,[sg*z],263.,39.1,b.L-x,-.043,'Bright')
+  # Front indicators inset flush with the rubber bumper strip.
+  def along(z,y,d):
+   q=abs(z)/769.
+   return P(3.+198.*(.24*q*q+.39*q**6+.37*q**14)-d,y,z*sg)
+  wrap=Field(b,along,[-1,0,sg*.23])
+  chamber(b,wrap,'Amber',592,413,184,62.,3.4,6,12)
+  p=along(591.,488.,-43.)
+  b.ball('Gloss',p,[24,14,33],12,7)
+  f.plaque('Shadow',rect(514*sg,278,196,85,12),10.5,2.,5.,'Paint')
+  chamber(b,f,'Light',512*sg,279,157,64,14.,8,14,'Steel')
+  bellows(b,sg,True);bellows(b,sg,False)
+  # Curved metal returns behind the strip.
+  b.box('Paint',[375,424,sg*693],[202,145,92],31.,cuts=3)
+  b.box('Rubber',[349,413,sg*692],[63,31,113],8.)
+ # External plate on its black steel plinth.
+ face=Field(b,lambda z,y,d:P(17.+(z/298.)**2*6.-d,y,z),[-1,0,0])
+ face.plaque('Shadow',rect(0,339,524,121,7),11.,2.7,3.,'Gloss')
+ face.art('front',0,339,514,107,15.)
+ face.plaque('Gloss',rect(0,333,518,98,9),-3.,.0,2.,'Rubber')
+ for sg in [-1,1]:
+  b.box('Rubber',P(32.,337.,sg*187.),[52.,113.,93.],6.)
+  b.box('Steel',P(57.,337.,sg*187.),[52.,71.,19.],6.)
+ turbo_rear(b)
  tea_tray(b)
+def turbo_rear(b):
+ # Upper and lower faces of the light cassettes wrap round to the
+ # rear quarter seam. The outer lens is visible in a strict side view.
+ # Coordinates are station along the wrap, longitudinal X and half span.
+ s,x,z=np.float64([(0,4179,0),(265,4173,265),(460,4160,456),(570,4146,565),(665,4128,654),(750,4085,728),(841,4023,782),(945,3926,808),(1065,3816,829)]).T
+ cx=CubicSpline(s,x,bc_type='natural');cz=CubicSpline(s,z,bc_type='natural')
+ def wrap(st,y,d):
+  a=abs(st);dx=cx(a,1);dz=cz(a,1);f=d/np.hypot(dx,dz)
+  Y=y+17.*soften((a-504)/549.)
+  return P(cx(a)-.094*(y-583)+f*dz,Y,np.sign(st)*(cz(a)-f*dx))
+ tail=Field(b,wrap,[1,0,0])
+ u=np.linspace(-1062,1062,141)[None,:]
+ y=np.array([462.,522.,530.,562.,601.,645.,652.,672.])[:,None]
+ rim=wrap(u,y,0.)
+ b.sheet('Paint',rim,[1,0,0])
+ # The top flange returns into the body and lower engine cover.
+ q=abs(u)/1062.
+ x=4081.-490.*q**5
+ base=b.top(x[0],np.sign(u[0])*np.minimum(.995,abs(rim[-1,:,2])/b.half(x[0])))
+ deck=lerp(rim[-1],base,np.linspace(0.,1.,10)[:,None,None])
+ deck[:,:,1]+=np.sin(np.linspace(0.,np.pi,10))[:,None]*8.
+ b.sheet('Paint',deck,[0,1,0])
+ for k,sg in [(0,-1),(-1,1)]:
+  wall=b.wall(3655,y[:,0]+19.,sg)
+  b.sheet('Paint',np.stack([rim[:,k],(rim[:,k]+wall)*.5+[0,0,sg*11],wall]),[0,0,sg])
+ tail.plaque('Well',rect(0,586,998,121,6),3.,.5,2.6,'Gloss')
+ tail.plaque('Lens',rect(0,586,907,108,4),8.,2.5,2.4,'Shadow')
+ tail.art('lettering',0,587,752,69,12.,34)
+ for y0 in [541.,629.]:
+  tail.seam('Red glass',[(-426,y0),(426,y0)],1.1,13.,29.,4)
+ for sg in (-1,1):
+  F=Field(b,lambda s,y,d:wrap(s*sg,y,d),[1,0,sg*.49])
+  F.plaque('Well',cv([(451,530),(455,645),(976,646),(1013,529)],13),3.,1.8,3.,'Shadow')
+  # ECE optics. A thin colourless reverse strip between red and amber.
+  p=chamber(b,F,'Lens',517,587,124,105.,8.,6.,8)
+  wire(b,False,p,sg*.115)
+  chamber(b,F,'Light',611,587,58,105.,8.,5.,5)
+  chamber(b,F,'Amber',806,587,323,105.,8.,9.,19)
+  for st in [470.,660.,945.]:
+   o=wrap(sg*st,586.,17.1)
+   d=unit(wrap(sg*st,586.,18.)-o)
+   b.rod('Gloss',o,o+d*4.,4.3,9)
+   b.rod('Steel',o+d*4.,o+d*6.,2.1,7)
+  line=b.wall(np.linspace(3591,3861,26),np.linspace(538,551,26),sg,2.)
+  b.tube('Shadow',line,1.73,6)
+  # A full-width folded return down to the level of the undertray.
+  wall=b.wall(np.linspace(3710,4070,31),385.,sg)
+  floor=wall.copy();floor[:,1]-=93;floor[:,2]-=23.*sg
+  b.sheet('Paint',np.stack([floor,wall,wall+[0,81,0]]),[0,0,sg])
+  b.tube('Gloss',wall,1.81,6)
+ impact(b,False,1644.,424.,[
+  ('Paint',[(294,-129,.869),(123,-119,.897),(64,-89,.934),(54,-72,.969),(49,-47),(46,40),(51,65),(69,83),(184,99,.94)]),
+  ('Rubber',[(89,-43),(40,-38),(29,-25),(27,23),(38,32),(63,35)]),
+  ('Paint',[(319,-183,.893),(179,-173,.888),(104,-154,.948),(85,-95,.945),(184,-81,.93)])],238.)
+ for sg in (-1,1):
+  y=415.;z=sg*371.
+  # Individually moulded rounded over-riders, cut-outs and plate lamps.
+  b.box('Rubber',P(4203.,y,z),[174,211,142],46,cuts=4)
+  b.box('Well',P(4245.,y,z-sg*66),[67,93,28],13,cuts=2)
+  b.box('Light',P(4238.,y+8.,z-sg*79),[48,56,7],3.)
+  for yy in [369.,452.]:
+   b.rod('Gloss',P(4277.,yy,z),P(4290.,yy,z),7.,12)
+  # Flush end reflectors return around a small rubber mounting button.
+  # Keep the trim on the existing impact bar at the corners.
+  def cuff(z,y,d):
+   q=z/822.
+   return P(b.L-27.-238.*(.24*q*q+.39*q**6+.37*q**14)+d,y,sg*z)
+  F=Field(b,cuff,[1,0,sg*.68])
+  chamber(b,F,'Lens',515.,418.,55.,39.,2.6,4.,5)
+  dot=cuff(471.,421.,6.)
+  b.rod('Rubber',dot-[9,0,0],dot+[9,0,0],24,18)
+  b.rod('Gloss',dot+[9,0,0],dot+[10,0,0],14,18)
+ # A recessed central plate distinct from the black impact strip.
+ plane=Field(b,lambda z,y,d:P(4267.-9.*(z/282.)**2+d,y,z),[1,0,0])
+ plane.plaque('Paint',rect(0,415,604,173,19),4.,1.4,2.4,'Gloss')
+ plane.plaque('Well',rect(0,416,525,129,9),8.,2.4,3.,'Rubber')
+ plane.art('back',0,416,516,112,11.8)
+ b.box('Shadow',[4016,294,0],[355,112,1189],38,cuts=3)
+ for sg in (-1.,1.):
+  b.box('Well',P(b.L-198,270,sg*541.),[139,102,173],31,cuts=3)
+  for inset,z0 in [(64.,492.),(89.,577.)]:
+   silencer(b,[sg*z0],248.,36.9,b.L-inset,-.053,'Bright')
 
 def tea_tray(b):
- # Engine lid, intercooler screen and moulded black rim with upturned
- # tips. The late Turbo wing is deliberately not the earlier whale tail.
- start=b.L-868;end=b.L-8
- for y,z in [(889,601)]:
-  q=np.linspace(-1.,1.,53)
-  front=P(start+62*q*q,887-33*q*q,q*z)
-  back=P(end-97*q**4,y-33*q*q,q*z)
-  bottom=P(b.L-266-24*q*q,649-13*q*q,q*494)
-  low=P(start-19+68*q*q,816-30*q*q,q*572)
-  if y>860:
-   b.sheet('Paint',np.stack([front,back]),[0,1,0])
-   b.sheet('Paint',np.stack([low,bottom,back]),[1,0,0])
-   b.sheet('Paint',np.stack([front,low]),[-1,0,0])
-   for k,sg in [(0,-1),(-1,1)]:
-    b.sheet('Paint',np.array([[front[k],back[k]],[low[k],bottom[k]]]),[0,0,sg])
-   break
- # Vent slots align to the rear screen in plan.
- b.box('Gloss',[(start+end)*.5-79,884,0],[548,46,1031],21,cuts=2)
- for i in range(16):
-  x=start+97+i*32.5
-  b.box('Steel',[x,916,0],[16.,27,989],5,rot(2,-.27))
-  b.box('Gloss',[x+4,929,0],[17.,8.,989],2.7)
- for z in [-342,0,342]:b.box('Gloss',[start+337,921,z],[538,28,14],6)
- # Raised rubber outer wall. The flat sides terminate in radiused tips.
- path=open_cv([(start+60,-539),(start+146,-617),(end-168,-660),(end-25,-574),(end-7,-308),(end-7,297),(end-25,574),(end-168,660),(start+146,617),(start+60,539)],76.)
- path=refine(path,22.)
- x,w=path.T
- v=unit(np.gradient(path,axis=0))
- norm=P(v[:,1],0,-v[:,0])
- t=soften((x-start)/579.)
- y=859.+92.*t+31.*np.sin(np.pi*t)+18*(w/655.)**4
- crown=P(x,y,w)
- base=P(x-41,853.-22.*(w/655.)**2,w*(.947+.043*t))
- curve=[base-18.*norm,base+23.*norm,crown+27.*norm-P(0,18,0),crown+19*norm,crown-17*norm,crown-28*norm-P(0,14,0),base-18.*norm]
- b.sheet('Rubber',np.stack(curve),[0,1,0],loop=[0])
- cap(b,False).art('script',0,731,278,69,21)
-
+ # Engine cover gasket, tapered intercooler plinth and the turned outer
+ # rubber wall with curved corners of the late 3.3-litre Turbo.
+ z=np.linspace(-1,1,81);q=z*z
+ sections=[(3499,922,495),(3587,897,523),(3809,825,524),(3979,804,516),(4030,829,511),(4065,883,521),(4026,904,563),(3626,922,561),(3535,924,508),(3499,922,495)]
+ base=np.stack([P(x-38.*q,yy-23.*q,z*w) for x,yy,w in sections])
+ b.sheet('Paint',base,[1,.7,0],loop=[0])
+ for k,sg in [(0,-1),(-1,1)]:
+  rim=base[:,k]
+  b.sheet('Paint',np.stack([rim,np.tile(rim.mean(0),(len(rim),1))]),[0,0,sg])
+  X=np.linspace(3544.,4161.,45)
+  b.tube('Shadow',b.top(X,sg*(.639-.053*soften((X-3831.)/309.)),2.),2.18,6)
+ b.tube('Shadow',base[3]+[0,-2,0],3.23,7)
+ # Form the broad lip with a soft bead and a distinct lower fold.
+ U=np.linspace(0.,1.,44)[:,None]
+ V=np.linspace(-1.,1.,73)[None,:]
+ t=abs(V)
+ length=640.-141*t**4
+ x=3521.+65*t**2+length*U+13.*U**4
+ w=572.+154.*soften(U/.427)-49*soften((U-.823)/.177)
+ z=w*V
+ y=951.-25.*U+36.*soften((U-.79)/.21)-12*t**2
+ y+=19.*np.sin(pi*U)*t**7
+ deck=P(x,y-18.,z)
+ b.sheet('Gloss',deck,[0,1,0])
+ b.sheet('Rubber',deck-[0,31.,0],[0,-1,0])
+ # Wrap the edge of the raised rubber outer lip past both corners.
+ path=np.vstack([deck[:-1,0],deck[-1],deck[-2::-1,-1]])
+ vel=unit(np.gradient(path,axis=0));normal=unit(P(vel[:,2],0,-vel[:,0]))
+ z=abs(path[:,2]);a=soften((path[:,0]-3548)/213.)
+ h=a*(22.+21.*soften((z-571)/139))
+ cross=[(-33,-18,0),(-7,-37,0),(13,-33,0),(23,-21,0),(29,-3,.7),(27,1,.95),(20,3,1.),(9,2,1.),(-7,0,.9),(-22,-2,.2),(-31,-5,0),(-33,-18,0)]
+ surface=np.stack([path+normal*s+P(0,k+mix*h,0) for s,k,mix in cross])
+ b.sheet('Rubber',surface,[0,1,0],loop=[0])
+ for k,sg in [(0,-1),(-1,1)]:
+  side=surface[:,k]
+  b.sheet('Rubber',np.stack([side,np.tile(side.mean(0),(len(side),1))]),[-1,0,sg])
+ # Each louvre follows the intercooler lid. A centre strut and two
+ # narrow braces connect the blades at the same depth.
+ for i in range(15):
+  X=3619.+31.1*i
+  zz=np.linspace(-515,515,35)
+  yy=933.-25*(X-3521)/640+4.-12.*(zz/709.)**2
+  g=P(X,yy,zz)
+  shell=np.stack([g+np.float64(p)for p in [(-9,-8,0),(-9,4,0),(0,9,0),(11,8,0),(10,3,0),(-4,-7,0)]])
+  b.sheet('Gunmetal',shell,[0,1,0])
+  b.tube('Gloss',g+[3,8,0],2.1,5)
+ for st in [-345.,0.,345.]:
+  x=np.linspace(3604.,4084.,25)
+  b.tube('Gloss',P(x,948.-25*(x-3521)/640,st),6.45,7)
+ u,v=uvgrid(14,6)
+ X=4080.+(v-.5)*75.
+ b.art('script',b.top(X,326.*(u-.5)/b.half(X),3.5),[0,1,0])

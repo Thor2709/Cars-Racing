@@ -1,133 +1,223 @@
-"""The short-wheelbase, pre-facelift G11 with M Sport bumper openings."""
-from panels import *
-from gaydon import tail_wrap
-from optics import *
-from transfer import crest,plate
-def kidneys(b,fg,sg):
- # Two separate surrounds, narrowed strongly at the bottom. The grille
- # sits in front of the radiator. Each vertical bar has an exposed edge.
- outline=[(9,704),(29,763),(142,784),(313,781),(373,755),(383,682),(337,572),(297,541),(81,541),(43,579),(24,658)]
- outline=smooth_loop(outline,7,True,31.)
- fg.plaque('Well',outline*P(sg,1),28.,0,14,'Gloss')
- fg.seam('Steel',outline*P(sg,1),6.,38,17.,7)
+"""The short-wheelbase G11 before the grille revision.
+M Sport body openings, separate aluminium surrounds and black inserts.
+"""
+from housings import *
+import shapely
+from upper import region
+def kidneys(b,p,sg):
+ m=p.side(sg)
+ # Short upper bar, side walls inclined towards the lower corners. This
+ # is the original grille before the 2019 enlargement.
+ outline=cv([(17.,721.),(26.,742.),(61.,768.),(157.,782.),(332.,784.),(408.,772.),(442.,743.),(451.,704.),
+             (441.,662.),(410.,591.),(380.,559.),(338.,543.),(237.,530.),(106.,530.),(71.,541.),(52.,569.),(34.,618.)],29.)
+ p.pocket(outline,86.,sg,'Gloss','Well',.91,axis=[-1,0,0],label='kidney grille')
+ # Polished chamfer and inward-turned black edge.
+ centre=np.float64([236.,660.])
+ border=refine(outline,12.)
+ layers=[(1.008,-1.),(1.006,8.),(1.0,16.),(.976,21.),(.955,22.),(.935,19.),(.906,6.),(.9,-24.)]
+ cage=np.stack([m.pts(centre+(border-centre)*r,d)for r,d in layers])
+ b.sheet('Gloss',cage,[-1,0,0],loop=[1])
+ b.tube('Steel',cage[2],2.,7,True,m.normal)
+ b.tube('Gunmetal',cage[4],2.6,7,True,m.normal)
  x,y=outline.T
- for ix in np.linspace(53,345,10):
-  at=(np.minimum(x[1:],x[:-1])<=ix)&(np.maximum(x[1:],x[:-1])>ix)
-  height=y[:-1][at]+np.diff(y)[at]*(ix-x[:-1][at])/np.diff(x)[at]
-  s=np.linspace(0,1,8)
-  path=P((ix+(ix-187)*(.07*s-.033))*sg,lerp(height.min()+7,height.max()-7,s))
-  fg.seam('Gunmetal',path,7.4,35.,21)
-  fg.seam('Bright',path+P(-3*sg,0),2.4,42.,21)
-def barlamp(b,side):
- # Model space reverses the curvature at the seam between bumper and
- # front fender. Use the actual upper corner to aim the side extension.
- def position(z,y,d):
-  n=np.abs(z)/881.
-  X=62.+109*n**2+102*n**8+41*((y-506.)/285.)**2-.018*(y-704)
-  return P(X-d,y,z*side)
- L=Field(b,position,[-1,0.,.719*side])
- p=cv([(341,613),(371,747),(544,761),(691,812),(833,846),(843,799),(755,675),(679,645),(476,635)],27)
- L.plaque('Gloss',p,16.,2.,5,'Steel',8)
- # Projectors and paired angular daytime light guides.
- for i in range(2):
-  x=491+156*i;y=688+17*i
-  L.fill('Steel',squircle(x,y,114,83,25,.66,.14),36.,5.)
-  L.fill('Shadow',squircle(x,y,108,72,25,.76,.14),41.,3.)
-  L.fill('Lamp',squircle(x,y,54,50,21),44.,13.)
-  L.fill('Gloss',squircle(x-6,y+7,33,29,19),59.,6.)
-  L.seam('Light',[(x-49,y+31),(x+47,y+35)],6.6,54.)
-  arc=open_cv([(x-56,y+18),(x-39,y-27),(x+18,y-33),(x+57,y+31)],11)
-  L.seam('Lamp',arc,9.1,59.,12.,6)
-  if i==0:wire(b,True,L.pts(P(x,y),58),side*.06)
- L.seam('Light',open_cv([(371,726),(541,747),(698,792),(814,821)],28),9.,44.,14)
- L.seam('Light',[(710,715),(802,813)],4.3,39.)
- L.fill('Clear',p,31.,33.,8)
+ for i,z in enumerate(np.linspace(62.,411.,11)):
+  s=intersections(outline,z,True)
+  if len(s)<2:continue
+  t=np.linspace(0.,1.,21)
+  X=z+(z-236.)*(.119*t-.066)
+  Y=lerp(s.min()+9.,s.max()-10.,t)
+  # Each grille support has a painted flank, front face and a bright
+  # strip. Twist each strip to follow the upper and lower surround.
+  v=8.+2.1*np.sin(pi*t)
+  rib=np.stack([m.pts(P(X+w,Y),d+v)for w,d in [(-6,-42),(-6,-2),(-4,2.3),(3,2.7),(6,0),(6,-45)]])
+  b.sheet('Gloss',rib,[-1,0,0])
+  b.tube('Bright',rib[2],2.51,7)
+  b.tube('Steel',rib[3],2.,6)
+ # Shutter vanes, set back well behind the bright vertical bars.
+ for k in np.linspace(566.,746.,8):
+  lo,hi=intersections(outline,k)[[0,-1]]
+  z=np.linspace(lo+16.,hi-16.,21)
+  q=m.pts(P(z,k),-49.)
+  b.sheet('Shadow',np.stack([q+P(7,-11,0),q+P(0,7,0)]),[-1,0,0])
+def lightbar(b,p,sg):
+ # Narrow light unit touching the kidney, with a swept upper strip
+ # and one pair of projector modules for each side of the car.
+ m=p.side(sg)
+ ring=cv([(457,731),(526,733),(665,757),(789,795),(939,848),(1048,868),(1077,854),(1062,797),
+          (978,740),(854,663),(732,634),(624,637),(456,646)],18.)
+ p.pocket(ring,86.,sg,'Steel','Gloss',.908,[-.823,.0,.52*sg],'adaptive light cluster')
+ m.seam('Gloss',ring,3.51,1.4,11.)
+ m.fill('Gloss',ring,-22.,-9.,11,0.,11.)
+ # Bottom reflector, light-pipe rail, twin cropped halos and projector
+ # masks with neutral-blue coated inner glass.
+ m.seam('Steel',open_cv([(460.,653.),(633.,641.),(743.,642.),(846.,673.),(967.,743.),(1055.,805.)],32.),5.,-.6,11.)
+ for j,(s,y,w) in enumerate([(650.,705.,121.),(813.,717.,132.)]):
+  band=squircle(s,y,w,90.,33,.623,.096)
+  m.fill('Steel',band,-14.,3.,7)
+  m.seam('Gunmetal',band,2.8,-10.)
+  eye=squircle(s,y,w*.81,75.,37,.741,.077)
+  m.fill('Shadow',eye,-8.,4.3,7)
+  m.seam('Bright',eye,1.53,-7.,10.)
+  iris=squircle(s,y,w*.514,51.,36,.885,.041)
+  m.fill('Lamp',iris,-5.,4.,5)
+  m.fill('Gloss',squircle(s-4.,y+3.,w*.351,41.,31,.896,.065),-1.,5.,7)
+  m.fill('Clear',iris,1.,11.,7)
+  m.seam('Bead',open_cv([(s-.52*w,y+34.),(s-.48*w,y-8.),(s-.27*w,y-37.),(s+.25*w,y-34.),
+                         (s+.485*w,y-3.),(s+.55*w,y+32.)],14.),7.7,-.3,9.)
+  lead=open_cv([(s-.518*w,y+19.),(s-.43*w,y-14.),(s-.247*w,y-35.),(s+.241*w,y-32.),(s+.48*w,y-5.),(s+.531*w,y+25.)],9.)
+  m.seam('Lamp',lead,5.24,3.2,8.,7)
+  if not j:wire(b,True,m.pts(P(s,y),1.),sg*.062)
+ edge=open_cv([(464.,727.),(553.,728.),(693.,754.),(808.,794.),(942.,840.),(1053.,851.)],32.)
+ m.seam('Steel',edge,9.8,-1.,11.)
+ m.seam('Light',edge-[0,7.],6.6,3.,11.)
+ m.seam('Lamp',edge-[0,14.],3.6,4.9,9.)
+ m.seam('Bright',open_cv([(872,698),(967,768),(1034,814)],12.),2.83,3.,11.)
+ # Individual outer faceted turning-light reflectors.
+ for k in range(11):
+  t=k/10.;x=896.+135.*t;y=725.+.668*(x-895.)
+  m.seam('Bright',[(x-4.,y),(x,y+19.),(x+5.,y+26.)],1.5,-6.,9.,4)
+ m.fill('Clear',ring,4.65,18.,12,0.,12.)
+def honeycomb(p,sg,trim,y0,y1,w=46.,h=24.):
+ # The two rounds of tooling work from opposite faces. Offset every
+ # second hexagon row, trim the ends and bridge adjacent horizontal
+ # wires, retaining a clear opening in each cell.
+ m=p.side(sg);b=p.b
+ for j,y in enumerate(np.arange(y0,y1,h)):
+  lim=intersections(trim,y)
+  if len(lim)<2:continue
+  lo,hi=lim[0]+6,lim[-1]-6
+  z0=lo-(j%2)*w*.5
+  coords=[]
+  for x in np.arange(z0,hi+w,w):
+   coords.extend([(x,y),(x+w*.22,y+6.5),(x+w*.702,y+6.5),(x+w*.874,y)])
+  a=np.float64([(x,y)for x,y in coords if lo<=x<=hi])
+  if len(a)<2:continue
+  m.seam('Gloss',a,2.61,-17.,12.,5)
+  m.seam('Steel',a+[0,2.],.82,-14.,14.,4)
+  if y+.98*h<y1:
+   for s in np.arange(z0+w*.821,hi,w):
+    if s<lo or s+5.>hi:continue
+    m.seam('Rubber',[(s,y+.5),(s+3.,y+h)],1.91,-18.,14.,4)
 def seven(b):
- def skin(z,y,d):
-  n=np.abs(z)/881.
-  x=62.+109*n**2+102*n**8+41.*((y-506.)/285.)**2
-  return P(x-d,y,z)
- fg=Field(b,skin,[-1,0,0])
- u=np.linspace(-1,1,99)[None,:]
- v=np.linspace(0,1,19)[:,None]
- y=lerp(183+45*u**4,788.+14*u*u,v)
- z=u*lerp(884.,804.,v*v)
- g=skin(z,y,0)
- b.sheet('Paint',g,[-1,0,0])
- hoodU=b.top(352+67*u**4,u*.927)
- q=lerp(g[-1:],hoodU,.374)
- q[...,1]+=np.maximum(0.,13.*(1.-u**4))
- b.sheet('Paint',np.concatenate([g[-1:],q,hoodU]),[0,1,0])
- b.sheet('Well',np.stack([g[0],g[0]+P(304,6,0)]),[0,-1,0])
- for k,sg in [(0,-1),(-1,1)]:
-  side=b.wall(427,np.maximum(b.rock(427),y[:,k]),sg)
-  b.sheet('Paint',np.stack([g[:,k],.5*(g[:,k]+side)+P(0,0,sg*17),side]),[0,0,sg])
-  kidneys(b,fg,sg)
-  barlamp(b,sg)
-  ring=cv([(432,428),(549,478),(782,483),(828,451),(845,302),(803,267),(573,255),(512,286)],24)*[sg,1]
-  fg.plaque('Well',ring,16.,1.3,6.3,'Gloss')
-  for j in range(3):
-   height=291+38*j
-   q=np.linspace(562-14*j,810,31)
-   fg.seam('Shadow',P(q*sg,height+7*np.sin((q-490)/13.)),5.9,22.,13)
-  led=rect(664*sg,427,198,27,10)
-  fg.plaque('Gloss',led,21.,0.,4.,'Steel')
-  for x in range(5):fg.fill('Lamp',rect((589+x*32)*sg,426,23,16,4),25.,2.)
-  fg.seam('Gunmetal',open_cv([(392,447),(650,493),(747,496),(842,468)],35)*[sg,1],14.,21.)
-  # L-shaped surround below the front wing and the fender emblem.
-  A=flank(b,sg)
-  A.art('mark',b.fa+521,753,83,29,11.)
-  A.seam('Gloss',[(b.fa+426,347),(b.fa+448,441),(b.fa+482,588)],9.4,21.)
-  x0=b.fa+501
-  for t,colour in [(0,'Paint'),(1,'Steel'),(2,'Flag')]:
-   A.seam(colour,[(x0+t*9,734),(x0+t*9+9,755)],3.,13.)
- # Central inlet with the repeated M Sport honeycomb profile.
- fg.plaque('Well',cv([(-497,433),(-414,267),(0,232),(414,267),(497,433)],28),29.,0.,5.,'Gloss')
- for j in range(4):
-  z=np.linspace(-390.-21*j,390.+21*j,91)
-  h=274+j*37+6*np.sin(z*pi/21)
-  fg.seam('Shadow',P(z,h),4.1,37.,12,5)
- fg.plaque('Gloss',rect(0,451,512,113,7),60.,0.,4.8,'Gloss')
- fg.art('front',0,451,491,102,64.)
- fg.seam('Bright',[(-631,238),(0,202),(631,238)],5,22)
- # Enamel roundel on the leading edge.
- u,v=uvgrid(9,9)
- xx=153.+(v-.5)*91.
- z=(.5-u)*141.
- yy=np.interp(xx,[g[-1,49,0],191,352],[789.,835.,850.])
- b.art('crest',P(xx,yy+7.,z),[0.,1.,0.])
- for side in [-1.,1.]:
-  # Early L-shaped lamps. A bright bar crosses both the lid and inner lamp.
-  R=tail_wrap(b,side)
-  z=cv([(399,844),(530,888),(766,914),(976,913),(1109,901),(1111,840),(932,713),(745,710),(546,731),(452,765)],49)
-  R.plaque('Lens',z,11.,4.,3.9,'Shadow')
-  R.seam('Shadow',open_cv([(415,834),(738,823),(868,827),(1029,886)],57),29.,22.,15,8)
-  R.seam('Steel',open_cv([(412,843),(719,842),(874,847),(993,893)],51),10.,46.,16)
-  R.seam('Lens',open_cv([(456,774),(706,745),(894,749),(1086,861)],52),11.5,31.,17,8)
-  R.seam('Lens',open_cv([(489,808),(745,786),(891,789),(1037,879)],50),5.1,29.)
-  wire(b,False,R.pts(P(677,767),25),.153*side)
-  R.seam('Shadow',open_cv([(532,919),(548,635),(446,578)],42),2.6,22.,21)
-  t=cap(b,False,side)
-  lensband(b,t,667,580,157,25,21.,'Lens','Gloss',0,9)
-  # Twin trapezoidal outlets recessed in the black diffuser.
-  chrome=cv([(482,284),(506,366),(738,366),(781,283),(753,276)],27)
-  t.plaque('Gloss',chrome,54.,4.,8.1,'Steel')
-  t.seam('Well',[(529,313),(699,313)],19,66.)
- tail=cap(b,False)
- tail.seam('Shadow',[(-452,577),(452,577)],2.8,9.1)
- tail.seam('Gloss',[(-540,827),(540,827)],22.,23.)
- tail.seam('Steel',[(-553,842),(553,842)],8.,42.)
- tail.art('crest',0,924,164,106,28)
- tail.art('script',402,922,270,62,28)
- tail.art('lettering',-413,915,284,51,28.)
- plate(b,False,701,32,505)
- blade(b,False,'Gloss',[(192,185,.87),(71,229),(43,269),(52,364),(157,376)],1644,137,13)
- blade(b,False,'Paint',[(207,997,.92),(86,1019),(73,1023),(59,1009),(101,982)],1483,97,-27)
- # The short black antenna is moulded into the aft edge of the roof.
+ p=b.press[0];f=p.field
+ centre=cv([(-493.,409.),(-444.,313.),(-414.,281.),(-295.,268.),(0.,258.),(295.,268.),(414.,281.),(444.,313.),(493.,409.),(283.,414.),(-283.,414.)],27.)
+ p.pocket(centre,99.,wall='Gloss',base='Well',taper=.912,label='central lower intake')
+ f.seam('Rubber',centre,4.8,1.,11.)
+ honeycomb(p,1,centre,281.,409.,51.,29.)
+ f.seam('Paint',open_cv([(-489,403),(-451,318),(-430,289),(-388,267),(0,247),(393,268),(439,292),(495,403)],19.),7.11,1.71,12.)
+ f.fill('Gloss',rect(0.,474.,545.,124.,5.),23.,0.,8,23.,16.)
+ numberplate(p,0.,474.,533.,116.,26.,True)
+ f.art('crest',0.,849.,147.,118.,4.,19)
+ for sg in [-1.,1.]:
+  kidneys(b,p,sg);lightbar(b,p,sg)
+  m=p.side(sg)
+  slot=cv([(509.,430.),(614.,455.),(760.,457.),(899.,451.),(939.,424.),(960.,376.),(956.,312.),(934.,283.),(861.,274.),(632.,280.),(573.,293.)],19.)
+  p.pocket(slot,91.,sg,'Gloss','Well',.83,[-.84,.04,sg*.44],'outboard air inlet')
+  m.seam('Gloss',slot,5.8,1.,10.)
+  honeycomb(p,sg,slot,291.,391.,64.,31.)
+  # M bumper accent tapers as it meets the centre mouth and forms
+  # the roof of the outer opening at the separate three-cell fog lamp.
+  r=open_cv([(274.,417.),(395.,462.),(515.,485.),(863.,487.),(922.,474.),(952.,445.),(971.,401.)],31)
+  m.seam('Gloss',r-[0,6],11.,6.7,13.)
+  m.seam('Gunmetal',r,7.2,9.7,12.)
+  m.fill('Gloss',rect(731.,415.,222.,48.,12.),-4.,2.,6,4.,9.)
+  m.seam('Rubber',rect(731.,415.,222.,48.,12.),3.,-2.,9.)
+  for i in range(3):
+   q=651.+67.*i
+   m.fill('Bright',rect(q,415.,46.,22.,7.),-.7,1.,6)
+   m.fill('Lamp',rect(q+3.,415.,27.,15.,4.),1.8,3.,4)
+  m.fill('Clear',rect(731.,415.,204.,38.,10.),2.8,6.,7)
+  # Parking sensors and washer cover, not a painted image.
+  for s,h in [(363.,480.),(907.,527.)]:
+   m.seam('Rubber',squircle(s,h,24.,23.,19),1.21,1.7,8.)
+  m.seam('Shadow',rect(614.,512.,75.,46.,8.),.94,1.39,10.)
+  m.seam('Shadow',open_cv([(866,669),(947,640),(1009,630),(1163.,641.)],29),1.2,1.,11.)
+  seamtop(b,0,1045.,868.,sg,b.wind[0]+6.,.86)
+  # Inner crease above the bulge in the bonnet.
+  m.seam('Shadow',open_cv([(0.,799.),(293.,804.),(457.,778.),(655.,775.),(793.,804.),(966.,867.)],33.),1.64,1.3,11.)
+  side=flank(b,sg)
+  side.art('mark',b.fa+524.,754.,83.,29.,11.)
+  x=b.fa+504.
+  for t,m0 in [(0,'Paint'),(1,'Steel'),(2,'Flag')]:
+   side.seam(m0,[(x+t*9.,735.),(x+t*9.+9,756.)],3.,13.)
+ g11_rear(b)
+def g11_rear(b):
+ p=b.press[1];f=p.field
+ # Separate plate recess with sloped ends below the latch and camera.
+ plate=cv([(-394.,906.),(-358.,768.),(-321.,746.),(321.,746.),(358.,768.),(394.,906.)],26.)
+ p.pocket(plate,33.,wall='Paint',base='Paint',axis=[1,0,0],taper=.837,label='rear licence panel')
+ numberplate(p,0.,831.,508.,114.,-17.,False,'Gloss')
+ f.art('crest',0.,1008.,146.,94.,4.5,20)
+ f.art('script',427.,999.,291.,54.,4.3,22)
+ f.art('lettering',-426.,994.,466.,48.,4.8,29)
+ f.seam('Paint',[(-646.,1055.),(0.,1052.),(646.,1055.)],4.31,3.66,11.)
+ f.seam('Shadow',[(-492.,705.),(0.,702.),(492.,705.)],2.29,2.1,13.)
+ # Bright bar continues across both rear-light units.
+ f.seam('Gloss',[(-623.,937.),(0.,940.),(623.,937.)],19.,5.5,12.,9)
+ f.seam('Steel',[(-626.,938.),(0.,941.),(626.,938.)],10.,19.,10.,7)
+ f.seam('Bright',[(-629.,942.),(0.,945.),(629.,942.)],4.2,27.,10.,6)
+ camera=p.offset(0.,921.,11.)
+ b.ball('Gloss',camera,[25.,23.,46.],16,9,pow=.561)
+ b.rod('Privacy',camera,camera+P(17.,-2.,0),8.,16)
+ # Rear undertray with moulded apertures for the trapezoidal trims.
+ bottom=cv([(-967.,268.),(-950.,356.),(-915.,397.),(-862.,414.),(-625.,417.),(-511.,414.),(-442.,396.),
+            (-420.,381.),(420.,381.),(442.,396.),(511.,414.),(625.,417.),(862.,414.),(915.,397.),(950.,356.),(967.,268.),
+            (942.,213.),(853.,198.),(0.,184.),(-853.,198.),(-942.,213.)],22.)
+ skirt=shapely.Polygon(bottom)
+ for sg in (-1.,1.):
+  m=p.side(sg)
+  outline=cv([(442.,919.),(465.,961.),(551.,989.),(617.,1000.),(754.,997.),(923.,991.),(1034.,988.),(1097.,971.),(1118.,948.),
+              (1093.,911.),(1016.,850.),(956.,830.),(851.,823.),(651.,824.),(523.,843.),(484.,862.)],25.)
+  p.pocket(outline,52.,sg,'Shadow','Lens',.871,[1,0,.17*sg],label='L-shaped rear lamp')
+  m.fill('Lens',outline,-2.,1.3,9,0.,15.)
+  m.seam('Gloss',outline,3.43,.9,13.)
+  under=open_cv([(493.,899.),(569.,890.),(660.,885.),(821.,881.),(919.,884.),(973.,907.),(1023.,958.)],36.)
+  lower=open_cv([(526.,860.),(626.,850.),(802.,845.),(904.,845.),(980.,858.),(1068.,925.),(1091.,963.)],33.)
+  m.seam('Shadow',under-[0,12.],13.,1.9,13.,7)
+  m.seam('Lens',under,11.,7.4,11.,9)
+  m.seam('Red glass',under,9.4,12.,12.,8)
+  m.seam('Lens',lower,7.9,5.,9.)
+  m.seam('Red glass',lower,7.1,8.1,9.)
+  m.fill('Red glass',outline,6.,5.9,11,0.,11.)
+  # The brushed bar tapers into the red surround around the corner.
+  inlay=open_cv([(621.,938.),(722.,937.),(884.,944.),(929.,955.)],19.)
+  m.seam('Gloss',inlay,18.6,7.,11.,9)
+  m.seam('Steel',inlay,9.76,19.,11.,7)
+  m.seam('Bright',inlay+[0.,4.],4.1,27.,11.,6)
+  for x in np.linspace(637.,885.,14):
+   m.seam('Red glass',[(x,855.),(x,866.)],1.64,11.,12.)
+  wire(b,False,m.pts(P(613.,888.),18.),.117*sg)
+  edge=open_cv([(485.,705.),(526.,714.),(547.,765.),(589.,948.),(596.,1058.),(594.,1124.),(605.,1327.),(619.,1477.)],37.)
+  m.seam('Shadow',edge,2.21,2.78,12.)
+  m.seam('Gloss',[(561.,831.),(583.,920.),(594.,991.)],2.42,22.,13.)
+  m.seam('Shadow',open_cv([(1046.,869.),(1150.,818.),(1205.,807.),(1420.,807.)],42.),1.58,1.44,12.)
+  # Red rear reflector and discrete bumper sensors.
+  part=cv([(551.,692.),(566.,723.),(803.,716.),(815.,708.),(797.,684.)],7.)
+  m.fill('Lens',part,3.,2.,7,3.,13.)
+  m.fill('Red glass',part,5.1,4.,8,0.,12.)
+  m.seam('Gloss',part,1.12,3.,12.)
+  for x,y in [(328.,560.),(842.,542.)]:
+   m.seam('Steel',squircle(x,y,27.,26.,22),1.51,1.83,10.)
+  eye=cv([(488.,319.),(534.,365.),(781.,368.),(834.,349.),(847.,314.),(830.,277.),(751.,262.),(579.,266.),(518.,282.)],19.)
+  p.pocket(eye,117.,sg,'Well','Well',.816,[1.,0.,0.],label='exhaust finisher')
+  skirt=skirt-shapely.Polygon(eye*[sg,1.])
+  # Black-chrome surround, a satin rolled edge and the pipe within it.
+  c=np.array([671.,317.])
+  edge=refine(eye,12.)
+  lip=np.stack([m.pts(c+(edge-c)*w,d) for w,d in [(1.04,7.),(1.01,16.),(.979,20.),(.912,22.),(.855,15.),(.821,-11.),(.781,-46.)]])
+  b.sheet('Gunmetal',lip,[1,0,0],loop=[1])
+  b.tube('Gloss',lip[1],3.51,7,True,m.normal)
+  o=m.pts(c,-37.)
+  b.lathe('Steel',o,[1,0,sg*.092],[(-148,41.),(-33,39.),(-9.,38.),(-8.,34.),(-23.,32.)],33)
+  b.lathe('Well',o,[1,0,sg*.092],[(-16.,32.),(-62.,31.),(-70.,0.)],31)
+  if sg==1:m.seam('Shadow',rect(550.,466.,84.,62.,7.),1.1,2.,9.)
+ region(b,'Gloss',skirt,lambda s,h:p.offset(s,h,6.6),p.normal,step=23)
+ f.seam('Rubber',bottom,3.61,5.1,12.)
+ # Short shark fin on the aft portion of the roof.
  b.part='Aerial';b.origins[b.part]=b.origins['Shell']
  f=b.wind[2]-124
- p=b.roof(f)
- b.ball('Gloss',[f,p-7,0],[191,52,78],16,8,rot(2,-.126),.76)
- b.ball('Paint',[f+12,p+12,0],[142,57,51],16,8,rot(2,-.224),.83)
+ h=b.roof(f)
+ b.ball('Gloss',[f,h-7,0],[191,52,78],16,8,rot(2,-.126),.76)
+ b.ball('Paint',[f+12,h+12,0],[142,57,51],16,8,rot(2,-.224),.83)
  b.part='Shell'
 

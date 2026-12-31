@@ -102,3 +102,7 @@ All times are UTC. Related entries appear in [the development report](Developmen
 
 - Replaced the canopy and glass geometry of the seven road cars and used the frozen cameras for before-and-after measurements. Added a continuous tangent and joined the triangle edges at the two roof rails on each car, then checked the GLB triangle index buffers.
 - Finished the first 4K Sally portrait. The second is rendering. Began comparing 31 headlamp, brake and light-guide positions with the photographs in preparation for the front and rear work.
+
+### 11:03 UTC · Front and rear details
+
+Validated 21 of the 35 planned road-car passes. Rebuilt the fascias and wired their physical light positions. Mean lamp offset 16.59 → 5.50 px. All 6,713 tested opening edges and 4,984 roof edges are paired. Found and corrected offsets into the GLB vertex data for two Astons and the G11. Exported the comparison with fixed cameras. See the [third pass](../media/road/05/03/README.md).
