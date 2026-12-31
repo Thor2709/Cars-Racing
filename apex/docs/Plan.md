@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 20:09 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 20:13 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -263,3 +263,7 @@ Finish the G11 source audit. Then test the older side opening on the 4.3 with th
 #### 20:09 UTC · Snot Rod · blower and eight separate exhaust pulses
 
 All four tuner candidates have paired reports and testable meshes. Continue the other four supplied cars with Lightning McQueen, Sally, Doc Hudson and The King. Revisit the 2327 side view using the suspension pose before moving the pipes. Keep the estates, road cars, mechanical audio and engine bay work, realistic handling and reference-based circuit work open. Continue Drive checks and half-hour reports. Upload the complete Three.js project as a ZIP at every numbered checkpoint and verify every part before marking it delivered.
+
+#### 20:13 UTC · Combined tuner race test
+
+Repeat the isolated packing and grid checks after the next four models. Keep checkpoint 05 online until the combined release passes site, offline and ZIP checks.

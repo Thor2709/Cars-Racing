@@ -196,3 +196,7 @@ Wingo now has a 424,342-triangle master and a 208,211-triangle racing model. [St
 ### 20:09 UTC · Snot Rod · blower and eight separate exhaust pulses
 
 Measured all seven selected Snot Rod views, made three trial builds and exported the 345,698-triangle master and 156,707-triangle race model. Checked 12,960 open and closed valve positions. Tested three archived before frames byte for byte and inspected six race renders. The 2327 outlet position regressed and the intake is still dark. [Full results](SnotStudy.md).
+
+### 20:13 UTC · Combined tuner race test
+
+All 64 cars finished across four class and four mixed races in an isolated build with the four new tuners. None crossed the projected road edge. The minimum sampled clearance was 0.5403 m. Snot Rod recorded 133.1 and 133.0 seconds. The wheel and axle measurements stayed unchanged. These are simulation checks. [Dimensions, sizes and laps](TunerLaps06.json).

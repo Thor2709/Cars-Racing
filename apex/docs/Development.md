@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 20:09 UTC
+## Development build 05 · 31 December, 20:13 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -246,6 +246,10 @@ I shortened the intake lip, built a shared three-bore seat and rotating amber bu
 Rim error fell from 30.53 to 12.73 native pixels. Close pipe-centre errors fell from 91.40 to 27.89 and 117.92 to 40.54 px. The full side shot went from 13.46 to 21.74 px, worse in every camera sensitivity trial. The bright part of the burst reaches 178 of 202 pixels in the comparison crop. The new model still needs work on suspension pose, lamps, reflections, flame tips and wheels. Both exports passed glTF validation. The 922-step pulse test and all 19 Rust tests passed.
 
 This is a development comparison. Checkpoint 05 remains live. Each numbered checkpoint still requires the complete Three.js folder as a verified Drive ZIP or a complete set of ZIP parts, the updated site and link, sources and reports.
+
+### 20:13 UTC · Combined tuner race test
+
+All 64 cars finished across four class and four mixed races in an isolated build with the four new tuners. None crossed the projected road edge. The minimum sampled clearance was 0.5403 m. Snot Rod recorded 133.1 and 133.0 seconds. The wheel and axle measurements stayed unchanged. These are simulation checks. [Dimensions, sizes and laps](TunerLaps06.json).
 
 ## Checkpoint 01 · Historical record
 

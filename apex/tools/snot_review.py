@@ -44,7 +44,7 @@ def snot():
   row('braces','Blower face','A shallow rolled edge surrounds a common insert. All three bores now show through the opening. The six screws turn with the spindle.'),
   row('intake','Night colour','Amber shading follows the discs. The darker outer edge stays visible under low light as the plates begin to turn.',True),
   row('intake-jet','Full throttle','The plates swing from closed to nearly horizontal. The 12,960 sampled rim positions cleared the bore and rear wall.',True),
-  row('pipes','Cut angle','The new lips are oblique cuts in round pipes. The shafts run parallel for the last section and the exits face up and back.'),
+  row('pipes','Cut angle','The new lips are oblique cuts in round pipes. The tubes run parallel for the last section and the exits face up and back.'),
   row('leftbank-jet','Opposite bank','The tests use the same clock for both models. The new Rust code sends a separate pulse to each tip over two crank revolutions.',True),
   row('tail-brake','Brake lights','The rear fixtures are unchanged. This is a check on the lighting after the changes to the reflection near the rear tyres.',True)]
  table=[['Source','Sample','05 live','06 test','Change']]
@@ -53,7 +53,7 @@ def snot():
   table.append([label,sample,f'{a:.2f}',f'{b:.2f}',f'{b-a:+.2f}'])
  chart=dict(title='Mean distance to the marked reference in pixels    /    Lower is closer',rows=table,
   legend='Each view has its own scale. First cut measures the two end points relative to the centre of the opening. These frames informed the design. Motion blur, an estimated camera and partly hidden rims limit the precision.')
- notes=[['BUILD','345,698 triangles on the detailed model and 156,707 on the race car. Both passed glTF validation. The 4K body map is unchanged.'],
+ notes=[['BUILD','345,698 triangles on the master and 156,707 on the race car. Both passed glTF checks. The four revised tuners raced on eight grids. All 64 cars finished.'],
   ['TEST','19 Rust tests passed. In 58 low pulse frames at least one pipe was dark and another was bright. All eight lit together on boost. The V8 firing order is an assumption.'],
   ['NEXT','In frame 2327 the ports still sit too low and too far back. Check suspension pose, wheels, eyes and the shape of the flame tips against the same library.']]
  return dict(title='Snot Rod   /   Blower and side pipes',first='Before    /    05 live master',last='After    /    06 test master',pairLabels=['05  /  Live master','06  /  Test master'],whole=whole,galleries=galleries,rows=rows,notes=notes,chart=chart)

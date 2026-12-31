@@ -70,3 +70,18 @@ node tests/headers.cjs
 ```
 
 The neutral rendering script is [snot_render.py](../cars/src/snot_render.py). The review used HI=1 and PX=1420. The browser tests used FX=1, PX=810, and FAST=1 only for the race version. Run the live and sd tags separately. For the old Snot Rod pass the test reads the old lighting code from Git revision 7554a60. APEX_05_REPO can point to a local clone containing that revision. The intake at part throttle, full boost from the side and short flame were re-rendered from the pinned code with byte-identical JPEG results. The [review publisher](../tools/film_record.py) lists every pose and setting. With the images and comparison renders available, run `python tests/snot.py --screens` for the extra image checks. Original photographs stay in the private review.
+
+## Class and mixed grid check
+
+[Measured chassis, compressed sizes and lap data](TunerLaps06.json) · [Repeatable isolated test](../tests/trial_fleet.py)
+
+A temporary build replaced the four tuner race GLBs together, packed all fifteen models and compiled a separate Rust engine with their measured dimensions. The replacement left the original seven wheelbase, track and wheel-radius entries unchanged to five decimal places. The four packed files total 21,847,308 bytes. The compressor checked the decoded buffers against its quantized inputs. These sizes precede transfer compression.
+
+Model | Previous length × width (m) | Revised length × width (m) | Class (s) | Mixed (s)
+---|---|---|---:|---:
+Boost | 4.72795 × 2.39014 | 4.73002 × 2.38987 | 131.9 | 131.0
+DJ | 4.06126 × 2.24134 | 4.06126 × 2.24262 | 137.4 | 132.7
+Wingo | 4.51306 × 2.55878 | 4.51488 × 2.55878 | 136.3 | 133.9
+Snot Rod | 4.77775 × 2.43451 | 4.76496 × 2.46554 | 133.1 | 133.0
+
+These are automated in-game lap times on the default setup for the car in the player slot. Different traffic changes the times. The lap test monitored projected body width and heading against the local road edges. All 64 entrants finished. The smallest sampled edge margin was 0.5403 m. This check does not determine collision accuracy or performance on a consumer GPU. Reproduce from the apex directory with `python tests/trial_fleet.py docs/TunerLaps06.json 0 1 2 3`.
