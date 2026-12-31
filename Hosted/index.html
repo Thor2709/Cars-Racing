@@ -517,14 +517,75 @@
        #viewer .bar.bottom>div{flex-wrap:wrap;justify-content:center}
        #reveal{opacity:.34;}
     }
+    #nightView{padding:0 13px;display:flex;gap:7px}
+    #nightView svg{width:19px;height:19px;stroke:#cce6ff;fill:none;stroke-width:1.55;stroke-linejoin:round}
+    #lookout{position:fixed;inset:0;pointer-events:none;text-shadow:0 2px 8px #000;color:#fafbff;
+        background:linear-gradient(#070b1870,transparent 21%,transparent 76%,#040918a6)}
+    #lookout button,#smallSky{pointer-events:auto;min-height:36px;background:#081326bb;border-radius:8px;border:1px solid #ffffff45;padding:8px 13px;font:600 15px B;white-space:nowrap}
+    #lookout button:hover{background:#233248ef;border-color:#fff}
+    #lookout button[disabled]{opacity:.46}
+    #lookout .top{position:absolute;top:4%;left:4%;right:4%;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+    #opticName{font:clamp(22px,3.4vw,45px) Race;display:block;letter-spacing:.5px;text-transform:uppercase;margin:6px 0;line-height:1.04}
+    #opticNote{font:14px B;color:#dbe5f2}
+    #bearing{font:600 13px B;letter-spacing:1.2px;color:#d2e6fc;white-space:pre}
+    #lookout .side{display:flex;gap:8px;align-items:center;justify-content:center}
+    #lookout .base{position:absolute;left:3%;right:3%;bottom:4%;text-align:center}
+    #lookout .keys{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;}
+    #lookout #destinations button[aria-pressed=true]{background:#f35913;border-color:#fc6721;color:white}
+    #lookout .tools{position:absolute;display:flex;flex-direction:column;right:4%;top:50%;transform:translateY(-50%);gap:8px;}
+    #lookout .tools button{font-size:22px;line-height:1.05;width:40px;height:40px;padding:4px;}
+    #lookout .hint{display:block;margin-top:12px;font:14px B;letter-spacing:.22px;}
+    #smallSky{position:fixed;right:3%;bottom:3%;opacity:0}
+    #smallSky:hover,#smallSky:focus{opacity:1}
+    @media(max-width:850px),(max-height:530px){
+      #lookout button{font-size:14px;padding:6px 10px;min-height:32px}
+      #nightView span{display:none}#nightView{padding:0 8px}
+      #lookout .hint{display:none}#lookout .base{bottom:3%}
+      #lookout .side{gap:4px}#lookout .tools{gap:5px}
+      #lookout .tools button{width:35px;height:35px}
+    }
+    @media(max-width:560px){
+      #lookout .top{gap:5px}
+      #lookout .side{flex-direction:column-reverse;align-items:flex-end}
+      #lookout .keys{gap:5px}
+      #lookout button{font-size:13px;padding:6px 9px}
+      #bearing{font-size:11px;letter-spacing:.4px}#opticNote{font-size:12px}
+      #nightView{padding:0 6px}
+      #menu header .line{gap:4px}
+      #menu header .tool{flex-shrink:0}
+      #menu header{left:3%;right:3%}
+      #menu .logo{gap:7px}
+      #smallSky{opacity:.28;font-size:12px;min-height:24px}
+    }
+    @media(max-width:395px){#menu .logo{display:none} #menu header{justify-content:center}}
   </style>
   <canvas id="scene"></canvas>
+  <section id="lookout" aria-label="Night sky at Circuit Zandvoort" hidden>
+    <div class="top">
+      <div><div id="bearing"></div><strong id="opticName" aria-live="polite"></strong><span id="opticNote"></span></div>
+      <div class="side"><button id="hideSky" title="Hide controls · H">Hide</button><button id="closeSky" title="Return to the grid · Esc">Back to grid</button></div>
+    </div>
+    <div class="tools">
+      <button id="skyIn" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="centreSky" title="Recenter · R" aria-label="Recenter">◎</button>
+      <button id="skyOut" title="Zoom out" aria-label="Zoom out">−</button>
+    </div>
+    <div class="base">
+      <div class="keys" id="destinations" role="group" aria-label="Celestial targets"></div>
+      <span class="hint">Drag to look around &nbsp; · &nbsp; Scroll or pinch to zoom &nbsp; · &nbsp; ← → Change target &nbsp; · &nbsp; H Hide controls</span>
+    </div>
+  </section>
+  <button id="smallSky" title="Show controls" hidden>Show</button>
   <div id="menu">
     <div class="shade"></div>
     <header>
       <div class="logo"><i></i>APEX RUN</div>
       <div class="line">
         <button class="tool pill clock" title="Time of day · T">Day</button>
+        <button class="tool pill" id="nightView" title="Explore the night sky · N" aria-label="Explore the night sky">
+          <svg viewBox="0 0 24 24"><path d="M14 2l2.5 6L23 10.5 16.5 13 14 19l-2.5-6L5 10.5 11.5 8Z"/><path d="M5 14v8M1 18h8"/></svg>
+          <span>Sky</span>
+        </button>
         <button class="tool pill" id="graphics" title="Switch detail level · G">Fine</button>
         <button class="tool" id="quality" style="width:auto;padding:0 12px;font:600 14px B" title="Load the selected car’s 4K GLB">Load 4K</button>
         <input type="file" id="masters" accept=".glb" multiple hidden/>
@@ -669,5 +730,5 @@
    </div>
    <span id="loadline" role="status" aria-live="polite">Connecting</span></div>
   </div>
-  <script type="module" src="./launch.js?v=cdf2f6bdba62b9"></script>
+  <script type="module" src="./launch.js?v=d6b8bffb956bcd"></script>
 </html>

@@ -6,7 +6,7 @@ let script = require("esbuild").buildSync({
   minify: true,
   loader: {".webp":"dataurl", ".glb":"binary", ".wasm": "binary", ".bin": "binary", ".jpg": "dataurl" },
 }).outputFiles[0].text;
-const licenses = ["Three-LICENSE", "Barlow-LICENSE", "Meshopt-LICENSE"]
+const licenses = ["Three-LICENSE", "Barlow-LICENSE", "Meshopt-LICENSE","Sky-LICENSE"]
   .map((n) => fs.readFileSync(n, "utf8"))
   .join("\n");
 fs.writeFileSync(
