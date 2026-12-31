@@ -11,6 +11,21 @@ function data(file,mime='image/jpeg'){
 const d=JSON.parse(fs.readFileSync(process.argv[2]));
 const E=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 if(!/^[0-9-]+$/.test(d.id))throw Error(d.id);
+// A compact comparison can show two independent details per side.
+function side(file){
+ if(typeof file==='string')return '<img src="'+data(file,file.endsWith('.png')?'image/png':'image/jpeg')+'">';
+ return '<div class="frames">'+file.map(([img,caption,zoom=1,y=0,x=50])=>{
+   if(!(zoom>=1&&zoom<5&&Math.abs(x)<=100&&y>=0&&y<=300))throw Error("Bad inset placement");
+   return '<figure><img src="'+data(img)+'" style="width:'+zoom*100+'%;left:'+(-x*(zoom-1))+'%;top:'+(-y)+'%"><legend>'+E(caption)+'</legend></figure>';
+ }).join('')+'</div>';
+}
+function table(c){
+ if(!c)return '';
+ const [top,...values]=c.rows;
+ if(!values.every(r=>r.length===top.length))throw Error("Column count");
+ const row=(v,element)=>'<tr>'+v.map(x=>'<'+element+'>'+E(x)+'</'+element+'>').join('')+'</tr>';
+ return '<div class="figurehead">'+E(c.title)+'</div><table><thead>'+row(top,'th')+'</thead><tbody>'+values.map(r=>row(r,'td')).join('')+'</tbody></table><div class="legend">'+E(c.legend)+'</div>';
+}
 const body=`<!doctype html><meta charset="UTF-8"><style>
 @font-face{font-family:Body;src:url(${data('build/body.woff2','font/woff2')})}
 @font-face{font-family:Head;src:url(${data('build/title.woff2','font/woff2')})}
@@ -33,12 +48,25 @@ aside{border-top:2px solid #33434d;padding-top:21px;margin-top:8px;align-items:f
 aside strong{font:normal 42px/1.05 Head;display:block;margin-right:20px}
 aside>div{flex:1 1 0;color:#d3deea;font-size:26px;line-height:1.2}
 aside>div+div{border-left:2px solid #304450;padding-left:24px}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+figure{margin:0;width:100%;position:relative;overflow:hidden;aspect-ratio:1.625;background:#0f1726}
+figure img{position:absolute;height:auto}
+legend{position:absolute;top:0;left:0;font:600 21px/1.06 Body;background:rgba(7,17,29,.90);padding:9px 16px;color:#d4e6f2}
+.figurehead{margin:5px 0 11px;font-size:28px;letter-spacing:1px;color:#fff}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+td,th{padding:9px 18px;border:1px solid #283c4e}
+th{color:#c1d3e6;background:#182735;font-size:24px}
+td{color:#ffd397;font-size:26px}
+td:first-child{color:#e9f3fa}
+tbody tr:last-child td:not(:first-child){color:#82eed7}
+.legend{margin:12px 0 27px;color:#bcc8d6;font-size:23px}
 footer{margin-top:29px;color:#9db2c4;font-size:24px}
 </style>
 <header><span><i></i><i></i>APEX RUN &nbsp; / &nbsp; ZANDVOORT</span><span>${E(d.date)} &nbsp; · &nbsp; ${E(d.range)} UTC</span></header>
 <h1>${E(d.title)}</h1>
 <div class=bar><div>${E(d.first||'Before')}</div><div>${E(d.last||'After')}</div></div>
-${d.rows.map(([x,y,name,txt])=>'<section class="row"><article>'+[x,y].map(q=>'<img src="'+data(q)+'">').join('')+'</article><div class=caption><span>'+E(name)+'</span>'+E(txt)+'</div></section>').join('')}
+${d.rows.map(([x,y,name,txt])=>'<section class="row"><article>'+[x,y].map(side).join('')+'</article><div class=caption><span>'+E(name)+'</span>'+E(txt)+'</div></section>').join('')}
+${table(d.chart)}
 <aside>${d.notes.map(([x,y])=>'<div><strong>'+E(x)+'</strong>'+E(y)+'</div>').join('')}</aside><footer>${E(d.footer)}</footer>`;
 (async()=>{
  fs.mkdirSync('media/updates',{recursive:true});
@@ -51,7 +79,7 @@ ${d.rows.map(([x,y,name,txt])=>'<section class="row"><article>'+[x,y].map(q=>'<i
    await Promise.all(Array.from(document.images,i=>i.decode()));
    if(document.documentElement.scrollWidth>1960)throw Error("Overflow");
    for(const a of document.querySelectorAll("article")){
-    if(Math.abs(a.children[0].height-a.children[1].height)>5)throw Error("Use matched aspect ratios");
+    if(Math.abs(a.children[0].getBoundingClientRect().height-a.children[1].getBoundingClientRect().height)>5)throw Error("Use matched aspect ratios");
    }
   });
   await p.screenshot({path:'media/updates/'+d.id+'.jpg',quality:93,fullPage:true,timeout:60000});
