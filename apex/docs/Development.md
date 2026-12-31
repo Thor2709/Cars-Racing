@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 15:06 UTC
+## Development build 05 · 31 December, 15:18 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -160,6 +160,14 @@ The owner-only site accepted version 6 on 31 December 2026. The deployed source 
 We recovered all 15 detailed models with readable names and checked all 345,324,572 bytes. The offline pair reached the grid over a local server. Direct file URLs are restricted in the test browser. The screen-bounds check found a cropped map on five phone and tablet sizes. Removing the conflicting rule fixed all five. The [side-by-side game captures](../media/updates/2026-12-31-1516-99.jpg) show portrait and landscape.
 
 The [camera study](FilmAngles.json) uses the same view for each supplied and current car. Overlap improved for Boost, Wingo, Sally and Doc Hudson. DJ, Snot Rod, Lightning McQueen and The King lost area agreement. Doc went from 84.0% to 90.7%. The King went from 90.9% to 85.2%. Snot Rod repeats a frame seen in an earlier crop and is a control. Temporary expression, body roll, wheel pose, the camera fit and the small number of pixels on some cars all limit interpretation. These are diagnostic views. The bodies were unchanged this interval.
+
+### 15:18 UTC · Complete release verified
+
+**[Download checkpoint 05](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-05)** through Source code (zip). The [manifest](Checkpoint05.json) records 2,121 game files, 111 hosted or report files and two recovery files. The checkpoint contains the complete Three.js directory including dependencies, the offline pair, the online build, all 15 race meshes, the full-detail catalogue, the Rust code for this runtime and the compiled simulation. The authoring repository retains the source studies and additional assets.
+
+GitHub returned a 496,831,410-byte ZIP. Every extracted file matched the corresponding original. All five standard ZIPs in Drive matched the locally verified SHA-256 values. Extract the A archive to play, or extract A, B and the three C files together in one empty folder to restore the whole project. The private site link is in the Drive edition. [Browser measurements](Transfer05.json) confirm 39,126,632 bytes to the grid and 57,431,295 through the race. Both Night and the telescope added zero requests.
+
+The film-camera review flagged further work on engineering and appearance. The 05 bodies remain frozen during the fresh source review. The two additional estates, new engine assemblies, measurement-based audio, real-world vehicle calibration and track detail remain open.
 
 ## Checkpoint 01 · Historical record
 

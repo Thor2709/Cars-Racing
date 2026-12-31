@@ -152,3 +152,7 @@ The independent photo check found four side-window regressions. The early Vantag
 ### 15:06 UTC · Private checkpoint 05 and individual film checks
 
 Checkpoint 05 is live on the private site. Verified the source tree, closed the five mobile layout failures, restored all named masters and measured eight new comparisons. Four projected areas improved and four fell. Freeze the models while collecting independent additional angles. The next delivery steps are the matching GitHub release, Drive archive set and verification.
+
+### 15:18 UTC · Complete release verified
+
+Verified all 2,234 files in the GitHub download and the five Drive ZIPs. The published tag is checkpoint-05. Complete Three.js and hosting snapshots remain available. The owner received eight car studies and one mobile layout comparison in the 15:16 UTC update. No circuit geometry changed this interval.

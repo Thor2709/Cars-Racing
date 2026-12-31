@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 15:06 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 15:18 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -196,3 +196,9 @@ Verify camera assumptions with stationary views, especially for the 944, 930 and
 - [x] Refit eight camera views for the owner and measure the supplied and current meshes with identical camera settings. Treat repeated imagery as a control.
 - [ ] Complete the fresh angle collection before further body work. Confirm natural body pitch, steering, aero hardware, left and right glass apertures and lamp housings using multiple independent sources.
 - [ ] Verify each recovery path, retain all earlier releases and keep the owner's private site link with the project. Each subsequent checkpoint still requires the full Three.js ZIP set and 30-minute visual reports during work.
+
+#### 15:18 UTC · Complete release verified
+
+- [x] Publish and verify the private site, all 2,234 GitHub release files and five Drive ZIPs for 05. Keep all prior downloads intact.
+- [ ] Continue the 06 photographic survey, recording the exact angle, vehicle, visible region, equipment differences, source resolution and confidence. Reject toy pictures and avoid counting alternate crops of the same shot as new evidence.
+- [ ] Compare the resulting views under matched projection. Separate pose and lighting from persistent mesh errors and measure improvements on more than one independent angle.
