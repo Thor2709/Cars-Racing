@@ -37,7 +37,17 @@ MATS={
 'Gold':('b78536',.262,.69),
 'Ink':('f6f6ee',.376,.16),
 'Flag':('ac1812',.279,.24,.67),
-'Lens':('9c1c18',.16,.28,.84),
+'Lens':('811612',.16,.26,.86),
+'Reflector':('9b1714',.18,.38,.79),
+'Dual':('931714',.15,.28,.86),
+'Brake':('9e1210',.164,.27,.87),
+'Rear guides':('ba1316',.167,.27,.79),
+'Daylight':('e5edf9',.15,.44,.67),
+'Position':('e2dfd6',.174,.46,.47),
+'Full beam':('ccd5de',.161,.418,.73),
+'Fog lamp':('d7dadd',.157,.38,.61),
+'Reverse':('d4d7dc',.156,.353,.48),
+'Plate lamp':('dedcc9',.192,.34,.43),
 'Amber':('f57a11',.163,.43,.77),
 'Lamp':('c7d4df',.17,.39,.74),
 'Clear':('c9d1dc',.084,.16,.86,.36),
@@ -102,7 +112,11 @@ def export(b,path):
   if mat in mats:return mats[mat]
   name=mat
   if mat=='Paint':
-   val=(b.spec['colour'],.258 if b.slot in [8,9] else .273,.14 if b.slot in (8,9) else .545,.935)
+   # Solid Guards Red differs from the metallic silver, greys and deep green.
+   # Store both layers in the exported master so other glTF viewers can use them.
+   finish={8:(.303,.012,.921),9:(.315,.018,.907),10:(.34,.612,.816),
+           11:(.323,.573,.842),12:(.29,.634,.933),13:(.242,.697,.983),14:(.269,.669,.96)}
+   val=(b.spec['colour'],*finish[b.slot])
    name="Pearl base and lacquer"
   elif mat=='Glass' and b.slot in (10,11):val=('496469',.126,.19,.85,.445)
   elif mat in ('Art','Letters','Gauges'):val=('ffffff',.307,.29,.41)
@@ -112,7 +126,10 @@ def export(b,path):
   p=dict(baseColorFactor=[*diffuse(colour),alpha],metallicFactor=metal,roughnessFactor=r)
   m=dict(name=name,pbrMetallicRoughness=p,doubleSided=True)
   ex={}
-  if extra:ex['KHR_materials_clearcoat']=dict(clearcoatFactor=extra[0],clearcoatRoughnessFactor=.133 if mat!='Glass' else .093)
+  if extra:
+   coat=.093 if mat=='Glass' else .133
+   if mat=='Paint':coat=(.119,.117,.152,.145,.114,.097,.106)[b.slot-8]
+   ex['KHR_materials_clearcoat']=dict(clearcoatFactor=extra[0],clearcoatRoughnessFactor=coat)
   if alpha<1:m.update(alphaMode='BLEND')
   if mat in ('Art','Letters','Gauges'):
    p.update(baseColorTexture=texture(root/'textures'/f'{b.slot}.png',4096 if b.detail>1 else 2048))
@@ -123,10 +140,20 @@ def export(b,path):
   if mat in ('Needle','Ivory','Halo'):
    m['emissiveFactor']=p['baseColorFactor'][:3]
    ex['KHR_materials_emissive_strength']=dict(emissiveStrength=.16)
-  if mat in ('Lamp','Lens'):
-   m.update(emissiveFactor=[1.,.01,.005] if mat=='Lens' else [.94,.962,1.])
-   ex['KHR_materials_emissive_strength']=dict(emissiveStrength=.007)
-   m['name']='Tail and brake' if mat=='Lens' else 'Headlamps'
+  # Keep the lacquer on the backing plates. They must stay dark under braking.
+  # The same backing also carries the large reflective lettering across the 930.
+  if mat=='Lens':m['name']='Tail and brake'
+  if mat=='Lamp':m['name']='Headlamps'
+  stop=mat in ('Brake','Dual','Rear guides') or (mat=='Lens' and b.slot in (8,10,11,13))
+  if stop or mat in ('Lamp','Full beam','Reverse','Plate lamp','Position','Daylight','Fog lamp'):
+   # Halogen filaments, the 4.3's gas-discharge dipped light and contemporary LED optics.
+   if stop:rgb=[1.,.006,.002]
+   elif b.slot in (8,9,10,11) or b.slot==12 and mat!='Lamp':
+    rgb=[1.,.681,.321] if b.slot!=10 else [1.,.565,.228]
+   elif b.slot==12:rgb=[1.,.951,.878]
+   else:rgb=[.768,.892,1.]
+   m.update(emissiveFactor=rgb)
+   ex['KHR_materials_emissive_strength']=dict(emissiveStrength=0.)
   if ex:m.update(extensions=ex)
   mats[mat]=add('materials',m);return mats[mat]
  parts=list(b.flatten())

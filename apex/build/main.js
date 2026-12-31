@@ -1,4 +1,5 @@
 import * as T from "three";
+import {indicator} from "./lamps";
 import {engineSound} from "./engine-sound";
 import {setup,pace} from "./setup";
 import {chase,angles} from "./chase";
@@ -69,6 +70,7 @@ async function run() {
     racing:()=>mode==="race",before(){releaseControls();},after(){dirty=true;last=performance.now();},
     changed(key,val){
       if(key==="time")setHour(val);
+      if(key==="lamps")inspect.lights=val-1;
       if(key==="audio"&&sound!==val)toggleSound();
       if(key==="angle")view=val;
       if(key==="render"||key==="quality"){
@@ -81,13 +83,32 @@ async function run() {
   high=prefs.quality!==2;
   if(reviewMode&&location.search.includes("quick")){prefs.quality=2;high=false;}
   const m = $("map").getContext("2d");
-  const inspect=inspection(()=>dirty=true,id=>select(id));
-  const setHour=h=>{hour=h;prefs.time=h;for(const el of document.querySelectorAll(".clock")){el.textContent=hours[hour];el.title=hours[hour]+" • Switch to "+hours[(hour+1)%hours.length]+" (T)"};dirty=true;};
-  const clock=()=>setHour((hour+1)%hours.length);
-  const lens=stargaze(()=>dirty=true,()=>hour,setHour);
+  const inspect=inspection(()=>dirty=true,id=>select(id),v=>settings.set("lamps",v+1));
+  inspect.lights=prefs.lamps-1;
+  const setHour=(h,temporary=false)=>{hour=h;if(!temporary)prefs.time=h;for(const el of document.querySelectorAll(".clock")){el.textContent=hours[hour];el.title=hours[hour]+" • Switch to "+hours[(hour+1)%hours.length]+" (T)"};dirty=true;};
+  const clock=()=>settings.set("time",(hour+1)%hours.length);
+  const lens=stargaze(()=>dirty=true,()=>hour,h=>setHour(h,true));
+  const beams=$("roadLights");
+  let beamState="";
+  function showLamps(driver){
+    const index=inspect.lights+1;
+    const active=driver.amp.y>0?(driver.full?"high":"low"):"idle";
+    const next=index+"-"+active+"-"+driver.fog;
+    if(beamState===next)return;
+    beamState=next;
+    beams.dataset.mode=index;beams.dataset.on=active;beams.dataset.fog=driver.fog;
+    beams.title=indicator[index]+(index===0&&active==="low"?" · Low beam":"")+
+       (driver.fog?" · Fog lamps":"")+" · Switch to "+indicator[(index+1)%4]+" (L)";
+    beams.setAttribute("aria-label",beams.title);
+  }
+  function switchLamps(){
+    inspect.lamp();
+    if(mode==="race")driveHUD.announce(indicator[inspect.lights+1]);
+  }
+  beams.onclick=switchLamps;
   $("nightView").onclick=lens.enter;
   document.querySelectorAll(".clock").forEach(el=>el.onclick=clock);
-  setHour(hour);
+  setHour(prefs.time);
   function graphics(){settings.set("quality",(prefs.quality+1)%3);}
   $("graphics").onclick=graphics;
   specs.forEach((car,i)=>{
@@ -241,7 +262,8 @@ async function run() {
          car.seat.update(i===0&&race&&view===6&&!lookBack,race?v[6]:0,
                          race?Math.hypot(v[2],v[3]):0,rpm,dark);
        }
-       car.driver.update(cam,t,dark,state[i],drives[i],mode==="menu",inspect.demo,distance<90,inspect.lights,mode==='menu'?inspect.expression:0,mode==='menu'?inspect.travel**2*(3-2*inspect.travel):air[i][0],mode==="menu"?demoWear(inspect.wear):residue[i]);
+       car.driver.update(cam,t,dark,state[i],drives[i],mode==="menu",inspect.demo,distance<90,i===0?inspect.lights:-1,mode==='menu'?inspect.expression:0,mode==='menu'?inspect.travel**2*(3-2*inspect.travel):air[i][0],mode==="menu"?demoWear(inspect.wear):residue[i],i===0&&prefs.fog);
+       if(!i)showLamps(car.driver);
     });
     updateWorld(cam,p,high,dark,t,mode,count);
     // Keep a stationary probe free of the player's own lighting and tyre shadow.
@@ -463,9 +485,9 @@ async function run() {
     if (lens.open){lens.key(k,e);return;}
     if(k==="KeyN"&&mode==="menu"&&!inspect.open){lens.enter();return;}
     if (k==="KeyO"&&!inspect.open){settings.show();return;}
-    if (k==="KeyT")clock();
+    if (k==="KeyT"&&!e.repeat)clock();
     if (k==="KeyG")graphics();
-    if (k==="KeyL")inspect.lamp();
+    if (k==="KeyL"&&!e.repeat)switchLamps();
     if (k === "KeyM") toggleSound();
     if (k === "Enter" && document.activeElement.tagName === "BUTTON" && mode==="menu" && document.activeElement.matches(":focus-visible")) {
       document.activeElement.click();

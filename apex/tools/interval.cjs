@@ -13,6 +13,9 @@ const E=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('
 if(!/^[0-9-]+$/.test(d.id))throw Error(d.id);
 // A compact comparison can show two independent details per side.
 function side(file){
+ if(file.panel){
+   return '<div class="settingView"><img src="'+data(file.panel)+'"></div>';
+ }
  if(typeof file==='string')return '<img src="'+data(file,file.endsWith('.png')?'image/png':'image/jpeg')+'">';
  return '<div class="frames">'+file.map(([img,caption,zoom=1,y=0,x=50])=>{
    if(!(zoom>=1&&zoom<5&&Math.abs(x)<=100&&y>=0&&y<=300))throw Error("Bad inset placement");
@@ -61,6 +64,8 @@ aside>div+div{border-left:2px solid #304450;padding-left:24px}
 .model{font-size:23px;font-weight:650;letter-spacing:1px;color:#dbe2ee;margin:14px 0 7px}
 .cars{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;align-items:center}
 .cars img{display:block;min-width:0}
+.settingView{height:805px;display:flex;align-items:flex-start;justify-content:center;background:#080e17}
+.settingView img{width:660px;max-height:805px;object-fit:contain;object-position:top}
 .frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 figure{margin:0;width:100%;position:relative;overflow:hidden;aspect-ratio:1.625;background:#0f1726}
 figure img{position:absolute;height:auto}
@@ -87,7 +92,7 @@ ${table(d.chart)}
  const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   const p=await b.newPage({viewport:{width:1960,height:700}});
-  await p.setContent(body);
+  await p.setContent(body,{timeout:120000});
   await p.evaluate(async()=>{
    await document.fonts.ready;
    await Promise.all(Array.from(document.images,i=>i.decode()));

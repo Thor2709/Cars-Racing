@@ -1,6 +1,6 @@
 """Physical reflectors, lenses and light wiring."""
 from panels import *
-def roundlamp(b,p,axis,r,lit=True,metal='Bright',glass=True,flute=True,depth=.64):
+def roundlamp(b,p,axis,r,lit=True,metal='Bright',glass=True,flute=True,depth=.64,mount=True):
  # Deep-drawn bucket, separate mounting ring, lens, reflector and shield.
  # d is the optical axis. Align the moulded ribs with the road even on
  # the strongly inclined lamp of the 930 and the DB5.
@@ -22,7 +22,7 @@ def roundlamp(b,p,axis,r,lit=True,metal='Bright',glass=True,flute=True,depth=.64
  h=.068-.394*(1.-(rho/.834)**2)
  step=.012*np.cos(a*(23 if b.detail>1 else 15))*(.611+.389*rho)
  surf=point(rho*np.cos(a),rho*np.sin(a),h+step)
- b.sheet('Lamp' if lit else 'Light',surf,d,loop=[0])
+ b.sheet(lit if isinstance(lit,str) else 'Lamp' if lit else 'Light',surf,d,loop=[0])
  cast('Bright',[(-.33,.161),(-.185,.165),(-.159,.114),(-.146,.102)],22)
  cast('Light',[(-.17,.102),(-.094,.135),(-.035,.137),(.017,.112),(.051,.069),(.054,.001)],22)
  cast('Gunmetal',[(.022,.087),(.059,.091),(.077,.068),(.094,.018),(.096,.001)],22)
@@ -49,7 +49,7 @@ def roundlamp(b,p,axis,r,lit=True,metal='Bright',glass=True,flute=True,depth=.64
   h=unit(u*np.sin(s)-v*np.cos(s));q=p+r*(.963*h+.091*d)
   b.rod('Steel',q-.01*r*d,q+.014*r*d,2.74,8)
   b.tube('Shadow',[q+.016*r*d+u*1.9,q+.016*r*d-u*1.9],.56,4)
- if lit:wire(b,True,p+d*.171*r,.038*np.sign(p[-1]))
+ if mount and lit:wire(b,True,p+d*.171*r,.038*np.sign(p[-1]))
 
 def chamber(b,F,m,x,y,w,h,base,rad=7,div=8,metal='Gloss',edge=True):
  # Individual reflector chamber with a raised, translucent prismatic cover.
@@ -58,13 +58,14 @@ def chamber(b,F,m,x,y,w,h,base,rad=7,div=8,metal='Gloss',edge=True):
  W=w-5.3;H=h-5.3
  area=rect(x,y,W,H,max(rad-2,1))
  F.fill(m,area,base+2.6,3.7,5,2.8,17)
- ink={'Lens':'Red glass','Light':'Bright','Lamp':'Bead','Amber':'Amber'}.get(m,'Steel')
+ red=m in ('Lens','Dual','Brake','Reflector','Rear guides')
+ ink='Red glass' if red else {'Lens':'Red glass','Light':'Bright','Lamp':'Bead','Amber':'Amber'}.get(m,'Steel')
  for u in np.linspace(-.426,.426,div+(3 if b.detail>1 else 0)):
   v=.398 if abs(u)<.4 else .32
   F.seam(ink,[(x+W*u,y-v*H),(x+W*u,y+v*H)],1.06,base+6.1,21.,4)
  for s in (-.196,.014,.197):
   F.seam('Steel' if m=='Light' else ink,[(x-W*.41,y+H*s),(x+W*.41,y+H*s)],.81,base+6.32,23.,4)
- F.fill('Red glass' if m=='Lens' else 'Amber glass' if m=='Amber' else 'Clear',area,base+5.8,4.9,6)
+ F.fill('Red glass' if red else 'Amber glass' if m=='Amber' else 'Clear',area,base+5.8,4.9,6)
  if edge:F.seam(metal,area,1.273,base+5.7,17.,5)
  return F.pts(P(x,y),base+11.6)
 

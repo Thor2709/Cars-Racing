@@ -60,7 +60,7 @@ def chrome_bar(b,front):
    # A small rear reflector in a turned chrome housing.
    p=position+P(93,-3,0.)
    b.lathe('Bright',p,n,[(-105,14),(-51,33),(-14,28),(-2,25),(0,24),(-3,21)],36)
-   b.lathe('Lens',p,n,[(-12,18),(-4,21),(-1,21),(3,15),(4,.001)],32)
+   b.lathe('Reflector',p,n,[(-12,18),(-4,21),(-1,21),(3,15),(4,.001)],32)
    b.lathe('Red glass',p,n,[(0,21),(5,14),(6,.001)],35)
    b.rod('Steel',p-P(27,0,0),position,17,12)
 def classic(b):
@@ -157,7 +157,7 @@ def classic(b):
   p=P(144.,519.,sg*654.)
   n=unit(P(-1,-.04,sg*.078))
   b.lathe('Bright',p,n,[(-141,13),(-64,49),(-6,46),(0,44),(1,41),(-7,35)],33)
-  b.lathe('Lamp',p,n,[(-6,35),(1,36),(13,29),(21,18),(24,.01)],31)
+  b.lathe('Position',p,n,[(-6,35),(1,36),(13,29),(21,18),(24,.01)],31)
   b.lathe('Clear',p,n,[(0,37),(9,34),(18,26),(26,12),(27,.01)],31)
   for a in np.linspace(0,2*pi,13)[:-1]:
    vec=P(0,np.sin(a),np.cos(a))
@@ -247,13 +247,13 @@ def classic_tail(b):
   F.plaque('Shadow',rim,12.,.0,3.4,'Gloss')
   F.fill('Bright',rim,16.,3.1,8,8.)
   F.seam('Bright',rim,3.,15.,13.)
-  for j,m in enumerate(['Amber','Lens','Light']):
+  for j,m in enumerate(['Amber','Lens','Reverse']):
    p=P(4467.-11.*abs(j-1),714.+91.*(1-j),636.*sg)
    n=unit(P(1.,.056*(1-j),.092*sg))
    b.lathe('Bright',p,n,[(-62.,45),(-22.,48),(-4,48),(4,46),(5,42),(3,40)],37)
    b.lathe('Rubber',p,n,[(2.,42),(6.,40),(1.,38)],35)
    b.lathe(m,p,n,[(-2,38),(7,39),(15,36),(22,30),(27,22),(29,.001)],38)
-   b.lathe({'Amber':'Amber glass','Lens':'Red glass','Light':'Clear'}[m],p,n,[(5,40),(15,39),(21,35),(29,24),(32,.01)],39)
+   b.lathe({'Amber':'Amber glass','Lens':'Red glass','Reverse':'Clear'}[m],p,n,[(5,40),(15,39),(21,35),(29,24),(32,.01)],39)
    if j==1:wire(b,False,p+28.*n,.12*sg)
    for z0 in [-33,33]:
     r=p+P(19.,0.,z0)
@@ -274,7 +274,7 @@ def classic_tail(b):
  b.ball('Bright',o,[116.,53.,331.],32,11,pow=.79)
  b.ball('Gloss',o+[6.,-17,0],[91.,29.,284.],22,9,pow=.73)
  for s in [-1.,1.]:
-  b.box('Light',o+[18.,-23.,s*93.],[51.,11.,49.],4.)
+  b.box('Plate lamp',o+[18.,-23.,s*93.],[51.,11.,49.],4.)
  p=P(4495.,491.,0)
  b.rod('Bright',p,p+[14.,0.,0.],14.,23)
  b.rod('Steel',p+[14.,0,0],p+[16.,0,0],9.,16)
@@ -380,16 +380,16 @@ def v540(b):
   axis=unit(P(-1.,.037,sg*.036))
   C=P(19.,585.,sg*324.)
   b.lathe('Gloss',C,axis,[(-67.,27.),(-49.,79.),(-23.,99.),(-14.,101.),(3.,100.),(5.,89.)],41)
-  roundlamp(b,C,axis,91.,True,'Bright',True)
+  roundlamp(b,C,axis,91.,'Full beam','Bright',True)
   lower=Field(b,lambda z,y,d:face(z*sg,y,d),[-1,0,sg*.33])
   # Full-width yellow indicator with a clear outer lens.
   lower.plaque('Gloss',rect(671.,336.,152.,60.,9),9.,1.,4.,'Bright')
   chamber(b,lower,'Amber',646.,336.,85.,52.,14.,6,9,'Gloss')
-  chamber(b,lower,'Light',716.,336.,54.,52.,14.,6,6,'Steel')
+  chamber(b,lower,'Position',716.,336.,54.,52.,14.,6,6,'Steel')
   lower.plaque('Well',rect(431.,316.,229.,111.,16.),7.2,1.1,4.6,'Rubber')
   for yy in np.linspace(277,350,7):
    lower.seam('Steel',[(329.,yy),(532.,yy)],1.,10.7,38.,4)
-  chamber(b,lower,'Light',428.,319.,159.,79.,14.,11,14,'Bright')
+  chamber(b,lower,'Fog lamp',428.,319.,159.,79.,14.,11,14,'Bright')
  # Thick black plate backing, no chrome surround on the central inlet.
  cam.plaque('Well',rect(0.,324.,629.,183.,16.),10.,.64,5.5,'Gloss')
  cam.plaque('Gloss',rect(0.,343.,538.,125.,6.),17.,.5,1.5,'Gloss')
@@ -442,7 +442,7 @@ def bolt_on_tail(b):
   corner=Field(b,lambda z,y,d:screen(sg*z,y,d),[1,0,sg*.28])
   box=rect(602.,696.,386.,140.,17.)
   corner.plaque('Shadow',box,24.,1.,3.2,'Bright')
-  for x,dx,m in [(451.,72.,'Light'),(537.,90.,'Amber'),(628.,84.,'Lens'),(726.,108.,'Lens')]:
+  for x,dx,m in [(451.,72.,'Reverse'),(537.,90.,'Amber'),(628.,84.,'Brake'),(726.,108.,'Lens')]:
    p=chamber(b,corner,m,x,695.,dx,124.,28.,9.,9,'Steel')
    if x==628.:wire(b,False,p,sg*.11)
   corner.seam('Bright',box,3.7,33.)
@@ -489,9 +489,9 @@ def bolt_on_tail(b):
   b.lathe('Well',path[-1],axis,[(35.,36.),(8.,34.),(6.,0)],29,inside=True)
   b.box('Gloss',P(4548.,348.,sg*379.),[81.,107.,164.],21.,cuts=3)
   lamp=Field(b,lambda z,y,d:P(4586.+d,y,z*sg),[1,0,0])
-  chamber(b,lamp,'Lens',379.,348.,126.,77.,8.,8.,9)
+  chamber(b,lamp,'Reflector',379.,348.,126.,77.,8.,8.,9)
   b.box('Bright',P(4588.,355.,sg*277.),[43.,58.,46.],11.,cuts=3)
-  b.box('Light',P(4596.,355.,sg*259.),[28.,41.,17.],4.)
+  b.box('Plate lamp',P(4596.,355.,sg*259.),[28.,41.,17.],4.)
  tag=Field(b,lambda z,y,d:P(4605.+(y-354.)*.067+d,y,z),[1.,0.,0.])
  tag.plaque('Gloss',rect(0.,356.,496.,154.,8),8.,1.,3.7,'Gloss')
  tag.art('back',0,356.,482.,121.,11.8)

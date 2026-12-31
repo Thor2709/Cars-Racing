@@ -3,7 +3,9 @@ const W=Number(process.env.W||966),H=Number(process.env.H||580),folder=process.e
 fs.mkdirSync(folder,{recursive:true});
 (async()=>{
  const web=process.env.SITE?path.resolve(process.env.SITE):null;
+ const fixture=process.env.DEV_STAGE?await require('./fixture.cjs')(process.env.DEV_STAGE):null;
  const host=require("node:http").createServer((req,res)=>{
+   if(fixture)return fixture(req,res);
    if(web){
      let uri=new URL(req.url,"http://127.0.0.1").pathname;
      if(uri==='/')uri='/index.html';
@@ -38,6 +40,49 @@ fs.mkdirSync(folder,{recursive:true});
    }
    for(const spec of process.argv.slice(2)){
       if(process.exitCode===1)throw Error('Page error in '+spec);
+      if(spec.startsWith('light=')){
+        const [id,view,hour,brake=0,power=-1]=spec.slice(6).split('/').map(Number);
+        const info=await p.evaluate(async({id,view,hour,brake,power})=>{
+          const a=review,s=a.inspect;
+          await a.garageManager.ready(id);
+          a.select(id);a.hour=hour;s.enter();if(!s.hidden)s.toggle();
+          s.lights=power;s.zoom=1;s.demo=brake===2?3:brake?2:0;
+          const model=a.fleet[id],rig=model.body.userData.rig;
+          const n=id-8;
+          const D=[5.71,5.57,6.18,6.28,5.85,5.99,6.79][n];
+          const Y=[.62,.61,.67,.66,.64,.615,.696][n];
+          const R=[.04,.0,.043,.134,.014,.036,.077][n];
+          const spots=[
+            [.735,.148,D*1.045,0,Y,R-.056],[1.571,.081,D*1.145,0,Y,R],[2.48,.174,D*1.125,0,Y,R+.175],
+            [.22,.103,4.96,0,Y,-.87],[3.03,.11,4.78,0,Y,1.02]
+          ];
+          if(view>4){
+            const stop=view===6 || view===8;
+            const point=(stop?rig.stops:rig.lamps).find(p=>p[0]>0)||(stop?rig.stops:rig.lamps)[0];
+            spots[view]=[stop?2.67:.414,.198,view<7?1.57:2.51,Math.abs(point[0]),point[1],point[2]];
+          }
+          const [az,e,d,x,y,z]=spots[view];
+          s.angle=az;s.elevation=e;s.base=d;s.target.set(x,y,z);
+          // Settle the pop-up mechanism before taking the still.
+          for(const t of [1.1,1.25,1.4,1.55,1.7,1.85]){
+            a.dt=t;a.position();
+            if(!model.driver.moving)break;
+          }
+          a.renderer.info.autoReset=false;a.renderer.info.reset();
+          a.render();
+          if(!model.root.visible||a.chosen!==id)throw Error('Review car hidden');
+          const rows={};
+          model.root.traverse(o=>{
+           if(!o.isMesh)return;
+           const m=o.material;
+           if(m.emissive?.getHex()||m.name==='Pearl base and lacquer'||m.name==='Glass')rows[m.name]=[m.emissiveIntensity,m.emissive.getHexString(),m.roughness,m.metalness,m.opacity];
+          });
+          return {amp:model.driver.amp.toArray(),power:s.lights,stats:a.renderer.info.render,material:rows};
+        },{id,view,hour,brake,power});
+        const name='c'+id+'-'+view+'-'+hour+'-'+brake+'-'+power;
+        fs.writeFileSync(path.join(folder,name+'.json'),JSON.stringify(info,null,1)+'\n');
+        await snap(name);continue;
+      }
       if(spec==='time-controls'){
         const state=await p.evaluate(()=>{
           const a=review,h=document.querySelector('#menu .clock'),times=[h.textContent];

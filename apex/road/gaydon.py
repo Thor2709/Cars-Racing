@@ -34,17 +34,17 @@ def vh(b):
    n=unit(P(-1.,.277,.16*sg));center=m.pts(P(s,h))
    origin=center+n*(-d)+[0,-11.,0]
    b.lathe('Bright',origin,n,[(-81,r*.62),(-57,r*1.06),(-31,r*1.125),(-8,r*1.12),(4.,r*1.05)],36)
-   roundlamp(b,origin,n,r,active,'Bright',True,not active)
+   roundlamp(b,origin,n,r,True if active else 'Full beam','Bright',True,not active,mount=active)
    if active:
     b.lathe('Clear',origin,n,[(8.,r*.81),(14.,r*.73),(19.,r*.55),(23.,r*.31),(24.,.003)],33)
   # Running lights tucked against the lower chromatized rail.
   path=open_cv([(452,611),(499,598),(619,611),(700,626),(759,655),(807,708)],46)
   m.seam('Bright',path,7.,-5.,9.,7)
-  m.seam('Light',path+[0.,5.],3.1,-2.8,8.,7)
+  m.seam('Position',path+[0.,5.],3.1,-2.8,8.,7)
   for x in np.linspace(479.,574.,9):
    y=601.+.092*(x-485.)
    u=m.pts(P(x,y),.5)
-   b.ball('Light',u,[7.,6.,7.],7,4)
+   b.ball('Position',u,[7.,6.,7.],7,4)
   m.fill('Clear',cap,3.1,16.,12,0.,10.)
   seamtop(b,0,327.,577.,sg,b.wind[0]+5.,.64)
   m.seam('Shadow',[(541.,466.),(774.,471.),(974.,481.),(p.max,492.)],1.45,1.15)
@@ -58,7 +58,7 @@ def vh_rear(b):
  from housings import cooler,outlet,numberplate,marker,seamtop
  p=b.press[1];f=p.field
  # Narrow high brake light under the turned lip of the hatch.
- chamber(b,f,'Lens',0.,909.,235.,22.,3.,8.,11,'Gloss')
+ chamber(b,f,'Brake',0.,909.,235.,22.,3.,8.,11,'Gloss')
  f.art('crest',0.,794.,132.,87.,3.8,18)
  f.art('script',249.,728.,148.,47.,5.2,19)
  p0=p.offset(0.,873.,2.4)
@@ -77,10 +77,11 @@ def vh_rear(b):
    for j,x in enumerate(np.linspace(407.,881.,29)):
     y=(855.-(x-398.)*.062 if upper else 724.+(x-397.)*.025)
     h=14. if j<24 else 11.
-    m.seam('Red glass',[(x,y-h),(x,y),(x,y+h)],2.3,-.36,7.,4)
+    material='Brake' if upper else 'Reverse' if j<8 else 'Rear guides'
+    m.seam(material,[(x,y-h),(x,y),(x,y+h)],4.7 if upper else 3.95,.32,7.,6)
     if j in [7,16,24]:m.seam('Steel',[(x-6,y-h),(x-6,y+h)],.61,1.)
   # Return around the rear flank, beyond the hatch cut.
-  m.seam('Red glass',open_cv([(432.,839.),(662.,819.),(841.,808.),(901.,797.),(909.,771.),(874.,748.),(584.,741.),(435.,741.)],21),
+  m.seam('Rear guides',open_cv([(432.,839.),(662.,819.),(841.,808.),(901.,797.),(909.,771.),(874.,748.),(584.,741.),(435.,741.)],21),
          6.,.1,13.,7)
   m.fill('Red glass',outline,2.,4.1,9,0.,12.)
   stripe=cv([(371,757),(392,831),(674,809),(812,795),(843,781),(840,766),(812,756),(651,754)],10.)
@@ -91,7 +92,7 @@ def vh_rear(b):
   # Hatch cut, rear-wing cap and the bumper break below the light.
   m.seam('Shadow',open_cv([(0,705),(250,704),(362,709),(392,885),(561,872),(570,917),(553,980),(517,1077),(492,1159)],21.),1.7,1.7,11.)
   m.seam('Shadow',open_cv([(948.,738.),(981.,703.),(1036.,689.),(1122.,689.)],16),1.57,1.51,11.)
-  marker(p,591.,514.,152.,43.,sg,'Lens',16,-.024)
+  marker(p,591.,514.,152.,43.,sg,'Reflector',16,-.024)
   circle=squircle(685.,549.,26.,24.,16)
   m.seam('Shadow',circle,.71,1.)
   # Polished oval cut, no fin or exposed cylindrical tip.
@@ -138,13 +139,13 @@ def led_module(p,sg):
   m.fill('Steel',v,.7,1.,6,4.,11.)
   m.seam('Bright',v,2.1,2.8,7.)
   for h in [-21.,1.,24.]:
-   m.seam('Lamp',[(x-25.,y+h-4.),(x+21.,y+h+4.)],5.7,3.9,9.,6)
+   m.seam('Full beam' if j==0 else 'Lamp',[(x-25.,y+h-4.),(x+21.,y+h+4.)],5.7,3.9,9.,6)
   for w in (-1,1):
-   m.seam('Lamp',[(x+w*23.,y-23.+w*5.),(x+w*28.,y+24.+w*4.)],3.91,3.6,9.)
+   m.seam('Full beam' if j==0 else 'Lamp',[(x+w*23.,y-23.+w*5.),(x+w*28.,y+24.+w*4.)],3.91,3.6,9.)
  # Continuous light rail with a curved return at its outer end.
  rail=open_cv([(577.,741.),(599.,740.),(829.,779.),(857.,793.),(863.,802.)],13.)
  m.seam('Light',rail,13.,-.74,8.,9)
- m.seam('Lamp',rail,9.11,5.1,8.,9)
+ m.seam('Daylight',rail,9.11,5.1,8.,9)
  # Fine prisms on the lower DRL curve.
  shade=open_cv([(583.,653.),(607.,631.),(682.,632.),(761.,644.),(814.,663.),(848.,684.)],20.)
  m.seam('Bead',shade,10.,1.5,10.,8)
@@ -216,7 +217,7 @@ def am6_rear(b):
  numberplate(p,0.,437.,522.,122.,-12.,False,'Gloss')
  b.ball('Gloss',p.offset(0.,522.,-8.),[41.,24.,53.],16,9)
  for x in [-175.,175.]:
-  b.box('Light',p.offset(x,521.,-9.),[23.,11.,45.],4.)
+  b.box('Plate lamp',p.offset(x,521.,-9.),[23.,11.,45.],4.)
  # A lower carbon-fibre span with turned edges around the body colour.
  # The straight centre starts below the plate, then rises over each
  # pair of outlets and sweeps down past the wheelhouse.
@@ -268,6 +269,11 @@ def am6_rear(b):
   rad=7.7-4.8*soften((rail[:,0]-764.)/244.)
   b.tube('Lens',pnt,rad,9,axis=[0,1,0])
   b.tube('Red glass',m.pts(rail,11.),rad+.9,9,axis=[0,1,0])
+  # Additional stop and reversing apertures share the smoked outer housing.
+  k=(n>580.)&(n<917.)
+  m.seam('Brake',np.c_[n[k],y[k]+13.8],4.21,10.,7.3,7)
+  k=(n>604.)&(n<745.)
+  m.seam('Reverse',np.c_[n[k],y[k]-15.6],3.07,9.7,8.,6)
   wire(b,False,m.pts(P(593.,816.),16.),.132*sg)
   m.seam('Shadow',open_cv([(0.,770.),(472.,771.),(542.,769.),(611.,779.),(614.,848.),(614.,930.),(605.,993.),(589.,1068.),(597.,1136.)],17.),1.73,1.43,10.)
   m.seam('Shadow',[(1101.,855.),(1234.,870.)],1.44,1.44,11.)
@@ -282,7 +288,7 @@ def am6_rear(b):
    m.seam('Shadow',squircle(s0,569.,26.,25.,18,.896),1.22,2.)
   # The red marker sits just above the twin black exhaust ports.
   patch=cv([(559.,449.),(695.,446.),(712.,451.),(678.,476.),(568.,477.)],8.)
-  m.fill('Lens',patch,15.,3.7,8,4.,11)
+  m.fill('Reflector',patch,15.,3.7,8,4.,11)
   m.fill('Red glass',patch,19.1,4.3,8,0.,12.)
   m.seam('Gloss',patch,1.98,17.,11.)
   for station,level in [(553.,366.),(702.,368.)]:

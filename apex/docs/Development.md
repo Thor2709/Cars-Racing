@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 12:44 UTC
+## Development build 05 · 31 December, 13:10 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -84,6 +84,16 @@ With opaque windows, the interior test still picked up 69 pixels across 238 view
 ### 12:44 UTC · Full-car views in interval comparisons
 
 The owner’s 23:42 instruction adds full-car views from several angles to the existing half-hour comparisons. The [12:46 sheet](../media/updates/2026-12-31-1246.jpg) pairs three whole-car views per model with the changed details and test results. It covers all seven affected production cars. There was no circuit revision in this interval.
+
+### 13:10 UTC · Lamps, paint and saved lighting
+
+**In development for 05.** The [half-hour comparison](../media/updates/2026-12-31-1316.jpg) contains three full angles on both sides of the comparison for all seven cars. It includes the real settings panel and four in-game lighting conditions. The [lighting review](../media/road/05/lamps/README.md) links 39 studio pairs, seven game pairs and the test record. The site still runs 04.
+
+The updated Race settings remember the selected time of day. **T** cycles through midday, sunset, night and dawn. **N** from the grid opens the sky viewer and returns to the previous time on exit. **L** and a button on the speed display cycle automatic, off, low and high beam. The 944, 930, 1977 Vantage and 730d can also use front fog lamps with low beam. Opponents keep automatic lighting independent of the player. In inspection, **Space** cycles idle, engine revs, braking and reverse on the road cars. Different beam lengths, spread and falloff affect the track surface as the car pitches and rolls.
+
+Seven new paint settings separate the solid red Porsche finishes from the metallic greys, silver and green. The lamps now have individual optical parts and switched materials. The 930 centre panel no longer lights under braking. The green Vantage and BMW instrument displays now bypass a lighting shader intended for physical surfaces. The 944 passed electrical tests with a dark centre because a backing panel crossed the reflector bowl. Replacing both faces with open surrounds cleared the beam in the repeat studio capture.
+
+All 1,372 switch tests passed, plus 90 frames of the 944's pop-up mechanism. The settings panel passed layout checks at nine viewport sizes and restored the chosen time, lamps and fog setting after reload. The 238-view bodywork test also passed at 3,840 × 2,304 on the preceding window-seal revision. No track geometry change in this interval. Further work includes the 1977 auxiliary bowls, BMW projector contrast, bypassing the legacy shared material in the lower detail versions and repeating the four-sky checks on the final meshes. Beam shape, output and paint values are visual estimates.
 
 ## Checkpoint 01 · Historical record
 

@@ -19,7 +19,15 @@ def popups(b):
    return P(111.+(y-709)*slope-h,y,sg*(528.+z))
   M=Field(b,mount,[-1,0,0])
   border=cv([(-112,582),(-107,823),(-79,835),(87,833),(114,815),(111,612),(91,587),(74,580)],19)
-  M.plaque('Well',border,1.,3.4,2.4,'Gloss')
+  # Cut through the sloping face behind each lamp. The bowl reaches
+  # 31 mm behind the bezel. A solid panel here obscures the filament.
+  outer=refine(border,9.)
+  center=P(-2.,705.)
+  opening=center+unit(outer-center)*87.1
+  M.strip('Well',outer,opening,1.,4.1,4)
+  M.strip('Well',opening,opening,4.1,-37.,2)
+  M.seam('Gloss',border,2.4,1.3,23)
+  M.seam('Rubber',opening,2.29,4.2,9.,6)
   Q=mount(*border.T,0)
   A0=np.array([.0,.28,.67,1.])[:,None,None]
   rear=Q+[111,0,0]
@@ -98,8 +106,8 @@ def transaxle(b):
    b.rod('Gloss',center,center+P(-2,0,0),4.4,8)
    b.rod('Steel',center+P(-2,0,0),center+P(-3,0,0),2.6,8)
   area.plaque('Shadow',rect(pos,394,331,104,11),7.,1.,3.,'Steel')
-  chamber(b,area,'Lamp',pos-sg*72,394,177,95,11.,7,11,'Bright')
-  chamber(b,area,'Light',pos+sg*88,394,146,95,11.,7,16,'Steel')
+  chamber(b,area,'Full beam',pos-sg*72,394,177,95,11.,7,11,'Bright')
+  chamber(b,area,'Fog lamp',pos+sg*88,394,146,95,11.,7,16,'Steel')
   area.seam('Gloss',[(pos+sg*17,347),(pos+sg*17,441)],2.,21.)
   p=skin(sg*532,534,3.)
   b.ball('Gloss',p,[26,17,34],14,7,pow=.678)
@@ -173,7 +181,7 @@ def transaxle_rear(b):
   for strip,yy in enumerate([621,702]):
    for j,(o,width) in enumerate([(382,122),(523,145),(677,155)]):
     if j==2 and strip==1:o=663;width=128
-    m=['Lens','Light','Amber'][j]if strip else 'Lens'
+    m=['Reflector','Reverse','Amber'][j] if strip else ['Reflector','Brake','Lens'][j]
     q=chamber(b,face,m,sg*o,yy,width,79.,5.,7,8,'Gloss')
     if not strip and j==1:wire(b,False,q,.126*sg)
   face.seam('Gloss',[(314*sg,659),(750*sg,659)],2.5,16.1)
@@ -370,7 +378,7 @@ def flat_six(b):
   p=along(591.,488.,-43.)
   b.ball('Gloss',p,[24,14,33],12,7)
   f.plaque('Shadow',rect(514*sg,278,196,85,12),10.5,2.,5.,'Paint')
-  chamber(b,f,'Light',512*sg,279,157,64,14.,8,14,'Steel')
+  chamber(b,f,'Fog lamp',512*sg,279,157,64,14.,8,14,'Steel')
   bellows(b,sg,True);bellows(b,sg,False)
   # Curved metal returns behind the strip.
   b.box('Paint',[375,424,sg*693],[202,145,92],31.,cuts=3)
@@ -419,9 +427,9 @@ def turbo_rear(b):
   F=Field(b,lambda s,y,d:wrap(s*sg,y,d),[1,0,sg*.49])
   F.plaque('Well',cv([(451,530),(455,645),(976,646),(1013,529)],13),3.,1.8,3.,'Shadow')
   # ECE optics. A thin colourless reverse strip between red and amber.
-  p=chamber(b,F,'Lens',517,587,124,105.,8.,6.,8)
+  p=chamber(b,F,'Dual',517,587,124,105.,8.,6.,8)
   wire(b,False,p,sg*.115)
-  chamber(b,F,'Light',611,587,58,105.,8.,5.,5)
+  chamber(b,F,'Reverse',611,587,58,105.,8.,5.,5)
   chamber(b,F,'Amber',806,587,323,105.,8.,9.,19)
   for st in [470.,660.,945.]:
    o=wrap(sg*st,586.,17.1)
@@ -444,7 +452,7 @@ def turbo_rear(b):
   # Individually moulded rounded over-riders, cut-outs and plate lamps.
   b.box('Rubber',P(4203.,y,z),[174,211,142],46,cuts=4)
   b.box('Well',P(4245.,y,z-sg*66),[67,93,28],13,cuts=2)
-  b.box('Light',P(4238.,y+8.,z-sg*79),[48,56,7],3.)
+  b.box('Plate lamp',P(4238.,y+8.,z-sg*79),[48,56,7],3.)
   for yy in [369.,452.]:
    b.rod('Gloss',P(4277.,yy,z),P(4290.,yy,z),7.,12)
   # Flush end reflectors return around a small rubber mounting button.
@@ -453,7 +461,7 @@ def turbo_rear(b):
    q=z/822.
    return P(b.L-27.-238.*(.24*q*q+.39*q**6+.37*q**14)+d,y,sg*z)
   F=Field(b,cuff,[1,0,sg*.68])
-  chamber(b,F,'Lens',515.,418.,55.,39.,2.6,4.,5)
+  chamber(b,F,'Reflector',515.,418.,55.,39.,2.6,4.,5)
   dot=cuff(471.,421.,6.)
   b.rod('Rubber',dot-[9,0,0],dot+[9,0,0],24,18)
   b.rod('Gloss',dot+[9,0,0],dot+[10,0,0],14,18)

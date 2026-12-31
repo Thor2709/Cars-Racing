@@ -59,18 +59,18 @@ def lightbar(b,p,sg):
   m.fill('Shadow',eye,-8.,4.3,7)
   m.seam('Bright',eye,1.53,-7.,10.)
   iris=squircle(s,y,w*.514,51.,36,.885,.041)
-  m.fill('Lamp',iris,-5.,4.,5)
+  m.fill('Full beam' if j else 'Lamp',iris,-5.,4.,5)
   m.fill('Gloss',squircle(s-4.,y+3.,w*.351,41.,31,.896,.065),-1.,5.,7)
   m.fill('Clear',iris,1.,11.,7)
   m.seam('Bead',open_cv([(s-.52*w,y+34.),(s-.48*w,y-8.),(s-.27*w,y-37.),(s+.25*w,y-34.),
                          (s+.485*w,y-3.),(s+.55*w,y+32.)],14.),7.7,-.3,9.)
   lead=open_cv([(s-.518*w,y+19.),(s-.43*w,y-14.),(s-.247*w,y-35.),(s+.241*w,y-32.),(s+.48*w,y-5.),(s+.531*w,y+25.)],9.)
-  m.seam('Lamp',lead,5.24,3.2,8.,7)
+  m.seam('Daylight',lead,5.24,3.2,8.,7)
   if not j:wire(b,True,m.pts(P(s,y),1.),sg*.062)
  edge=open_cv([(464.,727.),(553.,728.),(693.,754.),(808.,794.),(942.,840.),(1053.,851.)],32.)
  m.seam('Steel',edge,9.8,-1.,11.)
  m.seam('Light',edge-[0,7.],6.6,3.,11.)
- m.seam('Lamp',edge-[0,14.],3.6,4.9,9.)
+ m.seam('Daylight',edge-[0,14.],3.6,4.9,9.)
  m.seam('Bright',open_cv([(872,698),(967,768),(1034,814)],12.),2.83,3.,11.)
  # Individual outer faceted turning-light reflectors.
  for k in range(11):
@@ -125,7 +125,7 @@ def seven(b):
   for i in range(3):
    q=651.+67.*i
    m.fill('Bright',rect(q,415.,46.,22.,7.),-.7,1.,6)
-   m.fill('Lamp',rect(q+3.,415.,27.,15.,4.),1.8,3.,4)
+   m.fill('Fog lamp',rect(q+3.,415.,27.,15.,4.),1.8,3.,4)
   m.fill('Clear',rect(731.,415.,204.,38.,10.),2.8,6.,7)
   # Parking sensors and washer cover, not a painted image.
   for s,h in [(363.,480.),(907.,527.)]:
@@ -169,9 +169,9 @@ def g11_rear(b):
   under=open_cv([(493.,899.),(569.,890.),(660.,885.),(821.,881.),(919.,884.),(973.,907.),(1023.,958.)],36.)
   lower=open_cv([(526.,860.),(626.,850.),(802.,845.),(904.,845.),(980.,858.),(1068.,925.),(1091.,963.)],33.)
   m.seam('Shadow',under-[0,12.],13.,1.9,13.,7)
-  m.seam('Lens',under,11.,7.4,11.,9)
+  m.seam('Rear guides',under,11.,7.4,11.,9)
   m.seam('Red glass',under,9.4,12.,12.,8)
-  m.seam('Lens',lower,7.9,5.,9.)
+  m.seam('Rear guides',lower,7.9,5.,9.)
   m.seam('Red glass',lower,7.1,8.1,9.)
   m.fill('Red glass',outline,6.,5.9,11,0.,11.)
   # The brushed bar tapers into the red surround around the corner.
@@ -179,6 +179,12 @@ def g11_rear(b):
   m.seam('Gloss',inlay,18.6,7.,11.,9)
   m.seam('Steel',inlay,9.76,19.,11.,7)
   m.seam('Bright',inlay+[0.,4.],4.1,27.,11.,6)
+  # The L-shaped fibres are position lamps. The separate row of cells
+  # between them and the reverse bank are powered independently.
+  for x in np.linspace(642.,922.,18):
+   y=np.interp(x,under[:,0],under[:,1])-20.
+   m.seam('Brake',[(x,y-6.5),(x,y+6.5)],4.7,10.8,6.,6)
+  m.seam('Reverse',open_cv([(504.,930.),(550.,923.),(612.,920.)],9.),6.67,11.7,9.,7)
   for x in np.linspace(637.,885.,14):
    m.seam('Red glass',[(x,855.),(x,866.)],1.64,11.,12.)
   wire(b,False,m.pts(P(613.,888.),18.),.117*sg)
@@ -188,7 +194,7 @@ def g11_rear(b):
   m.seam('Shadow',open_cv([(1046.,869.),(1150.,818.),(1205.,807.),(1420.,807.)],42.),1.58,1.44,12.)
   # Red rear reflector and discrete bumper sensors.
   part=cv([(551.,692.),(566.,723.),(803.,716.),(815.,708.),(797.,684.)],7.)
-  m.fill('Lens',part,3.,2.,7,3.,13.)
+  m.fill('Reflector',part,3.,2.,7,3.,13.)
   m.fill('Red glass',part,5.1,4.,8,0.,12.)
   m.seam('Gloss',part,1.12,3.,12.)
   for x,y in [(328.,560.),(842.,542.)]:

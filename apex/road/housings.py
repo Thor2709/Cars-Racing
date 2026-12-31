@@ -77,7 +77,7 @@ def marker(p,x,y,w,h,sg,m='Lens',r=10,drop=0):
  A=squircle(x,y,w,h,44,.49,drop)
  F=p.side(sg)
  F.fill(m,A,3.,2.,7,4.,16.)
- F.fill('Red glass' if m=='Lens' else 'Clear',A,5.1,3.,7)
+ F.fill('Red glass' if m in ('Lens','Reflector') else 'Clear',A,5.1,3.,7)
  F.seam('Gloss',A,1.24,2.,14.)
 def eyebrow(b,f,curve,r=1.8,d=3.1,colour='Bright'):
  # Eyelid detail, with the rubber bead behind the bright rim.

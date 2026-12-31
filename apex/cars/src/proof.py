@@ -33,7 +33,7 @@ void main(){
 """,fragment_shader=Path("src/studio.glsl").read_text())
 prog['base']=0;prog['orm']=1;prog['emit']=2
 white=ctx.texture((1,1),4,b'\xff'*4)
-def load(i,after):
+def load(i,after,switches=None):
  raw_input=after==-1
  after=after>0
  path=Path('../grid8/models/%d.glb'%i if raw_input else ('output/'+names[i]+'.glb' if os.getenv('HI') and i<8 else '../build/models/%d.glb'%i) if after else '../../workshop/models/'+names[i]+'.glb')
@@ -103,6 +103,10 @@ def load(i,after):
 
   coat=m.get("extensions",{}).get('KHR_materials_clearcoat',{}).get('clearcoatFactor',0.)
   settings=[p.get('baseColorFactor',[1.]*4),[met,rough,coat,blend],np.array(m.get('emissiveFactor',[0.]*3))*m.get('extensions',{}).get('KHR_materials_emissive_strength',{}).get('emissiveStrength',1.)*float(os.getenv('GLOW',.55))]
+  if switches is not None:
+   # Keep a reference to the radiance of every physical piece (including
+   # both pop-up housings) so a switch test need only load the mesh once.
+   switches.setdefault(m.get('name'),[]).append(settings[2])
   vb=ctx.buffer(np.c_[v,n,uv,occ].astype('f').tobytes());ix=ctx.buffer(f.astype('u4').tobytes())
   vao=ctx.vertex_array(prog,[(vb,'3f 3f 2f 1f','p','n','uv','occ')],ix)
   resources.extend([vao,vb,ix])

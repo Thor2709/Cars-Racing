@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 12:44 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 13:10 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -159,3 +159,10 @@ The fifth correction remains open. Review the wider camera results, the new car 
 #### 12:44 UTC · Full-car views in interval comparisons
 
 For each interval use one comparison image where practical. For every car touched, show the complete vehicle from a few matched angles before and after, plus detail views. Include the affected parts of the circuit when changed. Continue to cover all other work in short test notes. Archive the complete ThreeJS project ZIP at each checkpoint separately.
+
+#### 13:10 UTC · Lamps, paint and saved lighting
+
+- [x] Separate running, brake, reverse and main-beam functions on the seven road cars. Add independent automatic lights for AI and remember the selected time on reload.
+- [x] Compare the lamp pieces under fixed studio exposure, exercise the settings and check the original window repairs at 3,840 pixels across.
+- [ ] Check the 1977 inner spotlights, current Vantage projectors and BMW dipped beam. Compare the road cars at all four times and confirm that reduced meshes retain every switched surface and correct gear response.
+- [ ] Complete the fifth correction and rerun compression against that revision before publishing 05.
