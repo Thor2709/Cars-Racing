@@ -1,4 +1,5 @@
 from optics import *
+from dj_layout import upper,lower,side as side_units
 from acoustics import driver as speaker,platter,install,glass
 def bay(b):
  install(b);glass(b)
@@ -12,21 +13,35 @@ def bay(b):
    b.geo[next(j for j,p in enumerate(b.geo)if p is old)]=(4,0,v,n,uv,f[v[f,2].mean(1)>=.004])
   else:
    rear=f[v[f,2].mean(1)<-.2]
-   p=v.copy();p[:,2]+=.045
+   from dj_layout import cover_relief
+   p=v.copy();p[:,2]+=.074
+   # A gently swept outer cover, local to the rear panel. Its tangent
+   # needs the same displacement derivative as the surface normal.
+   ids=np.unique(rear)
+   depths,slopes=cover_relief(v[ids,1])
+   v[ids,2]-=depths
+   n[ids,1]+=slopes*n[ids,2]
+   n[ids]=unit(n[ids])
    b.add('Carbon',p,n,rear)
+   # Join the backing to the original aperture. An offset patch by itself
+   # exposes the floor through the corners during oblique views.
+   from acoustics import return_seal
+   return_seal(b,v,p,rear)
  # arc fits in the upper third of the rear hatch, in its tilted plane
  a=unit(B+U*.399);x,y,_=frame(a)
- c=np.array([-.004,1.09,-1.366])
+ from dj_layout import shelf
+ c=shelf(True)
  def arc(radius,offset=0):
   t=np.linspace(0,pi,87 if b.hi else 45)
   return c+radius*(np.cos(t)[:,None]*R+np.sin(t)[:,None]*y)+offset*a
  b.tube('Turntable',arc(.38),.099,sides=22)
+ b.tube('Acoustic green',arc(.38,.096),.008,sides=7)
  b.tube('Rear trace',arc(.483,.036),.0089,sides=7)
  b.tube('Rear trace',arc(.275,.052),.0109,sides=7)
  # Accordion ribs around the sub enclosure
  for j,t in enumerate(np.linspace(.035,pi-.035,163 if b.hi else 118)):
   spoke=R*cos(t)+y*sin(t);p=c+.38*spoke
-  b.ring('Rib' if j%5 else 'Turntable',p,np.cross(a,spoke),.0989,.0034 if b.hi else .0049,26,sides=4)
+  b.ring(('Copper band' if sin(t)>.4 and j%8 else 'Rib') if j%5 else 'Turntable',p,np.cross(a,spoke),.0989,.0034 if b.hi else .0049,26,sides=4)
  for s in [-1,1]:
   b.lathe('Spun alloy',c+R*.38*s,y,[(.116,-.029),(.118,.004),(.114,.055),(.102,.058)],36)
   b.ring('Mint',c+R*.38*s+y*.053,y,.109,.005,40)
@@ -34,19 +49,17 @@ def bay(b):
  platter(b,c,y,a)
  # Five transducers around each side, a triple lower bank and a quad in each quarter window
  for s in (-1,1):
-  for x0,h,r,z in [(.345,1.55,.053,-1.195),(.51,1.481,.094,-1.203),(.59,1.322,.077,-1.267),(.631,1.205,.046,-1.303),(.649,1.124,.034,-1.327)]:
-   speaker(b,(s*x0-.004,h,z-.005+.004*s),B+U*.41+s*R*.117,r,.2*s)
-  speaker(b,(.39*s-.005,.748,-1.464),B+U*.034+s*R*.081,.128,.115*s)
-  for z,h,r in [(-.227,1.327,.155),(-.502,1.423,.09),(-.506,1.235,.073),(-.802,1.382,.154)]:
-   pos=np.array([s*(.737-(h-1.28)*.409-z*.018+.023)-.002,h,z])
-   speaker(b,pos,R*s+U*.414+F*.018,r,s*.54)
-  n=R*s+U*.415+F*.018
+  for driver in upper(s,True):speaker(b,*driver,'hatch')
+  speaker(b,*lower(s,True),'bass')
+  for driver in side_units(s,True):speaker(b,*driver,'side')
   # light guides at each side window
   path=np.array([[.649*s,1.523,-.018],[.657*s,1.531,-.51],[.661*s,1.562,-.916],[.704*s,1.48,-1.02],[.762*s,1.278,-1.079]])
   b.tube('Blue LED',path,.0052)
- speaker(b,(-.005,.702,-1.47),B,.182,-.016)
+ speaker(b,*lower(0,True),'bass')
  from acoustics import rack
  rack(b)
+ from acoustics import contour
+ contour(b)
  for s in (-1,1):
   for j in range(2):
    p=np.array([s*.431,.534+j*.034,-1.474]);q=p+np.array([s*.265,.055,.016])
@@ -83,8 +96,13 @@ def setup(b):
   path=np.array([[1.132,1.625,-.493],[1.063,1.964,-.707],[1.036,2.032,-.8],[1.014,2.086,-.947],[.977,2.146,-1.287],[.932,2.247,-1.849],[1.062,1.73,-1.584],[1.084,1.633,-1.473],[1.132,1.625,-.493]])
   path[:,0]=s*(path[:,0]-.003)-.004
   path[:,2]-=.006*(1+s)
-  b.tube('Cyan',path,.014,sides=7,closed=True)
-  b.tube('Blue LED',[[s*1.031,1.869,-1.331],[s*.42,1.871,-1.323],[0,1.872,-1.323]],.007)
+  # Light guide on both edges of the wing end plate. A night track
+  # camera can see its smooth inside face as well as the painted face.
+  b.tube('Wing blade',path,.014,sides=9,closed=True)
+  inset=path-s*.022*R
+  b.tube('Wing blade',inset,.0106,sides=8,closed=True)
+  b.sheet('Wing blade',np.stack([path,inset]),closed=True,flip=s<0)
+
   for j in range(5):
    # Individual 15 mm-segment bargraphs instead of the printed bars.
    def line(h):

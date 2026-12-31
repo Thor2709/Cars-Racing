@@ -66,6 +66,7 @@ def load(i,after,switches=None,comparison_indices=None,geometry=None):
  raw_input=after==-1
  after=after>0
  path=Path('../grid8/models/%d.glb'%i if raw_input else ('output/'+names[i]+'.glb' if os.getenv('HI') and i<8 else '../build/models/%d.glb'%i) if after else '../../workshop/models/'+names[i]+'.glb')
+ if i<8 and after and os.getenv("APEX_CANDIDATE_DIR"):path=Path(os.environ["APEX_CANDIDATE_DIR"])/path.name
  if i>=8 and os.getenv("COACHWORK"):path=Path(os.environ["COACHWORK"])
  b=path.read_bytes();z=int.from_bytes(b[12:16],'little');d=json.loads(b[20:z+20]);memo={}
  def read(j):

@@ -49,11 +49,13 @@ if 'app' in parts:
  fromdir(root/'Zandvoort','*.txt')
 if 'candidates' in parts:
  fromdir(app/'road','revision06/*.glb')
+ fromdir(app/'cars','revision06/*.glb')
 if 'updates' in parts:
  fromdir(app/'docs','*.md')
  fromdir(app/'tools','interval.cjs checkpoint.py')
  fromdir(app/'media/updates','*.jpg')
  fromdir(app/'media/road/06','*.jpg *.svg *.md')
+ fromdir(app/'media/film/06','**/*.jpg **/*.json **/*.md')
 if 'details' in parts:
  fromdir(app/'road','*.py *.json *.rs *.cjs textures/*.png')
  fromdir(app/'media/road/05/details','**/*.jpg *.json *.md')

@@ -100,8 +100,8 @@ def export(i,sz):
   elif label in ('Brake','Stop'):key='Tail and brake'
   elif label in ('Projector','Halo','Dipped','Diode'):key='Headlamps'
   elif label in ('Beacon',):key='Side markers'
-  elif label in ('Neon purple','Cone lamp','Rear trace','Axial','Spectrum'):key='Cabinet lights'
-  elif label in ('Trim light','Acoustic green','Rib'):key='Acoustic trim'
+  elif label in ('Neon purple','Cone lamp','Rear trace','Axial','Spectrum','Frosted dome','Rear violet'):key='Cabinet lights'
+  elif label in ('Trim light','Acoustic green','Rib','Copper band'):key='Acoustic trim'
   elif label.startswith('EQ '):key='Equalizer'
   else:key='Accent LEDs'
   palettes[key].append((label,c,r,m,light,powr))
@@ -134,7 +134,7 @@ def export(i,sz):
   else:c=np.zeros(3)
   groups=defaultdict(list)
   for m,w,v,n,uv,f in ar:
-   coords.append(v);total+=len(f)
+   coords.append(v)
    k=ids[m] if type(m)==str else m
    if m in coord:
     uv=np.tile(coord[m],(len(v),1)) if not m.startswith('EQ ') else np.c_[np.full(len(v),coord[m][0]),uv[:,1]]
@@ -147,6 +147,7 @@ def export(i,sz):
    t=v[f];cross=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0])
    good=(cross**2).sum(1)>1e-22;f=f[good]
    if not len(f):continue
+   total+=len(f)
    pos=accessor((v-c)*axis,'VEC3')
    N=n*axis;N[np.linalg.norm(N,axis=1)<.001]=[0,1,0]
    attrs=dict(POSITION=pos,NORMAL=accessor(unit(N),'VEC3'),TEXCOORD_0=accessor(uv,'VEC2'))
@@ -187,10 +188,17 @@ def export(i,sz):
  d['buffers']=[dict(byteLength=len(data))]
  j=json.dumps(d,separators=(',',':')).encode();j+=b' '*(-len(j)%4)
  path=Path('output/'+names[i]+'.glb' if sz==4096 else '../build/models/%d.glb'%i)
- with path.open('wb') as file:
+ # Keep candidate assets distinct from the playable build, which can
+ # share an inode with the repository and the archive. Always replace.
+ alternate=os.environ.get('APEX_CANDIDATE_DIR')
+ if alternate:path=Path(alternate)/path.name
+ path.parent.mkdir(exist_ok=True,parents=True)
+ tmp=path.with_suffix('.building.glb')
+ with tmp.open('wb') as file:
   file.write(struct.pack('<4sIII4s',b'glTF',2,28+len(j)+len(data),len(j),b'JSON'));file.write(j);file.write(struct.pack('<I4s',len(data),b'BIN\0'));file.write(data)
+ tmp.replace(path)
  report=dict(name=names[i],revised=np.ptp(np.vstack(coords),0).tolist(),triangles=total,emitters={k:len(v) for k,v in built.extra.items() if type(v)==list})
- json.dump(report,open(f'tmp/result{i}-{sz}.json','w'),indent=2)
+ (Path(alternate or 'tmp')/f'result{i}-{sz}.json').write_text(json.dumps(report,indent=2)+'\n')
  print(i,sz,total,len(data),report['emitters'],flush=True)
 if __name__=='__main__':
  import multiprocessing

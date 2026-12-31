@@ -21,7 +21,7 @@ def compute(b,variant=-1):
  engine.argtypes=[A,A,Z,A,Z,Z,Z,A];engine.restype=None
  # Ignore floating ink and transparent sheets when testing obstruction.
  glass=[(4,),(5,),(0,),(),(),(),(),()][b.i]
- decals=[l for l,(image,settings)in b.decals.items()if settings.get('alphaMode')=='MASK']
+ decals=[l for l,(image,settings)in b.decals.items()if settings.get('alphaMode')=='MASK' or (b.i==1 and settings.get('alphaMode')=='BLEND')]
  vs=[];ns=[];fs=[];count=0;sections={}
  for m,w,v,n,uv,f in b.geo:
   vs.append(v);ns.append(n)
@@ -58,4 +58,3 @@ def compute(b,variant=-1):
   bake[id(v)]=np.uint8(np.rint(dim*255))
  Path(f'tmp/ambient{b.i}.json').write_text(json.dumps(table,indent=1))
  return bake
-

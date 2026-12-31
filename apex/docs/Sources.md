@@ -162,3 +162,7 @@ The NSW vehicle and the press and dealer cars can differ in ride height, market,
 [Photo groups and limitations](BMWStudy.md) · [Discovery](../refs/motor98) · [Additional listings](../refs/motor100) · [Trim variants](../refs/motor99) · [Walkarounds](../refs/motor101) · [Interior, controls and engine](../refs/motor102) · [View notes](../refs/bmw_views.py)
 
 The pre-facelift London press car and August 2016 M Sport are the primary comparisons. A January 2017 example and two late-2015 profiles help test the result. Exclude incompatible lower trim, registration numbers, personal documents, altered wheels and unsupported appearance assumptions. The candidate uses newly generated geometry. Photography remains with each source.
+
+### DJ · detailed sound system
+
+[Speaker study](DJStudy.md) uses the same frozen library of supplied model provenance, film frames 2255, 2260 and 2320 and promotional references 060, 061 and 064. [Frame assignments](../refs/film-checks.psv) and [observed centres](../cars/dj06.json) separate the camera and centre measurements. The preview uses models derived from the supplied DJ GLB, its documented credit and the local Three.js rig. Film images remain in the owner comparison. [Screen-space measurements](DJColour.json) use fixed digital thresholds and do not imply physical lamp readings.

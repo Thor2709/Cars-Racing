@@ -180,3 +180,7 @@ Indexed 392 photographs including independent Gooding, Works, RS Williams and Dy
 ### 18:10 UTC · G11 glass and the 17-car reference audit
 
 [BMW, G11](BMWStudy.md). Two exported bodies and 114 paired projection tests. All seven primary profiles and three straight rear views improved. Two close corners lost overlap. No changes to gameplay or public availability in this interval. The next changes address the measured discrepancies in the supplied film-car meshes.
+
+### 18:41 UTC · DJ · speaker rebuild and controlled night inspection
+
+Built and read back both DJ candidates. Saved the [five-camera measurements](DJMeasurement.json), [clearance and glTF checks](DJClearance.json), [light measurements](DJColour.json) and [comparison](DJStudy.md). The high-detail GLB has 564,978 triangles. The race GLB has 276,650. Checked the actual index buffers and moved the count in the exporter past the collapsed-triangle filter. Both upper rows are visible. The rear cover clears all 41,510 detailed and 14,463 race samples tested. The impression of cyan still differs under full game lighting.

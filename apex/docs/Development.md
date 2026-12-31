@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 18:10 UTC
+## Development build 05 · 31 December, 18:41 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -214,6 +214,12 @@ Measured 14 poses and six close-ups per car, using 247 additional candidates and
 A second, fully exported G11 test body adds a separate fixed pane on both rear doors and a wider heated rear windscreen. Each pane meets its own cut and seal. All 3,012 tested edges meet correctly. Against the primary photographs, the seven profile views improve from 77.6% to 83.9% mean overlap and three rear views from 73.3% to 88.3%. Two close quarters get worse. The opposite front lamps, rear cluster span, fog strip, mirror and brightwork still need revisions. These numbers measure the marked glass only.
 
 The BMW search adds 259 files and 21 matched cameras. The 17-car reference register now has 2,586 candidates, including repeats and related variants. This concludes the first dedicated research round on the requested cars. Keep the existing library for subsequent changes and record missing shots. The rolling comparison covers 21 full views, twelve detail views, trial outlines and six lighting checks. Checkpoint 05 remains the playable and archived build. The comparison and candidate are working files for 06.
+
+### 18:41 UTC · DJ · speaker rebuild and controlled night inspection
+
+The [DJ study](DJStudy.md) covers a new high-detail candidate and a race candidate, plus a [29-pair gallery](../media/film/06/dj/). The geometry includes 21 speaker faces, a moving diaphragm, surround and dust cap per driver, a revised rear arch, a swept cover and continuous guides along the hatch and wing. The two small side centres improved in three fixed views. The clearest mean dropped from 26.36 to 2.46 source pixels. The two rears improved only modestly. One of the small hubs is less accurate in the moving shot.
+
+The geometry and basic electrical checks passed on both GLBs. The close-up on the night stage exposed a new problem. The centre mask has 25.3% near-white pixels under the lens effects, versus 1.2% before and none in the still. The game remains on 05 while this and the remaining fit issues are addressed. The [comparison sheet](../media/updates/2026-12-31-1846-01.jpg) separates the camera test from the neutral studio views.
 
 ## Checkpoint 01 · Historical record
 
