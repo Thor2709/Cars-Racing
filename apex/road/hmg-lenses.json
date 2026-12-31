@@ -1,0 +1,56 @@
+{
+ "10": {
+  "ref": "db65-004.jpg",
+  "pose": "fixed",
+  "end": "rear",
+  "camera": [
+   181.2150436770366,
+   1.7647699673069424,
+   -0.2911967716486141,
+   7.403781065437786,
+   155.5446069178293,
+   388.04931753795086,
+   245.6827649429649,
+   400.0,
+   266.5
+  ],
+  "hubErrorPx": [],
+  "optics": {
+   "body": "A7 III",
+   "focalMm": 50,
+   "sensorWidthMm": 35.6,
+   "crop": 1.0249402118209772,
+   "sourceWidth": 5854,
+   "scaleBasis": "Assume full-sensor capture and horizontal crop from 6000 px"
+  },
+  "focalPixels": 1151.6182155291879,
+  "method": "end silhouette, symmetric prior and EXIF. No lens or window marks used."
+ },
+ "11": {
+  "ref": "dbbolt-005.jpg",
+  "pose": "fixed",
+  "end": "rear",
+  "camera": [
+   179.89449331687175,
+   -0.2690276729980506,
+   0.3039651085654388,
+   30.516892671756146,
+   219.06675888366308,
+   410.6161005406249,
+   254.51988567279008,
+   400.0,
+   267.0
+  ],
+  "hubErrorPx": [],
+  "optics": {
+   "body": "D800",
+   "focalMm": 300,
+   "sensorWidthMm": 35.9,
+   "crop": 1,
+   "sourceWidth": 2000,
+   "scaleBasis": "Assume the full horizontal field survived export"
+  },
+  "focalPixels": 6685.236768802229,
+  "method": "end silhouette and symmetric prior. See scaleBasis for EXIF or assumed field of view. No lamp or window marks used."
+ }
+}

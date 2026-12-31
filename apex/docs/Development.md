@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 16:41 UTC
+## Development build 05 · 31 December, 17:13 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -194,6 +194,12 @@ The 2004 Volvo service table resolves the automatic's 350 Nm and 220 kW at 6,000
 Six galleries supplied 318 additional photos. Across the new library, 1,688 files have decoded successfully and 394 are at least UHD in both axes. These totals include related trims, repeated views and exclusions. The two Drive review sheets each contain six matched full-car views, four detail views, two trace comparisons and scores. The left and right renders come from the real 04 and 05 bodies. The middle photos are confined to the owner edition.
 
 Four withheld views per car reveal a regression in the side openings despite high overall overlap. The trial masks improve mean overlap from 68.1% to 76.7% on the 944 and from 66.7% to 74.6% on the 930. The 944 raised-lamp training image worsens. Both 930 test profiles still favour the earlier pane. Preserve the earlier contours and validate a separate pillar and surround rebuild. The camera test also covers headlamps, including focal-length uncertainty. The Rust timing bench now knows the M44.52 firing order and the opposed banks of the base 930/66. Seven tests passed. There is no new live car, engine sound or circuit change in this review.
+
+### 17:13 UTC · DB5 and 1977 Vantage · Independent cameras and lamp tests
+
+The [Aston comparison](AstonStudy.md) adds 392 candidates, 136 at UHD or larger, 20 fresh cameras, 18 end-view sensitivity checks and two glazing trials. Each owner sheet has ten complete views and six details. The public [DB5](../media/updates/2026-12-31-1716-10.jpg) and [V8](../media/updates/2026-12-31-1716-11.jpg) versions omit the photography. The images compare 04 and 05 while planning 06. No new body has shipped.
+
+The measured 05 DB5 quarter opening matched 58.5% of the traced area on four held photographs. A separate shape test reached 76.2%. The 1977 front lamp offset shrank from 17–19 px to 4–6 px once a high camera fit was checked against the physical scene. The low red car also suggests a small offset. Preserve the scoop closure, separate spoiler, plate variants and transmission differences. The V8 backlight is too large. Both V8 side glass trials failed in two of four held views.
 
 ## Checkpoint 01 · Historical record
 

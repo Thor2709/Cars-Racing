@@ -168,3 +168,7 @@ The nine-camera P2 study reduced the error in both test views. In the worst sens
 ### 16:41 UTC · Porsche optics, trim and engine timing
 
 Added [318 Porsche images and the six-gallery study](PorscheStudy.md) to the reference audit. Screened 83,036 pairs, calibrated seven matched angles per car, checked four withheld window views per model, measured the projected clear lamp covers and repeated the camera fit at two other focal lengths. Tested four engines after extending the Rust timing bench. Prepared one owner comparison per Porsche for 16:46. The 05 site and ZIP remain current.
+
+### 17:13 UTC · DB5 and 1977 Vantage · Independent cameras and lamp tests
+
+Indexed 392 photographs including independent Gooding, Works, RS Williams and Dylan Miles views. Checked 68,278 same-subject pairs on all 489 classic Aston candidates. Fitted ten cameras per car. Verified both pane trials plus eye positions and 18 lamp projections. Retain 05 in production. The new evidence concerns the body audit. No claim of millimetre accuracy.

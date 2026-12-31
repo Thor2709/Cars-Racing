@@ -7,13 +7,18 @@ def read(file):return json.loads(Path(file).read_text())
 # The three training views for each Porsche use one camera body and a
 # single physical car. A second vehicle is completely withheld.
 parser=argparse.ArgumentParser()
-parser.add_argument('slot',type=int,choices=(8,9,12),default=12,nargs='?')
+parser.add_argument('slot',type=int,choices=(8,9,10,11,12),default=12,nargs='?')
 slot=parser.parse_args().slot
 if slot==12:
  tags=['am06a','am06b','am06c','am06d','assessment']
  count=2
  result_path='Glass06.json'
  note="Train on two related gallery images, check on two more from that gallery and one independent press view."
+elif slot in [10,11]:
+ tags=['hm'+k for k in 'acdbehi']
+ count=3
+ result_path='Glass06-'+str(slot)+'.json'
+ note='Fit a single profile and two corners for one example. Test the opposite side and three more angles, including two from a separate source. The Works DB5 has no EXIF for the optical constraint.'
 else:
  tags=['pg'+k for k in ('cfdeghi' if slot==8 else 'dficegh')]
  count=3

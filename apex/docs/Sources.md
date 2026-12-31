@@ -146,3 +146,7 @@ The [measurement report](EstateEngineering.md) records the results, discrepancie
 [Findings, exact years, controls, page numbers and tests](PorscheStudy.md) · [Gallery links](../refs/motor73) · [Photos 74](../refs/motor74) · [Additional controls 76](../refs/motor76) · [Close-ups 78](../refs/motor78) · [Workshop tables and Porsche Classic parts books](../refs/motor77).
 
 Two 944 and four 930 collections add 318 checked files. A related 1989 M030 and 1989 Turbo LE illustrate common parts. The UK Limited Edition and regular G50 cars cannot confirm the four-speed WLS specification. Photographs, factory diagrams and scans retain their original rights. Their presence on a public page grants no licence to redistribute them.
+
+### DB5 and 1977 Vantage follow-up
+
+[Source-by-source assessment and lens assumptions](AstonStudy.md) · [392 additions in groups 81, 84, 85, 88 and 91](ReferenceLibrary.json) · [68,278 same-car pair checks](AstonRepeats.json) · [Lamp observations](AstonLamps.json) · [Window checks](AstonPartitions.json). The 1965 Gooding car is a 3995 cc left-hand-drive example. Keep the two 4.2-litre DB5 conversions separate. The restored blue first production Vantage, automatic silver prototype and manual red car differ in wheels, guards, number plate and engine equipment.

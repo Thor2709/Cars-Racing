@@ -33,14 +33,15 @@ for ob in obs:
   points=np.asarray(c[5:]).reshape(-1,2)
   return [*c[:4],c[4]*scale,*([250,150]+(points-center)*scale).ravel()]
  lens=framing(ob['perimeter'],.906)
- glass=framing([pt for loop in ob['glass']for pt in loop],.7)
- (target/'framing.json').write_text(json.dumps({'car':lens,'glass':glass},indent=1)+'\n')
+ pane='screen' if 'end' in ob else 'glass'
+ glass=framing(ob['screen'] if pane=='screen'else [pt for loop in ob['glass']for pt in loop],.7)
+ (target/'framing.json').write_text(json.dumps({'car':lens,pane:glass},indent=1)+'\n')
  for stage,tag in zip((args.left,args.right),('before','after')):
   if stage=='-':continue
   t=time.monotonic()
   os.environ['COACHWORK']=str(root/stage/f'{i}.glb')
   model,res,pts=load(i,True)
-  for name,camera in [('car',lens),('glass',glass)]:
+  for name,camera in [('car',lens),(pane,glass)]:
    view=draw(model,camera,True)
    dest=target/(tag+'-'+name+'.jpg')
    tmp=dest.with_suffix('.building.jpg')

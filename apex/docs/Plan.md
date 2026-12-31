@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 16:41 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 17:13 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -222,3 +222,10 @@ Verify camera assumptions with stationary views, especially for the 944, 930 and
 - [x] Compare the two Porsche shells on both sides and from both ends. Photograph the model from matched cameras, include the raised and closed 944 lamps, record engine timing and separate trim variants.
 - [ ] Follow the [Porsche audit](PorscheStudy.md) when remeshing. Refit seals, pillars and cutlines, taper the 944 lamp panel and bucket, thin the 930 duct vanes and check the upright lamp ridge. Find a four-speed uprated 930 control car and confirm its option list.
 - [ ] Continue reference acquisition for the whole roster before changing bodies. Carry the same stored lens, alternate camera and unseen detail tests into the next work. Retain the new photos for private review and continue the full ZIP on Drive at every playable checkpoint.
+
+#### 17:13 UTC · DB5 and 1977 Vantage · Independent cameras and lamp tests
+
+- [x] Match twenty classic Aston cameras. Verify eye heights and compare both panes, lights, grille, bumper and intake.
+- [ ] Compare the DB5 04 quarter curve with the shorter proposal. Check lamp spacing against boot and bumper geometry.
+- [ ] Rebuild the 1977 vent divider, rear screen, front openings and four lamp positions. Preserve appropriate plate, scoop and lip. Recheck other V540 examples.
+- [ ] Review the 4.3 and current Vantage, then the G11. Continue to separate year, powertrain, glass, lamps, underbody and trim. Maintain owner updates, live version and complete verified archive at each release.
