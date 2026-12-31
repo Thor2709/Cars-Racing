@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 15:18 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 15:40 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -202,3 +202,10 @@ Verify camera assumptions with stationary views, especially for the 944, 930 and
 - [x] Publish and verify the private site, all 2,234 GitHub release files and five Drive ZIPs for 05. Keep all prior downloads intact.
 - [ ] Continue the 06 photographic survey, recording the exact angle, vehicle, visible region, equipment differences, source resolution and confidence. Reject toy pictures and avoid counting alternate crops of the same shot as new evidence.
 - [ ] Compare the resulting views under matched projection. Separate pose and lighting from persistent mesh errors and measure improvements on more than one independent angle.
+
+#### 15:40 UTC · New reference measurements for 06
+
+- [x] Separate 1,189 candidate files by source and status. Retain unsuitable cases and record omissions. Catalogue 119 film observations. Close-up tests cover all eight cars. The reference collection remains open.
+- [x] Test the early Vantage glass regression under four additional cameras. Measure a glass-only alternative on held-back photos.
+- [x] Trace front, rear, left and right P2 views and locate inlet, bonnet and light details. Confirm automatic versus manual specifications before setting the powertrain.
+- [ ] Continue finding independent source angles and close-ups. Rebuild affected parts in the order supported by the evidence. Repeat daylight, lamp and night tests as the geometry changes. Keep 05 playable until the next full release is validated.

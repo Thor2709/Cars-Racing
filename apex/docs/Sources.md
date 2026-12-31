@@ -122,3 +122,11 @@ The original third-party photos are held apart from the open-source game. The in
 ## Fresh film-camera review · 31 December
 
 [Eight film-camera studies](FilmAngles.json) record the exact still URLs, original dimensions, digests, traced subject widths, common camera, pose limits, measurements and next checks. The sources are Pixar’s Cars gallery, TMDB, ScreenCaps and AlloCiné. Copyright remains with the respective rights holders. The public study contains model renders and independently measured outlines. Reference pixels appear only in the owner's private review. The Snot Rod frame is a repeat control because an earlier crop came from the same shot. DJ's suspension, McQueen's road trip expression and effects such as neon halos can move an apparent edge. None of these single-view results is a measurement in millimetres.
+
+## 06 detail study
+
+[Source and purpose for each film observation](../refs/film-checks.psv) are recorded separately from the model-only renders. The [main register](ReferenceLibrary.json) gives original addresses and SHA-256 values. The inspector uses the displayed source dimensions to locate points, subject to projection, compositing and image resolution. Owner-supplied mesh revisions remain the basis for rendering.
+
+- [Collecting Cars, 2004 Volvo V70 R](https://collectingcars.com/for-sale/2004-volvo-v70-r) supplies the British right-hand-drive automatic, body, open hood and engine references for the four-view study. The public guide excludes licence plates and VIN details.
+- [Autoevolution, V70 R 2003–2004](https://www.autoevolution.com/cars/volvo-v70-r-2003.html) describes the 2.5-litre six-speed manual. Confirm the target year, power, axle loads and torque limits in period factory documents.
+- [PCARMARKET, 2006 Aston Martin V8 Vantage](https://www.pcarmarket.com/auction/2006-aston-martin-v8-vantage/) is a secondary body and aperture check. Photographs 017 and 014 set the proposed adjustment. 005, 018 and the independent press image press43-008 were held out.

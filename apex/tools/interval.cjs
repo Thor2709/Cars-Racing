@@ -34,13 +34,25 @@ function whole(rows){
 // Comparison photographs are confined to the owner's review sheet.
 // The public rendering uses mesh renders, measured traces and citation text.
 function triple(item){
- const [a,b,ratio,left,top,source,label,sourceMime='image/jpeg']=item;
+ const [a,b,ratio,left,top,source,label,sourceMime='image/jpeg',measure]=item;
  if(![ratio,left,top].every(Number.isFinite)||ratio<=0||ratio>1000)throw Error("Invalid reference crop");
  if(!['image/jpeg','image/png','image/webp'].includes(sourceMime))throw Error("Invalid image type");
  const privateFrame=process.env.OWNER_REVIEW==="1";
- const center=privateFrame?'<div><small>'+E(label)+'</small><div class="reference"><img src="'+data(source,sourceMime)+'" style="width:'+ratio+'%;left:'+left+'%;top:'+top+'%"></div></div>':'';
+ const marks=reference=>{
+  if(!measure)return '';
+  const pts=[...measure.matched,...measure.landmarks.map(q=>q[reference?'target':'model'])];
+  const p=pts.map(([x,y],i)=>{
+   if(!Number.isFinite(x+y)||x<0||x>640||y<0||y>384)throw Error('Pick outside study frame');
+   let colour=i<2?'#5bffe0':'#ffbf6b';
+   const number=i<2?'':String(i-1);
+   const dx=x>570?-22:22,dy=y<40?27:-12;
+   return '<g transform="translate('+x+','+y+')"><circle r="10" fill="none" stroke="#080d17" stroke-width="5"/><circle r="10" fill="none" stroke="'+colour+'" stroke-width="2.5"/><text x="'+dx+'" y="'+dy+'" text-anchor="middle" stroke="#080d17" stroke-width="5" paint-order="stroke" fill="'+colour+'" style="font-size:22px;font-weight:700">'+number+'</text></g>';
+  }).join('');
+  return '<svg viewBox="0 0 640 384" class="dots">'+p+'</svg>';
+ };
+ const center=privateFrame?'<div><small>'+E(label)+'</small><div class="reference"><img src="'+data(source,sourceMime)+'" style="width:'+ratio+'%;left:'+left+'%;top:'+top+'%">'+marks(true)+'</div></div>':'';
  const [before,after]=d.pairLabels||['04  /  Before','05  /  After'];
- return '<section class="triple"><div><small>'+E(before)+'</small>'+side(a)+'</div>'+center+'<div><small>'+E(after)+'</small>'+side(b)+'</div></section>';
+ return '<section class="triple"><div><small>'+E(before)+'</small>'+side(a)+'</div>'+center+'<div><small>'+E(after)+'</small><div style="position:relative">'+side(b)+marks(false)+'</div></div></section>';
 }
 function table(c){
  if(!c)return '';
@@ -87,6 +99,7 @@ legend{position:absolute;top:0;left:0;font:600 21px/1.06 Body;background:rgba(7,
 .triple>div:last-child small{color:#81eddb}
 .reference{background:#162330;aspect-ratio:5/3;position:relative;overflow:hidden}
 .reference img{position:absolute}
+.dots{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .figurehead{margin:5px 0 11px;font-size:28px;letter-spacing:1px;color:#fff}
 table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
 td,th{padding:9px 18px;border:1px solid #283c4e}

@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 15:18 UTC
+## Development build 05 · 31 December, 15:40 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -168,6 +168,16 @@ The [camera study](FilmAngles.json) uses the same view for each supplied and cur
 GitHub returned a 496,831,410-byte ZIP. Every extracted file matched the corresponding original. All five standard ZIPs in Drive matched the locally verified SHA-256 values. Extract the A archive to play, or extract A, B and the three C files together in one empty folder to restore the whole project. The private site link is in the Drive edition. [Browser measurements](Transfer05.json) confirm 39,126,632 bytes to the grid and 57,431,295 through the race. Both Night and the telescope added zero requests.
 
 The film-camera review flagged further work on engineering and appearance. The 05 bodies remain frozen during the fresh source review. The two additional estates, new engine assemblies, measurement-based audio, real-world vehicle calibration and track detail remain open.
+
+### 15:40 UTC · New reference measurements for 06
+
+**05 remains live.** This work measures discrepancies before any new body is released. The [photograph register](ReferenceLibrary.json) now covers 1,189 files, including 1,188 distinct byte sequences. 526 exceed 1,920 × 1,080 in both dimensions. 181 meet or exceed 3,840 × 2,160. These counts include rejected and related-trim images. Repeated angles can be different files. The [film notes](../refs/film-checks.psv) record 119 observations in 94 frames, including repeated views and warnings about lighting, damage and pose. A second gallery limit ended further requests to that host.
+
+**Eight film details.** [Separate camera comparisons](FilmDetails.json) set 16 framing marks and tested 30 additional points. Inspect Boost’s exhaust to carbon-fibre transition, DJ’s four window speakers, Wingo’s lamp spacing, Snot Rod’s intake lip, McQueen’s clear tail lenses, Sally’s wheel and side marker, Doc Hudson’s grille braces and The King’s number 43. The three inner fasteners on McQueen’s rear wing land within three comparison pixels. The clear lenses sit 24–27 pixels below the photographed points. Doc’s grille feet span about 82 pixels against 107 in the still. Do not convert these screen measurements to millimetres. Two fixed points set in-plane scale and rotation after estimating perspective.
+
+**Early V8 Vantage.** Four new photographs, each 4,800 pixels wide, independently show a better outer silhouette and worse side glazing in 05 than 04. The 2006 model-year vehicle is a related early 4.3. The 2005 target retains its own specification. [An isolated pane test](Glass06.json) fitted two views and tested two others plus a different press shot. In the three checks, overlap moved from 45.9%, 66.8% and 53.3% to 73.8%, 78.2% and 80.9%. The independent press result is still below 04’s 83.1%. Rebuild the openings, roof, trim and door panels before committing any correction.
+
+**V70 R P2.** The [four-view drawing](../media/road/06/p2-guides.jpg) and [registered side profiles](P2Projections.json) use a dark-blue 2004 British five-speed automatic. The raw images are 1,733 × 1,153. We measured 375.2 and 375.0 pixels between the hubs in 777-pixel working views. The body lengths in the two photographs are around 1.6 times this distance. Perspective makes those ratios unsuitable as physical dimensions. The early six-speed manual specification of 220 kW and 400 Nm must stay separate from the photographed automatic. The estate models and operating engines have yet to be built.
 
 ## Checkpoint 01 · Historical record
 

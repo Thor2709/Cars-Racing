@@ -97,10 +97,12 @@ if __name__=='__main__':
  parser.add_argument('--left',default='../dev/coach04/output')
  parser.add_argument('--right',default='output')
  parser.add_argument('--target',default='../dev/road05/assessment')
+ parser.add_argument('--study',default='assessment',help='stem of a separate observations and lens pair')
  parser.add_argument('ids',nargs='*',type=int)
  args=parser.parse_args()
- obs=json.loads((root/'assessment.json').read_text())
- path=root/'assessment-lenses.json'
+ if Path(args.study).name!=args.study:parser.error('Expected a study name')
+ obs=json.loads((root/(args.study+'.json')).read_text())
+ path=root/(args.study+'-lenses.json')
  lenses=json.loads(path.read_text())if path.exists()else {}
  for ob in obs:
   i=ob['slot'];key=str(i)

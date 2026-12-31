@@ -12,10 +12,12 @@ parser=ArgumentParser()
 parser.add_argument('--left',default='../dev/coach04/output')
 parser.add_argument('--right',default='output')
 parser.add_argument('--target',default='../dev/road05/assessment')
+parser.add_argument('--study',default='assessment')
 parser.add_argument('ids',nargs='*',type=int)
 args=parser.parse_args()
-lenses=json.loads((root/'assessment-lenses.json').read_text())
-obs=json.loads((root/'assessment.json').read_text())
+if Path(args.study).name!=args.study:parser.error('Expected a study name')
+lenses=json.loads((root/(args.study+'-lenses.json')).read_text())
+obs=json.loads((root/(args.study+'.json')).read_text())
 for ob in obs:
  i=ob['slot']
  if args.ids and i not in args.ids:continue

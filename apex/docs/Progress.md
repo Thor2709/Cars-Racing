@@ -156,3 +156,7 @@ Checkpoint 05 is live on the private site. Verified the source tree, closed the 
 ### 15:18 UTC · Complete release verified
 
 Verified all 2,234 files in the GitHub download and the five Drive ZIPs. The published tag is checkpoint-05. Complete Three.js and hosting snapshots remain available. The owner received eight car studies and one mobile layout comparison in the 15:16 UTC update. No circuit geometry changed this interval.
+
+### 15:40 UTC · New reference measurements for 06
+
+Checked 30 held-back detail marks against eight existing film meshes, compared the early V8 Vantage through four additional cameras and measured both sides and ends of the dark-blue P2. The 15:46 set contains ten individual review sheets. These are cumulative model comparisons and new reference tests. No track or game mesh changes were made during this interval. All five glass reference angles and four P2 drawings passed the data checks.
