@@ -6,7 +6,7 @@ const clamp=T.MathUtils.clamp;
 const color=(hex)=>new T.Color(hex);
 const Vec=T.Vector3;
 const neon=[0xd000ff,0x00ccff,0x15ff79,0xff7114,0xff4000,0xe4e7ff,0xffe8ca,0x47bcff];
-const lamp=[0xc9dfff,0xa7d3ff,0xd2dfff,0xffcf81,0xffffff,0xf4f6ff,0xffdd91,0xffffff];
+const lamp=[0xc9dfff,0xa7d3ff,0xd2dfff,0xffcf81,0xffffff,0xf4f6ff,0xffdd91,0xffffff,0xffefc3,0xffe6af,0xffd384,0xffdc92,0xf6f6ff,0xdde9ff,0xe2ebff];
 const film=[0xbb16ff,0x226bff,0x63ff12,0xff721a];
 const rake=[1.66,.463,1.45,.646,.904,1.16,.668,.857];
 
@@ -61,7 +61,7 @@ function metallic(mat,glow,id,residue){
 export function install({body,id,wheels,root}){
  const rig=body.userData.rig;
  if(!rig?.jets || !rig?.lamps)throw Error("Please use the matching Apex Run masters");
- const lampColor=color(lamp[id]),jetColor=color(film[id]||0),trim=color(neon[id]);
+ const lampColor=color(lamp[id]),jetColor=color(film[id]||0),trim=color(neon[id]||0);
  const residue={value:new T.Vector4(0,0,0,0)};
  const clock={value:0},offset={value:new Vec(0,0,1)},glow={value:new T.Vector4()};
  const wiring=illuminate(body,id);
@@ -83,6 +83,8 @@ export function install({body,id,wheels,root}){
  const flames=rig.jets.map((o,j)=>flame(body,id,j,o));
  const lid=body.getObjectByName("Deck"),hinge=body.getObjectByName("Inlay");
  const air=body.getObjectByName("Butterflies"),pulley=body.getObjectByName("Blower_pulley");
+ const pods=["PodL","PodR"].map(n=>body.getObjectByName(n)).filter(Boolean);
+ let rise=-1,lastTime=-1;
  const light=(name,power)=>{ const set=materials.get(name);if(set)for(const mat of set)mat.emissiveIntensity=power; };
  const eye=new Vec(),amp=new T.Vector4();
  const driver={trim,lampColor,jetColor,rig,amp};
@@ -91,7 +93,20 @@ export function install({body,id,wheels,root}){
     const brake=preview?(demo===2?1.:0):a[14];
     const gas=preview?(demo===1?.98:demo===2?.24:0):d[0];
     const flash=id>=4?0:preview?(demo===1?.94+.05*Math.sin(20*t):0):d[3];
-    const bulbs=lights<0?clamp(.255+dark*1.4,0,1):lights;
+    let bulbs=lights<0?(id>=8&&id<=11&&dark<.05?0:clamp(.255+dark*1.4,0,1)):lights;
+    if(pods.length){
+      const open=+(bulbs>0);
+      if(lastTime<0||lastTime>t||!near)rise=open;
+      else rise+=clamp(open-rise, -Math.min(.24,(t-lastTime)/.58),Math.min(.24,(t-lastTime)/.51));
+      lastTime=t;
+      driver.moving=rise!==open;
+      driver.raised=rise;
+      for(const pod of pods){
+        pod.rotation.x=-.931*(1-rise*rise*(3.-2.*rise));
+        pod.visible=rise>.004;
+      }
+      bulbs*=T.MathUtils.smoothstep(rise,.64,.991);
+    }
     const strip=lights===0?0:.52+.48*dark;
     amp.set(id<3?strip:0,rig.lamps.length?bulbs:0,rig.stops.length?brake:0,flash);
     light("Headlamps",bulbs*(2.8+4.3*dark));
@@ -125,7 +140,7 @@ export function install({body,id,wheels,root}){
       m[1]=gain*(expression?+(expression===3):grin);
       m[id===1?3:2]=blink;
       if(id===1)m[2]=strip*(.48+.434*Math.sin(48.*t)*(.46+.25*gas+.21*Math.sin(8.32*t)));}
-    if(near){
+    if(near&&id<8){
       eye.copy(cam.position);
       root.worldToLocal(eye);
       let swivel=clamp(eye.x/(Math.abs(eye.z)+.95),-1.,1.);

@@ -70,7 +70,7 @@ unsafe fn local_bank(s: f32, q: &Section, x: f32) -> f32 {
         )
     }
 }
-unsafe fn collision(c: &mut State, rig: &[f32; 9]) {
+unsafe fn collision(c: &mut State, rig: &[f32; 9],manual:bool) {
     if c.lane.abs() < 3.18 {
         return;
     }
@@ -85,6 +85,18 @@ unsafe fn collision(c: &mut State, rig: &[f32; 9]) {
     let impact = (c.side * b + c.v * a) * side;
     c.lane = (width - 0.024) * side;
     if impact > 0. {
+        if manual{
+            // Slide against the rail in the local tangent frame. Do not
+            // snap the driver's car into the direction of the racing line.
+            let tangent=c.v*b-c.side*a;
+            let t=tangent-clamp(tangent,impact*0.27);
+            let n= -impact*side*0.13;
+            c.v=t*b+n*a;
+            c.side= -t*a+n*b;
+            let arm=(0.5*rig[7]*a.signum()*b-0.5*rig[8]*a*b.signum()).clamp(-1.8,1.8);
+            c.yaw=clamp(0.6*c.yaw-arm*impact*0.09,1.65);
+            return;
+        }
         let scrape = (0.019 * c.v + 0.53 * impact).min(c.v * 0.42);
         c.v = (c.v - scrape).max(0.);
         c.heading = -side * (0.031 + impact * 0.0045).min(0.164);
