@@ -1,26 +1,6 @@
 """Concave, five-lobe Carrera wheels, reflective optic housings and body furniture."""
 from optics import *
 
-def forged(b,c,a,r):
- x,y,a=frame(a)
- b.spec('Forged','c7c2b9',.256,.829)
- b.spec('Blast','858180',.39,.743)
- # Ring of asymmetric closed-profile spokes with a pressed channel down the centre.
- for j in range(5):
-  angle=pi/2+j*tau/5
-  rows=[]
-  for rr,w,z,d,sweep in [(.229,.184,-.068,.006,-.03),(.313,.194,-.057,.021,-.026),(.383,.149,-.038,.027,-.02),(.447,.115,-.021,.032,-.008),(.516,.087,-.007,.031,.002),(.612,.075,-.003,.028,.014),(.711,.078,.003,.023,.024),(.784,.092,.01,.019,.032),(.845,.122,.004,.013,.036),(.889,.167,-.013,.007,.041),(.934,.206,-.032,0,.043)]:
-   ang=angle+sweep
-   rad=x*cos(ang)+y*sin(ang)
-   side=np.cross(a,rad)
-   # The outer lip is high. The inner channel is recessed and darkened.
-   section=np.array([[-.772,-.131],[-.969,-.114],[-1.,-.054],[-.96,-.021],[-.85,-.005],[-.731,.003],[-.60,0],[-.45,-d*.5],[0,-d],[.45,-d*.5],[.60,0],[.731,.003],[.85,-.005],[.96,-.021],[1.,-.054],[.969,-.114],[.772,-.131],[-.772,-.131]])
-   rows.append(c+r*(rr*rad+w*section[:,0:1]*side+(z+section[:,1:])*a))
-  b.sheet('Forged',np.array(rows),flip=True,closed=True)
-  ang=angle+pi/5;vec=x*cos(ang)+y*sin(ang)
-  b.disc('Blast',c+vec*.337*r-.047*a*r,a,.064*r,.077*r,26)
-  b.disc('Seal',c+vec*.337*r-.045*a*r,a,.049*r,0,24)
-  b.ring('Chrome',c+vec*.337*r-.044*a*r,a,.049*r,.005*r,28,sides=4)
 def shield(b,c,a,h):
  x,y,a=frame(a);p=c+.016*h*a
  b.lathe('Bright satin',p,a,np.array([(.14,-.02),(.148,0),(.145,.01),(.128,.014),(0,.014)])*h,56)
@@ -50,15 +30,19 @@ def fenders(b):
 def lenses(b):
  # Light axes sit on the curved section of the clear cover. Deep reflector
  # bowls set the focal spot behind the cover rather than on its outer surface.
- b.spec('Projector','758598',.138,.71,'f5f9ff',4.88)
- b.spec('Dipped','d0ccd2',.19,.72,'ffe3af',3.24)
+ b.spec('Beacon','e98321',.23,.29,'ff7c13',.72)
+ b.spec('Amber ridge','f4b152',.18,.376)
+ b.spec('Projector','94a4be',.152,.271,'edf4ff',3.491)
+ b.spec('Dipped','e5e9fb',.203,.56,'ffe3af',.44)
  b.spec('Cut glass','c0ccdc',.106,.62)
- b.spec('Lustre','b7bac1',.276,.497)
- b.spec('Aluminised','d7d6d7',.18,.87)
+ b.spec('Lustre','deeafe',.253,.279)
+ b.spec('Pearl bowl','e1ebff',.222,.278)
+ b.spec('Warm silver','e3dbd2',.321,.38)
+ b.spec('Aluminised','ecedf8',.224,.67)
  m,w,V,N,T,G=b.part(5)
  D=Surface(V,G,2,1,box=(-.811,.52,1.622,.363),step=.0013,hole=0)
  # Keep the OEM lens shape and add a faceted inner reflector and a compliant perimeter bead
- P=V-F*.058-U*.008
+ P=V-F*.052-U*.011
  b.add('Lustre',P,N,G)
  # A single continuous moulded seal around each lens (welded over UV splits).
  _,ids,idx=np.unique(np.round(V,5),axis=0,return_index=True,return_inverse=True)
@@ -80,8 +64,9 @@ def lenses(b):
   b.tube('Gunmetal',V[loop],.0027,closed=True,sides=7)
   b.tube('Alloy',V[loop]+N[loop]*.002,.00127,closed=True,sides=6)
  for s in (-1,1):
-  # Three distinct optical elements per housing, one with a fluted glass section.
-  for j,(x0,y0,r,tilt) in enumerate([(.658,.764,.063,1.18),(.625,.651,.046,1.06),(.482,.681,.034,1.24)]):
+  # Two circular projector elements and a shared moulded lower cup.
+  # The conventional lower bulb cast a third dark circle over the return.
+  for j,(x0,y0,r,tilt) in enumerate([(.669,.771,.063,.587),(.626,.65,.046,1.032),(.492,.683,.034,.913)]):
    x=x0*s-.002
    a=unit(F+R*(x0-.407)*s*1.356+U*tilt)
    p=D(x,y0)-a*(.014 if j else .017)
@@ -89,15 +74,14 @@ def lenses(b):
    hr,up,a=frame(a)
    # The chrome bezel has a rolled edge and a slim shadow line
    def shell(label,profile):b.lathe(label,p,a,np.array(profile)*r,60)
-   shell('Alloy',[(1.22,-.501),(1.15,-.018),(1.01,.081),(.96,.086),(.926,.056),(.92,.021),(.664,-.037),(.472,-.089),(0,-.087)])
+   if j==1:
+    cup(b,p,a,r,hr,up,s)
+    continue
+   shell('Pearl bowl',[(1.22,-.501),(1.15,-.018),(1.01,.081),(.96,.086),(.926,.056),(.92,.021),(.664,-.037),(.472,-.089),(0,-.087)])
    shell('Aluminised',[(.899,.019),(.839,.022),(.734,-.008),(.624,-.063),(.568,-.103)])
    b.ring('Cut glass',p+a*.081*r,a,.979*r,.027*r,57,sides=6)
-   if j==0:b.ring('Gunmetal',p+a*.048*r,a,r*1.078,.02*r,57,sides=6)
-   if j==1:
-    for u in np.linspace(-.69,.69,15):
-     w=np.sqrt(.544-u*u)
-     b.tube('Chrome',[p+r*(u*hr-w*up+.014*a),p+r*(u*hr+w*up+.014*a)],.00054,sides=5)
-   kind='Dipped' if j==1 else 'Projector'
+   if j==0:b.ring('Aluminised',p+a*.048*r,a,r*1.078,.02*r,57,sides=6)
+   kind='Dipped' if j==2 else 'Projector'
    shell(kind,[(.58,-.053),(.54,-.033),(.51,.036),(.435,.077),(.39,.098),(.271,.129),(0,.148)])
    b.ring('Cut glass',p+a*r*.074,a,r*.435,.00115,39,sides=5)
    # Fine lenticular cuts around the main reflector
@@ -124,14 +108,58 @@ def lenses(b):
     px=(x0+j*.0037)*s-.002
     if D.sample(px,y0,True):p.append(D(px,y0)-F*(.032-.001*j))
    if len(p)>1:b.tube('Cut glass',p,.0012,9,sides=6)
-  # Ribbed amber reflector with a rounded nose and a subtle fastener
+  # Flexible amber insert inside the fitted fender lens
   _,_,q,n0,t,g=b.prime
   p=q[g].mean(1)
   mark=(s*p[:,0]>.785)&(p[:,2]>1.453)&(p[:,2]<1.69)&(p[:,1]>.546)&(p[:,1]<.635)
   S=Surface(q,g,0,s,selection=mark,step=.0009,hole=.002)
-  for j in range(17):
-   z=1.518+j*.0062
-   y=np.linspace(.584,.595,6)
-   b.tube('Beacon',S(y,z,.001),.0012,sides=6)
-  b.bolt(S(.592,1.531,.002),S.normal(.592,1.531),.0025)
+  # On the uploaded skin the marker bends down towards the bumper.
+  # Interpolate its lower and upper outlines per YZ station. The old
+  # vertical strips were a constant height, including on the blue paint.
+  marker(b,S,s)
 
+def cup(b,p,a,r,hr,up,s):
+ # The lower part of the shared reflector is elongated and has a
+ # returned lip. Ripple the edge mildly where the prisms meet the bowl.
+ p=p+a*.008
+ q=np.linspace(-1.,1.,41 if b.hi else 25)
+ h=np.sqrt(.0001+1.-q*q)
+ t=np.linspace(-1.,1.,23 if b.hi else 13)[:,None]
+ u=q[None,:]
+ v=t*h
+ px=1.535*u+s*.098*v
+ py=v*.89+u*u*.225-.249
+ z=-.254+.297*(.62*u*u+v*v)-.018*np.cos(q*23)*v*v
+ bowl=p+r*(px[...,None]*hr+py[...,None]*up+z[...,None]*a)
+ b.sheet('Pearl bowl',bowl)
+ for k in range(2,len(q)-2,3 if b.hi else 4):
+  b.tube('Aluminised',bowl[:,k]+a*.00031,.00065,sides=4)
+ b.tube('Aluminised',bowl[0],.0023,sides=6)
+ b.tube('Dipped',bowl[3],.00154,sides=6)
+ b.tube('Cut glass',bowl[4],.0013,sides=6)
+ if b.hi:b.tube('Warm silver',bowl[6],.00132,sides=5)
+def marker(b,S,s):
+ z=np.array([1.501,1.514,1.521,1.536,1.558,1.58,1.606,1.624,1.638,1.649,1.652])
+ ymin=np.array([.622,.604,.598,.596,.594,.591,.587,.586,.587,.593,.599])
+ ymax=np.array([.631,.631,.63,.628,.625,.621,.619,.616,.613,.61,.606])
+ def point(u,v,d=0.):
+  t=1.501+u*.151
+  l=np.interp(t,z,ymin)
+  h=np.interp(t,z,ymax)
+  return S(l+(h-l)*v,t,.00185+d)
+ # Make a jointed sheet, with the individual pyramid reflectors formed
+ # into the front. The real-time version retains the same flexible outline.
+ columns=24 if b.hi else 16
+ rows=5 if b.hi else 4
+ u,v=np.meshgrid(np.linspace(0.,1.,columns+1),np.linspace(0.,1.,rows+1))
+ p=point(u,v)
+ b.sheet('Beacon',p,flip=s==1)
+ for j in range(rows):
+  for k in range(columns):
+   q=point((k+.5)/columns,(j+.55)/rows,.00089)
+   poly=np.array([p[j,k],p[j+1,k],p[j+1,k+1],p[j,k+1],p[j,k]])
+   b.sheet('Beacon',np.array([poly,np.tile(q,(5,1))]),closed=True,flip=s==-1)
+ if b.hi:
+  for j in range(1,rows):
+   u=np.linspace(.014,.991,48)
+   b.tube('Amber ridge',point(u,j/rows,.00087),.00039,sides=4)

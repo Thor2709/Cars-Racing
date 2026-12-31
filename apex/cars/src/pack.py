@@ -73,7 +73,11 @@ def export(i,sz):
   if item.get('alphaMode') and (i,j)!=(4,4):z['alphaMode']=item['alphaMode']
   if i==2 and j==0:
    Q.pop("baseColorTexture",None);Q["baseColorFactor"]=[.52,.66,.88,.21]
-  if (i,j)==(5,5):Q["baseColorFactor"]=[.82,.892,1.,.216]
+  if (i,j)==(5,5):
+   # A lightly pearl-tinted clear cover in front of actual reflector bowls.
+   Q.pop("baseColorTexture",None)
+   Q.update(baseColorFactor=[.779,.855,1.,.354],roughnessFactor=.157,metallicFactor=.09)
+  if (i,j)==(5,4):Q.update(baseColorFactor=[.109,.141,.19,.692],roughnessFactor=.211)
   if (i,j) in [(0,4),(1,5)]:
    Q["baseColorFactor"]=[.31,.37,.49,.21]
   if (i,j) in [(0,1),(2,4)]:

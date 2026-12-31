@@ -204,3 +204,7 @@ All 64 cars finished across four class and four mixed races in an isolated build
 ### 20:40 UTC · Lightning McQueen · five rear views closer, one farther away
 
 Five of the eight revised film-car candidates now have a 06 master, race mesh and paired review. Lightning McQueen has 336,333 triangles on the master and 186,424 on the race model. The [121 marks and the two checked exports](McQueenMeasurement.json) cover six rear views and the exhaust pair. Both eight-car grid tests finished with zero sampled boundary crossings. See the [remaining issues and height trial](McQueenStudy.md).
+
+### 21:10 UTC · Sally · matching the stance and testing both front wheel wells
+
+[Sally comparison](SallyStudy.md) covers nine registered views, the full body, daylight and night details, both spoiler positions and the half-travel state. Fitted five-spoke wheels, grips, amber lenses and a new expression. Corrected the 25.13 mm front hub offset. Found and resolved static and moving tyre overlap at the tested surface points. Class and mixed fields finished. Two of the eight film bodies remain for this round of inspection.

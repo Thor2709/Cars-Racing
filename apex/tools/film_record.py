@@ -104,4 +104,21 @@ if __name__=='__main__':
     install(source/('md-'+k+'.jpg'),target/a)
     b='06-'+k+'.jpg'
     print(k+' | [![Test C]('+b+')]('+b+') | [![Test D]('+a+')]('+a+')',file=out)
+ elif sys.argv[1]=='sally':
+  proof('sally','yli','nose front left port rear right wide starboard roof high base disc hub rim shield bolt inside noseband amber flute optic bulb rearbulb badge plate exit coil bonnet mouth eyes side handle wing foot profile hero fwd drive forged sidelight amberface rearwheel bright housing doorkey wingcase arch talkback talk lowbeam rimlight smirk talkfull calm cross chin wind sweep quick quickrear pass passing passfront passback trail louvers sidewing trailwheel tips tail louvred script red piston exhaust sideglass neon firefly nightbeam grin station discbrake rosette well stud marker crest lens mirror gaze smile farlens under wish tub flat axle tray hatch pinhole turnstation turndiscbrake turnrosette turnstud turnmarker turnhero turnforged','hero-day station-day hero-off neon calm-brake grin-off smile-jet rear-brake rear-off louvred-brake lens-off optic bulb-day amber-off amber firefly-day firefly hub-day forged-day discbrake-day pass-day exit-brake tail-day eyes-jet talk-smile smile-focus wind-blink wind-day louvred-open louvred-half louvred-day doorkey-day handle-day profile-day','Sally','[Detailed model](../../../../cars/revision06/Sally.glb) · [Race model](../../../../cars/revision06/5.glb) · [Measurements and limitations](../../../../docs/SallyStudy.md)')
+  target=app/'media/film/06/sally'
+  source=app/'dev/film06/sally'
+  with (target/'README.md').open('a')as out:
+   print('\n## Intermediate tests\n\nThe four stages here use the fixed neutral camera. A and B are earlier full-size trials with fewer ambient samples. F is the version that passed the static steering check and failed the first moving test. The final candidate also folds in the revised smile.\n\nDetail | Trial | Current\n---|---|---',file=out)
+   for key,tag,note in [('bolt','yla','Seams across the old spokes'),('lens','ylb','Lower bowl too pronounced'),('handle','ylb','Grip still painted on'),('smile','ylb','An angular corner'),('wish','ylf','Insufficient bump travel'),('drive','ylf','Front arch and crown'),('tub','ylf','Inner tub at static height')]:
+    a='trial-'+tag+'-'+key+'.jpg';install(source/(tag+'-'+key+'.jpg'),target/a)
+    b='06-'+key+'.jpg'
+    print(note+' | [![Trial]('+a+')]('+a+') | [![Current]('+b+')]('+b+')',file=out)
+   install(source/'fx-web-ylh-talk-smile.jpg',target/'trial-h-talk.jpg')
+   print('\n### Expression check in Three.js\n\nThe final pass adjusts the motion at the corners of the smile. The neutral shape stays the same.\n\nTrial | Current\n---|---\n[![Earlier smile](trial-h-talk.jpg)](trial-h-talk.jpg) | [![Revised smile](06-fx-web-talk-smile.jpg)](06-fx-web-talk-smile.jpg)',file=out)
+   print('\n## Race model under the same game lights\n\nSame development revision, two detail levels. Stage width is 810 pixels.\n\nShot | Master | Race\n---|---|---',file=out)
+   for k in 'station-day amber amber-off rear-brake hub-day'.split():
+    a='06-fx-web-'+k+'.jpg';b='06-race-'+k+'.jpg'
+    install(source/('fx-fast-yli-'+k+'.jpg'),target/b)
+    print(k+' | [![Detailed]('+a+')]('+a+') | [![Race]('+b+')]('+b+')',file=out)
  else:raise ValueError(sys.argv[1])

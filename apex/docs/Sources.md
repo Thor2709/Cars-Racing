@@ -186,3 +186,9 @@ Use the supplied GLB and seven existing files from [the reference index](Referen
 [Reference directory and file hashes](ReferenceLibrary.json) · [Marks and framing](../cars/mcqueen06.json) · [Study](McQueenStudy.md)
 
 Verified the 50 McQueen entries in the frozen library. Matched promo 068, 072, 049, 042 and 071 and film frame 420 to the rear panel. The graphic covers the first stay on 071. I used the four remaining lower links, the visible insert and port, the band, script and pan. The near wheel and face references include 1276, 1394, 1492, promo 069 and 070, with 050 for the dish depth and sidewall. Original film and promotional art belong to their respective owners. New geometry and material work builds on the supplied credited model. The Drive review uses reference crops. Public panels show renders. The course tests use the existing Rust vehicle parameters, with the new race mesh repacked locally.
+
+## 21:10 UTC · Sally
+
+[Study and reproduction](SallyStudy.md) · [Pose and feature marks](../cars/sally06.json) · [Camera registration](../cars/sally06-camera.json) · [Rack poses](SallyTurn.json)
+
+The source model is the supplied GLB in slot 5. Studio 010 and film 12700 show the wheel, marker, headlights, mouth and body hardware. Film 12733 and 12765 show the flank. Film 12755 and 12759 show different expressions, 12774 and promo 031 show the retracted rear lid and promo 020 shows the illuminated marker. These entries come from the [fixed source directory](ReferenceLibrary.json). The original images stay in the private review. The comparison renders use the exported geometry, with and without the Three.js lighting pass. Measurements from the game use its own Rust model, recorded positions and tyre envelope. They are simulation checks.

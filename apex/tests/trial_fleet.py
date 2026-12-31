@@ -35,6 +35,11 @@ def run(slot,ids):
   if 4 in ids and os.getenv('APEX_DECK_PROBE')=='1':
    poses=json.loads(check('node',str(root/'tests/deck_pose.cjs'),str(b)))
    (root/'docs/McQueenPose.json').write_text(json.dumps(poses,indent=1)+'\n')
+  if 5 in ids and os.getenv('APEX_TYRE_PROBE')=='1':
+   poses=json.loads(check('node',str(root/'tests/wheel_pose.cjs'),str(b),'5',env={'APEX_TYRE_ALL':'0'}))
+   (root/'docs/SallyPose.json').write_text(json.dumps(poses,indent=1)+'\n')
+   if os.getenv('APEX_TYRE_ALL')=='1':
+    check('python',str(root/'tests/sally_support.py'),str(b),env={'APEX_TYRE_ALL':'0'})
   cycle=json.loads(check('node','../tests/headers.cjs'))
   handling=check('node','../tests/dynamics.cjs',*map(str,ids))
   sessions=[]

@@ -131,6 +131,10 @@ def rim(b,c,a,h):
  mat=['Alloy','Platinum','Platinum','Chrome','Racing Red','Bright satin','Chrome','Ivory alloy'][i]
  def profile(label,pr,n=96):b.lathe(label,c,a,np.array(pr)*h,n)
  def ring(label,z,r,w,n=80):b.ring(label,c+h*z*a,a,h*r,h*w,n,sides=6)
+ if i==5:
+  from five_spoke import forged
+  forged(b,c,a,h)
+  return
  if i==4:
   from piston import steel
   brake(b,c-a*.508*h,a,h)
@@ -191,9 +195,6 @@ def rim(b,c,a,h):
     b.tube('Mint',path,.0036,13,sides=6)
   if i==3:
    for j in range(5):spoke(b,c,a,h,tau*j/5,[(.247,0,.066,-.072),(.369,0,.117,-.054),(.589,0,.131,-.034),(.781,0,.082,-.046),(.94,0,.044,-.061)],mat)
-  if i==5:
-   from stuttgart import forged,shield
-   forged(b,c,a,h)
   bolts(b,c-.036*h*a,a,h,5 if i!=1 else 6,'Platinum' if i!=3 else 'Chrome')
   if i in [1,2]:
    ring('Blue LED' if i==1 else 'Mint',-.012,.305,.013,48)
@@ -201,7 +202,6 @@ def rim(b,c,a,h):
    ring('Carbon',.048,.13,.007)
    if i==1:ring('Cyan',.054,.094,.008)
   if i==3:b.disc('Chrome',c+h*.057*a,a,h*.134,.025,30)
-  if i==5:shield(b,c,a,h)
  # Rubber tyre valve and brass insert
  p=c+x*.859*h
  b.disc('Carbon',p+h*a*.007,a,h*.016,h*.1,10)
@@ -217,11 +217,15 @@ def setup(b):
  b.geo=[o for o in b.geo if not o[1]]
  for m,w,v,*rest in originals:
   b.w=w;c=(v.min(0)+v.max(0))*.5
+  if i==5 and c[2]>0:
+   # The supplied mesh has different left/right offsets at steering lock.
+   # Keep the track centre and align both spin axes at their mean Z.
+   c[2]=1.165065
   r=np.ptp(v[:,1])*.5;a=R*np.sign(c[0])
   width=np.ptp(v[:,0])*.5
   width*=[.934,.902,.966,.98,.969,.983,.827,.98][i]
   b.hubs[w]=c
-  rad=[.804,.826,.77,.659 if w%2==0 else .476,.642,.731,.614,.617][i]
+  rad=[.804,.826,.77,.659 if w%2==0 else .476,.642,.759,.614,.617][i]
   l=width*[.993,.978,.944,.962,.944,.99,.985,.913][i]
   b.bearings[w]=(c,a,r,width,l,rad)
   cover(b,c,a,r,width,l,rad)

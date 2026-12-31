@@ -115,7 +115,7 @@ def rebuild(b):
   tc=np.sign(t)*np.where(abs(t)<1,abs(t),1.+.124*np.tanh((abs(t)-1.)/.124))
   q=np.clip(1.-t*t,0.,1.)
   u=T+curl*tc*tc+bias*tc
-  if i==5:u+=.004*np.exp(-(t/.31)**2)-.002*np.sin(3.5*t)
+  if i==5:u+=.004*np.exp(-(t/.31)**2)-.002*np.sin(3.5*t)-.007*np.exp(-((abs(t)-.79)/.188)**2)
   if i==2:u-=.004*np.cos(t*4)
   if i==1:u+=.003*np.sin(t*3)
   if i==3:u+=.005*q*np.sin(2.7*t)
@@ -134,14 +134,14 @@ def rebuild(b):
   dist=abs(y-r)
   active=blend(abs(x),R0,a-.046)*(1.-blend(k,.65,1))
   rim=blend(abs(x),a+.018,a-.025)
-  glint=np.array([.0065,.0095,.012,.006,0,.0225])[i]
+  glint=np.array([.0065,.0095,.012,.006,0,.0146])[i]
   radius=.036 if i!=5 else .04
   raised=np.exp(-((dist-.041)/(radius*1.21))**2)
   bite=.0146*np.exp(-dist/.019)*(.324+.676*rim)
   z0=glint*raised-bite
   if not upper:z0+=glint*.49*raised*blend(a-abs(x),0,.121)*blend(dist,0,.021)
   cheek=np.hypot(.8*(abs(x)-a),y-(T+curl+bias*np.sign(x)))
-  p[...,2]+=active*(z0-.012*np.exp(-(cheek/.047)**2))
+  p[...,2]+=active*(z0-(.0205 if i==5 else .012)*np.exp(-(cheek/(.058 if i==5 else .047))**2))
   p[...,2]-=active*.027*blend(k,.12,0.)*rim
   return p,tc
  # Join at the tips without pinching the sparse annulus
@@ -208,8 +208,9 @@ def rebuild(b):
   band('Ivory',.01,teeth,ew-.009,-.045,.006,.548)
  if i not in (3,5):band('Bounce',.862,.972,.813,-.066,.003,1.)
  if i==5:
-  band('Dentin',.786,.995,.782,-.058,.003,.73)
-  band('Ivory',.826,.998,.751,-.054,.003,.81)
+  b.spec('Ivory','dec2b3',.396,.028)
+  band('Dentin',.692,.995,.806,-.058,.003,.73)
+  band('Ivory',.733,.998,.772,-.054,.003,.81)
  # Dark roller joins immediately behind both rims
  Q=slice(sides,sides+mid)
  for j in (j0-1,j0):
@@ -254,6 +255,15 @@ def expressions(b):
     else:
      shift=-.012*(u*u-.129)-.228*dy+.003*u
      stretch=-.036
+   if i==5:
+    # The small resting smile pinches closed, while the speaking pose
+    # deepens the opening without pushing the surrounding chin down.
+    if j:
+     shift=.012*(u*u-.32)+.022*np.tanh(dy/.015)-.004*u
+     stretch=.037
+    else:
+     shift=-.017*(u*u-.31)-.73*dy+.007*u
+     stretch=-.054
    d[j,:,0]=strength*stretch*x
    d[j,:,1]=strength*shift
    tangent=[.16,.053,.152,.664,0,.42][i]

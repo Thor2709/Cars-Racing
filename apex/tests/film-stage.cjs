@@ -63,7 +63,7 @@ for(const tag of tags)fs.accessSync(model(tag));
     console.log(tag,await p.evaluate(options=>window.mount(options),{id,tag,width,tune}));
     for(const [n,swatches] of palettes.entries())if(n>=skip)for(const item of views.trim().split(/\s+/)){
      const [key,mode='on',stamp='1.54']=item.split(':'),seconds=Number(stamp);
-     if(!shots[key]||!/^[a-z0-9_-]+$/.test(key)||!['on','day','off','jet','brake','lift','part'].includes(mode)||!Number.isFinite(seconds))throw Error('Bad shot '+item);
+     if(!shots[key]||!/^[a-z0-9_-]+$/.test(key)||!['on','day','off','jet','brake','lift','part','focus','smile','blink','half','open'].includes(mode)||!Number.isFinite(seconds))throw Error('Bad shot '+item);
      const file=path.join(dir,(tune?'cab'+n+'-':'')+(fx?'fx-':'')+(hi?'web-':'fast-')+tag+'-'+item.replaceAll(':','-')+'.jpg');
      const [image,triangles,calls]=await p.evaluate(settings=>window.take(settings),{shot:shots[key],mode,seconds,fx,swatches});
      const frame=Buffer.from(image,'base64');

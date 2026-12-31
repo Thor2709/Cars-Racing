@@ -109,7 +109,8 @@ window.take=({shot,mode,seconds,fx,swatches})=>{
  aim(shot.camera);
  if(car.tune)car.tune(swatches);
  const preview=mode!=='lift'&&mode!=='part';
- const night=mode!=='day'?1:0,demo=mode==='jet'?1:mode==='brake'?2:0;
+ const dayModes=['day','focus','smile','blink','half','open'];
+ const night=dayModes.includes(mode)?0:1,demo=mode==='jet'?1:mode==='brake'?2:0;
  const lights=mode==='off'||!night?0:2;
  renderer.toneMappingExposure=night?1.198:1.027;
  sky.intensity=night?.614:.956;
@@ -129,7 +130,9 @@ window.take=({shot,mode,seconds,fx,swatches})=>{
    engine[3]=mode==='lift'?.17:0;
    engine[5]=(seconds*.67*128*Math.PI*2)%(4*Math.PI);
  }
- d.update(camera,seconds,night,vehicle,engine,preview,demo,true,lights,0,0,[0,0,0,0],false);
+ const face=({focus:2,smile:3,blink:4})[mode]||0;
+ const raised=mode==='open'?1:mode==='half'?.5:0;
+ d.update(camera,seconds,night,vehicle,engine,preview,demo,true,lights,face,raised,[0,0,0,0],false);
  root.updateMatrixWorld(true);
  bank([car],origin,seconds,night);
  if(fx&&!renderer.extensions.has('EXT_color_buffer_float'))throw Error('HDR unavailable');
