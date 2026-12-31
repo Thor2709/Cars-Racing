@@ -1,4 +1,5 @@
 import {texture} from './tiles';
+import firstRay from './env/first-light.webp';
 import transmission from './env/shelter.webp';
 
 // Light map for large-scale structures and terrain. Matching solar positions
@@ -9,6 +10,7 @@ const variation=/*glsl*/`
   float isDusk=smoothstep(.07,.39,sunPhase.x);
   float lightsOut=smoothstep(.451,.824,sunPhase.x);
   float shadowLoss=mix(atten.g,atten.b,isDusk);
+  if(sunPhase.x>.26&&sunPhase.x<.38)shadowLoss=texture2D(dawnShelter,projectedTerrain).r;
   float farCamera=smoothstep(93.,165.,length(vViewPosition));
   float coverDistance=mix(1.,farCamera,sunPhase.y);
   float direct=shadowLoss*coverDistance*(1.-lightsOut);
@@ -16,8 +18,8 @@ const variation=/*glsl*/`
   diffuseColor.rgb*=1.-warmth*direct;
   diffuseColor.rgb*=1.-.47*atten.r;
 `;
-export const horizonShade=()=>texture(transmission,false,2);
-export function receive(scene,tex){
+export const horizonShade=()=>Promise.all([texture(transmission,false,2),texture(firstRay,false,2)]);
+export function receive(scene,[tex,first]){
   let edited=new WeakSet();
   const state={value:[0,1]},shelter={value:tex};
   scene.traverse(obj=>{
@@ -28,13 +30,13 @@ export function receive(scene,tex){
      material.customProgramCacheKey=()=>key+"shelter";
      material.onBeforeCompile=(s,r)=>{
        old(s,r);
-       s.uniforms.terrainShelter=shelter;s.uniforms.sunPhase=state;
+       s.uniforms.terrainShelter=shelter;s.uniforms.dawnShelter={value:first};s.uniforms.sunPhase=state;
        const token='varying vec2 projectedTerrain;\n';
        s.vertexShader=token+s.vertexShader.replace('#include <begin_vertex>',`
         #include <begin_vertex>
         projectedTerrain=position.xz*(1./1600.);
        `);
-       s.fragmentShader=token+'uniform sampler2D terrainShelter; uniform vec2 sunPhase;\n'
+       s.fragmentShader=token+'uniform sampler2D terrainShelter,dawnShelter; uniform vec2 sunPhase;\n'
         +s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+variation);
      };
   });

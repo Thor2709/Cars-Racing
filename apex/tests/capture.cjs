@@ -2,7 +2,18 @@ const {chromium}=require("playwright"),fs=require('fs'),path=require('path');
 const W=Number(process.env.W||966),H=Number(process.env.H||580),folder=process.env.DST||"/tmp/run";
 fs.mkdirSync(folder,{recursive:true});
 (async()=>{
+ const web=process.env.SITE?path.resolve(process.env.SITE):null;
  const host=require("node:http").createServer((req,res)=>{
+   if(web){
+     let uri=new URL(req.url,"http://127.0.0.1").pathname;
+     if(uri==='/')uri='/index.html';
+     const file=path.resolve(web,'.'+uri);
+     if(!file.startsWith(web+path.sep)||!fs.statSync(file,{throwIfNoEntry:false})?.isFile()){res.writeHead(404);res.end();return}
+     res.setHeader("Content-Type",({'.js':'text/javascript','.html':'text/html','.woff2':'font/woff2','.webp':'image/webp','.jpg':'image/jpeg','.glb':'model/gltf-binary','.wasm':'application/wasm'})[path.extname(file)]||"application/octet-stream");
+     res.setHeader('Content-Length',fs.statSync(file).size);
+     if(req.method==='HEAD'){res.end();return}
+     fs.createReadStream(file).pipe(res);return;
+   }
    if(!req.url.startsWith("/play.html")){res.writeHead(204);res.end();return;}
    res.setHeader('Content-Type','text/html;charset=utf-8');
    fs.createReadStream(path.resolve(__dirname,'../build/play.html')).pipe(res);
@@ -17,7 +28,7 @@ fs.mkdirSync(folder,{recursive:true});
    p.on('pageerror',e=>{log('Error:',e.message,e.stack);process.exitCode=1;});
    p.on('console',c=>{if(c.type()!=="warning"||!c.text().includes("ReadPixels"))log(c.text().slice(0,2000));if(c.type()==="error"||/GL_INVALID|INVALID_VALUE|CONTEXT_LOST/.test(c.text()))process.exitCode=1;});
    await p.addInitScript(()=>{window.requestAnimationFrame=fn=>{window.doFrame=fn}});
-   await p.goto('http://127.0.0.1:'+host.address().port+'/play.html?review&lite');
+   await p.goto('http://127.0.0.1:'+host.address().port+(web?'/':'/play.html')+'?review&lite');
    await p.waitForSelector('#load[hidden]',{state:'attached'});
    log("loaded",await p.evaluate(()=>[review.fleet.map(c=>c.body.userData.rig.jets.length),review.renderer.info.programs.length]));
    async function snap(name){
@@ -26,6 +37,57 @@ fs.mkdirSync(folder,{recursive:true});
    }
    for(const spec of process.argv.slice(2)){
       if(process.exitCode===1)throw Error('Page error in '+spec);
+      if(spec==='time-controls'){
+        const state=await p.evaluate(()=>{
+          const a=review,h=document.querySelector('#menu .clock'),times=[h.textContent];
+          for(let i=0;i<4;i++){
+            h.click();times.push(h.textContent);
+            if(!Array.from(document.querySelectorAll('.clock')).every(b=>b.textContent===h.textContent))throw Error('Clocks disagree');
+          }
+          if(a.hour!==0||times.join()!=='Day,Sunset,Night,Dawn,Day')throw Error('Time switch '+times);
+          h.click();const n=a.chosen;
+          document.querySelector('#nightView').click();
+          if(!a.lens.open||a.hour!==2||document.querySelector('#lookout').hidden)throw Error('Opening sky failed');
+          document.querySelector('#closeSky').click();
+          if(a.lens.open||a.hour!==1||a.chosen!==n)throw Error('Restoring car and sky failed');
+          a.hour=0;
+          return [times,n];
+        });
+        log('time controls',state);
+        continue;
+      }
+      if(spec.startsWith('resize=')){
+        const [width,height]=spec.slice(7).split('x').map(Number);
+        await p.setViewportSize({width,height});
+        await p.evaluate(()=>window.dispatchEvent(new Event('resize')));
+        continue;
+      }
+      if(spec==='back-grid'){
+        const result=await p.evaluate(()=>{
+          const a=review;
+          if(a.lens.open)a.lens.leave();
+          if(a.inspect.open)a.inspect.leave();
+          a.position();a.render();
+          return [a.chosen,a.hour,a.cam.fov];
+        });
+        log('returned',result);continue;
+      }
+      if(spec.startsWith('sky=')){
+        const [target,hide]=spec.slice(4).split('/').map(Number);
+        const state=await p.evaluate(([i,h])=>{
+          const a=review;
+          if(!a.lens.open)document.querySelector('#nightView').click();
+          document.querySelectorAll('#destinations button')[i].click();
+          if(a.lens.hidden!==!!h)a.lens.toggle();
+          a.position();a.render();
+          const scene=document.getElementById('lookout'),hud=document.getElementById('bearing');
+          return [scene.hidden,hud.textContent,document.getElementById('opticName').textContent,a.cam.fov,a.hour,innerWidth,innerHeight];
+        },[target,hide]);
+        if(state[0]!==!!hide||state[4]!==2||!Number.isFinite(state[3]))throw Error('Invalid telescope view');
+        log('sky',state);
+        await snap('sky'+target+(hide?'-full':'')+'-'+state[5]);
+        continue;
+      }
       if(spec.startsWith('master=')){
          const id=Number(spec.slice(7));
          await p.evaluate(id=>review.select(id),id);

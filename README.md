@@ -36,3 +36,10 @@ sh build.sh
 ![Direct studio comparison of the supplied DJ model with the new version](apex/media/film/02%20DJ%20-%20Before%20and%20after.jpg)
 
 This is a fan prototype. The original model files, characters, trademarks and third-party material have separate rights. See [credits](apex/build/models/credits.json) and the source report before redistribution. No affiliation with the film studio, track operator, event promoter, sponsors or vehicle manufacturers is implied.
+
+## Night sky and light controls
+
+Use **T** or the time button to switch between Day, Sunset, Night and Dawn. On the grid, press **N** or select **Sky** to look through the virtual telescope. Select a target, drag to pan or scroll to zoom. Use **H** for a clean view and **Esc** to return to your car. See [observation credits](apex/build/Sky-LICENSE).
+
+[Download a ready-to-play checkpoint](https://github.com/Thor2709/Cars-Racing/releases). Choose **Source code (zip)** under the desired release. Extract it, then open **ThreeJS/play.html**. The repository's main branch contains the authoring work and source data. The individual release tags contain the runnable project snapshots.
+

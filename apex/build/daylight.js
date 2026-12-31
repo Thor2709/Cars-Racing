@@ -2,10 +2,13 @@ import * as T from "three";
 import {floodlights} from "./pools";
 import day from "./env/sun0.webp";
 import evening from "./env/sun1.webp";
+import morning from "./env/sun2.webp";
+import {astronomy,nightFragment,skyAssets,celestial} from './nightsky';
 import rays from "./env/sun.json";
 import {texture} from "./tiles";
-export function skies(){
- return Promise.all([day,evening].map(async url=>{
+export async function skies(){
+ const distant=skyAssets();
+ const envs=await Promise.all([day,evening,morning].map(async url=>{
    const dome=await texture(url,false,1,true,true);
    dome.wrapS=T.RepeatWrapping;
    const canvas=document.createElement("canvas");
@@ -17,16 +20,26 @@ export function skies(){
    env.colorSpace=T.SRGBColorSpace;
    return {dome,env};
  }));
+ const pano=document.createElement("canvas");pano.width=512;pano.height=256;
+ const ctx=pano.getContext("2d"),hue=ctx.createLinearGradient(0,0,0,256);
+ for(const [k,s] of [[0,"#28366b"],[.37,"#425587"],[.476,"#88738c"],[.5,"#e3b777"],[.526,"#5b5574"],[1,"#26223a"]])hue.addColorStop(k,s);
+ ctx.fillStyle=hue;ctx.fillRect(0,0,512,256);
+ const night=new T.CanvasTexture(pano);
+ night.mapping=T.EquirectangularReflectionMapping;night.colorSpace=T.SRGBColorSpace;
+ envs.push({env:night,dome:envs[0].dome});
+ envs.night=await distant;
+ return envs;
 }
 const presets=[
  // sun hue, power, x y z, sky, ground, hemi, environment, haze, density, exposure
  [0xffefd9,2.77,...rays[0],0xd8eeff,0xaa9680,.956,.84,0xc9d4e3,.000976,1.027],
  [0xffb56b,2.36,...rays[1],0xb6caff,0xb17c72,.579,.48,0xd19472,.001209,1.14],
- [0xabbeef,.569,34,41,41,0x686fba,0x61486d,.682,.234,0x1a1834,.00338,1.231]
+ [0xcbdcff,.417,...astronomy.moon.direction,0x7487b8,0x53557f,.614,.343,0x231f38,.00271,1.198],
+ [0xff9a6c,2.02,...rays[2],0xb2d0ff,0xb77a78,.756,.547,0xe0b1a0,.001692,1.189]
 ];
-const grade=[0,.427,1];
+const grade=[0,.427,1,.353];
 const V=T.Vector3;
-export const hours=["Day","Sunset","Night"];
+export const hours=["Day","Sunset","Night","Dawn"];
 export function atmosphere(renderer,scene,envs){
  const env=envs[0].dome,stadium=floodlights(scene);
  scene.fog=new T.FogExp2();
@@ -42,10 +55,12 @@ export function atmosphere(renderer,scene,envs){
  renderer.shadowMap.type=T.PCFShadowMap;
  renderer.toneMapping=T.ACESFilmicToneMapping;
  const u={...T.UniformsUtils.clone(T.UniformsLib.fog),dome:{value:env},stage:{value:0},ray:{value:new V()}};
+ const stars=celestial(scene,envs.night,u);
  const sky=new T.Mesh(new T.SphereGeometry(1420,40,18),new T.ShaderMaterial({
   uniforms:u,fog:true,side:T.BackSide,depthWrite:false,
-  vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  vertexShader:'varying vec3 dir; void main(){dir=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);}',
   fragmentShader: /*glsl*/ `
+  ${nightFragment}
   uniform vec3 fogColor;
   uniform sampler2D dome;
   uniform vec3 ray;
@@ -61,16 +76,21 @@ export function atmosphere(renderer,scene,envs){
       c*=vec3(1.02,1.11,1.26);
       c+=vec3(3.,2.85,2.21)*exp(-32.*d);
       c=mix(c,vec3(.65,.73,.856),.66*exp(-27.*y));
+    }else if(stage<.38){
+      vec3 overcast=c*vec3(.99,1.09,1.33);
+      float pearl=smoothstep(.06,.83,c.r);
+      vec3 rimlight=vec3(1.,.46,.257)*exp(-y*4.15);
+      c=overcast*(vec3(.57,.63,.75)+pearl*.45)+rimlight*(.174+.61*pearl);
+      c+=vec3(2.45,.934,.283)*exp(-9.*d)+vec3(.883,.241,.13)*exp(-2.46*d);
     }else if(stage<.8){
       float silver=smoothstep(.19,.88,c.g);
       vec3 zenith=mix(vec3(.98,.349,.121),vec3(.079,.129,.286),smoothstep(.0,.49,y));
       c=zenith*(.32+.78*c.r)+silver*vec3(1.02,.423,.197)*exp(-y*2.3);
       c+=vec3(3.1,1.24,.48)*exp(-3.83*d)+vec3(1.5,.62,.17)*exp(-17.*d);
     }else{
-      c=c*vec3(.031,.044,.106)+vec3(.022,.008,.037)*exp(-10.*y);
-      c+=vec3(.05,.061,.111)*exp(-d*4.8);
+      c=starlight(v);
     }
-    c+=vec3(6.,5.95,5.1)*(1.-smoothstep(.009,.011,d));
+    if(stage<.8)c+=vec3(6.,5.95,5.1)*(1.-smoothstep(.0045,.0063,d));
     gl_FragColor=vec4(c,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -87,7 +107,7 @@ export function atmosphere(renderer,scene,envs){
     let [col,strength,x,y,z,high,low,hemi,environment,fog,density,exposure]=presets[time];
     if(current!==time){
       current=time;
-      const maps=envs[time===1?1:0];scene.environment=maps.env;u.dome.value=maps.dome;u.stage.value=grade[time];u.ray.value.set(x,y,z).normalize();
+      const maps=envs[[0,1,3,2][time]];scene.environment=maps.env;u.dome.value=maps.dome;u.stage.value=grade[time];u.ray.value.set(x,y,z).normalize();
       sun.color.setHex(col);sun.intensity=strength;
       skyLight.color.setHex(high);skyLight.groundColor.setHex(low);
       skyLight.intensity=hemi;
@@ -97,10 +117,11 @@ export function atmosphere(renderer,scene,envs){
       scene.fog.density=density;
       rim.color.setHex(time===2?0x8676fa:0x94b4fa);
       rim.position.set(-.46,.56,.76);
-      rim.intensity=[.196,.342,.573][time];
+      rim.intensity=[.196,.342,.455,.31][time];
     }
     const humidity=T.MathUtils.smoothstep(cam.position.y,12.,136.);
    scene.fog.density=density*(1.-humidity*(time===2?.256:time===1?.507:.391));
+   stars(time===2,cam,renderer);
    stadium(p,grade[time]);
     sky.position.copy(cam.position);
     sun.position.set(x,y,z).setLength(86).add(p);

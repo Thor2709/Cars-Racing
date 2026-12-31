@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 04:51 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 05:28 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -19,7 +19,7 @@ Updated 31 December 2026 at 04:51 UTC. The milestones below can be checked indep
 - [x] Install the latest verified Three.js version, 0.188.0, and publish a private development build. Keep the agreed URL for subsequent checkpoints.
 - [x] Store the latest eight model comparison sheets, track pictures and initial reports in Drive. Update the collection after significant changes.
 - [x] Publish the runtime, core assets, current images, credits, reports and authoring scripts to the requested Cars-Racing repository.
-- [ ] Add full-resolution source assets, supporting measurements and the latest comparison sets to the repository or its release assets. Keep sensitive data, credentials and local caches outside the public tree. For raw surveys above repository limits, provide retrievable source manifests and processed data.
+- [x] Add full-resolution source assets, supporting measurements and the latest comparison sets to the repository or its release assets. Keep sensitive data, credentials and local caches outside the public tree. For raw surveys above repository limits, provide retrievable source manifests and processed data.
 - [ ] Build each of the seven real cars below. Use traceable reference photographs, wheel centres and dimensions. Capture a before-and-after pair for each. The starting point for an original model is its first geometry pass. Do not imply a downloaded original where none was used.
 - [ ] Record horsepower units, torque and rpm, mass definition, drivetrain, wheelbase, tyre sizes, front/rear distribution and sources or uncertainties. Test the actual simulated outputs.
 
@@ -44,3 +44,18 @@ Updated 31 December 2026 at 04:51 UTC. The milestones below can be checked indep
 ## Acceptance checks
 
 An image set must open, have the claimed dimensions and show the claimed model. Each comparison needs identical camera settings within a pair. The game must load its complete asset manifest, render from the actual geometry, allow model changes, start a race and finish a lap. Check all roster entries for finite simulation values and stable wheel loads. Inspect the primary public sources for each real vehicle. Track images should expose the same physical landmarks as their references. Record view, crop and lighting differences. Unverified details stay on the open list.
+
+## Archive requirement added at 04:54 UTC
+
+- [ ] Archive every playable checkpoint as a complete, versioned Three.js project ZIP in Drive, beginning with the first hosted revision. Capture the entire build folder, including dependencies, the Rust and JavaScript sources, model and texture data, offline HTML and the matching static site output.
+- [ ] Verify each file's digest against the original, test ZIP integrity and confirm the remote file name and size. Retain earlier ZIPs and append the results to the log. A documentation-only commit does not supersede a playable build.
+
+## Sky and time of day requested at 05:04 UTC
+
+- [x] Check existing controls. The first release offers Day, Sunset and Night via the displayed time or T.
+- [x] Add a separate Dawn setting. Keep the low sun and shadow direction distinct from Sunset. Verify headlights, bodywork, illuminated signs, circuit structures, reflections and applied lighting at all four times.
+- [x] Register the celestial sphere to the circuit. Use NASA and ESA imagery and catalogues for the Milky Way, individual stars, the lunar surface and identifiable galaxies and nebulae. Record the observer location, viewing time, texture resolution, source credits and any artistic exposure changes. Check all skies in real in-game captures.
+- [x] Give the player a way to look up and inspect the actual detail from the circuit without disrupting a race.
+
+Checkpoint 01 was archived and independently verified. The Drive connector accepts files up to 100 MiB. Where needed, A, B and C are normal ZIPs with disjoint contents and shared directory paths. Extract them into one directory. Retain a single-download archive of the same tree on GitHub.
+

@@ -86,14 +86,14 @@ def surf():
 def skies():
  import json
  stats=[]
- for j,name in enumerate(['kloofendal_48d_partly_cloudy_puresky','kloppenheim_06_puresky']):
+ for j,name in enumerate(['kloofendal_48d_partly_cloudy_puresky','kloppenheim_06_puresky','citrus_orchard_road_puresky']):
   d=haven/name
   texture=cv2.imread(str(d/'sky.jpg'))
   hdr=cv2.imread(str(d/'sky.hdr'),-1)
   h,w=hdr.shape[:2]
   i=np.unravel_index(hdr.sum(-1).argmax(),(h,w))
-  # Set sun bearing to south-east in daylight and west over the sea in the evening.
-  az=[.363,2.86][j]
+  # Set sun bearing to south-east in daylight and west over the sea in the evening. Dawn is just north of east.
+  az=[.363,2.86,-.244][j]
   shift=int(np.rint((az/(np.pi*2)+.5-i[1]/w)*w))
   x,z=((i[1]+shift+.5)/w-.5)*2*np.pi,(.5-(i[0]+.5)/h)*np.pi
   v=np.array([np.cos(x)*np.cos(z),np.sin(z),np.sin(x)*np.cos(z)])

@@ -6,6 +6,7 @@ import orthophoto from './env/horizon.webp';
 import houses from './env/town.bin';
 import waterline from './env/shore.bin';
 import {texture,add} from './tiles';
+import observation from "./env/ephemeris.json";
 import rays from './env/sun.json';
 
 const attr=(g,k,a,n,norm=false)=>g.setAttribute(k,new T.BufferAttribute(a,n,norm));
@@ -179,9 +180,9 @@ export const outerPhoto=()=>texture(orthophoto,false,2,true);
 export function coast(scene,ortho){
  const u={...T.UniformsUtils.clone(T.UniformsLib.fog),skyGrade:{value:new T.Vector4()},tick:{value:0}};
  const terrain=fields(scene,ortho),town=coastalTown(scene,u),seaMesh=sea(scene,u);
- const lit=[...rays,[.487,.612,.618]];
+ const lit=[...rays,observation.moon.direction];
  return (cam,detail,dark,time)=>{
-   let ray=lit[dark<.2?0:dark>.8?2:1];u.skyGrade.value.set(...ray,dark);u.tick.value=time;
+   let ray=lit[dark<.2?0:dark>.8?3:dark<.38?2:1];u.skyGrade.value.set(...ray,dark);u.tick.value=time;
    const on=detail||cam.position.y>23.;
    const cut=dark>.76&&cam.position.y<32.;
    terrain.visible=on;seaMesh.visible=on&&!cut;

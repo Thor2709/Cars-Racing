@@ -117,7 +117,7 @@ export function reflectionsOnCircuit(renderer,scene,grounds){
      props.circuitProbe.value=maps[index].texture;
      basis.copy(basisDst);box.copy(boxDst);
      spot.set(next.x,next.y,next.z,1.);
-     bright.setScalar([1.53,1.29,1.87][hour]);
+     bright.setScalar([1.53,1.29,1.87,1.44][hour]);
      stage=-1;
    }
  }

@@ -67,3 +67,26 @@ The four supplied YouTube references were inaccessible in the working environmen
 The [active plan](Plan.md) gives the vehicle list, finishes, measurement requirements, review criteria, distribution channels and latest circuit brief. The [dated progress log](Progress.md) records additions and completed checks. The private game address is available from the start document in Drive. The intended last access day is 30 January 2027 in Amsterdam. During an active session the owner can supply instructions in Drive and a clear stop instruction halts development. Work does not continue unattended after a session ends.
 
 [OpenAI's Sites documentation](https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites) explains plan limits. Eligible paid plans include the Sites feature. Building and editing count towards Codex usage. Hosting traffic and storage are tracked separately. There is no assumption of unlimited free hosting.
+
+## Checkpoint archives
+
+The 04:54 UTC request adds a separate, complete Three.js project ZIP to Drive for each playable checkpoint. Every package includes the game folder, dependencies installed on Linux, source and data assets, the offline build, matching static web files, a version record and per-file SHA-256 hashes. Other platforms can recreate their own dependencies with npm ci. The plan and the progress log track archive verification. Source and metadata updates without a game change stay attached to the same playable checkpoint.
+
+### Verification for the first release
+
+The original archive has 2,101 files, including its index and instructions. Drive accepted the entire tree as three ordinary ZIPs because the connector caps a single upload at 100 MiB. Their file paths are disjoint. Extract A, B and C into one directory. A contains the offline game. B contains the Three.js project and its packages. C contains the matching website and editable car meshes. The original file hashes were compared with the extracted contents. Drive confirmed each ZIP with a matching SHA-256 hash and byte count.
+
+## Lighting update requested at 05:04 UTC
+
+The first checkpoint has Day, Sunset and Night. Press T or select the current time in the controls. The new assignment adds a separate dawn and a high-quality sky using actual ESA and NASA observations. The first version's darkened sky is being replaced. The [plan](Plan.md) tracks this alongside the existing vehicle, circuit and hosting requests.
+
+## Checkpoint 02
+
+The time control cycles through **Day**, **Sunset**, **Night** and **Dawn**. Press T on the grid, in the inspection view or during a race. Sunrise has a fresh cloud panorama, direct light, reflections and a separate terrain and building shadow map. Day and Sunset preserve their earlier solar directions.
+
+Open **Sky** on the grid or press **N**. Drag to aim and use a wheel, pinch or the zoom controls. The arrow keys select a target. R recentres the camera, H hides the display and Escape brings back the prior time and car. The camera looks up from the circuit. The Moon and stars remain in the racing scene.
+
+The winter view is based on the paddock at 52.38885° N and 4.5408° E on 18 December 2026 at 23:00 CET. The lunar centre is 32.46° high at azimuth 240.64°. Its apparent diameter is 0.529°, with 67.3% of the disc lit. Orbital data controls light direction, limb and phase. The 8K celestial background derives from catalogues of 1.7 billion stars. A separate draw pass adds 2,497 above-horizon points, including planets. The 4K lunar camera colour map has a lower-resolution relief layer. Magnified fields include the Orion and Crab nebulae, the centre of the Triangulum Galaxy and Andromeda in ultraviolet. The exposure brings faint objects into view even with the track lights on. These processed observations are intended for visual exploration, with approximate field sizes and display brightness.
+
+Chromium tests covered the time cycle, the eight telescope targets, returning to the previous selection and phone layouts. A full race test and the remaining vehicle assignments are separate checks in [the plan](Plan.md). This revision includes the client-side web access cutoff. A hosted page can still display a closure message after 30 January. Only the hosting provider can determine the URL's continued availability.
+

@@ -1,4 +1,4 @@
-"""Project the actual event geometry to the AHN surface. Use the sun directions of the two skies."""
+"""Project the actual event geometry to the AHN surface. Use the sun directions of the three solar skies."""
 from maps import *
 import json,subprocess
 def bake():
@@ -24,6 +24,8 @@ def bake():
  occlusion=(occ0*.56+occ1*.386+occ2*.26).clip(0.,1.)
  sun=blur(read('cast0'),.551)
  dusk=blur(read('cast1'),1.397)
+ dawn=blur(read('cast2'),1.63)
+ save('first-light',cv2.resize(dawn,(2048,2048),interpolation=cv2.INTER_AREA)*255,82)
  values=np.stack([occlusion,sun,dusk],2)[:,:,::-1]
  save('shelter',values*255,84)
  cv2.imwrite('cache/shelter.jpg',cv2.resize(values*255,(1080,1080)).astype('u1'))

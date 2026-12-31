@@ -6,6 +6,7 @@ import {contact} from "./contact";
 import {atmosphere,hours} from "./daylight";
 import {lightBank} from "./rig";
 import {demoWear} from "./scrub";
+import {stargaze} from "./stargaze";
 import {inspection} from "./inspection";
 import { car, specs, cards } from "./cars";
 import { world, frame, L, road, V, groundModel } from "./world";
@@ -53,8 +54,12 @@ async function run() {
     audio;
   const m = $("map").getContext("2d");
   const inspect=inspection(()=>dirty=true,id=>select(id));
-  const clock=()=>{hour=(hour+1)%3;for(const el of document.querySelectorAll(".clock"))el.textContent=hours[hour];dirty=true;};
+  const setHour=h=>{hour=h;for(const el of document.querySelectorAll(".clock")){el.textContent=hours[hour];el.title=hours[hour]+" • Switch to "+hours[(hour+1)%hours.length]+" (T)"};dirty=true;};
+  const clock=()=>setHour((hour+1)%hours.length);
+  const lens=stargaze(()=>dirty=true,()=>hour,setHour);
+  $("nightView").onclick=lens.enter;
   document.querySelectorAll(".clock").forEach(el=>el.onclick=clock);
+  setHour(hour);
   function graphics(){high=!high;$("graphics").textContent=high?"Fine":"Fast";resize();}
   $("graphics").onclick=graphics;
   fleet.forEach((car,i)=>{
@@ -210,6 +215,16 @@ async function run() {
     inspect.commit(chosen);
   }
   function position() {
+    if(lens.open){
+      let f=frame(3830),p=f.p;
+      lens.pose(cam,f);
+      for(const car of fleet)car.root.visible=false;
+      dark=weather(hour,p,cam,false);
+      shades.update(p,hour,high);
+      emit([],p,anim,dark);cast([],dark);
+      updateWorld(cam,p,high,dark,anim,"menu",0);
+      return;
+    }
     const visible=[];
     for (let i = 0; i < 8; i++) {
       const car=fleet[(i+chosen)%8],{root,body,wheels}=car,a=state[i],d=drives[i];
@@ -397,6 +412,7 @@ async function run() {
     );
   }
   function race(ai) {
+    if(lens.open)lens.leave();
     if(inspect.open)inspect.leave();
     auto = ai;
     view = 0;
@@ -427,7 +443,7 @@ async function run() {
         : "PAUSED";
     $("desc").innerHTML = end
       ? specs[chosen][0] + "   ·   " + fmt(time) + "   ·   One lap"
-      : "W / ↑ Accelerate &nbsp; · &nbsp; S / ↓ Brake<br>A / D or ← / → Steer with assistance<br>Shift &nbsp; Tuner boost &nbsp; · &nbsp; Space &nbsp; Auto<br>T &nbsp; Time of day &nbsp; · &nbsp; L &nbsp; Lights<br>I &nbsp; Inspect &nbsp; · &nbsp; G &nbsp; Graphics<br>C &nbsp; Change camera &nbsp; · &nbsp; M &nbsp; Sound<br>R &nbsp; Restart &nbsp; · &nbsp; Esc &nbsp; Pause";
+      : "W / ↑ Accelerate &nbsp; · &nbsp; S / ↓ Brake<br>A / D or ← / → Steer with assistance<br>Shift &nbsp; Tuner boost &nbsp; · &nbsp; Space &nbsp; Auto<br>T &nbsp; Time of day &nbsp; · &nbsp; L &nbsp; Lights<br>N &nbsp; Explore the night sky<br>I &nbsp; Inspect &nbsp; · &nbsp; G &nbsp; Graphics<br>C &nbsp; Change camera &nbsp; · &nbsp; M &nbsp; Sound<br>R &nbsp; Restart &nbsp; · &nbsp; Esc &nbsp; Pause";
     $("resume").textContent = end
       ? "RACE AGAIN"
       : mode === "menu"
@@ -471,6 +487,8 @@ async function run() {
       if (k === "Escape" || k === "Enter") $("resume").click();
       return;
     }
+    if (lens.open){lens.key(k,e);return;}
+    if(k==="KeyN"&&mode==="menu"&&!inspect.open){lens.enter();return;}
     if (k==="KeyT")clock();
     if (k==="KeyG")graphics();
     if (k==="KeyL")inspect.lamp();
@@ -515,6 +533,11 @@ async function run() {
   $("switch").onclick = () => select(chosen < 4 ? 4 : 0);
   select(0);
   function step(now) {
+    if(globalThis.__apexWindow && !globalThis.__apexWindow()){
+      if(audio?.ctx)audio.ctx.close().catch(()=>{});
+      renderer.dispose();
+      return;
+    }
     const elapsed = Math.max(0, (now - last) / 1000),
       dt = Math.min(elapsed, 0.25);
     last = now;
@@ -555,8 +578,8 @@ async function run() {
   }
   if(new URLSearchParams(location.search).has('review')){
     window.review={
-      cam,scene,fleet,renderer,w,drives,air,state,residue,inspect,select,position,render:draw,
-      get hour(){return hour},set hour(i){hour=i;dirty=true;},
+      cam,scene,fleet,renderer,w,drives,air,state,residue,inspect,lens,select,position,render:draw,
+      get hour(){return hour},set hour(i){setHour(i);},
       race,home,step,clock,get mode(){return mode},get chosen(){return chosen},
       set dt(v){anim=v;dirty=true;},set speed(v){time=v},set view(v){view=v},set high(v){high=v;resize()},
       get time(){return time},get count(){return count},
