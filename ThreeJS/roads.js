@@ -3,6 +3,7 @@ import {L,control} from "./coords";
 import {add,texture} from "./tiles";
 import main from "./env/track.webp";
 import pit from "./env/access.webp";
+import weathering from "./env/lineage.webp";
 // Longitudinal and lateral distances in metres. The paint and rubber are part of the surface,
 // so all of them see the same shadows, headlamps, underglow and filtering as the base material.
 const vary=`
@@ -11,7 +12,7 @@ const vary=`
  varying vec3 border;
 `;
 const source=/*glsl*/`
- uniform sampler2D chips, binder;
+ uniform sampler2D chips, binder, deposits;
  uniform vec2 lap;
  float secHash(vec2 x){
    vec3 q=fract(vec3(x.xyx)*vec3(.1031,.1030,.0973));
@@ -70,7 +71,7 @@ const street=/*glsl*/`
  float chipsV=clamp(.983+speck*.92+grit*.48+tide*.35,.46,1.58);
  float worn=clamp(.941+speck*.27+grit*.14+tide*.22,0.,1.);
  float edge=course.x-abs(x);
- vec3 pigment=vec3(.101,.105,.112);
+ vec3 pigment=vec3(.085,.086,.089);
  float finish=.774;
  if(isCurb){
    float t=border.x;
@@ -90,6 +91,13 @@ const street=/*glsl*/`
    pigment*=.91+.17*worn;
    finish=.657;
  }else{
+   // Each of eight rows is a continuous piece of one lap. Sixteen-pixel
+   // overlaps preserve anisotropy and gradients across atlas boundaries.
+   float strip=fract(s/lap.x)*8.;
+   vec2 local=vec2((fract(strip)*4064.+16.)/4096.,(floor(strip)*192.+96.+80.*x/course.x)/1536.);
+   vec2 footprint=vec2(s*(32512./(4096.*lap.x)),80.*x/course.x/1536.);
+   float mapped=textureGrad(deposits,local,dFdx(footprint),dFdy(footprint)).g-.5;
+   mapped*=1.-.42*smoothstep(80.,292.,range);
    float laneError=x-course.y;
    float flex=sin(.0471*s+.97)+.37*sin(.1217*s);
    float brake=course.z;
@@ -109,17 +117,34 @@ const street=/*glsl*/`
      float centre=stripe(abs(delta)-.851,.019,aa.x+.014);
      skids+=skid*(1.-.39*centre)*fade*(.05+.29*brake+.139*corner)*(.38+random);
    }
-   float rubber=min(.66,heat+skids*(.88+speck*.72));
+   // Braking rubber extends around the wide first turn. Laid-down
+   // arcs differ from the short dark skid pair produced by each lock-up.
+   float first=smoothstep(161.,214.,s)*(1.-smoothstep(334.,395.,s));
+   if(first>.0001){
+     float mainLine=-4.74+9.065*smoothstep(257.,306.,s)-8.296*smoothstep(310.,366.,s);
+     float arc=(s-270.)*.131;
+     for(int k=0;k<8;k++){
+       float j=float(k);
+       float l=mainLine-.94+mod(j,4.)*1.03+sin(1.79*j)*.562+.433*cos(arc+.931*j);
+       float v=abs(x-l)-.816;
+       float m=stripe(v,.105,.053+aa.x);
+       float change=.049+.116*smoothstep(.03,.872,sin(.122*s+.733*j));
+       skids+=first*(m*.638+.277*stain(v*3.82))*change;
+     }
+     heat+=first*(.093*stain(.384*(x-mainLine))+.019);
+   }
+   float rubber=min(.673,heat+skids*(.832+speck*.621));
    // Slightly different ages of asphalt, transverse patches, cold joints, and loose rubber near the margins.
    float batch=floor((s+57.)/109.);
-   float batchTint=secHash(vec2(batch,10.))*.085+.929;
+   float batchTint=secHash(vec2(batch,10.))*.101+.916;
    float seam=stripe(fract((s+57.)/109.+.5)-.5,.00027,aa.y/109.);
    float belt=stripe(fract((x+tide*.01+1.78)/3.41)-.5,.0035,(aa.x+.016)/3.41);
    float scatter=(1.-smoothstep(.22,2.71,edge))*smoothstep(1.55,3.66,abs(laneError))*(.29+.71*corner);
-   float ball=step(.942,secHash(floor(lane*68.4)))*(1.-smoothstep(.003,.023,max(aa.x,aa.y)));
-   float marbles=(ball*.54+max(0.,-speck)*.73)*scatter;
+   float ball=step(.945,secHash(floor(lane*49.7)))*(1.-smoothstep(.003,.023,max(aa.x,aa.y)));
+   float marbles=(ball*.54+max(0.,-speck)*.87)*scatter;
    pigment=(pigment+.018*grit+.018*tide)*batchTint*(1.-.186*seam-.067*belt-rubber-marbles);
-   finish-=.167*heat+.081*corner*line;
+   pigment*=clamp(1.+mapped*.925,.583,1.29);
+   finish-=.167*heat+.081*corner*line-.234*mapped;
    float edgePaint=stripe(edge,.076,aa.x+.002);
    if(x>0. && p.y>-275. && p.y<449.){
      // Dashed convergence line on the straight and the tapered return lane past Tarzanbocht.
@@ -142,13 +167,13 @@ const street=/*glsl*/`
  }
  diffuseColor.rgb=pigment*mix(1.,chipsV,.62+.38*close);
 `;
-function material(chips,binder,kerb){
+function material(chips,binder,deposits,kerb){
  const m=new T.MeshStandardMaterial({color:0xffffff});
  m.name=kerb?"Profiled orange and white kerbs":"Rubber, aggregate and paint";
  m.userData.road=true;
  m.customProgramCacheKey=()=>kerb?"curb":"circuit";
  m.onBeforeCompile=shader=>{
-   Object.assign(shader.uniforms,{chips:{value:chips},binder:{value:binder},lap:{value:new T.Vector2(L,control)}});
+   Object.assign(shader.uniforms,{chips:{value:chips},binder:{value:binder},deposits:{value:deposits},lap:{value:new T.Vector2(L,control)}});
    shader.vertexShader=vary+"attribute vec4 visit; attribute vec3 kerb;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nlane=uv;course=visit;border=kerb;");
    shader.fragmentShader=vary+source+"const bool isCurb="+kerb+";\n"+shader.fragmentShader
       .replace("#include <map_fragment>",street)
@@ -162,8 +187,8 @@ function material(chips,binder,kerb){
  return m;
 }
 export async function roadMesh(scene,w){
- const [fine,chips]=await Promise.all([texture(main,true,8),texture(pit,true,6)]);
- const track=material(fine,chips,false),curb=material(fine,chips,true);
+ const [fine,chips,wear]=await Promise.all([texture(main,true,8),texture(pit,true,6),texture(weathering,false,8)]);
+ const track=material(fine,chips,wear,false),curb=material(fine,chips,wear,true);
  for(let sector=0;sector<32;sector++){
    for(let sign of [0,1,-1]){
      const n=w.build_sector(sector,sign);

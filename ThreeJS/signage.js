@@ -1,7 +1,7 @@
 // Circuit dressing painted at run time, including the lettering on long banks of panels.
 import * as T from "three";
 import {paint} from "./paint";
-export const swatches=["#26413a","#087536","#111d31","#ffd124","#ffd320","#172342","#0072bd","#df1821","#5241db","#12151e","#fe5412","#12352c","#00173c","#f4f3e6","#131719","#123b27","#efefed"];
+export const swatches=["#26413a","#087536","#111d31","#ffd124","#ffd320","#172342","#0072bd","#df1821","#5241db","#12151e","#fe5412","#12352c","#00173c","#f4f3e6","#131719","#123b27","#075d32","#096c43","#074535","#147468"];
 function star(c,x,y,d,n){
  c.beginPath();
  for(let i=0;i<2*n;i++){
@@ -78,6 +78,37 @@ function badge(c,id){
   case 14:
     fill("#f04b1d");text(c,"PIT",502,127,217,125,"181px Race");
     fill("white");text(c,"LANE",943,127,547,125,"181px Race");break;
+  case 16:
+    fill("#d0f4d7");text(c,"WHEN YOU DRIVE NEVER DRINK",768,129,1450,117,"184px Race");break;
+  case 17:
+    c.fillStyle=grad(["#087038","#09773d","#0b733e","#094b7a","#123e92"]);
+    c.fillRect(0,0,1536,256);
+    fill("#f4fff5");text(c,"Heineken",461,128,820,174,"bold 184px Georgia,serif");
+    fill("#fff");star(c,1001,129,116,5);fill("#f62639");star(c,1001,129,101,5);
+    fill("#dddfff");c.fillRect(1110,117,92,35);text(c,"0.0",1357,129,265,157,"bold 171px Georgia,serif");break;
+  case 18:
+    fill("#f7d55b");
+    for(let s of [317,1219]){
+      text(c,"ROLEX",s,166,497,84,"bold 192px Georgia,serif");
+      for(let j=-2;j<=2;j++){
+        let x=s+37*j,y=38+7*Math.abs(j);
+        c.beginPath();c.moveTo(s+24*j-12,106);c.lineTo(x,y);c.lineTo(s+24*j+12,106);c.fill();
+        c.beginPath();c.arc(x,y,8,0,Math.PI*2);c.fill();
+      }
+      c.fillRect(s-58,107,116,8);
+    }
+    // Compensate for a wider clock panel than the atlas cell.
+    c.save();c.translate(768,127);c.scale(1.657,1);
+    for(let [rad,col] of [[117,"#9d7325"],[113,"#ecd27b"],[105,"#f1efe1"]]){
+     fill(col);c.beginPath();c.arc(0,0,rad,0,Math.PI*2);c.fill();
+    }
+    fill("#33362e");
+    for(let j=0;j<60;j++){c.fillRect(j%5?-1:-3,-100,j%5?2:6,j%5?6:19);c.rotate(Math.PI/30);}
+    c.rotate(-.963);c.fillRect(-4,-61,8,76);c.rotate(2.008);c.fillRect(-3,-87,6,97);
+    c.restore();break;
+  case 19:
+    text(c,"PIT    EXIT",765,127,948,149,"188px Race");
+    c.beginPath();c.moveTo(1336,56);c.lineTo(1474,128);c.lineTo(1336,200);c.fill();break;
   case 15:
     text(c,"#DutchGP",760,128,1037,153,"bold 175px Arial");break;
  }
@@ -86,8 +117,9 @@ let ready;
 export async function signage(){
  if(!ready)ready=(async()=>{
    await Promise.all([document.fonts.load("32px Race"),document.fonts.load("20px B")]);
-   const tex=paint(1536,256*16,(c)=>{
-    for(let i=0;i<16;i++){c.save();c.translate(0,i*256);badge(c,i);c.restore();}
+   const tex=paint(1536,200*20,(c)=>{
+    c.scale(1,200/256);
+    for(let i=0;i<20;i++){c.save();c.translate(0,i*256);badge(c,i);c.restore();}
    });
    tex.name="Circuit graphics";
    tex.wrapS=T.RepeatWrapping;
@@ -99,7 +131,7 @@ export const sampleInk=`
  uniform sampler2D fascia;
  vec3 lettering(float index,vec2 guide){
    // Gradients follow the continuous panel coordinate across the repeat, even at a logo boundary.
-   vec2 uv=vec2(guide.x,1.-(index+1.-clamp(guide.y,.019,.981))/16.);
+   vec2 uv=vec2(guide.x,1.-(index+1.-clamp(guide.y,.019,.981))/20.);
    return texture2D(fascia,uv).rgb;
  }
 `;
