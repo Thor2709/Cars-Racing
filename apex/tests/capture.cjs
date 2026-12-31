@@ -83,6 +83,40 @@ fs.mkdirSync(folder,{recursive:true});
         fs.writeFileSync(path.join(folder,name+'.json'),JSON.stringify(info,null,1)+'\n');
         await snap(name);continue;
       }
+      if(spec==="lamp-controls"){
+        const result=await p.evaluate(async()=>{
+          const a=review,s=a.inspect,bulb=document.getElementById("roadLights");
+          const key=code=>{for(const type of ['keydown','keyup'])dispatchEvent(new KeyboardEvent(type,{code,bubbles:true}));};
+          await a.garageManager.ready(8);
+          a.select(8);a.hour=0;s.enter();
+          a.settings.set("lamps",0);a.settings.set("fog",true);
+          let frame=5;
+          const shots=[];
+          function verify(option,on,fog=false){
+           for(let repeat=0;repeat<7;repeat++){
+            a.dt=frame;frame+=.135;a.position();
+            if(!a.fleet[8].driver.moving)break;
+           }
+           const icon=[+bulb.dataset.mode,bulb.dataset.on,bulb.dataset.fog];
+           if(a.prefs.lamps!==option||s.lights!==option-1||icon.join()!==[option,on,''+fog].join())throw Error("Dashboard lamp "+icon);
+           shots.push(icon.join('/'));
+          }
+          verify(0,"idle");
+          key("KeyT");verify(0,"low",true);
+          key("KeyL");verify(1,"idle");
+          document.getElementById("circuit").click();verify(2,"low",true);
+          bulb.click();verify(3,"high");
+          const saved=JSON.parse(localStorage.getItem("apex-setup-4"));
+          if(saved.time!==1||saved.lamps!==3)throw Error("Sky or lights did not persist");
+          s.leave();a.lens.enter();
+          if(a.hour!==2||a.prefs.time!==1)throw Error("Telescope changed saved time");
+          a.lens.leave();
+          if(a.hour!==1)throw Error("Telescope did not restore time");
+          a.settings.set("time",0);a.settings.set("lamps",0);a.settings.set("fog",false);
+          return shots;
+        });
+        log("Dashboard, hotkeys and settings",result);continue;
+      }
       if(spec==='time-controls'){
         const state=await p.evaluate(()=>{
           const a=review,h=document.querySelector('#menu .clock'),times=[h.textContent];

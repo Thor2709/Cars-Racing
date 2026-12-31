@@ -12,6 +12,9 @@ os.chdir(top/'cars')
 sys.path.insert(0,str(top/'cars/src'))
 from proof import load,draw,project3
 states=json.loads((dst/'states.json').read_text())
+distance=os.environ.get('LAMP_DISTANCE')=='1'
+prior=old.parent/'states.json'
+baseline=json.loads(prior.read_text()) if prior.is_file() else None
 # From the checkpoint 04 driver. Both lens materials switched as one bank.
 def legacy(key):
  day=key=='day'
@@ -36,17 +39,28 @@ def axes(slot):
   return [*base,*([250.,150.]-p)]
  return lens(True),lens(False)
 for slot in map(int,sys.argv[4:]):
- target=dst/'optics'/str(slot);target.mkdir(exist_ok=True,parents=True)
+ target=dst/('distance' if distance else 'optics')/str(slot);target.mkdir(exist_ok=True,parents=True)
  front,back=axes(slot)
  now=next(o for o in states['perVehicle'] if o['id']==slot)['samples']
  for version,mesh in [('before',old),('after',new)]:
   os.environ['COACHWORK']=str(mesh/f'{slot}.glb')
   lamps={}
-  obj,resources,_=load(slot,True,lamps)
-  for key,side,camera in [('low','head',front),('low','rear',back),('stop','rear',back),
+  overrides=None
+  if distance and version=='before':
+   assert old==new
+   data=json.loads((dst/str(slot)/'prior-indices.json').read_text())
+   # A missing second override inherits the first map.
+   overrides={k:levels.get('2',levels.get('1'))for k,levels in data.items()}
+   assert all(q is not None for q in overrides.values())
+  obj,resources,_=load(slot,True,lamps,overrides)
+  for key,side,camera in [('day','head',front),('low','head',front),('low','rear',back),('stop','rear',back),
                           ('reverse','rear',back),('high','head',front),('fog','head',front)]:
+   if distance and key not in ('high','stop'):continue
+   if key=='day' and (slot<13 or baseline is None):continue
    if key=='fog' and slot not in [8,9,11,14]:continue
-   emission=legacy(key) if version=='before' else now[key]
+   if version=='after':emission=now[key]
+   elif baseline is not None:emission=next(o for o in baseline['perVehicle'] if o['id']==slot)['samples'][key]
+   else:emission=legacy(key)
    for name,rgb in emission.items():
     assert name in lamps,(name,slot)
     for value in lamps[name]:value[:]=np.asarray(rgb)*.60

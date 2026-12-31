@@ -1,0 +1,1091 @@
+[
+ {
+  "id": 8,
+  "material": "Headlamps",
+  "before": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 20346,
+   "visiblePixels": 11759,
+   "visiblePercent": 57.8,
+   "coveredBy": {
+    "Alloy": 3138,
+    "Bright": 2148,
+    "Steel": 1977,
+    "Bead": 1107,
+    "Light": 168,
+    "Gunmetal": 49
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 20346,
+   "visiblePixels": 11759,
+   "visiblePercent": 57.8,
+   "coveredBy": {
+    "Alloy": 3138,
+    "Bright": 2148,
+    "Steel": 1977,
+    "Bead": 1107,
+    "Light": 168,
+    "Gunmetal": 49
+   }
+  }
+ },
+ {
+  "id": 8,
+  "material": "Full beam",
+  "before": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 16824,
+   "visiblePixels": 13664,
+   "visiblePercent": 81.22,
+   "coveredBy": {
+    "Steel": 2392,
+    "Bright": 768
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 16824,
+   "visiblePixels": 13664,
+   "visiblePercent": 81.22,
+   "coveredBy": {
+    "Steel": 2392,
+    "Bright": 768
+   }
+  }
+ },
+ {
+  "id": 8,
+  "material": "Fog lamp",
+  "before": {
+   "view": "front",
+   "material": "Fog lamp",
+   "freePixels": 13240,
+   "visiblePixels": 9724,
+   "visiblePercent": 73.44,
+   "coveredBy": {
+    "Steel": 3348,
+    "Gloss": 168
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Fog lamp",
+   "freePixels": 13240,
+   "visiblePixels": 9724,
+   "visiblePercent": 73.44,
+   "coveredBy": {
+    "Steel": 3348,
+    "Gloss": 168
+   }
+  }
+ },
+ {
+  "id": 8,
+  "material": "Tail and brake",
+  "before": {
+   "view": "rear",
+   "material": "Tail and brake",
+   "freePixels": 10752,
+   "visiblePixels": 10073,
+   "visiblePercent": 93.68,
+   "coveredBy": {
+    "Gloss": 679
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Tail and brake",
+   "freePixels": 10752,
+   "visiblePixels": 10073,
+   "visiblePercent": 93.68,
+   "coveredBy": {
+    "Gloss": 679
+   }
+  }
+ },
+ {
+  "id": 8,
+  "material": "Brake",
+  "before": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 10880,
+   "visiblePixels": 10140,
+   "visiblePercent": 93.2,
+   "coveredBy": {
+    "Gloss": 740
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 10880,
+   "visiblePixels": 10140,
+   "visiblePercent": 93.2,
+   "coveredBy": {
+    "Gloss": 740
+   }
+  }
+ },
+ {
+  "id": 8,
+  "material": "Reverse",
+  "before": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 10762,
+   "visiblePixels": 8801,
+   "visiblePercent": 81.78,
+   "coveredBy": {
+    "Steel": 1533,
+    "Gloss": 428
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 10762,
+   "visiblePixels": 8801,
+   "visiblePercent": 81.78,
+   "coveredBy": {
+    "Steel": 1533,
+    "Gloss": 428
+   }
+  }
+ },
+ {
+  "id": 9,
+  "material": "Headlamps",
+  "before": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 28746,
+   "visiblePixels": 17494,
+   "visiblePercent": 60.86,
+   "coveredBy": {
+    "Alloy": 4647,
+    "Bright": 2560,
+    "Steel": 2230,
+    "Bead": 1400,
+    "Gunmetal": 219,
+    "Light": 196
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 28746,
+   "visiblePixels": 17494,
+   "visiblePercent": 60.86,
+   "coveredBy": {
+    "Alloy": 4647,
+    "Bright": 2560,
+    "Steel": 2230,
+    "Bead": 1400,
+    "Gunmetal": 219,
+    "Light": 196
+   }
+  }
+ },
+ {
+  "id": 9,
+  "material": "Fog lamp",
+  "before": {
+   "view": "front",
+   "material": "Fog lamp",
+   "freePixels": 9040,
+   "visiblePixels": 6536,
+   "visiblePercent": 72.3,
+   "coveredBy": {
+    "Steel": 2504
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Fog lamp",
+   "freePixels": 9040,
+   "visiblePixels": 6536,
+   "visiblePercent": 72.3,
+   "coveredBy": {
+    "Steel": 2504
+   }
+  }
+ },
+ {
+  "id": 9,
+  "material": "Dual",
+  "before": {
+   "view": "rear",
+   "material": "Dual",
+   "freePixels": 12382,
+   "visiblePixels": 11792,
+   "visiblePercent": 95.24,
+   "coveredBy": {
+    "Gloss": 574,
+    "Steel": 16
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Dual",
+   "freePixels": 12382,
+   "visiblePixels": 11792,
+   "visiblePercent": 95.24,
+   "coveredBy": {
+    "Gloss": 574,
+    "Steel": 16
+   }
+  }
+ },
+ {
+  "id": 9,
+  "material": "Reverse",
+  "before": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 5270,
+   "visiblePixels": 3976,
+   "visiblePercent": 75.45,
+   "coveredBy": {
+    "Steel": 909,
+    "Gloss": 385
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 5270,
+   "visiblePixels": 3976,
+   "visiblePercent": 75.45,
+   "coveredBy": {
+    "Steel": 909,
+    "Gloss": 385
+   }
+  }
+ },
+ {
+  "id": 10,
+  "material": "Headlamps",
+  "before": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 21757,
+   "visiblePixels": 11968,
+   "visiblePercent": 55.01,
+   "coveredBy": {
+    "Steel": 3761,
+    "Alloy": 2805,
+    "Bright": 1873,
+    "Bead": 1122,
+    "Light": 139,
+    "Gunmetal": 89
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 21757,
+   "visiblePixels": 11968,
+   "visiblePercent": 55.01,
+   "coveredBy": {
+    "Steel": 3761,
+    "Alloy": 2805,
+    "Bright": 1873,
+    "Bead": 1122,
+    "Light": 139,
+    "Gunmetal": 89
+   }
+  }
+ },
+ {
+  "id": 10,
+  "material": "Position",
+  "before": {
+   "view": "front",
+   "material": "Position",
+   "freePixels": 3988,
+   "visiblePixels": 3610,
+   "visiblePercent": 90.52,
+   "coveredBy": {
+    "Bright": 201,
+    "Pearl base and lacquer": 177
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Position",
+   "freePixels": 3988,
+   "visiblePixels": 3610,
+   "visiblePercent": 90.52,
+   "coveredBy": {
+    "Bright": 201,
+    "Pearl base and lacquer": 177
+   }
+  }
+ },
+ {
+  "id": 10,
+  "material": "Tail and brake",
+  "before": {
+   "view": "rear",
+   "material": "Tail and brake",
+   "freePixels": 4819,
+   "visiblePixels": 4478,
+   "visiblePercent": 92.92,
+   "coveredBy": {
+    "Bright": 239,
+    "Steel": 100,
+    "Rubber": 2
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Tail and brake",
+   "freePixels": 4819,
+   "visiblePixels": 4478,
+   "visiblePercent": 92.92,
+   "coveredBy": {
+    "Bright": 239,
+    "Steel": 100,
+    "Rubber": 2
+   }
+  }
+ },
+ {
+  "id": 10,
+  "material": "Reverse",
+  "before": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 4768,
+   "visiblePixels": 3689,
+   "visiblePercent": 77.37,
+   "coveredBy": {
+    "Bright": 1032,
+    "Steel": 47
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 4768,
+   "visiblePixels": 3689,
+   "visiblePercent": 77.37,
+   "coveredBy": {
+    "Bright": 1032,
+    "Steel": 47
+   }
+  }
+ },
+ {
+  "id": 11,
+  "material": "Headlamps",
+  "before": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 17912,
+   "visiblePixels": 10026,
+   "visiblePercent": 55.97,
+   "coveredBy": {
+    "Alloy": 2666,
+    "Bright": 1969,
+    "Steel": 1806,
+    "Bead": 1262,
+    "Light": 113,
+    "Gunmetal": 70
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 17912,
+   "visiblePixels": 10026,
+   "visiblePercent": 55.97,
+   "coveredBy": {
+    "Alloy": 2666,
+    "Bright": 1969,
+    "Steel": 1806,
+    "Bead": 1262,
+    "Light": 113,
+    "Gunmetal": 70
+   }
+  }
+ },
+ {
+  "id": 11,
+  "material": "Full beam",
+  "before": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 19657,
+   "visiblePixels": 6844,
+   "visiblePercent": 34.82,
+   "coveredBy": {
+    "Pearl base and lacquer": 4590,
+    "Alloy": 2891,
+    "Bright": 2188,
+    "Steel": 1833,
+    "Bead": 1122,
+    "Light": 137,
+    "Gunmetal": 52
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 19657,
+   "visiblePixels": 11406,
+   "visiblePercent": 58.03,
+   "coveredBy": {
+    "Alloy": 2891,
+    "Bright": 2210,
+    "Steel": 1839,
+    "Bead": 1122,
+    "Light": 137,
+    "Gunmetal": 52
+   }
+  }
+ },
+ {
+  "id": 11,
+  "material": "Position",
+  "before": {
+   "view": "front",
+   "material": "Position",
+   "freePixels": 2218,
+   "visiblePixels": 1450,
+   "visiblePercent": 65.37,
+   "coveredBy": {
+    "Steel": 768
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Position",
+   "freePixels": 2218,
+   "visiblePixels": 1450,
+   "visiblePercent": 65.37,
+   "coveredBy": {
+    "Steel": 768
+   }
+  }
+ },
+ {
+  "id": 11,
+  "material": "Fog lamp",
+  "before": {
+   "view": "front",
+   "material": "Fog lamp",
+   "freePixels": 12136,
+   "visiblePixels": 9262,
+   "visiblePercent": 76.32,
+   "coveredBy": {
+    "Steel": 2206,
+    "Bright": 668
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Fog lamp",
+   "freePixels": 12136,
+   "visiblePixels": 9262,
+   "visiblePercent": 76.32,
+   "coveredBy": {
+    "Steel": 2206,
+    "Bright": 668
+   }
+  }
+ },
+ {
+  "id": 11,
+  "material": "Tail and brake",
+  "before": {
+   "view": "rear",
+   "material": "Tail and brake",
+   "freePixels": 12066,
+   "visiblePixels": 11462,
+   "visiblePercent": 94.99,
+   "coveredBy": {
+    "Steel": 604
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Tail and brake",
+   "freePixels": 12066,
+   "visiblePixels": 11462,
+   "visiblePercent": 94.99,
+   "coveredBy": {
+    "Steel": 604
+   }
+  }
+ },
+ {
+  "id": 11,
+  "material": "Brake",
+  "before": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 9854,
+   "visiblePixels": 9362,
+   "visiblePercent": 95.01,
+   "coveredBy": {
+    "Steel": 492
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 9854,
+   "visiblePixels": 9362,
+   "visiblePercent": 95.01,
+   "coveredBy": {
+    "Steel": 492
+   }
+  }
+ },
+ {
+  "id": 11,
+  "material": "Reverse",
+  "before": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 8582,
+   "visiblePixels": 6176,
+   "visiblePercent": 71.96,
+   "coveredBy": {
+    "Steel": 2406
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 8582,
+   "visiblePixels": 6176,
+   "visiblePercent": 71.96,
+   "coveredBy": {
+    "Steel": 2406
+   }
+  }
+ },
+ {
+  "id": 12,
+  "material": "Headlamps",
+  "before": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 7069,
+   "visiblePixels": 3504,
+   "visiblePercent": 49.57,
+   "coveredBy": {
+    "Gunmetal": 1909,
+    "Alloy": 1062,
+    "Bright": 323,
+    "Position": 113,
+    "Steel": 96,
+    "Light": 62
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 7069,
+   "visiblePixels": 5073,
+   "visiblePercent": 71.76,
+   "coveredBy": {
+    "Alloy": 1170,
+    "Bright": 301,
+    "Position": 296,
+    "Steel": 109,
+    "Light": 62,
+    "Gunmetal": 58
+   }
+  }
+ },
+ {
+  "id": 12,
+  "material": "Full beam",
+  "before": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 5513,
+   "visiblePixels": 1116,
+   "visiblePercent": 20.24,
+   "coveredBy": {
+    "Gunmetal": 1528,
+    "Bright": 1170,
+    "Steel": 648,
+    "Bead": 484,
+    "Alloy": 426,
+    "Shadow": 97,
+    "Light": 32,
+    "Well": 6,
+    "Position": 6
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 5513,
+   "visiblePixels": 2126,
+   "visiblePercent": 38.56,
+   "coveredBy": {
+    "Bright": 1092,
+    "Steel": 918,
+    "Alloy": 514,
+    "Bead": 488,
+    "Position": 204,
+    "Shadow": 97,
+    "Gunmetal": 36,
+    "Light": 32,
+    "Well": 6
+   }
+  }
+ },
+ {
+  "id": 12,
+  "material": "Position",
+  "before": {
+   "view": "front",
+   "material": "Position",
+   "freePixels": 1978,
+   "visiblePixels": 695,
+   "visiblePercent": 35.14,
+   "coveredBy": {
+    "Bright": 1283
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Position",
+   "freePixels": 2210,
+   "visiblePixels": 1800,
+   "visiblePercent": 81.45,
+   "coveredBy": {
+    "Bright": 410
+   }
+  }
+ },
+ {
+  "id": 12,
+  "material": "Rear guides",
+  "before": {
+   "view": "rear",
+   "material": "Rear guides",
+   "freePixels": 12227,
+   "visiblePixels": 11851,
+   "visiblePercent": 96.92,
+   "coveredBy": {
+    "Brake": 276,
+    "Tail and brake": 40,
+    "Reverse": 36,
+    "Steel": 24
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Rear guides",
+   "freePixels": 7727,
+   "visiblePixels": 7339,
+   "visiblePercent": 94.98,
+   "coveredBy": {
+    "Brake": 226,
+    "Oxblood": 128,
+    "Gloss": 28,
+    "Shadow": 6
+   }
+  }
+ },
+ {
+  "id": 12,
+  "material": "Brake",
+  "before": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 8124,
+   "visiblePixels": 7452,
+   "visiblePercent": 91.73,
+   "coveredBy": {
+    "Rear guides": 336,
+    "Gloss": 312,
+    "Steel": 20,
+    "Tail and brake": 4
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 7788,
+   "visiblePixels": 7274,
+   "visiblePercent": 93.4,
+   "coveredBy": {
+    "Gloss": 340,
+    "Oxblood": 118,
+    "Rear guides": 56
+   }
+  }
+ },
+ {
+  "id": 12,
+  "material": "Reverse",
+  "before": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 1572,
+   "visiblePixels": 1382,
+   "visiblePercent": 87.91,
+   "coveredBy": {
+    "Rear guides": 190
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 1490,
+   "visiblePixels": 1490,
+   "visiblePercent": 100.0,
+   "coveredBy": {}
+  }
+ },
+ {
+  "id": 13,
+  "material": "Headlamps",
+  "before": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 2994,
+   "visiblePixels": 2806,
+   "visiblePercent": 93.72,
+   "coveredBy": {
+    "Bright": 162,
+    "Steel": 26
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 1320,
+   "visiblePixels": 1278,
+   "visiblePercent": 96.82,
+   "coveredBy": {
+    "Steel": 42
+   }
+  }
+ },
+ {
+  "id": 13,
+  "material": "Full beam",
+  "before": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 1764,
+   "visiblePixels": 1650,
+   "visiblePercent": 93.54,
+   "coveredBy": {
+    "Bright": 88,
+    "Steel": 22,
+    "Gloss": 4
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 1340,
+   "visiblePixels": 1296,
+   "visiblePercent": 96.72,
+   "coveredBy": {
+    "Steel": 44
+   }
+  }
+ },
+ {
+  "id": 13,
+  "material": "Daylight",
+  "before": {
+   "view": "front",
+   "material": "Daylight",
+   "freePixels": 4320,
+   "visiblePixels": 2908,
+   "visiblePercent": 67.31,
+   "coveredBy": {
+    "Light": 1383,
+    "Gloss": 29
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Daylight",
+   "freePixels": 9078,
+   "visiblePixels": 7364,
+   "visiblePercent": 81.12,
+   "coveredBy": {
+    "Light": 1383,
+    "Bright": 250,
+    "Steel": 48,
+    "Gloss": 33
+   }
+  }
+ },
+ {
+  "id": 13,
+  "material": "Tail and brake",
+  "before": {
+   "view": "rear",
+   "material": "Tail and brake",
+   "freePixels": 8816,
+   "visiblePixels": 8622,
+   "visiblePercent": 97.8,
+   "coveredBy": {
+    "Gloss": 168,
+    "Steel": 26
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Tail and brake",
+   "freePixels": 8816,
+   "visiblePixels": 8622,
+   "visiblePercent": 97.8,
+   "coveredBy": {
+    "Gloss": 168,
+    "Steel": 26
+   }
+  }
+ },
+ {
+  "id": 13,
+  "material": "Brake",
+  "before": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 2140,
+   "visiblePixels": 2126,
+   "visiblePercent": 99.35,
+   "coveredBy": {
+    "Gloss": 14
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 2140,
+   "visiblePixels": 2126,
+   "visiblePercent": 99.35,
+   "coveredBy": {
+    "Gloss": 14
+   }
+  }
+ },
+ {
+  "id": 13,
+  "material": "Reverse",
+  "before": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 640,
+   "visiblePixels": 640,
+   "visiblePercent": 100.0,
+   "coveredBy": {}
+  },
+  "after": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 640,
+   "visiblePixels": 640,
+   "visiblePercent": 100.0,
+   "coveredBy": {}
+  }
+ },
+ {
+  "id": 14,
+  "material": "Headlamps",
+  "before": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 2486,
+   "visiblePixels": 1118,
+   "visiblePercent": 44.97,
+   "coveredBy": {
+    "Gloss": 1366,
+    "Daylight": 2
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Headlamps",
+   "freePixels": 2486,
+   "visiblePixels": 1940,
+   "visiblePercent": 78.04,
+   "coveredBy": {
+    "Gloss": 544,
+    "Daylight": 2
+   }
+  }
+ },
+ {
+  "id": 14,
+  "material": "Full beam",
+  "before": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 1984,
+   "visiblePixels": 900,
+   "visiblePercent": 45.36,
+   "coveredBy": {
+    "Gloss": 1082,
+    "Daylight": 2
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Full beam",
+   "freePixels": 1984,
+   "visiblePixels": 1564,
+   "visiblePercent": 78.83,
+   "coveredBy": {
+    "Gloss": 418,
+    "Daylight": 2
+   }
+  }
+ },
+ {
+  "id": 14,
+  "material": "Daylight",
+  "before": {
+   "view": "front",
+   "material": "Daylight",
+   "freePixels": 6674,
+   "visiblePixels": 5424,
+   "visiblePercent": 81.27,
+   "coveredBy": {
+    "Bead": 1027,
+    "Light": 203,
+    "Steel": 12,
+    "Bright": 8
+   }
+  },
+  "after": {
+   "view": "front",
+   "material": "Daylight",
+   "freePixels": 6674,
+   "visiblePixels": 5424,
+   "visiblePercent": 81.27,
+   "coveredBy": {
+    "Bead": 1027,
+    "Light": 203,
+    "Steel": 12,
+    "Bright": 8
+   }
+  }
+ },
+ {
+  "id": 14,
+  "material": "Fog lamp",
+  "before": {
+   "view": "front",
+   "material": "Fog lamp",
+   "freePixels": 962,
+   "visiblePixels": 962,
+   "visiblePercent": 100.0,
+   "coveredBy": {}
+  },
+  "after": {
+   "view": "front",
+   "material": "Fog lamp",
+   "freePixels": 962,
+   "visiblePixels": 962,
+   "visiblePercent": 100.0,
+   "coveredBy": {}
+  }
+ },
+ {
+  "id": 14,
+  "material": "Rear guides",
+  "before": {
+   "view": "rear",
+   "material": "Rear guides",
+   "freePixels": 15252,
+   "visiblePixels": 14049,
+   "visiblePercent": 92.11,
+   "coveredBy": {
+    "Shadow": 779,
+    "Gloss": 196,
+    "Tail and brake": 70,
+    "Bright": 70,
+    "Brake": 46,
+    "Steel": 42
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Rear guides",
+   "freePixels": 15252,
+   "visiblePixels": 14049,
+   "visiblePercent": 92.11,
+   "coveredBy": {
+    "Shadow": 779,
+    "Gloss": 196,
+    "Tail and brake": 70,
+    "Bright": 70,
+    "Brake": 46,
+    "Steel": 42
+   }
+  }
+ },
+ {
+  "id": 14,
+  "material": "Brake",
+  "before": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 2206,
+   "visiblePixels": 1830,
+   "visiblePercent": 82.96,
+   "coveredBy": {
+    "Shadow": 376
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Brake",
+   "freePixels": 2206,
+   "visiblePixels": 1830,
+   "visiblePercent": 82.96,
+   "coveredBy": {
+    "Shadow": 376
+   }
+  }
+ },
+ {
+  "id": 14,
+  "material": "Reverse",
+  "before": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 1488,
+   "visiblePixels": 638,
+   "visiblePercent": 42.88,
+   "coveredBy": {
+    "Gloss": 622,
+    "Steel": 226,
+    "Bright": 2
+   }
+  },
+  "after": {
+   "view": "rear",
+   "material": "Reverse",
+   "freePixels": 1294,
+   "visiblePixels": 1188,
+   "visiblePercent": 91.81,
+   "coveredBy": {
+    "Gloss": 106
+   }
+  }
+ }
+]

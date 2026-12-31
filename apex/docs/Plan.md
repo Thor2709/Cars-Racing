@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 13:10 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 13:43 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -166,3 +166,10 @@ For each interval use one comparison image where practical. For every car touche
 - [x] Compare the lamp pieces under fixed studio exposure, exercise the settings and check the original window repairs at 3,840 pixels across.
 - [ ] Check the 1977 inner spotlights, current Vantage projectors and BMW dipped beam. Compare the road cars at all four times and confirm that reduced meshes retain every switched surface and correct gear response.
 - [ ] Complete the fifth correction and rerun compression against that revision before publishing 05.
+
+#### 13:43 UTC · Lamp fit, body outlines and distance checks
+
+- [x] Open the 1977 spotlight inserts, expose the 2005 Vantage projectors, split the green Vantage lamp elements and clear the BMW optics.
+- [x] Review the distance meshes, switches, time controls and telescope return. Compare 126 frames across four skies and make focused night checks.
+- [ ] Check brake spill on the grey Vantage, compare the far lamp and wing with independent views, and follow up on the remaining side-view discrepancy.
+- [ ] Retest the full seven-car set in both mesh resolutions. Repeat transport and offline checks on those files, then publish, link and verify the complete 05 checkpoint and its project ZIP.

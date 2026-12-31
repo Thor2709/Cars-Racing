@@ -57,7 +57,7 @@ if 'details' in parts:
  fromdir(app/'tools','checkpoint.py edge-report.py')
  fromdir(app/'docs','*.md')
 if 'lamps' in parts:
- fromdir(app/'media/road/05/lamps','**/*.jpg *.json *.md')
+ fromdir(app/'media/road/05/lamps','**/*.jpg **/*.json **/*.md **/*.svg')
 if 'album' in parts:
  install(app/'docs/README.md','README.md')
  fromdir(app/'docs','*.md')

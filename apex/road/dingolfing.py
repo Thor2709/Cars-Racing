@@ -60,7 +60,7 @@ def lightbar(b,p,sg):
   m.seam('Bright',eye,1.53,-7.,10.)
   iris=squircle(s,y,w*.514,51.,36,.885,.041)
   m.fill('Full beam' if j else 'Lamp',iris,-5.,4.,5)
-  m.fill('Gloss',squircle(s-4.,y+3.,w*.351,41.,31,.896,.065),-1.,5.,7)
+  m.fill('Gloss',squircle(s-4.,y+3.,w*.234,24.,31,.896,.065),-1.,5.,7)
   m.fill('Clear',iris,1.,11.,7)
   m.seam('Bead',open_cv([(s-.52*w,y+34.),(s-.48*w,y-8.),(s-.27*w,y-37.),(s+.25*w,y-34.),
                          (s+.485*w,y-3.),(s+.55*w,y+32.)],14.),7.7,-.3,9.)
@@ -184,7 +184,7 @@ def g11_rear(b):
   for x in np.linspace(642.,922.,18):
    y=np.interp(x,under[:,0],under[:,1])-20.
    m.seam('Brake',[(x,y-6.5),(x,y+6.5)],4.7,10.8,6.,6)
-  m.seam('Reverse',open_cv([(504.,930.),(550.,923.),(612.,920.)],9.),6.67,11.7,9.,7)
+  m.seam('Reverse',open_cv([(504.,923.),(550.,918.),(612.,913.)],9.),5.77,17.6,9.,7)
   for x in np.linspace(637.,885.,14):
    m.seam('Red glass',[(x,855.),(x,866.)],1.64,11.,12.)
   wire(b,False,m.pts(P(613.,888.),18.),.117*sg)

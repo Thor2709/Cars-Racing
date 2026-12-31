@@ -331,7 +331,10 @@ def v540(b):
   taper=36.*(1.-height)+19.*soften((y-648.)/70.)
   lip=39.*(1.-soften((y-177.)/48.))
   socket=np.sqrt(((abs(z)-689.)/123.)**2+((y-588.)/111.)**2)
-  return P(37.+taper+sides-lip+67.*(1-soften((socket-.82)/.235))-d,y,z)
+  # Roll the painted blank back around the pair of deep inner buckets.
+  centre=np.sqrt((abs(z)-324.)**2+(y-585.)**2)
+  relief=32.*(1.-soften((centre-56.)/25.))
+  return P(37.+taper+sides-lip+relief+67.*(1-soften((socket-.82)/.235))-d,y,z)
  u=np.linspace(-1.,1.,139)
  curve=CubicSpline([168,173,185,205,248,343,412,434,480,544,630,673,692,706,723],
  [844,865,870,854,843,832,837,829,813,816,815,805,769,724,647],bc_type='natural')

@@ -22,6 +22,9 @@ MATS={
 'Halo':('73b3fc',.32,.12),
 'Driver display':('141e26',.277,.15,.72),
 'Glass':('334b50',.119,.21,.94,.565),
+'Oxblood':('4d090e',.19,.24,.57),
+'Garnet cover':('76080e',.137,.25,.83,.417),
+'Projector glass':('91a9bf',.081,.12,.56,.212),
 'Privacy':('1b2b32',.128,.235,.96,.765),
 'Bright':('f5f5f4',.142,.943,.121),
 'Alloy':('c3c5c8',.216,.811,.206),
@@ -59,7 +62,7 @@ def diffuse(hex):
 def visibility(parts,b):
  groups={};offset=0;triangles=[]
  for j,(name,m,v,n,uv,f) in enumerate(parts):
-  if m not in ('Glass','Privacy','Clear','Red glass','Amber glass','Art','Letters','Gauges'):triangles.append(f+offset)
+  if m not in ('Glass','Privacy','Clear','Projector glass','Garnet cover','Red glass','Amber glass','Art','Letters','Gauges'):triangles.append(f+offset)
   groups[j]=slice(offset,offset+len(v));offset+=len(v)
  P=np.vstack([a[2] for a in parts])*.001;N=np.vstack([a[3] for a in parts])
  p=np.ascontiguousarray(P,'f');n=np.ascontiguousarray(N,'f')
@@ -118,6 +121,7 @@ def export(b,path):
            11:(.323,.573,.842),12:(.29,.634,.933),13:(.242,.697,.983),14:(.269,.669,.96)}
    val=(b.spec['colour'],*finish[b.slot])
    name="Pearl base and lacquer"
+  elif mat in ('Lamp','Full beam') and b.slot==13:val=('131528',.114,.58,.51)
   elif mat=='Glass' and b.slot in (10,11):val=('496469',.126,.19,.85,.445)
   elif mat in ('Art','Letters','Gauges'):val=('ffffff',.307,.29,.41)
   else:val=MATS[mat]

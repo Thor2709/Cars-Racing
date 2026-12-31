@@ -29,7 +29,7 @@ def vh(b):
   # Aluminium inner shroud, a clear magnifying lens for dip and
   # a bright secondary high beam inside the swept cover.
   inside=(cap-[665,701])*.909+[665,701]
-  m.fill('Gunmetal',inside,-23.,-19.,8,0.,11.)
+  m.fill('Gunmetal',inside,-61.,-22.,9,0.,10.)
   for idx,(s,h,r,d,active) in enumerate([(657.,698.,58.,22.,True),(764.,760.,52.,24.,False)]):
    n=unit(P(-1.,.277,.16*sg));center=m.pts(P(s,h))
    origin=center+n*(-d)+[0,-11.,0]
@@ -40,7 +40,7 @@ def vh(b):
   # Running lights tucked against the lower chromatized rail.
   path=open_cv([(452,611),(499,598),(619,611),(700,626),(759,655),(807,708)],46)
   m.seam('Bright',path,7.,-5.,9.,7)
-  m.seam('Position',path+[0.,5.],3.1,-2.8,8.,7)
+  m.seam('Position',path+[0.,6.4],3.32,-.15,8.,7)
   for x in np.linspace(479.,574.,9):
    y=601.+.092*(x-485.)
    u=m.pts(P(x,y),.5)
@@ -55,12 +55,12 @@ def vh(b):
   if sg==1:m.seam('Shadow',squircle(684,383,68,64,22,.88),1.09,1.64)
  vh_rear(b)
 def vh_rear(b):
- from housings import cooler,outlet,numberplate,marker,seamtop
+ from housings import cooler,outlet,numberplate
  p=b.press[1];f=p.field
  # Narrow high brake light under the turned lip of the hatch.
- chamber(b,f,'Brake',0.,909.,235.,22.,3.,8.,11,'Gloss')
- f.art('crest',0.,794.,132.,87.,3.8,18)
- f.art('script',249.,728.,148.,47.,5.2,19)
+ chamber(b,f,'Brake',0.,909.,226.,18.,3.,8.,11,'Gloss')
+ f.art('crest',0.,794.,145.,88.,3.8,18)
+ f.art('script',240.,735.,139.,45.,5.2,19)
  p0=p.offset(0.,873.,2.4)
  b.rod('Bright',p0,p0+P(5,0,0),7.3,13)
  b.rod('Steel',p0+P(5,0,0),p0+P(7,0,0),4.1,9)
@@ -68,38 +68,55 @@ def vh_rear(b):
  # with upper brake cells and lower indicator and reverse chambers.
  for sg in (-1.,1.):
   m=p.side(sg)
-  outline=cv([(363,712),(441,704),(607,704),(766,709),(887,721),(952,734),(975,755),(978,797),(967,826),(935,842),
-              (771,856),(433,883),(392,885)],22.)
-  p.pocket(outline,37.,sg,'Gloss','Lens',.948,label='tail lamp')
-  m.fill('Lens',outline,-4.,-.66,10,0.,13.)
-  m.seam('Gloss',outline,2.54,1.,11.)
+  outline=cv([(334,711),(440,709),(596,710),(734,719),(852,734),(921,746),(958,767),(974,811),(968,840),(934,859),
+              (742,869),(414,884),(379,885)],20.)
+  p.pocket(outline,37.,sg,'Gloss','Oxblood',.946,label='tail lamp')
+  m.fill('Oxblood',outline,-4.,-.69,10,0.,12.)
+  m.seam('Gloss',outline,2.31,1.,11.)
+  # Closely spaced upper cells run at a small angle to the lower row.
+  # Keep the white reversing optics behind a clear central pane.
   for upper in (0,1):
-   for j,x in enumerate(np.linspace(407.,881.,29)):
-    y=(855.-(x-398.)*.062 if upper else 724.+(x-397.)*.025)
-    h=14. if j<24 else 11.
-    material='Brake' if upper else 'Reverse' if j<8 else 'Rear guides'
-    m.seam(material,[(x,y-h),(x,y),(x,y+h)],4.7 if upper else 3.95,.32,7.,6)
-    if j in [7,16,24]:m.seam('Steel',[(x-6,y-h),(x-6,y+h)],.61,1.)
-  # Return around the rear flank, beyond the hatch cut.
-  m.seam('Rear guides',open_cv([(432.,839.),(662.,819.),(841.,808.),(901.,797.),(909.,771.),(874.,748.),(584.,741.),(435.,741.)],21),
-         6.,.1,13.,7)
-  m.fill('Red glass',outline,2.,4.1,9,0.,12.)
-  stripe=cv([(371,757),(392,831),(674,809),(812,795),(843,781),(840,766),(812,756),(651,754)],10.)
+   for j,x in enumerate(np.linspace(387.,844.,32)):
+    y=(858.-(x-378.)*.083 if upper else 731.+(x-387.)*.026)
+    h=13.1 if j<27 else 10.8
+    material='Brake' if upper else 'Reverse' if j<9 else 'Rear guides'
+    m.seam(material,[(x-1.6,y-h),(x,y),(x+1.6,y+h)],3.95 if upper else 3.27,.47,7.,6)
+    if j in [8,16,23,28]:m.seam('Oxblood',[(x-6,y-h),(x-6,y+h)],1.43,1.2)
+  # Two narrow bands of reflector plates on the turned corner.
+  for j in range(6):
+   x=854.+13.8*j
+   y=758.+3.4*j
+   # Individually scalloped reflector cells below the fluted upper return.
+   for k in range(5):
+    u=x+2.45*k
+    v=y+13.8*k
+    m.seam('Rear guides' if j in (1,3,4) else 'Oxblood',[(u-3.63,v-1.54),(u,v+2.),(u+3.63,v+1.54)],2.72,.42,5.,5)
+  m.seam('Rear guides',open_cv([(389.,843.),(655.,819.),(813.,807.),(852.,797.),(859.,773.),(828.,757.),(604.,747.),(524.,747.)],21.),
+         3.42,.16,13.,7)
+  m.fill('Garnet cover',outline,2.,4.7,9,0.,12.)
+  m.fill('Garnet cover',squircle(448.,726.,133.,31.,39,.5,.024),6.6,.9,4)
+  stripe=cv([(345,756),(365,831),(640,812),(779,801),(820,793),(824,782),(815,767),(788,761),(636,756)],10.)
   m.fill('Paint',stripe,10.,1.,11,10.,11.)
-  m.seam('Shadow',stripe,1.67,11.,11.)
-  m.seam('Bright',stripe,1.,11.8,12.)
-  wire(b,False,m.pts(P(584.,848.),9.),.083*sg)
+  m.seam('Shadow',stripe,1.33,11.,11.)
+  wire(b,False,m.pts(P(584.,842.),9.),.083*sg)
   # Hatch cut, rear-wing cap and the bumper break below the light.
-  m.seam('Shadow',open_cv([(0,705),(250,704),(362,709),(392,885),(561,872),(570,917),(553,980),(517,1077),(492,1159)],21.),1.7,1.7,11.)
-  m.seam('Shadow',open_cv([(948.,738.),(981.,703.),(1036.,689.),(1122.,689.)],16),1.57,1.51,11.)
-  marker(p,591.,514.,152.,43.,sg,'Reflector',16,-.024)
-  circle=squircle(685.,549.,26.,24.,16)
+  m.seam('Shadow',open_cv([(0,705),(246,704),(334,709),(379,885),(556,871),(563,917),(552,980),(518,1077),(492,1159)],21.),1.73,1.7,11.)
+  m.seam('Shadow',open_cv([(925.,745.),(960.,708.),(1014.,690.),(1122.,690.)],16),1.57,1.51,11.)
+  height=p.offset(sg*p.max,690.)[1]
+  x=np.linspace(p.join,b.ra+b.arch[1]-45.,19)
+  b.tube('Shadow',b.wall(x,height,sg,1.4),1.45,5)
+  # Reflector tapers to a narrow rounded tip at the outside.
+  refl=cv([(477.,537.),(567.,534.),(594.,528.),(621.,513.),(627.,497.),(495.,494.)],7.)
+  m.fill('Reflector',refl,1.31,2.,5)
+  m.fill('Garnet cover',refl,3.5,2.,6)
+  m.seam('Gloss',refl,1.35,2.1,9.)
+  circle=squircle(671.,549.,26.,24.,16)
   m.seam('Shadow',circle,.71,1.)
   # Polished oval cut, no fin or exposed cylindrical tip.
-  outlet(p,635.,304.,151.,112.,sg,'Bright',111.,-.033)
+  outlet(p,616.,309.,145.,111.,sg,'Bright',111.,-.033)
  # Central lower opening has a rolled silver surround and two stays.
  aperture=cv([(-541.,222.),(-481.,309.),(-431.,323.),(-302.,326.),(302.,326.),(431.,323.),(481.,309.),(541.,222.),(366.,224.),(0.,226.),(-366.,224.)],26.)
- cooler(p,aperture,69.,9,37,'Shadow','Rubber',11.,'Shadow',1.63,3.4,'valance grille')
+ cooler(p,aperture,84.,6,33,'Well','Rubber',24.,'Well',.98,2.65,'valance grille')
  f.seam('Bright',open_cv([(-537.,219.),(-446.,219.),(0.,220.),(446.,219.),(537.,219.)],24),3.08,4.,13.)
  for x in [-333.,333.]:f.bar('Gloss',x,274.,15.,88.,4.,.5)
  # Recess the plate between the two small red reflectors.
@@ -121,16 +138,18 @@ def led_module(p,sg):
  m.fill('Gloss',inside,-8.,-11.,9,0.,16.)
  for s in np.linspace(660,852,27):
   stop=min(907.,838.+(s-664.)*.742,870.-.82*(s-829.))
-  m.seam('Steel',[(s,796.+.128*(s-659.)),(s-7.,stop)],1.18,-8.,16.,4)
- for s,h in [(650.,684.),(778.,699.)]:
+  m.seam('Gunmetal',[(s,796.+.128*(s-659.)),(s-7.,stop)],1.64,-6.,12.,5)
+ for j,(s,h) in enumerate([(650.,684.),(778.,699.)]):
   c=squircle(s,h,85.,64.,33,.78,.115)
   m.fill('Well',c,-3.,.2,5,3.,8.)
   m.seam('Gunmetal',c,2.1,-.4,11.)
-  t=squircle(s+2.,h,57.,48.,34,.82,.116)
-  m.fill('Steel',t,-1.,.7,5,1.,7.)
-  m.fill('Privacy',t,2.,11.2,7,.0,6.)
+  t=squircle(s+2.,h,63.,48.,34,.54,.116)
+  m.fill('Gunmetal',t,-1.,.7,5,1.,7.)
+  iris=squircle(s+2.,h,55.,40.,32,.53,.112)
+  m.fill('Lamp' if j else 'Full beam',iris,.38,1.23,5,.25,5.4)
+  m.fill('Projector glass',t,2.,11.2,7,.0,6.)
   m.seam('Gloss',t,2.1,.6,9.)
-  m.seam('Light',[(s-12.,h+2.),(s-5.,h+6.),(s+8.,h+3.)],1.27,7.,6.)
+  m.seam('Steel',[(s-13.,h+2.),(s-5.,h+6.),(s+8.,h+3.)],1.14,11.,6.)
  # Three double-row reflector chips, including alternating dark gaps.
  for j in range(3):
   x=660.+78.*j
@@ -138,21 +157,40 @@ def led_module(p,sg):
   v=cv([(x-38.,y-31.),(x-31.,y+26.),(x+28.,y+37.),(x+33.,y-21.)],6.3)
   m.fill('Steel',v,.7,1.,6,4.,11.)
   m.seam('Bright',v,2.1,2.8,7.)
+  # All three upper signatures are illuminated together on Aston Martin's
+  # photographic close-up. The lower optics carry the two beam modes.
   for h in [-21.,1.,24.]:
-   m.seam('Full beam' if j==0 else 'Lamp',[(x-25.,y+h-4.),(x+21.,y+h+4.)],5.7,3.9,9.,6)
+   m.seam('Daylight',[(x-25.,y+h-4.),(x+21.,y+h+4.)],5.7,3.9,9.,6)
   for w in (-1,1):
-   m.seam('Full beam' if j==0 else 'Lamp',[(x+w*23.,y-23.+w*5.),(x+w*28.,y+24.+w*4.)],3.91,3.6,9.)
+   m.seam('Daylight',[(x+w*23.,y-23.+w*5.),(x+w*28.,y+24.+w*4.)],3.91,3.6,9.)
  # Continuous light rail with a curved return at its outer end.
  rail=open_cv([(577.,741.),(599.,740.),(829.,779.),(857.,793.),(863.,802.)],13.)
  m.seam('Light',rail,13.,-.74,8.,9)
  m.seam('Daylight',rail,9.11,5.1,8.,9)
- # Fine prisms on the lower DRL curve.
- shade=open_cv([(583.,653.),(607.,631.),(682.,632.),(761.,644.),(814.,663.),(848.,684.)],20.)
- m.seam('Bead',shade,10.,1.5,10.,8)
- for x in np.linspace(608.,817.,34):
-  y=np.interp(x,[607,682,761,814,848],[631,632,644,663,684])
-  m.seam('Bright',[(x-2.,y-6.),(x+1.,y+7.)],1.55,10.8,14.,4)
- m.fill('Clear',shell,2.9,23.,12,0.,12.)
+ # Diamond prisms below the dark projectors. Build a staggered set of
+ # four-sided facets and clip the rolled ends with a narrow metal rim.
+ from scipy.interpolate import PchipInterpolator
+ xs=[581.,607.,682.,761.,814.,849.,862.]
+ mid=PchipInterpolator(xs,[657.,633.,633.,644.,665.,687.,702.])
+ t=np.linspace(581.,862.,75)
+ width=12.1-3.*np.abs((t-720.)/142.)**4
+ shade=np.c_[t,mid(t)]
+ m.seam('Bead',shade,11.35,1.46,6.,9)
+ for sign in (-1.,1.):
+  m.seam('Steel',np.c_[t,mid(t)+width*sign],1.54,11.9,7.,6)
+ m.seam('Gloss',np.c_[t,mid(t)-width-4.],2.81,8.5,8.,5)
+ row,col=np.indices((4,41))
+ x=588.+col.ravel()*6.53+3.21*(row.ravel()%2)
+ z=(row.ravel()-1.5)*5.02
+ xx=x[:,None]+np.array([-3.16,0,3.16,0,0])
+ hh=mid(xx)+z[:,None]+np.array([0,4.69,0,-4.69,.55])
+ grid=m.pts(np.stack([xx,hh],axis=-1),np.broadcast_to([12.91,12.91,12.91,12.91,15.47],xx.shape))
+ # Duplicate ridge vertices so reflected light changes sharply at each facet.
+ sides=grid[:,np.array([[0,1,4],[1,2,4],[2,3,4],[3,0,4]])].reshape(-1,3,3)
+ normal=unit(np.cross(sides[:,1]-sides[:,0],sides[:,2]-sides[:,0]))
+ if np.mean(normal[:,0])>0:normal=-normal;sides=sides[:,::-1]
+ b.add('Steel',sides,np.repeat(normal,3,axis=0),np.arange(len(sides)*3).reshape(-1,3))
+ m.fill('Projector glass',shell,2.9,23.,12,0.,12.)
  wire(b,True,m.pts(P(815.,829.),10.),.127*sg)
 def am6(b):
  from housings import cooler,seamtop

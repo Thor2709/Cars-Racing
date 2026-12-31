@@ -134,3 +134,7 @@ Added full car views to the compact progress images as requested in the 23:42 Dr
 ### 13:10 UTC · Lamps, paint and saved lighting
 
 The seven revised cars now have separate light circuits and individual paint settings. Confirmed 1,372 switch states, 90 additional pop-up frames and nine browser viewport sizes. The 944 had a visual obstruction after its electrical test passed. Opened both housings and rechecked the stills. The previous window-seal revision passed its 238-view test at 3,840 pixels across. See the [lighting comparison](../media/road/05/lamps/README.md) and [13:16 sheet](../media/updates/2026-12-31-1316.jpg).
+
+### 13:43 UTC · Lamp fit, body outlines and distance checks
+
+Compared the closer range and distance geometry for seven road cars. The [13:46 sheet](../media/updates/2026-12-31-1346.jpg) shows the same three angles of all seven, plus the four changed lamp assemblies, farther-view examples and two pairs of night screenshots. The [Geneva overlay](../media/road/05/lamps/fit/geneva/geometry.svg) keeps both the gains and the far-lamp regression visible. Building the final race meshes is underway.

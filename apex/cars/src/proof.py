@@ -33,7 +33,7 @@ void main(){
 """,fragment_shader=Path("src/studio.glsl").read_text())
 prog['base']=0;prog['orm']=1;prog['emit']=2
 white=ctx.texture((1,1),4,b'\xff'*4)
-def load(i,after,switches=None):
+def load(i,after,switches=None,comparison_indices=None):
  raw_input=after==-1
  after=after>0
  path=Path('../grid8/models/%d.glb'%i if raw_input else ('output/'+names[i]+'.glb' if os.getenv('HI') and i<8 else '../build/models/%d.glb'%i) if after else '../../workshop/models/'+names[i]+'.glb')
@@ -63,7 +63,7 @@ def load(i,after,switches=None):
      k=int(os.getenv('HERITAGE',0))
      name=node['name']
      if (name in ('RR','FR','RL','FL') and k)or(name.startswith('Red') and not k)or(name=='Fabulous'and k<2)or(name=='Headset' and k!=3):continue
-    for part in d['meshes'][node['mesh']]['primitives']:
+    for ordinal,part in enumerate(d['meshes'][node['mesh']]['primitives']):
      a=part['attributes'];ax=[-1,1,-1]
      v=(get(a['POSITION']).reshape(-1,3)+node['translation'])*ax;n=get(a['NORMAL']).reshape(-1,3)*ax
      r=0.
@@ -91,7 +91,14 @@ def load(i,after,switches=None):
          val=np.frombuffer(read(q['values']['bufferView']),dtype='<f4').reshape(-1,3)
          n[ind]+=val*weight*ax
      c=get(a['COLOR_0']).reshape(-1,4)[:,0].astype('f')/255 if 'COLOR_0'in a else np.ones(len(v),'f')
-     yield part['material'],v,n,uv,c,get(part['indices'])
+     ids=get(part['indices'])
+     if comparison_indices:
+      # A/B test an actual decoded race index stream against its full mesh.
+      override=comparison_indices.get(str(node['mesh'])+'.'+str(ordinal))
+      if override is not None:
+       ids=np.asarray(override,dtype=np.uint32)
+       assert len(ids)>0 and len(ids)%3==0 and np.max(ids)<len(v)
+     yield part['material'],v,n,uv,c,ids
   else:
    for m,w,v,n,uv,f in items(i):yield m,v,n,uv,np.ones(len(v)),f
  batches=[];resources=[];verts=[];faces=[];start=0

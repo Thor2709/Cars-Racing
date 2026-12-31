@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 13:10 UTC
+## Development build 05 · 31 December, 13:43 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -94,6 +94,18 @@ The updated Race settings remember the selected time of day. **T** cycles throug
 Seven new paint settings separate the solid red Porsche finishes from the metallic greys, silver and green. The lamps now have individual optical parts and switched materials. The 930 centre panel no longer lights under braking. The green Vantage and BMW instrument displays now bypass a lighting shader intended for physical surfaces. The 944 passed electrical tests with a dark centre because a backing panel crossed the reflector bowl. Replacing both faces with open surrounds cleared the beam in the repeat studio capture.
 
 All 1,372 switch tests passed, plus 90 frames of the 944's pop-up mechanism. The settings panel passed layout checks at nine viewport sizes and restored the chosen time, lamps and fog setting after reload. The 238-view bodywork test also passed at 3,840 × 2,304 on the preceding window-seal revision. No track geometry change in this interval. Further work includes the 1977 auxiliary bowls, BMW projector contrast, bypassing the legacy shared material in the lower detail versions and repeating the four-sky checks on the final meshes. Beam shape, output and paint values are visual estimates.
+
+### 13:43 UTC · Lamp fit, body outlines and distance checks
+
+[See all seven cars and the two night comparisons](../media/updates/2026-12-31-1346.jpg) · [Open the Vantage chart, close-ups and measurements](../media/road/05/lamps/fit/)
+
+**The 2005 Vantage rear corner is closer in three of four checks.** I used three 2,592 × 1,944 photographs from Geneva and the camera's lens information to check the shape against the original wheels and silhouette. With the cameras fixed, I changed the hatch, tail lamps, reflector, exhaust surrounds, lower intake and rear edge of the roof. A close-up caught a triangular piece of the panel through one lamp. The shortened roof return now ends under the deck.
+
+At 800 pixels across, the average gap to the near lamp fell from 20.28 to 8.66 pixels. The side return fell from 25.96 to 19.68 and the exhaust from 10.45 to 5.71. The far lamp went from 3.53 to 8.09. The separate four-point light check moved from 10.99 to 11.22. The photographic fit remains approximate. The rear reflection needs a softer spread.
+
+**The front lights now show through their housings more clearly.** I corrected the 1977 spotlights, the 2005 dipped and full beams, the current Vantage's three running lights and two separate projectors, and the BMW's reversing lamps and front projectors. Verified 1,372 settings combinations and 90 additional pop-up frames. The 126 game frames span two revisions, seven cars and four time settings. I checked the further housing changes separately.
+
+All seven models retain their 45 switched parts at both viewing distances. Dropping 84 replacement lists saved 49,572 bytes of index data on the new geometry. It increases the triangle count on distant cars. These figures only refer to that file. The final race and gallery models still need tests and complete package measurements. Checkpoint 04 remains the playable release.
 
 ## Checkpoint 01 · Historical record
 
