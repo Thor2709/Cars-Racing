@@ -4,8 +4,22 @@ does not write any GLB, change the roof, cut pillars or fill the old opening.
 """
 from newview import *
 def read(file):return json.loads(Path(file).read_text())
-tags=['am06a','am06b','am06c','am06d','assessment']
-slot=12;d,att=decode(root/'output'/f'{slot}.glb')
+# The three training views for each Porsche use one camera body and a
+# single physical car. A second vehicle is completely withheld.
+parser=argparse.ArgumentParser()
+parser.add_argument('slot',type=int,choices=(8,9,12),default=12,nargs='?')
+slot=parser.parse_args().slot
+if slot==12:
+ tags=['am06a','am06b','am06c','am06d','assessment']
+ count=2
+ result_path='Glass06.json'
+ note="Train on two related gallery images, check on two more from that gallery and one independent press view."
+else:
+ tags=['pg'+k for k in ('cfdeghi' if slot==8 else 'dficegh')]
+ count=3
+ result_path='Glass06-'+str(slot)+'.json'
+ note="Train on a profile, rear and front three-quarter from a single car. Withhold four views including another trim or year. Low side angles and open windows are weak evidence."
+d,att=decode(root/'output'/f'{slot}.glb')
 model=list(batches(d,att))
 groups=[]
 for tag in tags:
@@ -42,14 +56,14 @@ def trial(p,x):
  return v
 def error(x):
  res=[]
- for g in groups[:2]:
+ for g in groups[:count]:
   xy=project(trial(g['hull'],x),g['cam'])
   res.extend(support(xy)-g['target'])
  return np.r_[res,(x-[0,0,1,1,0])*[17,40,24,21,31]]
 zero=np.array([0.,0.,1.,1.,0.])
 opt=least_squares(error,zero,bounds=([-.35,-.15,.8,.75,-.12],[.35,.15,1.25,1.3,.12]),loss='soft_l1',f_scale=4,max_nfev=110)
 print('trial',opt.x,flush=True)
-out=dict(note="Mask-only projection hypothesis in camera space, frozen body and lens. Changes cannot be applied as a free translation to the car. The door, seals, mirrors, roof and pillars must be rebuilt together. Train on two related gallery images, check on two more from that gallery and one independent press view. No vehicle geometry changed.",parameters=dict(zip(['forward_m','up_m','longitudinalScale','verticalScale','slope'],opt.x.tolist())),samples=[])
+out=dict(note="Mask-only projection hypothesis in camera space, frozen body and lens. Changes cannot be applied as a free translation to the car. The door, seals, mirrors, roof and pillars must be rebuilt together. "+note+" No vehicle geometry changed.",parameters=dict(zip(['forward_m','up_m','longitudinalScale','verticalScale','slope'],opt.x.tolist())),samples=[])
 for j,g in enumerate(groups):
  tag=g['tag'];ob=g['obs']
  folder=root/'../dev/road05'/tag/str(slot)
@@ -76,5 +90,5 @@ for j,g in enumerate(groups):
   return cv2.copyMakeBorder(img,192,424,400,400,cv2.BORDER_CONSTANT,value=(35,26,18))[y0:y0+384,x0:x0+800]
  cv2.imwrite(str(folder/'mask.png'),diagram(base))
  cv2.imwrite(str(folder/'test.png'),diagram(proposed))
- out['samples'].append(dict(photo=ob['ref'],fit=j<2,body04=before['overlap'],body05=after['overlap'],glass04=before['glassIoU'],glass05=check,trial=score,hubError=g['lens']['hubErrorPx']))
-(root/'../docs/Glass06.json').write_text(json.dumps(out,indent=1)+'\n')
+ out['samples'].append(dict(photo=ob['ref'],fit=j<count,body04=before['overlap'],body05=after['overlap'],glass04=before['glassIoU'],glass05=check,trial=score,hubError=g['lens']['hubErrorPx']))
+(root/'../docs'/result_path).write_text(json.dumps(out,indent=1)+'\n')

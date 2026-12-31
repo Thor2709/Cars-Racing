@@ -1,0 +1,103 @@
+{
+ "note": "Mask-only projection hypothesis in camera space, frozen body and lens. Changes cannot be applied as a free translation to the car. The door, seals, mirrors, roof and pillars must be rebuilt together. Train on a profile, rear and front three-quarter from a single car. Withhold four views including another trim or year. Low side angles and open windows are weak evidence. No vehicle geometry changed.",
+ "parameters": {
+  "forward_m": 0.03579650433526291,
+  "up_m": -0.0338561741530998,
+  "longitudinalScale": 1.0243343432547298,
+  "verticalScale": 0.9231100769876757,
+  "slope": -0.010204255446737141
+ },
+ "samples": [
+  {
+   "photo": "p44rose-003.jpg",
+   "fit": true,
+   "body04": 0.93785,
+   "body05": 0.92736,
+   "glass04": 0.69704,
+   "glass05": 0.60463,
+   "trial": 0.77449,
+   "hubError": [
+    1.77,
+    0.28
+   ]
+  },
+  {
+   "photo": "p44rose-004.jpg",
+   "fit": true,
+   "body04": 0.94313,
+   "body05": 0.93715,
+   "glass04": 0.73628,
+   "glass05": 0.65186,
+   "trial": 0.74068,
+   "hubError": [
+    2.3,
+    0.55
+   ]
+  },
+  {
+   "photo": "p44rose-042.jpg",
+   "fit": true,
+   "body04": 0.93091,
+   "body05": 0.91806,
+   "glass04": 0.58047,
+   "glass05": 0.63888,
+   "trial": 0.58799,
+   "hubError": [
+    0.25,
+    9.51
+   ]
+  },
+  {
+   "photo": "p44rose-007.jpg",
+   "fit": false,
+   "body04": 0.92274,
+   "body05": 0.91038,
+   "glass04": 0.70226,
+   "glass05": 0.61401,
+   "trial": 0.78586,
+   "hubError": [
+    6.07,
+    1.14
+   ]
+  },
+  {
+   "photo": "p44rose-000.jpg",
+   "fit": false,
+   "body04": 0.93076,
+   "body05": 0.9178,
+   "glass04": 0.69822,
+   "glass05": 0.67675,
+   "trial": 0.6775,
+   "hubError": [
+    0.36,
+    4.92
+   ]
+  },
+  {
+   "photo": "m30new-003.jpg",
+   "fit": false,
+   "body04": 0.9305,
+   "body05": 0.94256,
+   "glass04": 0.86414,
+   "glass05": 0.76269,
+   "trial": 0.87075,
+   "hubError": [
+    1.08,
+    1.63
+   ]
+  },
+  {
+   "photo": "m30new-005.jpg",
+   "fit": false,
+   "body04": 0.93799,
+   "body05": 0.94016,
+   "glass04": 0.77289,
+   "glass05": 0.67162,
+   "trial": 0.73335,
+   "hubError": [
+    1.38,
+    0.49
+   ]
+  }
+ ]
+}

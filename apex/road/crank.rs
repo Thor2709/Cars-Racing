@@ -1,7 +1,7 @@
 //! Timing bench for four-stroke engines, outside the checkpoint 05 runtime.
 //! No audio buffers or rendered signals are required. Engine and audio clients
 //! can share the same fractional crank positions for arbitrary block sizes.
-//! See docs/EstateEngineering.md for sources, units and limits.
+//! See docs/EstateEngineering.md and docs/PorscheStudy.md for sources, units and limits.
 #[derive(Copy, Clone)]
 pub struct Engine {
     pub order: &'static [u8],
@@ -10,21 +10,53 @@ pub struct Engine {
     pub compression: f64,
     // Cylinder numbers in each collector. Inlet / exhaust observer orientation
     // must come from an engine installation, not from this bit mask.
-    pub split_banks: bool,
+    pub grouping: Grouping,
 }
+/// Groups at the cylinder heads, upstream of any crossover, turbo or silencer.
+/// A flat six has different bank numbering from a GM small block.
+#[derive(Copy, Clone)]
+pub enum Grouping {
+    Inline,
+    OddEven,
+    Consecutive(u8),
+}
+impl Grouping {
+    pub fn head(&self, cylinder: u8) -> u8 {
+        match *self {
+            Self::Inline => 0,
+            Self::OddEven => 1 - (cylinder & 1),
+            Self::Consecutive(last) => u8::from(cylinder > last),
+        }
+    }
+}
+pub const M4452: Engine = Engine {
+    order: &[1, 3, 4, 2],
+    bore_mm: 100.,
+    stroke_mm: 78.9,
+    compression: 8.,
+    grouping: Grouping::Inline,
+};
+/// RoW 930/66 geometric base only, no assumption about WLS output.
+pub const M93066: Engine = Engine {
+    order: &[1, 6, 2, 4, 3, 5],
+    bore_mm: 97.,
+    stroke_mm: 74.4,
+    compression: 7.,
+    grouping: Grouping::Consecutive(3),
+};
 pub const B5254T4: Engine = Engine {
     order: &[1, 2, 4, 5, 3],
     bore_mm: 83.,
     stroke_mm: 93.2,
     compression: 8.5,
-    split_banks: false,
+    grouping: Grouping::Inline,
 };
 pub const LS3: Engine = Engine {
     order: &[1, 8, 7, 2, 6, 5, 4, 3],
     bore_mm: 103.25,
     stroke_mm: 92.,
     compression: 10.7,
-    split_banks: true,
+    grouping: Grouping::OddEven,
 };
 impl Engine {
     pub fn size_cc(&self) -> f64 {
@@ -38,7 +70,7 @@ impl Engine {
         rpm * self.order.len() as f64 / 120.
     }
     /// True slider-crank throw, measured away from TDC. Rod length is an
-    /// input because the two production centre distances need confirmation.
+    /// input because the production centre distances need confirmation.
     pub fn piston_mm(&self, cycle_degrees: f64, cylinder: u8, rod_mm: f64) -> Option<f64> {
         let n = self.order.iter().position(|c| *c == cylinder)?;
         let radius = self.stroke_mm / 2.;
@@ -121,11 +153,7 @@ impl Crank {
             emit(TopDeadCentre {
                 fraction: t.clamp(0., 1. - f64::EPSILON),
                 cylinder,
-                collector: if self.engine.split_banks {
-                    1 - (cylinder & 1)
-                } else {
-                    0
-                },
+                collector: self.engine.grouping.head(cylinder),
             });
             self.next = (self.next + 1) % self.engine.order.len();
             self.left += 1.;
@@ -155,9 +183,12 @@ mod test {
     }
     #[test]
     fn bore_stroke_and_cadence() {
-        for (engine, displacement, step, hz) in
-            [(LS3, 6162., 90., 400), (B5254T4, 2521., 144., 250)]
-        {
+        for (engine, displacement, step, hz) in [
+            (LS3, 6162., 90., 400),
+            (B5254T4, 2521., 144., 250),
+            (M4452, 2479., 180., 200),
+            (M93066, 3299., 120., 300),
+        ] {
             assert_eq!(engine.size_cc().round(), displacement);
             assert_eq!(engine.interval(), step);
             let out = collect(engine, 6000., 6000., 120);
@@ -170,7 +201,7 @@ mod test {
     }
     #[test]
     fn slider_crank_extrema_and_clearance() {
-        for engine in [LS3, B5254T4] {
+        for engine in [LS3, B5254T4, M4452, M93066] {
             for (i, c) in engine.order.iter().enumerate() {
                 // Test geometry only. No assumption about actual rod length.
                 for rod in [128., 152., 176.] {
@@ -193,7 +224,7 @@ mod test {
     }
     #[test]
     fn sample_and_physics_tick_boundaries() {
-        for engine in [LS3, B5254T4] {
+        for engine in [LS3, B5254T4, M4452, M93066] {
             for (from, to) in [(0., 6000.), (6200., 0.), (850., 5523.5), (6000., 6000.)] {
                 let reference = collect(engine, from, to, 1);
                 for rate in [120, 375, 44100, 48000, 96000] {
@@ -221,6 +252,40 @@ mod test {
         crank.advance(1200., 1200., 0.1, |x| banks.push(x.collector));
         assert_eq!(banks, [0, 1, 0, 1, 1, 0, 1, 0]);
         assert!(crank.phase().abs() < 1e-9);
+    }
+    #[test]
+    fn air_cooled_and_water_cooled_head_order() {
+        for (engine, expected, banks) in [
+            (M93066, &[1, 6, 2, 4, 3, 5][..], &[0, 1, 0, 1, 0, 1][..]),
+            (M4452, &[1, 3, 4, 2][..], &[0, 0, 0, 0][..]),
+        ] {
+            let mut crank = Crank::new(engine);
+            let mut events = Vec::new();
+            let mut collectors = Vec::new();
+            crank.advance(1200., 1200., 0.1, |ev| {
+                events.push(ev.cylinder);
+                collectors.push(ev.collector);
+            });
+            assert_eq!(events, expected);
+            assert_eq!(collectors, banks);
+            assert!(crank.phase().abs() < 1e-9);
+        }
+    }
+    #[test]
+    fn opposed_pairs_and_inline_crank_pins() {
+        // Paired cylinders reach the same throw, one full revolution apart
+        // in the four-stroke cycle. This checks ordering as well as cadence.
+        for (engine, pairs) in [
+            (M4452, &[(1, 4), (2, 3)][..]),
+            (M93066, &[(1, 4), (2, 5), (3, 6)][..]),
+        ] {
+            for step in 0..720 {
+                for &(l, r) in pairs {
+                    let x = |c| engine.piston_mm(step as f64, c, 144.).unwrap();
+                    assert!((x(l) - x(r)).abs() < 1e-9);
+                }
+            }
+        }
     }
     #[test]
     fn stopped_and_bad_ticks_preserve_state() {

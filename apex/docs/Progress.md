@@ -164,3 +164,7 @@ Checked 30 held-back detail marks against eight existing film meshes, compared t
 ### 16:12 UTC · Two estates, 3D reference points and engine timing
 
 The nine-camera P2 study reduced the error in both test views. In the worst sensitivity test the upper corner of one window shifted 77.5 mm. The latest [two-estate review](EstateEngineering.md) records this issue along with the 2004 service values, VF II shared-part studies, photographic repeat checks and five passing timing tests. The public 05 source, its complete Drive ZIP set and the private release remain unchanged. Two private photo sheets cover the current interval.
+
+### 16:41 UTC · Porsche optics, trim and engine timing
+
+Added [318 Porsche images and the six-gallery study](PorscheStudy.md) to the reference audit. Screened 83,036 pairs, calibrated seven matched angles per car, checked four withheld window views per model, measured the projected clear lamp covers and repeated the camera fit at two other focal lengths. Tested four engines after extending the Rust timing bench. Prepared one owner comparison per Porsche for 16:46. The 05 site and ZIP remain current.

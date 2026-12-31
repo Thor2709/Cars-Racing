@@ -30,7 +30,8 @@ for ob in obs:
   p=np.array(poly)
   center=(p.min(0)+p.max(0))*.5
   scale=min(np.array([500.,300.])/np.ptp(p,axis=0))*pad
-  return [*c[:4],c[4]*scale,*([250,150]+(c[5:]-center)*scale)]
+  points=np.asarray(c[5:]).reshape(-1,2)
+  return [*c[:4],c[4]*scale,*([250,150]+(points-center)*scale).ravel()]
  lens=framing(ob['perimeter'],.906)
  glass=framing([pt for loop in ob['glass']for pt in loop],.7)
  (target/'framing.json').write_text(json.dumps({'car':lens,'glass':glass},indent=1)+'\n')

@@ -2,10 +2,13 @@ from shape import *
 from PIL import Image
 import os,sys
 def project3(v,c):
- A,B,R=np.deg2rad(c[:3]);D,s,u,v0=c[3:]
+ A,B,R=np.deg2rad(c[:3]);D,s,u,v0=c[3:7]
  x,y,z=v.T;X=x*np.cos(A)+z*np.sin(A);Z=z*np.cos(A)-x*np.sin(A);Y=y-.85
  d=1-(Z*np.cos(B)+Y*np.sin(B))/D
  a=X/d;b=(Z*np.sin(B)-Y*np.cos(B))/d
+ if len(c)==9:
+  # Aim relative to the actual photo centre, not a shift after projection.
+  u,v0=c[7]+(u-c[7])/d,c[8]+(v0-c[8])/d
  return np.c_[u+s*(a*np.cos(R)-b*np.sin(R)),v0+s*(a*np.sin(R)+b*np.cos(R))]
 
 import moderngl as gl,io,time
@@ -23,8 +26,9 @@ def studio_shader():
  inputs="""
  uniform mat3 mat;
  uniform vec4 screen;
+uniform vec2 pupil;
  uniform int newOptics;
- #define cameraPosition (vec3(0.,.85,0.)+vec3(0.,0.,screen.w)*mat)
+ #define cameraPosition (vec3(0.,.85,0.)+vec3(-pupil,screen.w)*mat)
  #define viewMatrix mat
  """
  inputs+='\n'.join((Path(folder)/(version+'.glsl')).read_text()for version in ('before','after'))
@@ -44,8 +48,10 @@ out vec3 norm,Eye;
 out float altitude;
 uniform mat3 mat;
 uniform vec4 screen;
+uniform vec2 pupil;
 void main(){
  vec3 v=mat*(p-vec3(0,.85,0));
+ v.xy+=pupil;
  float d=screen.w-v.z;
  gl_Position=vec4(v.xy*screen.z*vec2(.004, .00666666667)+screen.xy*d,d*.95-5.0,d);
  tex=uv;norm=mat*n;visibility=occ;Eye=vec3(-v.xy,d);altitude=p.y;
@@ -149,8 +155,10 @@ in vec2 pt;
 out vec2 X;
 uniform mat3 mat;
 uniform vec4 screen;
+uniform vec2 pupil;
 void main(){
  vec3 v=mat*vec3(pt.x,-.85,pt.y);X=pt;
+ v.xy+=pupil;
  float d=screen.w-v.z;
  gl_Position=vec4(v.xy*screen.z*vec2(.004,.00666666667)+screen.xy*d,d*.95-5.,d);
 }
@@ -169,7 +177,12 @@ plane=ctx.simple_vertex_array(ground,ctx.buffer(np.float32([[-6,-7],[6,-7],[-6,7
 def draw(model,c,floor):
  batches,room,i=model
  room.use(3)
- A,B,R=np.deg2rad(c[:3]);D,s,u,v=c[3:]
+ A,B,R=np.deg2rad(c[:3]);D,s,u,v=c[3:7]
+ pupil=(0.,0.)
+ if len(c)==9:
+  pupil=(float((u-c[7])/s),float((c[8]-v)/s))
+  u,v=c[7:9]
+ prog['pupil']=pupil;ground['pupil']=pupil
  ca,cb,cr=np.cos([A,B,R]);sa,sb,sr=np.sin([A,B,R])
  M=np.array([[cr,sr,0],[-sr,cr,0],[0,0,1]])@np.array([[1,0,0],[0,cb,-sb],[0,sb,cb]])@np.array([[ca,0,sa],[0,1,0],[-sa,0,ca]])
  prog['mat'].write(M.T.astype('f').tobytes());prog['screen']=(u/250-1,1-v/150,s*D,D)

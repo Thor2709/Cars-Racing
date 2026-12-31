@@ -10,6 +10,10 @@ from qualify import initial,here,dest
 subjects=['Boost','DJ','Wingo','Snot Rod','Lightning McQueen','Sally','Doc Hudson','The King','944 Turbo S','911 Turbo S 930','DB5','V8 Vantage 1977','V8 Vantage 2005','Vantage 2025','730d xDrive M Sport','V70 R P2','Commodore VF SS V Redline Sportwagon']
 group_names={32:'press and secondary photography',35:'manufacturer and independent collections',36:'exterior, press and auction samples',37:'auction galleries and road test',39:'auction, UK press and German show collections',42:'publicity stills',43:'film frames',44:'film detail frames',47:'French publicity gallery',48:'character illustrations',51:'UK auction vehicle, illustration and press',52:'UK auction vehicle details',53:'additional film frames',55:'Holden Redline sedans, shared equipment',57:'Redline lights, bay, hinges and trim',62:'NZ Holden test vehicles',64:'Australian VF II launch photography'}
 which={8:'p1988b early944',9:'p1989 pr1989 p1987b',10:'launch5',11:'maker77 bolt aft77',12:'a66pc a66pe press43 aston43',14:'mSport g11uk g11iaa g11launch',15:'p2press p2vc v70auto',16:'vfr ssv1 ssv2 ssvfS ssvfS2 reviewVF ssvauto ssvman vf16cat vfNZ465 vfNZ744 vfAU402 vfAU234 vfAU158 vfAU253'}
+import porsche_views
+group_names.update({74:'944 Turbo S, 1988 US',76:'Two 944 and 930 related models and three other 930s',78:'Porsche gallery detail and mechanical assemblies'})
+which[8]+=' p44rose m30new'
+which[9]+=' le89 pr88r pr87l pr89r'
 owner={v:k for k,V in which.items()for v in V.split()}
 p2views={
  1:'high front three-quarter',2:'front three-quarter',3:'front three-quarter',4:'side facing left',5:'rear three-quarter',6:'high rear',7:'rear',
@@ -59,6 +63,7 @@ def select(n,row,poses):
   if z in ('press43','pr1989','p1987b','p1989','a66pe','a66pc','vfr','ssv1','ssv2','ssvfS','ssvfS2','g11iaa','g11launch','g11uk','mSport','early944','aft77'):
    grouping='related'
    limit='Model year, market, transmission or appearance may differ. Confirm any shared part independently.'
+  if z in porsche_views.limits:grouping,view,limit=porsche_views.classify(z,num)
   if z=='p1988b':limit='Silver Rose car. Do not transfer paint colour, decals or every market-specific feature.'
   if z=='p2vc':
    grouping='detail'if num>=13 else 'observed'

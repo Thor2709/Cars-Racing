@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 16:12 UTC
+## Development build 05 · 31 December, 16:41 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -186,6 +186,14 @@ The [new engineering report](EstateEngineering.md) covers the 2004 P2 Magic Blue
 The [Volvo estimates](P2Bundle.json) use 145 observations across seven photos. Another 37 observations in two views improved from 6.36 to 3.64 px median error. The rear glass and far lamp remain uncertain. The [Holden diagrams](../media/road/06/vf-guides.jpg) distinguish the wagon body from two sedans used only for part study. The [library](ReferenceLibrary.json) has 1,370 candidates. Comparing 35,785 pairs of Volvo and Holden photos identified 107 potential overlaps. Those counts do not certify viewing coverage.
 
 The 2004 Volvo service table resolves the automatic's 350 Nm and 220 kW at 6,000 rpm. For the wagon LS3 use 570 Nm and 304 kW. Five Rust tests passed for crank timing, uneven collector pulses and slider-crank motion. There is no engine audio or running engine model for these two vehicles in 05. Exact masses, axle loads, bonnet motion and acoustic transfer still need verification.
+
+### 16:41 UTC · Porsche optics, trim and engine timing
+
+[Porsche study](PorscheStudy.md) · [944 comparison](../media/updates/2026-12-31-1646-08.jpg) · [930 comparison](../media/updates/2026-12-31-1646-09.jpg)
+
+Six galleries supplied 318 additional photos. Across the new library, 1,688 files have decoded successfully and 394 are at least UHD in both axes. These totals include related trims, repeated views and exclusions. The two Drive review sheets each contain six matched full-car views, four detail views, two trace comparisons and scores. The left and right renders come from the real 04 and 05 bodies. The middle photos are confined to the owner edition.
+
+Four withheld views per car reveal a regression in the side openings despite high overall overlap. The trial masks improve mean overlap from 68.1% to 76.7% on the 944 and from 66.7% to 74.6% on the 930. The 944 raised-lamp training image worsens. Both 930 test profiles still favour the earlier pane. Preserve the earlier contours and validate a separate pillar and surround rebuild. The camera test also covers headlamps, including focal-length uncertainty. The Rust timing bench now knows the M44.52 firing order and the opposed banks of the base 930/66. Seven tests passed. There is no new live car, engine sound or circuit change in this review.
 
 ## Checkpoint 01 · Historical record
 

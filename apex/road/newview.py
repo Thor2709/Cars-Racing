@@ -37,6 +37,45 @@ def calibrate(obs,shapes):
   return np.r_[h-target,dh*obs['hubFactor'],5*c[2],(c[0]-a)*(1.8 if profile else .9),1.5*(c[1]-co[1]),5*np.log(c[3]/co[3])]
  c=least_squares(err,[*co,s,u,v],bounds=(lo,hi),loss='soft_l1',f_scale=6.,max_nfev=75).x
  return dict(ref=obs['ref'],pose=obs.get('headlamps','fixed'),camera=c.tolist(),hubErrorPx=np.round(np.linalg.norm(project(centres,c)-hubs,axis=1),2).tolist())
+def measured_camera(obs,shapes):
+ """Joint pose at a prescribed horizontal focal length. Lens and crop
+ uncertainty are tested by the caller, never selected on pixel score.
+ Both shapes contribute equally. No glass marks are used to aim the lens.
+ cam=[yaw,pitch,roll,distance,px_per_m,originU,originV,principalU,principalV].
+ """
+ meta=obs['optics']
+ f=meta['focalMm']*obs['width']/meta['sensorWidthMm']*meta.get('crop',1.)
+ principal=np.array(meta.get('principal',[obs['width']*.5,obs['height']*.5]))
+ assert 200<f<12000 and len(principal)==2
+ hull=np.asarray(obs['perimeter'])
+ cloud=[sh.p[ConvexHull(sh.p[::4]).vertices*4] for sh in shapes]
+ hubs=np.asarray(obs['hubs']);yaw,pitch=obs['yaw'],obs['pitch']
+ centres=shapes[0].centres(yaw)
+ angle=np.arange(52)*(2*np.pi/52)
+ uv=np.array([np.cos(angle),np.sin(angle)])
+ def support(points):return (points@uv).max(0)
+ target=support(hull)
+ init=calibrate(obs,shapes)['camera']
+ def as_cam(x):
+  a,b,r,s,u,v=x
+  return np.array([a,b,r,f/s,s,u,v,*principal])
+ profile=abs(abs(yaw)-90)<14
+ spread=10 if profile else 17
+ def error(x):
+  c=as_cam(x)
+  pred=sum(support(project(points,c)) for points in cloud)/len(cloud)
+  anchors=project(centres,c)-hubs
+  return np.r_[pred-target,anchors.ravel()*obs['hubFactor'],4*x[2],(1.5 if profile else .8)*(x[0]-yaw),.9*(x[1]-pitch)]
+ lo=[yaw-spread,-12,-5,init[4]*.53,init[5]-165,init[6]-165]
+ hi=[yaw+spread,28,5,min(f/3.45,init[4]*1.7),init[5]+165,init[6]+165]
+ x0=np.clip([*init[:3],*init[4:]],np.add(lo,.001),np.subtract(hi,.001))
+ opt=least_squares(error,x0,bounds=(lo,hi),loss='soft_l1',f_scale=5.,max_nfev=80)
+ if not opt.success:raise ValueError(opt.message)
+ c=as_cam(opt.x)
+ assert c[3]>max(np.linalg.norm(pt,axis=1).max() for pt in cloud)
+ return dict(ref=obs['ref'],pose=obs.get('headlamps','fixed'),camera=c.tolist(),hubErrorPx=np.round(np.linalg.norm(project(centres,c)-hubs,axis=1),2).tolist(),optics=meta,focalPixels=f,freeFit=init)
+
+
 def check(sh,stage,data,ob,target):
  hw=ob['height'],ob['width'];cam=np.array(data['camera'])
  trace=np.asarray(ob['perimeter'],float)
@@ -112,9 +151,10 @@ if __name__=='__main__':
   shapes=[Shape(i,s,hidden=hidden)if s!='-'else None for s in stages]
   if args.calibrate:
    if key in lenses:raise ValueError('Calibration already exists for '+key)
-   lenses[key]=calibrate(ob,shapes)
+   lenses[key]=(measured_camera if 'optics'in ob else calibrate)(ob,shapes)
    path.write_text(json.dumps(lenses,indent=1)+'\n')
   data=lenses[key]
+  assert data.get('optics')==ob.get('optics')
   assert data['ref']==ob['ref'] and data.get('pose','fixed')==ob.get('headlamps','fixed')
   print(key,np.round(data['camera'],2),data['hubErrorPx'],flush=True)
   for sh,s,t in zip(shapes,stages,['before','after']):

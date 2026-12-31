@@ -36,10 +36,13 @@ class Shape:
   z=b.axis-np.array([b.fa,b.ra])
   return np.column_stack([x,y,z])*.001
 def project(v,c):
- A,B,R=np.deg2rad(c[:3]);D,s,u,v0=c[3:]
+ A,B,R=np.deg2rad(c[:3]);D,s,u,v0=c[3:7]
  x,y,z=v.T;X=x*np.cos(A)+z*np.sin(A);Z=z*np.cos(A)-x*np.sin(A);Y=y-.85
  d=1-(Z*np.cos(B)+Y*np.sin(B))/D
  a=X/d;b=(Z*np.sin(B)-Y*np.cos(B))/d
+ if len(c)==9:
+  # Aim relative to the actual photo centre, not a shift after projection.
+  u,v0=c[7]+(u-c[7])/d,c[8]+(v0-c[8])/d
  return np.c_[u+s*(a*np.cos(R)-b*np.sin(R)),v0+s*(a*np.sin(R)+b*np.cos(R))]
 def texture(shape,c,HW,ss=1):
  clip=np.zeros((HW[0]*ss,HW[1]*ss),np.float32)
