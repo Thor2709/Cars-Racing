@@ -196,3 +196,7 @@ The source model is the supplied GLB in slot 5. Studio 010 and film 12700 show t
 ### Doc Hudson · 06 measurement pass
 
 The five rows for slot 6 in [the film inspection index](../refs/film-checks.psv) cover Promo 001, 013 and 075, Studio 015 and French 033. They were read at source resolution and verified against [the library hashes](ReferenceLibrary.json). Disney and Pixar artwork is used for measurement and the owner review. The public gallery contains renders of the supplied and revised models. [Study and limitations](DocStudy.md).
+
+### 22:11 UTC · The King, number 43 and the first combined 06 tests
+
+The source is the supplied slot 7 model with its original GLB credit. [KingStudy](KingStudy.md) links the 19 checked films and promotional images in the frozen reference index. The 14 camera fits cover 00370, 00392, 01267, 01367, 01374, 01429, 01433 and 01438, plus promos 005, 015, 016, 053, 066 and 067. The oblique and motion-blurred views bound the precision of the redrawn livery. The public references are descriptions, measurements and links. Private image crops stay in the owner edition. The mixed and class grids use the same circuit and vehicle parameters as the candidate pack. The temporary contact counter is in [contact_probe.py](../tests/contact_probe.py).

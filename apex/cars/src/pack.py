@@ -67,6 +67,9 @@ def export(i,sz):
   else:z=mat("Lens and trim",.24,.18,.44)
   Q=z['pbrMetallicRoughness']
   if k!=None and max(get(k).size)>8:Q['baseColorTexture']=texture(k)
+  if i==7 and k==paint[i]:
+   z["extensions"]["KHR_materials_clearcoat"].update(clearcoatFactor=.456,clearcoatRoughnessFactor=.242)
+   Q["metallicFactor"]=.838
   if i==6 and k==paint[i]:
    z["extensions"]["KHR_materials_clearcoat"].update(clearcoatFactor=.428,clearcoatRoughnessFactor=.219)
    Q["metallicFactor"]=.814

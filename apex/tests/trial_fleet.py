@@ -30,6 +30,10 @@ def run(slot,ids):
    if i not in ids:assert v0[i]==v1[i]
    assert len(v1[i])==9 and all(0<v<10 for v in v1[i])
   changes={i:dict(before=v0[i],after=v1[i],bytes=(b/f'packed/{i}.glb').stat().st_size) for i in ids}
+  contacts=os.getenv('APEX_CONTACT_PROBE')=='1'
+  if contacts:
+   from contact_probe import inject
+   inject(trial)
   check('rustc','-C','opt-level=3','-C','strip=symbols','--target','wasm32-unknown-unknown','--crate-type','cdylib','engine.rs','-o','engine.wasm')
   check('node','test.cjs')
   if 4 in ids and os.getenv('APEX_DECK_PROBE')=='1':
@@ -46,6 +50,12 @@ def run(slot,ids):
    if os.getenv('APEX_TYRE_ALL')=='1':
     check('python',str(root/'tests/doc_steering.py'),'--save')
     check('python',str(root/'tests/sally_support.py'),str(b),'--doc',env={'APEX_TYRE_ALL':'0'})
+  if 7 in ids and os.getenv('APEX_TYRE_PROBE')=='1':
+   poses=json.loads(check('node',str(root/'tests/wheel_pose.cjs'),str(b),'7',env={'APEX_TYRE_ALL':'0'}))
+   (root/'docs/KingPose.json').write_text(json.dumps(poses,indent=1)+'\n')
+   if os.getenv('APEX_TYRE_ALL')=='1':
+    check('python',str(root/'tests/king_steering.py'),'--save')
+    check('python',str(root/'tests/sally_support.py'),str(b),'--king',env={'APEX_TYRE_ALL':'0'})
   cycle=json.loads(check('node','../tests/headers.cjs'))
   handling=check('node','../tests/dynamics.cjs',*map(str,ids))
   sessions=[]
@@ -64,6 +74,10 @@ def run(slot,ids):
     sessions.append(dict(grid=tag,id=int(idx),seconds=secs,outside=float(off),hits=int(hits),
                          edgeTicks=edges,leastMarginM=round(margin,4)))
   assert len(sessions)==2*len(ids)
+  if contacts:
+   for t in sessions:
+    probe='probe-%d-%d.json'%(int(t['grid']=='mixed'),t['id'])
+    t['contacts']=json.loads((trial/'logs'/probe).read_text())
   data={'candidates':changes,'laps':sessions,'headerSteps':cycle['steps'],'handling':handling.splitlines()[-1]}
   slot.write_text(json.dumps(data,indent=1)+'\n')
   print(len(sessions)*8,'finishes',sum(row['hits']for row in sessions),'far-edge ticks',slot)

@@ -10,9 +10,9 @@ eyes=[
  (1.15,.201,-.019,.104,.076),
  (.996,.205,-.039,.115,.077),
  (1.283,.25,.011,.100,.081),
- (1.061,.253,.025,.097,.085)]
+ (1.045,.216,-.016,.103,.087)]
 tones=['9b8d9f','1062ac','7fbe0f','ee6924','bb1215','76a8d7','25366b','14b6e1']
-eye_color=['5076ad','4058a7','7a491c','3b9858','2879a5','389580','4684a5','aa542a']
+eye_color=['5076ad','4058a7','7a491c','3b9858','2879a5','389580','4684a5','94461c']
 def eyeprint(b,i,h,span,bias,rx,ry):
  # rectangular projection from vehicle front to keep the irises circular even on raked panels
  W=4096 if b.hi else 1536;H=W//2
@@ -58,7 +58,7 @@ def edge(i,x):
     1.251+.014*np.sin(z*2.53)-.059*z**3-.009*t-.009*np.tanh(132*(x+.021)),
     1.064+.033*np.sin(z*3.49)-.064*z**3-.013*t-.016*np.exp(-abs(x-.041)*23),
     1.33-.046*z**2.87-.009*t,
-    1.129+.012*z-.021*z**3-.012*t-.014*np.exp(-abs(x+.021)*46)][i]
+    1.078+.026*z-.009*z**3+.001*t+.036*np.exp(-((x+.006)/.028)**2)][i]
  return f
 def portrait(b,i):
  # retain the exact windshield aperture from the uploaded meshes
@@ -67,7 +67,7 @@ def portrait(b,i):
  old=[(5,),(6,),(1,),(4,),(1,),(1,2,3),(1,5,2,6),(0,2)][i]
  panes=[p for p in b.geo if p[0] in ((1,5) if i==6 else old[:1]) and p[1]==0]
  b.geo=[p for p in b.geo if p[1] or p[0] not in old]
- b.spec('Eyelid',tones[i],.244,.32)
+ b.spec('Eyelid',tones[i],.328 if i==7 else .244,.179 if i==7 else .32)
  b.blink={}
  b.spec('Brow underside','180e1c',.43,.18)
  b.spec('Brow bead','d9dee4',.19,.94)
@@ -160,7 +160,7 @@ specs=[(.414,.314,.329,.061,.047,.014,.41,.81),
       (.394,.409,.48,.137,-.116,.004,.019,.871),
       (.428,.500,.525,.058,.016,-.015,.42,.82),
       (.268,.39,.414,.014,.046,-.006,.025,.823),None,
-      (.488,.4,.46,.047,.003,.001,.177,.823)]
+      (.493,.4,.454,.016,.006,.0003,.0,.823)]
 def smile(b,i):
  if i==7:
   from fairing import king
@@ -197,7 +197,7 @@ def smile(b,i):
   rad=np.sqrt(((np.abs(x)-a)*.72)**2+(y-u)**2)
   crease=.0125*np.exp(-(rad/.037)**2)
   roll=.012*np.exp(-((y+d-u+.05)/.048)**2)+.007*np.exp(-((y-u-.035)/.045)**2)
-  if i==7:roll=roll*.29
+  if i==7:roll=roll*.172
   return P.sample(x,y)+w*(roll-(.051*t1*t1*(3-2*t1)))-crease
  x,y,z=v.T
  u,gap=rows(x)

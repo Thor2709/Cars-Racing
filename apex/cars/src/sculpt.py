@@ -146,6 +146,10 @@ def sculpt(i,quality):
    from survey import chunks
    # Exclude the flat legacy teeth and backing cards. Preserve the outer fascia.
    unwanted=[{0,1,3,6,18,19,24,25,29,45,46},{11,25,26,28,36,41,44,45,47,54,57,62,70,72,79,85,91,96,99},{16,18,20,23,26,31,32,35,45},{9,10,12,13},{1,2,5,6,7,9,10,14,15,16,17,18,19,20,21,25,26,28,30,31,32,33,34,38,39,41,42,43,44,45,46,47,48,49,50,51,52},{9,10,11,12,13,15,16,17,18,19,20,21,32,33,34,35},{2,4,5,6,7,9,24,25,59,63,68,69,70,71},{1,6,7,9,10,11,13,14,17}][i]
+   if i==7:
+    # The imported suspension, fixed rear axle, old filler and moulded
+    # exhaust stubs now have independent replacements in the running gear.
+    unwanted|={2,3,4,15,18,19,20,21,22,23}
    if i==2:
     # Discard all 30 legacy cylindrical lamp backs with the old lenses.
     unwanted|={8,11,12,13,15,19,21,24,25,27,28,29,30,33,34,40,41,42,43,44,46,47,48,49,50,51,53,56,57,59}

@@ -28,10 +28,10 @@ def wallprint(b):
    from piston import tyre_print
    tyre_print(q,center)
   elif i==7:
-   word('LIGHTYEAR',center,1360,203,(240,228,208))
-   for u in [-1,1]:
-    x=center+u*802;y=185
-    d.polygon([(x-52,y+39),(x-11,y-33),(x+47,y-33),(x+16,y+1),(x+54,y+1),(x-27,y+54),(x-2,y+21)],(211,199,175))
+   # Two solid banks of LIGHTYEAR, rolled down into the stationary angle
+   # in 01367. The void between the words is plain rubber.
+   from piston import tyre_print
+   tyre_print(q,center-251)
   elif i==6:
    # The street tyres have a separate white insert. Keep competition tyres black.
    pass
@@ -141,6 +141,11 @@ def rim(b,c,a,h):
   brake(b,c-a*.508*h,a,h)
   steel(b,c,a,h)
   return
+ if i==7:
+  from stock43 import racewheel
+  brake(b,c-a*.775*h,a,h)
+  racewheel(b,c,a,h)
+  return
  if i==6:
   from glidewell import hubcap
   hubcap(b,c,a,h)
@@ -223,7 +228,7 @@ def setup(b):
   width=np.ptp(v[:,0])*.5
   width*=[.934,.902,.966,.98,.969,.983,.827,.98][i]
   b.hubs[w]=c
-  rad=[.804,.826,.77,.659 if w%2==0 else .476,.642,.759,.692,.617][i]
+  rad=[.804,.826,.77,.659 if w%2==0 else .476,.642,.759,.692,.647][i]
   l=width*[.993,.978,.944,.962,.944,.99,.985,.913][i]
   b.bearings[w]=(c,a,r,width,l,rad)
   cover(b,c,a,r,width,l,rad)

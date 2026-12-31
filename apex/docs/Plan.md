@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 21:43 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 22:11 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -279,3 +279,8 @@ Continue with Doc Hudson and The King. Keep the steering and compression checks 
 #### 21:43 UTC · Doc Hudson · measured grille, wheels and on-track clearance
 
 Complete The King’s registered views, side graphics, front numbers, wheels and wing. Then validate all eight together with the other cars. Retain the static and moving checks for both sets of Doc’s wheels. Keep his side crease, roof, hub depth, reflections and steering fit on the refinement list. Keep the road cars, estates, engine bays, sound, race controls, photoreal track and performance passes active. Check Drive for a stop or new instructions. Keep monitored development sheets to one per changed subject each half-hour. Deliver a complete Three.js ZIP, play link, sources and reports on each numbered release.
+
+#### 22:11 UTC · The King and the first combined 06 film grid
+
+- [x] Inspect The King with the 19 selected sources. Verify the new detailed and race meshes, steering, expressions and 64,026 moving front wheel cases. Review all eight candidates on the same grids and record the separate car-contact test.
+- [ ] Improve AI braking, following and overtaking. Repeat the 16 races and check long races, track bounds, manual steering and contact physics. Keep the original contact results for comparison. Continue road-car corrections, Volvo and Holden, engine bays, audio, Zandvoort and file-size work. Revisit the unresolved film, paint and camera differences. Keep checking Drive for stop or steering notes and send one compact progress sheet per changed subject each half-hour. Deliver the entire verified Three.js ZIP set on Drive with the play link, GitHub source and reports at every playable checkpoint.

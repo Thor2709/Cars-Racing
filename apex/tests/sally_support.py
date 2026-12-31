@@ -4,8 +4,8 @@ import json,struct,subprocess,tempfile,os
 app=Path(__file__).resolve().parents[1]
 text=lambda p:json.loads(p.read_text())
 import sys
-slot=6 if '--doc' in sys.argv else 5
-study='Doc' if slot==6 else 'Sally'
+slot=7 if '--king' in sys.argv else 6 if '--doc' in sys.argv else 5
+study='King' if slot==7 else 'Doc' if slot==6 else 'Sally'
 m=app/f'cars/revision06/{slot}.glb'
 with m.open('rb')as f:
  f.seek(12);k,_=struct.unpack('<II',f.read(8));g=json.loads(f.read(k))
@@ -20,7 +20,7 @@ data=json.loads(subprocess.check_output(['node',str(app/'tests/wheel_pose.cjs'),
 summary=[]
 with tempfile.TemporaryDirectory()as temp:
  exe=Path(temp)/'margin'
- subprocess.check_call(['rustc','-O',str(app/'tests/wheel_support.rs'),'-o',str(exe)])
+ subprocess.check_call(['rustc','-O',*(['--cfg','wide_stock']if slot==7 else []),str(app/'tests/wheel_support.rs'),'-o',str(exe)])
  for replay,base in zip(data['poses'],ref['poses']):
   rows=replay['rows'];mixed=replay['mixed']
   assert len(rows)==base['all']
@@ -38,7 +38,8 @@ with tempfile.TemporaryDirectory()as temp:
    summary.append(out)
 # Resolve every inconclusive tick against the geometric envelope directly.
 if any(x['inconclusive']for x in summary):
- if slot==6:from doc_steering import scan
+ if slot==7:from king_steering import scan
+ elif slot==6:from doc_steering import scan
  else:from sally_steering import scan
  loads=[]
  for replay in data['poses']:

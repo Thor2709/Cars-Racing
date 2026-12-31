@@ -5,7 +5,7 @@ from fairing import ease,blend
 def wing(b):
  # Continuous rolled cap and swept pylons. The section follows the inside turns
  # at variable chord, with a radiused leading edge and a thin seam underneath.
- b.spec('Airfoil','1cb4df',.209,.211)
+ b.spec('Airfoil','2db4dc',.305,.185)
  b.spec('Base pad','155379',.423,.381)
  b.spec('Sky edge','429fc6',.221,.537)
  b.spec('Pin','a1acb2',.242,.766)
@@ -46,7 +46,7 @@ def wing(b):
 def glazing(b):
  # The donor used a painted window. Lift the exact triangles, trim their
  # surrounds and give the side glass separate reflectance and champagne tint.
- b.spec('Tint','546572',.157,.327)
+ b.spec('Tint','596570',.193,.264)
  b.spec('Corner seal','141c29',.417,.078)
  b.spec('Stainless','c1d1d8',.198,.892)
  _,_,v,n,t,f=b.prime
@@ -112,10 +112,21 @@ def rear(b):
   b.disc('Stainless',p,B,.0125,.003,28)
   b.bolt(p+.002*B,B,.0073)
  # Lower bumper corners are darker underneath, with a tiny highlight at the rolled edge.
- p=P(-.48,.933,.005)
- b.disc('Corner seal',p,B,.028,.007,31)
- b.ring('Chrome',p+B*.001,B,.023,.003,26)
- b.bolt(p+B*.004,B,.011)
+ # In frame 01429 a narrow red reflector sits just above a segmented
+ # steel bumper. No powered light is visible on the race version.
+ xs=np.linspace(-.93,.914,b.seq(104))
+ height=.718+.008*(xs/.93)**4
+ p=P(xs,height,.0024)
+ b.spec('Tail insert','6f121a',.329,.216)
+ # Lay the band across the curved rear cap with returned ends.
+ section=np.linspace(-1.,1.,b.seq(9))[:,None]
+ b.sheet('Tail insert',P(xs,height+.017*section,.0026+.0041*(1.-section**4)),flip=True)
+ b.tube('Stainless',P(xs,height-.019,.0033),.0027,sides=6)
+ for s in (-1,1):
+  for x in [.28,.804]:
+   q=np.linspace(.527,.679,18)
+   b.tube('Corner seal',P(x*s,q,.0017),.0022,sides=5)
+   for y in [.55,.653]:b.bolt(P(x*s+.019,y,.005),B,.0051)
 def side(b):
  # Steel rocker panel underneath each door.
  for s in [-1,1]:
@@ -125,13 +136,6 @@ def side(b):
   if np.min(abs(p[:,0]))>.86:
    b.tube('Sky edge',p,.006,sides=8)
    for q in p[3::7]:b.bolt(q+R*s*.004,R*s,.0044)
-  # Small yellow triangle of identifiers below the B pillar.
-  for h,z,r in [(.904,-.383,.014),(.905,-.427,.012),(.867,-.392,.008)]:
-   q=P(h,z,.0025)
-   a=P.normal(h,z)
-   b.disc('Gold',q,a,r,.005,32)
-   b.ring('Sky edge',q+a*.001,a,r+.001,.0016,30,sides=5)
-   b.bolt(q+a*.001,a,.0029)
+  # On both sides the rivets sit in the plate, not in the surround.
 def setup(b):
  wing(b);glazing(b);rear(b);side(b)
-

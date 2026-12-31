@@ -136,4 +136,19 @@ if __name__=='__main__':
     a='06-fx-web-'+k+'.jpg';b='06-race-'+k+'.jpg'
     install(source/('fx-fast-dh-'+k+'.jpg'),target/b)
     print(k+' | [![Detailed]('+a+')]('+a+') | [![Race]('+b+')]('+b+')',file=out)
+ elif sys.argv[1]=='king':
+  proof('king','kg','nose front left port rear right wide starboard roof high base face grin chin badge medallion figure eyes lid aero foil pylon turn flange sail roofmark deck rail trunk backlight opposite porthole quarter wingtip fuel rearlogo word door handle lock step vent cover bodyline arch sponsors scoop nut wheel backwheel lip cap archtrim glass rest mark altdoor althandle altlock altstep altvent altcover altbodyline altarch altsponsors altscoop altnut altwheel altbackwheel altlip altcap altarchtrim altglass altrest altmark station leader dual rightpin topbar straight pickup cameras interview smirk detail iris number handlebar triangle curves sill key pass venting outlet driverhub capfuel overtake tailfin passwheel hand passlock lettering stamp polish paint spindle garage sticks rubber nuts highlights flash scripts glare plan symbol two roofpanel banking feature othercap stripe checker highroof sprint scrum beams inflection limelight brace markings lugs lightyear','nose-day nose face-focus grin-smile eyes-blink right-day door-day altcover-day altwheel-day altcap-day quarter-day rear-brake rear-off rail-brake rearlogo-day badge-day starboard-day left-day wingtip-day backlight-day altscoop-day step-jet','The King','[Detailed model](../../../../cars/revision06/The%20King.glb) · [Race model](../../../../cars/revision06/7.glb) · [Measurements and limitations](../../../../docs/KingStudy.md)',description='The left column is checkpoint 05. The right column is revision G of the checkpoint 06 candidate. The first 75 pairs use neutral cameras. The next 60 are fixed crops from 14 estimated source cameras. The neutral renders use a fixed expression. The Three.js pairs include blink, focus and smile. The race body has a passive tail reflector and two unlit exhausts. Brake, jet and off set the driving inputs, so an unlit part should remain dark. Source frames appear in the private comparison only.')
+  target=app/'media/film/06/king'
+  source=app/'dev/film06/king'
+  with (target/'README.md').open('a') as out:
+   print('\n## Intermediate checks\n\nEarly renders use fewer ambient-occlusion rays and some use a lower image resolution. The final column uses the detailed model.\n\nInspection | Trial | Current\n---|---|---',file=out)
+   for key,tag,note in [('door','ka','A · Plate too close to the 3'),('altdoor','ka','A · Early spacing of digits'),('altwheel','kb','B · Tyre still contacts inner arch on compression'),('garage','kc','C · Higher inner well'),('scripts','kc','C · Early tail panel'),('hand','kd','D · Recess and folded trim'),('sticks','ke','E · Decal clipped at the old seam'),('sticks','kf','F · Complete texture with letters buried in the fender')]:
+    a='trial-'+tag+'-'+key+'.jpg';install(source/(tag+'-'+key+'.jpg'),target/a)
+    b='06-'+key+'.jpg'
+    print(note+' | [![Trial]('+a+')]('+a+') | [![Current]('+b+')]('+b+')',file=out)
+   print('\n## Three.js under the same lighting\n\nView | Detailed | Race\n---|---|---',file=out)
+   for k in 'nose-day grin-smile altcover-day altwheel-day quarter-day rear-brake eyes-blink'.split():
+    a='06-fx-web-'+k+'.jpg';b='06-race-'+k+'.jpg'
+    install(source/('fx-fast-kg-'+k+'.jpg'),target/b)
+    print(k+' | [![Detailed]('+a+')]('+a+') | [![Race]('+b+')]('+b+')',file=out)
  else:raise ValueError(sys.argv[1])

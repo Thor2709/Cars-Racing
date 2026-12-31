@@ -38,6 +38,10 @@ def base_shape(b,m,v):
   clip=clip*clip*(3-2*clip)
   focus=-.053*(t**2-.16)+.017*t-.123*(y-center)
   grin=.059*(t*t-.113)+(.26 if i!=4 else .66)*(y-center)*q-.006*t
+  if i==7:
+   # Offset smile from frame 01267 without pulling the stationary slit
+   # open in the banked frontal pose. Translate each lip in opposite ways.
+   grin=(-.074*t+.049*t*t+.057*np.tanh((y-center)*122)*(1-.91*t)*q**.69)*np.clip((.114-abs(y-center))/.065,0.,1.)
   for j,k in enumerate([focus,grin]):
    offset=clip*k*(.54 if i==7 else .8 if i in (0,3,5) else 1)
    out[j,:,1]=offset
@@ -46,4 +50,3 @@ def base_shape(b,m,v):
    out[j,:,2]=offset*[.24,.08,.118,.577,.067,.63,.0,.825][i]
  out[np.abs(out)<.00002]=0
  return out
-

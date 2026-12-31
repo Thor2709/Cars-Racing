@@ -212,3 +212,7 @@ Five of the eight revised film-car candidates now have a 06 master, race mesh an
 ### 21:43 UTC · Doc Hudson · measured grille, wheels and on-track clearance
 
 Seven of the eight supplied character GLBs now have 06 candidates. Doc has a new grille, lamp assemblies, wheels, hardware and tyre clearances. His wheel tests cover 132,596 positions for the red and chrome alternatives. The 58 closer marks describe component placement in five views. They cannot measure movie accuracy as a percentage. A closer look at the wheel travel and glass is still needed. The King is next. [Results](DocStudy.md) · [Render pairs](../media/film/06/doc/README.md).
+
+### 22:11 UTC · The King and the first combined 06 film grid
+
+[The King comparison](../media/film/06/king/README.md) · [Study](KingStudy.md). Completed the first post-survey changes to all eight supplied models. Retained a wider negative result for the nose numerals in the elevated finish shot. The 16-grid replay returned identical timings with separate contact counters enabled. The edge test passes, while close following repeatedly triggers the car-pair solver. The owner’s 22:16 sheet includes full views and detail crops. Retain checkpoint 05 until the replacement passes the driving and delivery checks.

@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 21:43 UTC
+## Development build 05 · 31 December, 22:11 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -272,6 +272,14 @@ The first static test missed contact in bump travel. I reshaped the wheel wells 
 Rebuilt the front grille, V supports, enamel, lamp optics, lower blade, hood ornament, mirror and Hornet plaque. The new chrome and whitewall wheel has four rolled steps and its own lettering. The red wheels, number 51 livery and radio remain available. Across five fixed front views, 58 of 69 marked features came closer to their targets. The centre of the inner arch still has a slightly worse median. The parked tyre fits the marked width at a fitted 26.3° wheel angle and remains about 15 pixels too tall. The upper side crease needs more work. No source shows the complete rear, roof or broadside.
 
 The original wheel envelope reached 45.88 mm into the assembly. Both current front wheel sets clear the sampled surfaces at 41 steering settings and through two recorded 120 Hz Zandvoort laps, including 797 direct retests. Both GLBs passed validation and all 16 cars finished. See [Doc’s measurements](DocStudy.md) and [the 05 and 06 gallery](../media/film/06/doc/README.md). This remains a development model. The playable site and complete ZIP are still at 05.
+
+### 22:11 UTC · The King and the first combined 06 film grid
+
+[The King’s study](KingStudy.md) · [329 images](../media/film/06/king/README.md) · [Position checks](KingMeasurement.json) · [128 finishes](FilmLaps06.json) · [Contact audit](FilmContacts06.json)
+
+Reworked the owner-supplied eighth model over seven trials. The new 43, pressed wheel dishes, nine-rivet door covers, filler, outlets, fender ducts, nose slit, moving expression, reflector and sponsor strips use 14 camera fits from the 19 selected references. Forty of 45 markings moved closer. Both front marks moved farther away in the elevated finish view. The plate and the old cut-off Piston Cup letters are visible in the progression. Both export levels passed validation. Checked 64,026 front wheel positions in motion, including 34 direct retests. The static minimum changed from −47.91 mm to +16.44 mm.
+
+All eight film cars are now in the **development** directory. The test build finished all 128 car-laps in 16 single-class and mixed races inside the measured edges. A new counter found 33,067 car-pair correction steps, including repeated contact between the same two cars, and zero barrier corrections. Correct following and passing behaviour before the next release. The published game remains checkpoint 05. The owner comparison is a half-hour work report. The complete verified Three.js ZIP set, latest play link, source and reports remain required on each release.
 
 ## Checkpoint 01 · Historical record
 

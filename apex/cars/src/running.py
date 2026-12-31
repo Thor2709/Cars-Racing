@@ -8,7 +8,7 @@ def calliper(b,w,c,a,r,width,l,rad):
  b.pivots[key]=c.copy()
  b.w=len(b.pivots)+4
  b.uprights[b.w]=w
- out=c+a*(l-h*(.508 if b.i==4 else .412 if b.i==5 else .288))
+ out=c+a*(l-h*(.508 if b.i==4 else .757 if b.i==7 else .412 if b.i==5 else .288))
  if b.i==5:h*=.86
  x,y,a=frame(a)
  # Place the caliper trailing on the front axle, leading on the rear axle.
@@ -65,6 +65,12 @@ def undertray(b):
   u=(z-z0)/(zmax-z0)
   v=bottom+.017*(1.-sin(pi*u))
   r=x0+.148*sin(pi*u)**2
+  if i==7:
+   from fairing import blend
+   g=blend(z,z2-.756,z2-.43)
+   r=r*(1.-g)+.376*g
+   g=blend(z,z1+.49,z1+.256)
+   r=r*(1.-g)+.527*g
   if i==6:
    from fairing import blend
    g=blend(z,z2-.711,z2-.409)
@@ -124,7 +130,7 @@ def setup(b):
     # Keep the lower arm behind the tyre at maximum inner lock.
     start-=a*.032
     end-=a*.018
-   if b.i==6 and w%2==0:
+   if b.i in (6,7) and w%2==0:
     start-=a*.061
    b.tube('Chassis',[start,end],.021,sides=8)
    b.disc('Seal',end+F*.017,F,.033,.038,13)

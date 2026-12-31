@@ -97,6 +97,7 @@ def texbox(b,label,im,rect,W=1024,H=512,flip='',offset=.0013):
  if 'v' in flip:q[:,1]=1-q[:,1]
  if 'h' in flip:q[:,0]=1-q[:,0]
  T=q[f];mask=(T.max(1)>=0).all(1)&(T.min(1)<=1).all(1)
+
  data=np.c_[v+offset*n,n,q]
  new=[];indices=[];k=0
  for face in f[mask]:
@@ -118,7 +119,7 @@ def texbox(b,label,im,rect,W=1024,H=512,flip='',offset=.0013):
  A=np.array(new)
  if label not in b.decals:
   if not b.hi:im=im.resize(tuple(max(24,round(a*.52)) for a in im.size),Image.Resampling.LANCZOS)
-  b.decals[label]=(im,dict(rough=.27,metal=.13,coat=.53,alphaMode='MASK',alphaCutoff=.411))
+  b.decals[label]=(im,dict(rough=.328 if b.i==7 else .27,metal=.077 if b.i==7 else .13,coat=.319 if b.i==7 else .53,alphaMode='MASK',alphaCutoff=.411))
  b.add(label,A[:,:3],A[:,3:6],indices,A[:,6:])
 def bunch(w,h,boxes):
  im=Image.new('RGBA',(w,h))
@@ -128,4 +129,3 @@ def bunch(w,h,boxes):
   sub=logo.resize((r-x,s-y),Image.Resampling.LANCZOS)
   im.alpha_composite(sub,(x,y))
  return im
-

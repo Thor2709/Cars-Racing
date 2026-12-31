@@ -1,6 +1,6 @@
 //! Transport measured support margins through the complete set of poses.
 //! The envelope has rotational symmetry about the axle. It fits in a
-//! 411 mm ball. Between poses, a bound on the displacement of any point
+//! 411 mm ball for Sally and Doc, 427 mm for the wider tyres of No. 43. Between poses, a bound on the displacement of any point
 //! is the centre displacement plus the chord of the two axle directions
 //! times the ball radius. The error margin and coordinates are in metres.
 use std::io::{self, Read};
@@ -54,7 +54,8 @@ fn main() {
         let mut best = f64::NEG_INFINITY;
         for &(i, mm) in &checks {
             let q = rows[i];
-            let bound = dist(p.center, q.center) + 0.411 * dist(p.axis, q.axis);
+            let limit = if cfg!(wide_stock) { 0.427 } else { 0.411 };
+            let bound = dist(p.center, q.center) + limit * dist(p.axis, q.axis);
             // Allow 10 micrometres for the pose record and float arithmetic.
             best = best.max(mm.min(30.) * 0.001 - bound - 0.00001);
         }

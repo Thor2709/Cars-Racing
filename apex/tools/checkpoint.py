@@ -55,7 +55,7 @@ if 'app' in parts:
  fromdir(root/'Zandvoort','*.txt')
 if 'candidates' in parts:
  fromdir(app/'road','revision06/*.glb')
- fromdir(app/'cars','revision06/*.glb')
+ fromdir(app/'cars','revision06/*.glb textures/7-0-*.base textures/7-0-*.metal')
 if 'updates' in parts:
  fromdir(app/'docs','*.md')
  fromdir(app/'tools','interval.cjs checkpoint.py')

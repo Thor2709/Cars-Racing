@@ -83,6 +83,10 @@ def move(i,v,w,centres,ctrl,eps=0):
   from mcqueen_form import sweep
   mask=(w==0)&(dest[:,2]<-1.458)
   dest[mask]=sweep(dest[mask])
+ if i==7:
+  from stock_well import pocket
+  mask=(w==0)&(dest[:,2]>.738)&(dest[:,2]<1.896)
+  dest[mask]=pocket(dest[mask])
  if i==6:
   # Give the front tyre a pocket above the shoulder under combined bump
   # and heave. Use the same smooth displacement on the body, trim and
@@ -133,6 +137,12 @@ def use(b):
   b.geo[k]=(label,w,vv,normal[z],uv,f)
   history[id(vv)]=(v,tri[z])
   start+=len(v)
+ if i==7:
+  # The coarse underlying paint triangles move as planes, while the very
+  # fine type has many more samples. Fit to the actual final paint after
+  # both have passed through the arch cage. These patches never animate.
+  from stock_well import settle
+  settle(b)
  b.field=history
 def shaped(fn,b,l,v):
  if hasattr(b,'field'):

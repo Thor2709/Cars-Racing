@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np,json,sys,struct,subprocess
 APP=Path(__file__).resolve().parents[1]
 def rig(slot=5):
- assert slot in (5,6)
+ assert slot in (5,6,7)
  return json.loads(subprocess.check_output(['node','-e',"""
 const m=new WebAssembly.Module(require('fs').readFileSync('engine.wasm'))
 const sim=new WebAssembly.Instance(m).exports
@@ -16,11 +16,11 @@ console.log(JSON.stringify([1,0].map(k=>Array.from({length:41},(_,i)=>{
 }))))
 """.replace("(5,k",f"({slot},k")],cwd=APP/'build'))
 def scan(file,log=False,races=None,slot=5):
- assert slot in (5,6)
+ assert slot in (5,6,7)
  # Broad phase encloses every possible cut through the front wheel.
- z0,z1=(-1.72,-.61) if slot==5 else (-2.262,-1.064)
+ z0,z1=(-1.912,-.713) if slot==7 else (-1.72,-.61) if slot==5 else (-2.262,-1.064)
  side0=.324 if slot==5 else .29
- names=('FR','FL') if slot==5 else ('FR','FL','RedFR','RedFL')
+ names=('FR','FL') if slot!=6 else ('FR','FL','RedFR','RedFL')
  blob=file.read_bytes()
  m=struct.unpack('<I',blob[12:16])[0]
  d=json.loads(blob[20:20+m])
@@ -78,15 +78,19 @@ def scan(file,log=False,races=None,slot=5):
    zz=z*np.cos(delta)-x*np.sin(delta)
    X=s*(np.cos(incline)*xx+np.sin(incline)*y)
    Y=np.hypot(zz,np.cos(incline)*y-np.sin(incline)*xx)
-   mask=(np.abs(X)<.216)&(Y<.443)&(Y>.193)
+   mask=(np.abs(X)<.226)&(Y<.443)&(Y>.193)
+   # An unloaded tyre can clear every point in the initial window. Expand
+   # the search for an actual witness instead of reporting a made-up gap.
+   if not mask.any():mask=(np.abs(X)<.287)&(Y<.53)&(Y>.153)
+   if not mask.any():mask=np.ones(len(X),dtype=bool)
    q=np.c_[X[mask],Y[mask]]
    dist=(q@eq[:,:2].T+eq[:,2]).max(1)
    k=dist.argmin()
    return float(dist[k]),shell[mask][k].round(4).tolist(),int((dist<-.0002).sum())
   # The inner support and outer extents also bound points culled by the
-  # .216 x .193/.443 prefilter. Use a smaller 30 mm cap in the Rust test.
-  assert np.max(np.abs(points[:,0]))<.186 and points[:,1].min()>.223 and points[:,1].max()<.413
-  assert np.linalg.norm(points,axis=1).max()<.411
+  # .226 x .193/.443 prefilter. Use a smaller 30 mm cap in the Rust test.
+  assert np.max(np.abs(points[:,0]))<.196 and points[:,1].min()>.223 and points[:,1].max()<.413
+  assert np.linalg.norm(points,axis=1).max() < (.427 if slot==7 else .411)
   marks=[]
   for frac,delta,incline,shift in cfg:
    margin,point,hits=clearance(delta,incline,shift,0,None)
