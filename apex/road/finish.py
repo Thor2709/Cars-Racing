@@ -7,6 +7,8 @@ def dress(b):
  b.rig={'lamps':[],'stops':[],'jets':[],'neon':[],'markers':[],'gaze':[0,1,1,1]}
  prepare(b)
  interior(b)
+ from forming import interior_limits
+ interior_limits(b)
  exterior(b)
  b.part='Mirrors'
  b.origins[b.part]=b.origins['Shell']

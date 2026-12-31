@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 09:31 UTC
+## Development build 05 · 31 December, 09:54 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -20,7 +20,13 @@ The new work is still in testing. We froze the delivered models and circuit to m
 
 These are body sizes on a clean browser profile over loopback before any HTTP text compression, headers or caching. Decoding needs additional computation and temporary memory. Measurements do not predict download times over an individual connection. The offline pair excludes project source, the full master catalogue and the rest of the checkpoint ZIP. A [machine-readable comparison](Compression.json) includes per-file counts and original SHA-256 hashes.
 
-The next stage uses five rounds of measurements and visual review on each Porsche, Aston Martin and the BMW. The same locked lenses and the original checkpoint 04 models are retained. Model and track updates can change sizes and will be measured again before a new release. The camera studies, lighting checks, steering and suspension tests remain active. 35 road-car revisions are pending. The next publication will include the complete project ZIP, concise before-and-after comparisons and a refreshed private play link.
+The original checkpoint 04 models and reference cameras are retained through five rounds of work per road car. Model and track updates can change the sizes and will be measured again before a new release. The next publication will include the complete project ZIP, concise before-and-after comparisons and a refreshed private play link.
+
+### 09:54 UTC · Bodywork and wheel housings
+
+**Pass 1 of 5 is complete for all seven road vehicles.** The [first bodywork review](../media/road/05/01/README.md) pairs two photographic angles per car with the new geometry. Rebuilt the lower shells, sills, fenders, turned wheel lips, wheel tubs and interior returns. A native Rust scan caught leather piercing the doors and tail lights. With the glass made opaque, visible upholstery fell from 108,482 pixels on the first draft to 657 and then 103 over 238 images. The largest remaining patch contained eleven pixels. These are counts of projected pixels, not separate defects.
+
+Both views are held fixed. Overlap on the first angle ranges from 94.0 to 95.5%. Some second angles lost a fraction of a point. In particular, the 2005 Vantage still needs work on the rear and window pillars. A silhouette score does not measure fine detail, realism or fit in an unseen view. The dimensions agree with the target table to within 0.001 mm on the meshes, which checks export precision only.
 
 ## Checkpoint 01 · Historical record
 

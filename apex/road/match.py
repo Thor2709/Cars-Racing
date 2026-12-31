@@ -71,7 +71,7 @@ def fit(shape,obs,HW,trace):
  def support(q):return (q[ConvexHull(q).vertices]@ray).max(0)
  hh=support(hull)
  def anchors(c):
-  return np.r_[(project(centres,c)-hubs).ravel()*3.65,4*c[2],.53*(c[0]-Y),.39*(c[1]-P),4.*np.log(c[3]/D)]
+  return np.r_[(project(centres,c)-hubs).ravel()*obs.get('hubFactor',3.65),4*c[2],.53*(c[0]-Y),.39*(c[1]-P),4.*np.log(c[3]/D)]
  def fn(c):
   return np.r_[support(project(shape.fit,c))-hh,anchors(c)]
  c=least_squares(fn,c,bounds=(lo,hi),loss='soft_l1',f_scale=11,max_nfev=40).x

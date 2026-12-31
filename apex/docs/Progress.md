@@ -92,3 +92,8 @@ All times are UTC. Related entries appear in [the development report](Developmen
 - Compared lossless gzip, Zstandard, unchanged and LZMA2 streams for 66 individual files. Built the Rust and WebAssembly transport decoder and collected redistribution notices. Added reversible JPEG compression for the full and race models. No scheduled download moved between the opening screen, race or sky.
 - Separated exact vertex streams and repacked 719 tiles of surveyed plants. Browser tests caught a generator reference left in launch.js and the fix was retested. Verified all 30 GLBs and the circuit data. Compared all three stages against the same 04 content. The measured cold grid reduction is 6.4%, the first race is down 12.6%, the hosted directory 19.4%, and the offline pair 37.4%. The requested 10–20× reduction has not been achieved.
 - Preserved both 04 mesh sets, reference cameras and measurements before the five new rounds of production-car work. No checkpoint 05 has been deployed. The first of two reference-lit portraits for The King has finished rendering.
+
+### 09:54 UTC · Bodywork and wheel housings
+
+- Matched seven additional photographic angles to the previous car meshes and locked those cameras. Traced body, wheel and window landmarks and built the silhouette and upholstery tests.
+- Completed the first of five passes on all seven vehicles. Published the shape data, modelling source, six comparison views and outline plots per car on GitHub. The King’s 4K portrait pair and viewer are also complete. Work on the windows is under way.

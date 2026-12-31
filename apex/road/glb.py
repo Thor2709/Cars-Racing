@@ -145,6 +145,6 @@ def export(b,path):
  if not images:del d['textures'],d['images']
  js=json.dumps(d,separators=(',',':')).encode();js+=b' '*(-len(js)%4)
  raw=struct.pack('<4sIII4s',b'glTF',2,28+len(js)+len(data),len(js),b'JSON')+js+struct.pack('<I4s',len(data),b'BIN\0')+data
- path=Path(path);path.parent.mkdir(exist_ok=True,parents=True);path.write_bytes(raw)
+ path=Path(path);path.parent.mkdir(exist_ok=True,parents=True);tmp=path.with_suffix('.glb.building');tmp.write_bytes(raw);tmp.replace(path)
  print(path,tri,'triangles',len(raw),'bytes',flush=True)
 

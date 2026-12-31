@@ -1,0 +1,55 @@
+"""Test visible trim along the full orbit, with the glass made opaque.
+Run rustc --edition 2024 -C opt-level=3 --crate-type cdylib inspect.rs -o ../dev/road05/inspect.so
+Then use python leaks.py output inspection. Use a stage name to keep its maps separate.
+"""
+from progression import *
+def raster(slot,stage):
+ d,att=decode(root/stage/f'{slot}.glb')
+ positions=[];faces=[];offset=0
+ colors=['Background','Exterior','Openings','Leather','Suede','Cognac','Wood']
+ for name,m,v,n,f in batches(d,att):
+  q=2 if m in ('Glass','Privacy') else colors.index(m) if m in colors[3:] else 1
+  positions.append(v*[-.001,.001,-.001])
+  faces.append(np.c_[f.astype('int32')+offset,np.full(len(f),q)])
+  offset+=len(v)
+ v=np.ascontiguousarray(np.vstack(positions),'f')
+ f=np.ascontiguousarray(np.vstack(faces),'u4')
+ api=ctypes.CDLL(str(root.parent/'dev/road05/inspect.so')).inspect
+ P=ctypes.c_void_p;S=ctypes.c_size_t
+ api.argtypes=[P,S,P,S,P,S,S,P]
+ api.restype=ctypes.c_int
+ def screen(c,width=1000):
+  cam=np.ascontiguousarray(c,'f')
+  b=np.empty((round(width*.6),width),np.uint8)
+  assert api(v.ctypes.data,len(v),f.ctypes.data,len(f),cam.ctypes.data,width,len(b),b.ctypes.data)
+  return b
+ return screen,colors
+def study(i,stage,dst):
+ dst.mkdir(exist_ok=True,parents=True)
+ screen,colors=raster(i,stage)
+ table=angles(i)
+ counts=[];area=0;largest=0
+ for k,c in table.items():
+  if not (k.startswith('Orbit') or k in ('Front','Rear','Profile','Reverse','Roof','Top','Photo','Oblique','Nose','Tail')):continue
+  img=screen(c)
+  mask=np.uint8(img>2)
+  n,lab,stats,cn=cv2.connectedComponentsWithStats(mask,8)
+  sizes=stats[1:,4]
+  biggest=int(sizes.max(initial=0))
+  total=int(mask.sum())
+  counts.append(dict(camera=k,pixels=total,largest=biggest,materials={q:int((img==j).sum())for j,q in enumerate(colors[3:],3)}))
+  area+=total
+  if biggest>largest:
+   largest=biggest
+   palette=np.array([[21,19,19],[101,85,67],[70,178,189],[249,231,42],[57,48,244],[0,180,242],[231,41,134]],np.uint8)
+   im=palette[img]
+   cv2.putText(im,k,(15,32),cv2.FONT_HERSHEY_DUPLEX,.9,(226,245,235),1,cv2.LINE_AA)
+   cv2.imwrite(str(dst/'inspect.png'),im)
+ result=dict(slot=i,width=1000,height=600,views=len(counts),total=area,worst=max(counts,key=lambda c:c['largest']),counts=counts)
+ (dst/'inspection.json').write_text(json.dumps(result,indent=1)+'\n')
+ print(i,stage,len(counts),area,largest,result['worst']['camera'],flush=True)
+if __name__=='__main__':
+ stage,name=sys.argv[1:3]
+ for i in list(map(int,sys.argv[3:])) or range(8,15):
+  study(i,stage,root.parent/'dev/road05'/name/str(i))
+

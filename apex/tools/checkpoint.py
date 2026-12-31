@@ -68,5 +68,19 @@ if 'data' in parts:
  fromdir(root/'Zandvoort','*.txt *.json Circuit/*.LAZ')
  fromdir(app/'refs/pdok','*.json *.jpg *.tif',{'test0.tif','test1.tif','test2.tif'})
  print('Included survey subset and source manifests')
+for num,key in enumerate(['body1','glass2','faces3','hardware4','finish5'],1):
+ if key in parts:
+  # Snapshot the tested surface inputs, even if the next round has begun.
+  capture=app/'dev/road05'/key/'source'
+  proofs=app/'media/road/05'/f'{num:02}'
+  manifest=json.loads((proofs/'sources.json').read_text())
+  for name,expected in manifest.items():
+   src=capture/name
+   assert name==src.name and src.is_file()
+   assert hashlib.sha256(src.read_bytes()).hexdigest()==expected
+   install(src,Path('apex/road')/name)
+  fromdir(proofs,'**/*.jpg **/*.png **/*.md **/*.json')
+  fromdir(app/'tools','coach-stage.py checkpoint.py')
+  fromdir(app/'docs','*.md')
 print('Prepared',*sorted(parts),flush=True)
 

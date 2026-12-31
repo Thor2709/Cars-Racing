@@ -16,7 +16,7 @@ def rims(b):
 def build(slot,stage):
  if stage=="first" and (root/stage/f"{slot}.glb").exists():
   raise FileExistsError('Do not replace the preserved initial model')
- b=Body(slot,{'first':0,'models':1,'output':2,'draft':1}[stage])
+ b=Body(slot,{'first':0,'models':1,'output':2,'draft':1,'study':2}[stage])
  b.panels();b.cabin()
  if stage=='first':rims(b)
  else:

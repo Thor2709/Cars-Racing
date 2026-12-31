@@ -91,7 +91,8 @@ def interior(b):
   p=P(deck+427,616,0);q=p+P(21,115,0)
   b.rod('Bright',p,q,8.,8);b.ball('Wood' if vintage else 'Gloss',q,[54,56,51],12,7)
  # A transverse web at the back of the cabin to conceal the boot.
- b.box('Leather',[b.wind[-1]-145,637,0],[47,336,b.rail0*1.79],9)
+ from forming import bulkhead
+ bulkhead(b)
 def mirrors(b):
  a=b.a;idx=b.slot
  for sg in (-1,1):

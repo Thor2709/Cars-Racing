@@ -8,7 +8,10 @@ from audit import metrics
 from pathlib import Path
 def angles(i):
  p=root.parent/'show/real'/str(i)/'lens.json'
- return json.loads(p.read_text())
+ table=json.loads(p.read_text())
+ c=json.loads((root/'oblique-lenses.json').read_text())[i-8]
+ table["Oblique"]=c['camera']
+ return table
 def preview(i,stage,dst,names):
  old=Path.cwd()
  try:
@@ -53,6 +56,10 @@ if __name__=='__main__':
   dst=root.parent/'dev/road05'/name/str(i)
   dst.mkdir(parents=True,exist_ok=True)
   a=compare(i,stage,dst)
+  from checkview import test,lenses
+  v=test(i,stage,json.loads(lenses.read_text())[i-8],dst)
+  a['otherCamera']=v
+  (dst/'measure.json').write_text(json.dumps(a,indent=2)+'\n')
   if keys:preview(i,stage,dst,keys)
-  print(i,name,a['triangles'],a['overlap'],a['meanPx'],a['p95Px'],a['error_mm'],round(time.monotonic()-start,2),flush=True)
+  print(i,name,a['triangles'],a['overlap'],a['meanPx'],a['p95Px'],a['error_mm'],v['overlap'],v['glassIoU'],v['screenIoU'],round(time.monotonic()-start,2),flush=True)
 

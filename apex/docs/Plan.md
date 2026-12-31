@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 09:31 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 09:54 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -112,3 +112,9 @@ The 19:59 owner note asks for smaller actual files. Do not postpone loading, low
 - [x] Rebuild the same game with three rounds of measured, lossless compression. Reconstruct the complete source files and compare them. Confirm that the grid and the race still request the same sets of car and environment assets. The requested factor of ten to twenty remains out of reach in the tests. Report actual savings on each build.
 - [ ] Run the new seven-car body review with frozen reference cameras. Check a second angle and side drawings, correct contours, join the glazing and bodywork, rebuild front and rear details, refine the wheels and trim, then adjust the coatings under varied lighting. Report each phase and outstanding visual differences.
 - [ ] Recheck the final production web directory, archive, offline pair and compressed source tree after the car and circuit changes. Confirm the latest site revision and put the link at the top of the private Drive report and in chat. Preserve every numbered project ZIP and keep the detailed image libraries on GitHub.
+
+#### 09:54 UTC · Bodywork and wheel housings
+
+- [x] Measure original profiles from two angles per car. Rebuild lower shells, wheel arches and wheel housings. Check dimensions and upholstery at 34 angles per car.
+- [ ] Rebuild each roof, screen aperture, side window and seal. Check the openings against the photographs.
+- [ ] Complete the front and rear assemblies, running gear and trim, then finish the paint, glass and lighting on all seven models.
