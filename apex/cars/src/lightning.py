@@ -62,13 +62,23 @@ def setup(b):
   texbox(b,'Racing sponsors '+label,sponsorbox(False,right),base,832,832,flags)
  # side exit headers, curved into the black apron
  for s in [-1,1]:
-  for h,z in [(.18,-.483),(.224,-.706)]:
-   p=np.array([s*1.044,h,z])
+  for h,z in [(.231,-.46),(.279,-.67)]:
+   p=np.array([s*1.077,h,z])
    axis=unit(s*R-.18*F)
-   exhaust(b,p,axis,.053,0,1.93,.901,'Platinum','Gunmetal',back=2.76)
-   b.tube("Gunmetal",[p-axis*.072,p-axis*.267,p-axis*.375+F*.211+U*.036,p-axis*.627+F*.61+U*.167,p-axis*.733+F*.84+U*.266],.053,18,sides=11)
-   for j in range(2):
-    b.ring('Gunmetal',p-.016*axis,axis,.054+j*.001,.0016,30,aspect=2.03)
+   exhaust(b,p,axis,.055,0,1.731,.875,'Alloy','Chassis',back=3.81)
+   # Seamless sooty throat in front of the body cutout
+   b.lathe('Void',p,axis,[(.048,-.006),(.045,-.009),(.041,-.012),(0,-.012)],44,aspect=1.734,shape=.89)
+   # A thin steel heat shield closes the gap underneath the bolt decal.
+   b.lathe('Chassis',p,axis,[(.065,-.08),(.067,-.053),(.069,-.036),(.067,-.033),(.054,-.033)],44,aspect=1.616,shape=.66)
+   if b.hi:
+    for t in (-1,1):
+     b.bolt(p-axis*.025-U*.036+F*.078*t,axis,.003)
+   b.tube("Gunmetal",[p-axis*.208,p-axis*.267,p-axis*.375+F*.211+U*.036,p-axis*.627+F*.61+U*.167,p-axis*.733+F*.84+U*.266],.053,18,sides=11)
+   b.ring('Gunmetal',p-.018*axis,axis,.0566,.00176,36,aspect=1.714,shape=.83)
+   # Reinforcing gusset between both outlets and the pressed sill
+   b.tube('Chassis',[p-.072*axis+.04*U,p-.124*axis+.081*U,p-.215*axis+.134*U],.012,sides=8)
+   if b.hi:
+    b.ring('Seal',p-.011*axis,axis,.047,.003,40,aspect=1.76,shape=.81)
   for x,y,z in [(.757,.953,1.875),(.344,.86,2.086)]:
    bonnet(b,s*x,z)
   # tiny fasteners for the rear quarter window and wing hardware
@@ -83,19 +93,22 @@ def setup(b):
  P=b.surface(0,1)
  c=P(1.179,-1.749,.011);a=P.normal(1.179,-1.749,.029)
  b.disc('Carbon',c,a,.054,.023,38)
- b.ring('Chrome',c+.002*a,a,.052,.003,40)
- b.ring('Alloy',c+.004*a,a,.044,.002,36)
- for t in np.arange(6)*tau/6:b.bolt(c+.005*a+.046*(cos(t)*F+sin(t)*unit(U-R*.446)),a,.0027)
+ # Dark dry-break fuel socket under the shoulder in promo06-071.
+ b.lathe('Seal',c,a,[(.055,-.008),(.054,.003),(.052,.006),(.044,.006),(.041,.002)],46)
+ b.lathe('Steel',c,a,[(.042,.001),(.041,.003),(.039,.004),(.037,.004),(0,.001)],44)
+ b.ring('Gunmetal',c+.004*a,a,.046,.001,44)
+ u,v,_=frame(a)
+ for t in np.arange(6)*tau/6:b.bolt(c+.0062*a+.049*(cos(t)*u+sin(t)*v),a,.0019)
 if __name__=='__main__':repaint()
 
 
 def braces(b):
  P=b.surface(2,-1)
  for k in range(-2,3):
-  x=k*.327
+  x=k*.331
   # Double-ended threaded steel link with clevis pins and two jam nuts.
   end=[]
-  for h in [(1.215 if abs(k)==2 else 1.157),1.431]:
+  for h in [(1.21 if abs(k)==2 else 1.144),1.431]:
    c=P(x,h)
    n=unit(B+.16*U)
    q=c+.028*n
@@ -106,7 +119,7 @@ def braces(b):
    end.append(q)
   c,d=end
   n=unit(d-c)
-  r=.0096
+  r=.0108
   b.tube('Chrome',[c,d],.0041,sides=14)
   b.lathe('Alloy',c,n,[(.0067,.027),(r,.032),(r,np.linalg.norm(d-c)-.032),(.0067,np.linalg.norm(d-c)-.027)],16)
   for c0,k0 in [(c,1),(d,-1)]:
@@ -114,19 +127,38 @@ def braces(b):
    b.disc('Platinum',c0+a*.028,a,.0106,.008,6)
    if b.hi:
     for j in range(4):b.ring('Alloy',c0+a*(.013+j*.0018),a,.00476,.00059,21,sides=5)
+ # Small flush screws on the two bent outer flanges, visible on the
+ # outer return of promo06-071. Anchor to the rear panel, not the rods.
+ for s in [-1,1]:
+  for x,h in [(.877,1.147),(.828,1.228)]:
+   c=P(x*s,h,.001)
+   a=P.normal(x*s,h,.012)
+   b.ring('Gunmetal',c+a*.001,a,.0067,.0014,17,sides=5)
+   b.bolt(c+.003*a,a,.0058)
  # The circular opening immediately above the pale reflector in the reference.
- c=P(.498,1.114,.043)
+ c=P(.49,1.119,.023)
  b.lathe('Gunmetal',c,B,[(.026,-.055),(.026,-.004),(.023,-.002),(.023,-.022)],28)
- b.ring('Alloy',c,B,.0255,.0024,41)
+ b.ring('Gunmetal',c,B,.025,.0015,41)
  b.disc('Void',c-.008*B,B,.0233,0,29)
  b.ring('Carbon',c-.005*B,B,.017,.003,31)
- # Beneath the rear valance, a light-coloured strapped box and two diagonal braces.
- c=np.array([0,.567,-2.066])
- b.lathe('Alloy',c,B,[(.131,-.535),(.13,-.018),(.125,-.004),(.117,0),(0,0)],56,aspect=3.53,shape=.109)
+ # The opening in 00420 and 072 exposes a pan and three retaining bands.
+ # Attach the rear cradle inboard so the bars stay clear of the tyres.
+ c=np.array([0,.543,-2.122])
+ b.spec('Pan','919399',.424,.436)
+ b.lathe('Pan',c,B,[(.131,-.523),(.13,-.018),(.125,-.004),(.117,0),(0,0)],64,aspect=3.67,shape=.089)
  for k in [-1,0,1]:
-  b.lathe('Platinum',c+R*.235*k,B,[(.134,-.571),(.135,-.016),(.128,.005),(.117,.009),(0,.009)],36,aspect=.218,shape=.094)
-  b.bolt(c+R*.235*k+B*.012-U*.093,B,.006)
-  if k:b.tube('Gunmetal',[c+R*.327*k-U*.086,c+R*.599*k-U*.146,c+R*.819*k-U*.186+F*.42],.016,sides=10)
+  centre=c+R*.249*k
+  b.lathe('Alloy',centre,B,[(.134,-.535),(.135,-.016),(.128,.005),(.117,.009),(0,.009)],36,aspect=.192,shape=.078)
+  b.bolt(centre+B*.012-U*.093,B,.0055)
+  if b.hi:
+   for side in [-1,1]:
+    x=centre+.0248*R*side
+    b.tube('Platinum',[x+B*.004+U*.109,x+B*.005-U*.116,x-F*.001-U*.126,x+F*.021-U*.134,x+F*.499-U*.134],.0019,sides=6)
+    b.bolt(x+F*.465-U*.14,-U,.0054)
+  if k:
+   b.tube('Chassis',[c+R*.328*k-U*.134+F*.098,c+R*.4*k-U*.14+F*.13,c+R*.518*k-U*.092+F*.295,c+R*.556*k+F*.721],.017,sides=11)
+   b.tube('Seal',[c+R*.475*k+.02*F+.084*U,c+R*.531*k+.039*F+.115*U,c+R*.554*k+.1*F+.134*U],.014,sides=9)
+ b.tube('Chassis',[c+R*.49*k+F*.46-U*.144 for k in [-1,1]],.012,sides=10)
 def bonnet(b,x,z):
  P=b.surface(1,1)
  p=P(x,z,.001)

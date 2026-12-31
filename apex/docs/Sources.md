@@ -180,3 +180,9 @@ User-supplied base file 2, with the original credits embedded. Frozen library en
 ### Snot Rod · 31 December 2026, 20:09 UTC
 
 Use the supplied GLB and seven existing files from [the reference index](ReferenceLibrary.json). Promo 022 and 060 provide the distant front and rear orientations. Film 2280 provides the intake, 2284 and 2287 the pipes, 2327 the side view and 2331 the burst. The reference list and licensing boundaries are unchanged. See [marked coordinates](../cars/snot06.json), [camera registrations](../cars/snot06-camera.json) and [test limits](SnotStudy.md). The cross-plane order and exhaust parameters are engineering assumptions. No external engine recordings were added.
+
+## 20:40 UTC · Lightning McQueen, original race trim
+
+[Reference directory and file hashes](ReferenceLibrary.json) · [Marks and framing](../cars/mcqueen06.json) · [Study](McQueenStudy.md)
+
+Verified the 50 McQueen entries in the frozen library. Matched promo 068, 072, 049, 042 and 071 and film frame 420 to the rear panel. The graphic covers the first stay on 071. I used the four remaining lower links, the visible insert and port, the band, script and pan. The near wheel and face references include 1276, 1394, 1492, promo 069 and 070, with 050 for the dish depth and sidewall. Original film and promotional art belong to their respective owners. New geometry and material work builds on the supplied credited model. The Drive review uses reference crops. Public panels show renders. The course tests use the existing Rust vehicle parameters, with the new race mesh repacked locally.

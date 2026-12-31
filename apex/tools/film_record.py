@@ -82,4 +82,26 @@ if __name__=='__main__':
     install(source/(group+tag+'-'+key+'.jpg'),target/a)
     b='06-'+k+'.jpg'
     print(note+' | [![Trial]('+a+')]('+a+') | [![Selected]('+b+')]('+b+')',file=out)
+ elif sys.argv[1]=='mcqueen':
+  proof('mcqueen','mc','nose front left port rear right wide starboard roof high base rim hub sidewall gas mast neck shield pipes rearpipe side badges bonnet visor bay arc wingtip white oiland hoodpin chase tail row cap swash ribbon number start foil stays porthole print yellow tank corner turn flash speck vents straps name outer bend low lower teeth hed upper mouth catch pins conf stud vent left95 front95 wing returning mark fenders silver haul tread rimcut letter glare smallsmile entry script inside glance screen run stride pass lap sidefill slant filler','chase-day start-day turn-jet bend-day teeth-jet conf-brake returning-brake stud-day foil-day yellow-day neck-day gas-day shield-day bay-day arc-day hub-day rear-brake mouth-jet sidewall-jet haul-brake tread-day entry-jet glance-day teeth-day run-day sidefill-day','Lightning McQueen','[High detail](../../../../cars/revision06/Lightning%20McQueen.glb) · [Race model](../../../../cars/revision06/4.glb) · [Measurements and reference notes](../../../../docs/McQueenStudy.md)')
+  source=app/'dev/film06/mcqueen'
+  target=app/'media/film/06/mcqueen'
+  with (target/'README.md').open('a')as out:
+   print('\n## Master and race mesh\n\nBoth are 06 candidates. The front and rear foils remain printed rather than emitting light. In the comparison stage, day selects daylight, jet selects acceleration at night and brake selects deceleration at night. Neither mode adds an exhaust flame to this car.\n\nAngle | Master | Race\n---|---|---',file=out)
+   for k in 'chase-day turn-jet stud-day teeth-day run-day sidefill-day'.split():
+    labels=['06-fx-web-'+k+'.jpg','06-fx-fast-'+k+'.jpg']
+    install(source/('fx-fast-mc-'+k+'.jpg'),target/labels[1])
+    print(k+' | '+' | '.join('[!['+k+']('+name+')]('+name+')'for name in labels),file=out)
+   print('\n## Intermediate workshop tests\n\nTrial issue | Early mesh | Selected mesh\n---|---|---',file=out)
+   for k,tag,note in [('hub','ma','Calliper intruded through the wheel centre'),('rearpipe','ma','Sill covered the back pipe'),('teeth','ma','Gaze too low'),('gas','mb','Bright filler rim'),('nose','mb','Upper lip too flat')]:
+    a='trial-'+tag+'-'+k+'.jpg'
+    install(source/(tag+'-'+k+'.jpg'),target/a)
+    b='06-'+k+'.jpg'
+    print(note+' | [![Trial]('+a+')]('+a+') | [![Selected]('+b+')]('+b+')',file=out)
+   print('\n## Height test after the first validation\n\nThe alternative keeps the new body width and applies 86 percent of the new downward adjustment. It improves three views and loses precision on three. See [the height sweep](../../../../docs/McQueenHeight.json). The hood pin close-up above was intentionally preserved.\n\nView | Candidate | Alternative\n---|---|---',file=out)
+   for k in 'chase start turn bend run lap rear sidefill slant shield'.split():
+    a='trial-md-'+k+'.jpg'
+    install(source/('md-'+k+'.jpg'),target/a)
+    b='06-'+k+'.jpg'
+    print(k+' | [![Test C]('+b+')]('+b+') | [![Test D]('+a+')]('+a+')',file=out)
  else:raise ValueError(sys.argv[1])

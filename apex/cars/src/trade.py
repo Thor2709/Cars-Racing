@@ -30,13 +30,15 @@ def ointment():
  handwritten='''<path d="M4 17 C24 10 32 3 31 18 L11 91 M19 68 C44 9 67 -17 57 23 L36 91 Q104 -26 96 16 Q84 49 75 69 Q68 95 98 75
  C126 60 125 42 105 52 C79 77 94 105 134 68
  M153 55 C147 39 115 56 124 81 Q131 94 148 68 L175 6 Q143 88 153 85 Q165 86 176 67 L185 52 Q158 110 200 73 C233 42 210 40 194 62 Q181 99 227 76 C251 54 251 50 242 50 Q221 56 222 77 Q224 97 248 71 L258 51 Q234 111 275 69 L303 15 L274 77 Q272 96 316 68 Q342 44 321 49 Q308 51 302 72 Q295 100 345 72
- M375 56 Q371 41 353 54 C327 77 344 103 367 72 L403 5 L367 77 Q365 96 394 71 M268 46 L300 43 M192 34 L193 32" fill="none" stroke="#b61414" stroke-width="9.7" stroke-linejoin="round" stroke-linecap="round"/>'''
+ M375 56 Q371 41 353 54 C327 77 344 103 367 72 L403 5 L367 77 Q365 96 394 71 M268 46 L300 43 M192 34 L193 32" fill="none" stroke="#b61414" stroke-width="11.6" stroke-linejoin="round" stroke-linecap="round"/>'''
  im=svg(1551,202,'''<defs><linearGradient id="y" x2="0" y2="1"><stop stop-color="#ffc22e"/><stop offset="1" stop-color="#ffad1d"/></linearGradient></defs>
- <path d="M23 22 H1528 C1525 119 1513 131 1463 138 Q774 193 86 138 Q22 135 23 22 Z" stroke="#b92213" stroke-width="3" fill="url(#y)"/>'''+f'<g transform="translate(199 37) scale(1.064 .9)">{handwritten}</g>',2)
+ <path d="M23 22 H1528 C1525 119 1513 131 1463 138 Q774 193 86 138 Q22 135 23 22 Z" stroke="#b92213" stroke-width="3" fill="url(#y)"/>'''+f'<g transform="translate(176 35) scale(1.084 .965)">{handwritten}</g>',2)
  # Printed lettering has taller initials and a slight oblique angle.
- for x,width,word in [(648,288,'BUMPER'),(971,396,'OINTMENT')]:
-  typeface(im,word[0],2*x,91,103,142,'#b51516',italic=True,edge=3)
-  typeface(im,' '.join(word[1:]),2*x+112,123,width*2-112,110,'#b51516',italic=True,edge=5)
+ for x,width,word in [(641,305,'BUMPER'),(970,424,'OINTMENT')]:
+  typeface(im,word[0],2*x,85,110,154,'#ad1416',italic=True,edge=10)
+  step=(2*width-111)/(len(word)-1)
+  for j,ch in enumerate(word[1:]):
+   typeface(im,ch,2*x+111+round(j*step),122,int(step*.932),117,'#af1416',italic=True,edge=11)
  return im.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 def varnish(pic,q):
  for box,gen in [(RUST,rust),(BUMPER,ointment)]:
@@ -57,4 +59,3 @@ def lettering(b):
  for name,box,gen in [('Trunk swash',RUST,rust),('Bumper ribbon',BUMPER,ointment)]:
   texbox(b,name,gen(),box,832,832,offset=.00069)
   b.decals[name][1].update(metal=.088,rough=.286,coat=.46)
-

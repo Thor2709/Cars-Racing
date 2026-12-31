@@ -107,14 +107,15 @@ def replace(b):
  gen=[]
  # Three facial profiles, each has identical topology.
  # Neutral race smile, concentration and the wider slanted promotional grin.
- poses=[(.466,.523,.083,.037,-.013,.357,.907),
-        (.436,.531,.084,-.014,.029,.766,.93),
-        (.566,.514,.210,.051,.014,.383,.964)]
+ poses=[(.56,.535,.137,.004,.012,.593,.931),
+        (.445,.507,.086,.034,.016,.078,.93),
+        (.569,.519,.172,.032,.016,.604,.964)]
  def curve(k,u):
   width,T,H,r,bias,_,_=poses[k]
   fall=np.maximum(0.,1-u*u)
-  z=T+r*u*u+bias*u+(.008 if k==0 else .003)*np.sin(3.04*u)
-  return width*u,z,H*fall**.665
+  z=T+r*u*u+bias*u+(-.003 if k==0 else .003)*np.sin(3.04*u)
+  if k==0:z+=.009*np.sin(3.32*u+.5)-.009*np.cos(4.18*u)-.014*u**12
+  return width*u,z,H*fall**(.412 if k==0 else .622)
  def skin(k):
   x,y,d=curve(k,co)
   y=y-d*(si<0)
@@ -123,13 +124,13 @@ def replace(b):
   for level,depth in [(0.,-.067),(.0012,-.041),(.002,-.023),(.005,-.011),(.009,-.003),(.016,.002),(.023,.0036),(.029,.0046)]:
    u=x+co*level
    v=y+si*level
-   dent=(.011+.016*float(k==2))*np.exp(-np.square(si/.212))
+   dent=(.015+.009*float(k==2))*np.exp(-np.square(si/.242))
    w=height(u,v)+depth-dent
    X.append(u);Y.append(v);Z.append(w)
   for j in np.linspace(.024,1.,22 if b.hi else 14):
    s=u+(x0-u)*j;t0=v+(y0-v)*j
-   cheek=(.017+.022*(k==2))*np.exp(-((j-.424)/.31)**2)*co**6*np.minimum(1.,j*11)
-   lips=.0046+.00231*np.sin(j*2.72*pi+si*.783)
+   cheek=(.019+.017*(k==2))*np.exp(-((j-.424)/.31)**2)*co**6*np.minimum(1.,j*11)
+   lips=.00445+.00127*np.sin(j*2.72*pi+si*.783)
    alpha=1.-ease(j)
    X.append(s);Y.append(t0);Z.append(height(s,t0)+(lips-dent*(1-j)**4+cheek)*alpha)
   Z[-1]=z0
@@ -154,15 +155,15 @@ def replace(b):
    ('Throat',enamel(k,1.29,-.31,1.03,.073,.022)),
    ('Throat',enamel(k,1.13,-.125,1.,.038,.004)),
    ('Gum',enamel(k,.154,-.025,.94,.029,.001)),
-   ('Dentin',enamel(k,lambda k:tooth(k)+.041,.007,.937,.022,.002,.906)),
-   ('Ivory',enamel(k,tooth,.006,.915,.019,.0015,.877)),
+   ('Dentin',enamel(k,lambda k:tooth(k)+.029,.007,.945,.022,.002,.512)),
+   ('Ivory',enamel(k,tooth,.006,.934,.019,.0015,.494)),
    ('Bounce',enamel(k,.975,.781,.871,.021,.003,.939)),
-   ('Ivory',enamel(k,.997,(.987,.911,.854)[k],.906,.019,.001,.693)),
+   ('Ivory',enamel(k,.997,(.761,.967,.75)[k],.91,.019,.001,.372)),
   ])
  b.spec('Throat','110817',.57,.01)
  b.spec('Gum','541822',.522,.023)
  b.spec('Dentin','c7c2b7',.383,.07)
- b.spec('Ivory','f1eee3',.299,.03)
+ b.spec('Ivory','faf9f4',.36,.03)
  b.spec('Bounce','8a2a38',.643,.005)
  b.mouth={}
  for j,(label,Q) in enumerate(gen[0]):
@@ -181,4 +182,3 @@ def replace(b):
   b.add(label,p0,n0,ix,mapping(p0) if j==0 else None)
   chan=[make(layer[j][1])for layer in gen[1:]]
   b.mouth[id(b.geo[-1][2])]=(np.stack([a[0]-p0 for a in chan]),np.stack([a[1]for a in chan]))
-

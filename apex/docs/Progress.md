@@ -200,3 +200,7 @@ Measured all seven selected Snot Rod views, made three trial builds and exported
 ### 20:13 UTC · Combined tuner race test
 
 All 64 cars finished across four class and four mixed races in an isolated build with the four new tuners. None crossed the projected road edge. The minimum sampled clearance was 0.5403 m. Snot Rod recorded 133.1 and 133.0 seconds. The wheel and axle measurements stayed unchanged. These are simulation checks. [Dimensions, sizes and laps](TunerLaps06.json).
+
+### 20:40 UTC · Lightning McQueen · five rear views closer, one farther away
+
+Five of the eight revised film-car candidates now have a 06 master, race mesh and paired review. Lightning McQueen has 336,333 triangles on the master and 186,424 on the race model. The [121 marks and the two checked exports](McQueenMeasurement.json) cover six rear views and the exhaust pair. Both eight-car grid tests finished with zero sampled boundary crossings. See the [remaining issues and height trial](McQueenStudy.md).

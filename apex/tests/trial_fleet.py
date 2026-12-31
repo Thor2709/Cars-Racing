@@ -32,6 +32,9 @@ def run(slot,ids):
   changes={i:dict(before=v0[i],after=v1[i],bytes=(b/f'packed/{i}.glb').stat().st_size) for i in ids}
   check('rustc','-C','opt-level=3','-C','strip=symbols','--target','wasm32-unknown-unknown','--crate-type','cdylib','engine.rs','-o','engine.wasm')
   check('node','test.cjs')
+  if 4 in ids and os.getenv('APEX_DECK_PROBE')=='1':
+   poses=json.loads(check('node',str(root/'tests/deck_pose.cjs'),str(b)))
+   (root/'docs/McQueenPose.json').write_text(json.dumps(poses,indent=1)+'\n')
   cycle=json.loads(check('node','../tests/headers.cjs'))
   handling=check('node','../tests/dynamics.cjs',*map(str,ids))
   sessions=[]

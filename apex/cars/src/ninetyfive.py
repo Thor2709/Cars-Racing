@@ -47,28 +47,28 @@ def head():
  return p
 def front(n):
  # Work in a head-on local view, then return to the panel's vertical UV axis.
- s=head()+number()+mark(185,126,'rotate(22) skewX(10) scale(1.25 1.42)') if not n else f'<g transform="translate(385 0) scale(-1 1)">{head()}</g>'
+ s=head()+number()+mark(176,120,'rotate(21) skewX(14) scale(1.33 1.53)') if not n else f'<g transform="translate(385 0) scale(-1 1)">{head()}</g>'
  w=389 if not n else 345
  if n:s='<g transform="translate(-4 0)">'+s+'</g>'
  return svg(w,384,s,3).transpose(Image.Transpose.TRANSVERSE)
 @lru_cache(None)
 def taillight():
  edge='M68 284 C57 226 63 153 76 114 C94 97 195 52 289 36 C358 26 420 77 439 198 C449 266 443 280 403 283 Z'
- lin=''.join(f'<rect x="58" y="{i}" width="308" height="24.5" fill="url(#red)"/><path d="M140 {i+4} H313" stroke="#fe4a25" stroke-width="1" opacity=".56"/>' for i in range(12,285,24))
+ lin=''.join(f'<rect x="58" y="{i}" width="308" height="24.5" fill="url(#red)"/><path d="M140 {i+4} H313" stroke="#9a2926" stroke-width="1" opacity=".56"/>' for i in range(12,285,24))
  checker=''.join(f'<path d="M{i} {j} l3 -3 3 3 -3 3 Z" fill="#ffe963" opacity="{.39*math.exp(-((i-364)**2+(j-146)**2)/5800):.3f}"/>'for i in range(320,439,7) for j in range(42,289,7))
  return f'''<defs><clipPath id="ta"><path d="{edge}"/></clipPath>
- <linearGradient id="red" x2="0" y2="1"><stop stop-color="#77131b"/><stop offset=".15" stop-color="#bf1f20"/><stop offset=".35" stop-color="#97141b"/><stop offset=".94" stop-color="#550814"/><stop offset="1" stop-color="#3b0712"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#6a1018"/><stop offset=".15" stop-color="#91151b"/><stop offset=".35" stop-color="#771017"/><stop offset=".94" stop-color="#681019"/><stop offset="1" stop-color="#450a10"/></linearGradient>
  <linearGradient id="white" x2="0" y2="1"><stop stop-color="#f1eef9"/><stop offset=".23" stop-color="#fbf7f6"/><stop offset=".73" stop-color="#c3c1ce"/><stop offset=".94" stop-color="#565966"/><stop offset="1" stop-color="#ded4e3"/></linearGradient>
- <radialGradient id="orange" fx=".46" fy=".38"><stop stop-color="#ff9c24"/><stop offset=".65" stop-color="#d63a15"/><stop offset="1" stop-color="#b01d15"/></radialGradient></defs>
+ <radialGradient id="orange" fx=".46" fy=".38"><stop stop-color="#ffac25"/><stop offset=".65" stop-color="#dd500d"/><stop offset="1" stop-color="#8b2710"/></radialGradient></defs>
  <g clip-path="url(#ta)"><path fill="#850e13" d="{edge}"/>{lin}
  <path fill="url(#orange)" stroke="#650813" stroke-width="3" d="M335 16 Q320 40 322 81 L322 251 Q321 279 347 291 H476 V12 Z"/>
  {checker}
- <path d="M75 119 Q60 159 70 248 L129 248 Q142 181 131 117 Z" stroke="#640818" stroke-width="4" fill="url(#white)"/>
- <path d="M68 142 H134 M68 163 H134 M68 184 H134 M68 205 H134 M68 226 H134" stroke="#f5ebeb" stroke-width="2" opacity=".77"/>
+ <path d="M80 119 Q67 159 75 239 L134 239 Q145 177 136 119 Z" stroke="#640818" stroke-width="4" fill="url(#white)"/>
+ <path d="M77 142 H134 M77 163 H136 M76 184 H136 M76 205 H136 M76 226 H134" stroke="#d3d3db" stroke-width="2" opacity=".77"/>
  <path fill="none" stroke="#cb2128" stroke-width="12" d="{edge}"/></g>
  <path fill="none" stroke="#602229" stroke-width="3" d="{edge}"/>'''
 def rear(n):
- d=number()+'<g transform="translate(-11 0) scale(1.147 1)">'+taillight()+'</g>'+mark(252,115,'skewX(-11) scale(1.55 1.87)')
+ d=number()+'<g transform="translate(-11 0) scale(1.147 1)">'+taillight()+'</g>'+mark(247,99,'skewX(-14) scale(1.72 2.18)')
  if n:d=f'<g transform="translate(566 0) scale(-1.147 1)">{taillight()}</g>'
  return svg(566,310,d,2).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
 def bounds(rect,S=4096):
@@ -147,4 +147,3 @@ def foils(b):
    texbox(b,k+' foil '+name,Q(side),R[side],832,832,offset=.00062)
    props=b.decals[k+' foil '+name][1]
    props.update(metal=.32 if k=='Head' else .19,rough=.227,coat=.49)
-

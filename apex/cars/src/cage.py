@@ -78,6 +78,11 @@ def move(i,v,w,centres,ctrl,eps=0):
   pts=v[j:j+n]
   a=linear(i,pts,w[j:j+n],centres)
   dest[j:j+n]=pts+np.einsum('ijk,k->ij',a,ctrl,optimize=False)
+ if i==4:
+  # Keep #95's body, ink and hardware together with circular tyres.
+  from mcqueen_form import sweep
+  mask=(w==0)&(dest[:,2]<-1.458)
+  dest[mask]=sweep(dest[mask])
  return dest
 def use(b):
  path=Path(f'align/match{b.i}.json')
@@ -148,4 +153,3 @@ def normal_keys(b,v,N):
  delta=after-N
  delta[np.abs(delta)<.0001]=0.
  return np.concatenate([delta,np.zeros_like(delta[:1])]).astype('f')
-

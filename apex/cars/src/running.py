@@ -8,7 +8,7 @@ def calliper(b,w,c,a,r,width,l,rad):
  b.pivots[key]=c.copy()
  b.w=len(b.pivots)+4
  b.uprights[b.w]=w
- out=c+a*(l-h*.288)
+ out=c+a*(l-h*(.508 if b.i==4 else .288))
  x,y,a=frame(a)
  # Place the caliper trailing on the front axle, leading on the rear axle.
  mid=(pi if (np.dot(x,F)>0)==(w%2==0) else 0.)
@@ -112,4 +112,3 @@ def setup(b):
    b.disc('Seal',end+F*.017,F,.033,.038,13)
    b.bolt(end+F*.021,F,.0096)
  undertray(b)
-

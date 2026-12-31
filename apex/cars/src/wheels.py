@@ -24,7 +24,10 @@ def wallprint(b):
    q.paste((79,77,76),(x-2,y-2,x+w-2,y+h-2),t)
   q.paste(color,(x,y,x+w,y+h),t)
  for center in [1024,3072]:
-  if i in [4,7]:
+  if i==4:
+   from piston import tyre_print
+   tyre_print(q,center)
+  elif i==7:
    word('LIGHTYEAR',center,1360,203,(240,228,208))
    for u in [-1,1]:
     x=center+u*802;y=185
@@ -128,6 +131,11 @@ def rim(b,c,a,h):
  mat=['Alloy','Platinum','Platinum','Chrome','Racing Red','Bright satin','Chrome','Ivory alloy'][i]
  def profile(label,pr,n=96):b.lathe(label,c,a,np.array(pr)*h,n)
  def ring(label,z,r,w,n=80):b.ring(label,c+h*z*a,a,h*r,h*w,n,sides=6)
+ if i==4:
+  from piston import steel
+  brake(b,c-a*.508*h,a,h)
+  steel(b,c,a,h)
+  return
  # three steps of the machined outer lip and the interior barrel
  profile('Gunmetal',[(1.01,-.38),(.989,-.023),(.96,.006),(.939,-.01),(.895,-.08),(.877,-.51)])
  profile(mat,[(1.016,-.047),(1.008,.001),(.992,.016),(.964,.016),(.948,-.006),(.921,-.053),(.897,-.08),(.874,-.112),(.871,-.233)])
@@ -139,8 +147,6 @@ def rim(b,c,a,h):
    ring('Laser',.000,.915,.017,96)
    ring('Mint',.025,.269,.023,74)
   ring('Chrome',-.023,.936,.007)
- if i==4:
-  ring('Gold',.017,.995,.0095,94)
  if i==6:
   profile('Alloy',[(.985,-.051),(.893,-.014),(.769,-.011),(.716,.03),(.61,.041),(.601,.045),(0,.045)])
   profile('Chrome',[(.812,-.005),(.824,.027),(.813,.055),(.773,.092),(.677,.135),(.531,.176),(.34,.197),(.168,.214),(0,.219)])
@@ -149,15 +155,15 @@ def rim(b,c,a,h):
   b.tri('Platinum',[c+.232*h*a+h*(z*x+v*y) for z,v in [(0,.091),(-.083,-.049),(.083,-.049)]],a)
   return
  brake(b,c-a*.288*h,a,h)
- stock=i in (4,7)
+ stock=i==7
  if stock:
   # Deep painted pressed-steel wheel with discrete vent holes between the flared webs
   profile(mat,[(.912,-.136),(.917,-.124),(.885,-.104),(.85,-.102),(.836,-.111),(.815,-.135),(.79,-.159),(.764,-.184),(.758,-.212)])
   profile(mat,[(.509,-.236),(.516,-.158),(.49,-.106),(.429,-.054),(.412,-.053),(.33,-.064),(.301,-.086),(.25,-.097),(0,-.098)])
-  count=8 if i==4 else 5
+  count=5
   for j in range(count):
    t=tau*j/count
-   w=1 if i==4 else 2.5
+   w=2.5
    spoke(b,c,a,h,t,[(.383,0,.164*w,-.071),(.498,0,.13*w,-.096),(.56,0,.094*w,-.114),(.632,0,.087*w,-.134),(.746,0,.119*w,-.154),(.821,0,.183*w,-.135)],mat)
   bolts(b,c-h*.084*a,a,h)
   b.disc('Seal',c-.027*h*a,a,.104*h,.014,24)
@@ -215,7 +221,7 @@ def setup(b):
   width=np.ptp(v[:,0])*.5
   width*=[.934,.902,.966,.98,.969,.983,.827,.98][i]
   b.hubs[w]=c
-  rad=[.804,.826,.77,.659 if w%2==0 else .476,.601,.731,.614,.617][i]
+  rad=[.804,.826,.77,.659 if w%2==0 else .476,.642,.731,.614,.617][i]
   l=width*[.993,.978,.944,.962,.944,.99,.985,.913][i]
   b.bearings[w]=(c,a,r,width,l,rad)
   cover(b,c,a,r,width,l,rad)

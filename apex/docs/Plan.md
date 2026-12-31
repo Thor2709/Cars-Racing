@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 20:13 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 20:40 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -267,3 +267,7 @@ All four tuner candidates have paired reports and testable meshes. Continue the 
 #### 20:13 UTC · Combined tuner race test
 
 Repeat the isolated packing and grid checks after the next four models. Keep checkpoint 05 online until the combined release passes site, offline and ZIP checks.
+
+#### 20:40 UTC · Lightning McQueen · five rear views closer, one farther away
+
+Recheck McQueen’s rear glass and wing together against promo 071. Compare the three-quarter camera and the roof-relative height before altering the body again. Continue Sally, Doc Hudson and The King using the frozen library. Then repack all eight for mixed and class testing. Keep the road cars, two estates, engine and sound studies, track, controls and open reliability work active. Check Drive and deliver one before-and-after image per changed subject every half-hour. Upload the complete Three.js ZIP and the link with every numbered checkpoint.

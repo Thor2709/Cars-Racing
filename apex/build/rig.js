@@ -33,9 +33,9 @@ function equalizer(mat,clock){
 function gaze(mat,offset){
  circuit(mat,"portrait",s=>{
    s.uniforms.look=offset;
-   s.vertexShader="uniform vec3 look;\n"+s.vertexShader.replace("#include <uv_vertex>",`#include <uv_vertex>
+   s.vertexShader="uniform vec4 look;\n"+s.vertexShader.replace("#include <uv_vertex>",`#include <uv_vertex>
    vMapUv.x+=look.x+(vMapUv.y-.5)*look.y;
-   vMapUv.y=.5+(vMapUv.y-.5)*look.z;`);
+   vMapUv.y=.5+(vMapUv.y-.5)*look.z+look.w;`);
  });
 }
 // Clear lacquer over diffuse paint, with a second flake highlight visible at short range.
@@ -78,7 +78,7 @@ export function install({body,id,wheels,root}){
  if(!rig?.jets || !rig?.lamps)throw Error("Please use the matching Apex Run masters");
  const lampColor=color(lamp[id]),jetColor=color(film[id]||0),trim=color(neon[id]||0);
  const residue={value:new T.Vector4(0,0,0,0)};
- const clock={value:0},offset={value:new Vec(0,0,1)},glow={value:new T.Vector4()};
+ const clock={value:0},offset={value:new T.Vector4(0,0,1,0)},glow={value:new T.Vector4()};
  const wiring=illuminate(body,id);
  const morphs=[],eyelids=new Set(),materials=new Map();
  root.traverse(o=>{
@@ -174,7 +174,12 @@ export function install({body,id,wheels,root}){
       let swivel=clamp(eye.x/(Math.abs(eye.z)+.95),-1.,1.);
       let above=clamp((eye.y-rig.gaze[1])/(Math.abs(eye.z)+.96),-.16,.68);
       let delta=(preview?swivel*.055:d[8]);
-      offset.value.set(delta/2.25,swivel*rake[id]*.378,1.+above*rake[id]*.68);
+      // The fifth entry is optional vertical travel on the revised #95.
+      // Aim at the inspection camera only in the garage. While racing the
+      // eyes stay on the road, with a small lift under braking.
+      const travel=rig.gaze[4]??0;
+      const lift=preview?clamp(above*2.1+.12+demo*.125,-.19,1.):clamp(.07+.28*brake,0.,.35);
+      offset.value.set(delta/2.25,swivel*rake[id]*.378,1.+above*rake[id]*.68,lift*travel/1.125);
     }
     wiring?.update(t,near,amp,dark);
     let outletEnergy;

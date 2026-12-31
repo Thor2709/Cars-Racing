@@ -1,10 +1,10 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 20:13 UTC
+## Development build 05 · 31 December, 20:40 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
-**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [BMW](BMWStudy.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
+**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [BMW](BMWStudy.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
 
 ### Current release · 05
 
@@ -250,6 +250,14 @@ This is a development comparison. Checkpoint 05 remains live. Each numbered chec
 ### 20:13 UTC · Combined tuner race test
 
 All 64 cars finished across four class and four mixed races in an isolated build with the four new tuners. None crossed the projected road edge. The minimum sampled clearance was 0.5403 m. Snot Rod recorded 133.1 and 133.0 seconds. The wheel and axle measurements stayed unchanged. These are simulation checks. [Dimensions, sizes and laps](TunerLaps06.json).
+
+### 20:40 UTC · Lightning McQueen · five rear views closer, one farther away
+
+[Matched sheet](../media/updates/2026-12-31-2046-04.jpg) · [115 pairs and trials](../media/film/06/mcqueen/) · [Detailed study](McQueenStudy.md)
+
+Rebuilt the rear panel and stays, pan, printed graphics, wheel dish, lettering, side exits and facial expression. Both models passed glTF validation. Five rear views and both side ports measure closer to the marked frames. Promo 071 now averages 79.58 pixels against 22.16 before. The smaller drop trial helped three views but made three worse. I kept the candidate tested on track pending another joint review of the roof and tail.
+
+All 16 entrants finished the two isolated lap tests. The candidate was closer on promo 071 in only 451 out of 31,827 measured chassis poses. The issue remains open. The [two-lap record](McQueenLaps06.json), [pose test](McQueenPose.json) and [height test](McQueenHeight.json) explain the decision. Checkpoint 05 remains online.
 
 ## Checkpoint 01 · Historical record
 
