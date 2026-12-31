@@ -1,0 +1,37 @@
+from running import running
+from transfer import prepare
+from cabin import interior,mirrors,wipes
+from panels import exterior
+
+def dress(b):
+ b.rig={'lamps':[],'stops':[],'jets':[],'neon':[],'markers':[],'gaze':[0,1,1,1]}
+ prepare(b)
+ interior(b)
+ exterior(b)
+ b.part='Mirrors'
+ b.origins[b.part]=b.origins['Shell']
+ mirrors(b)
+ b.part='Shell'
+ wipes(b)
+ if b.slot==8:
+  from weissach import transaxle
+  transaxle(b)
+ if b.slot==9:
+  from weissach import flat_six
+  flat_six(b)
+ if b.slot==10:
+  from newport import classic
+  classic(b)
+ if b.slot==11:
+  from newport import v540
+  v540(b)
+ if b.slot==12:
+  from gaydon import vh
+  vh(b)
+ if b.slot==13:
+  from gaydon import am6
+  am6(b)
+ if b.slot==14:
+  from dingolfing import seven
+  seven(b)
+ running(b)

@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 06:24 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 07:08 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -69,3 +69,10 @@ Checkpoint 02 added the night sky. The Drive set and the single [GitHub ZIP](htt
 - [ ] Extend the comparisons to the banking, dune section, arena and sea-facing skyline. Revisit the circuit edges, roof geometry, glazing, spectator spacing, ground cover and temporary fencing. Check both driver and spectator views.
 - [x] Repeat the image, archive and deployment checks for checkpoint 03. Compare all extracted files against the same playable revision.
 
+
+## Studio and road-car work after checkpoint 03
+
+- [x] Supply all 384 Current 4K renders separately in Drive. Keep the three model generations aligned, with a downloadable comparison viewer for all eight characters.
+- [ ] Finish the higher-sample lit portraits at the film and publicity angles. For each pair, test the offline viewer on desktop and mobile and verify each full-resolution archive on Drive.
+- [x] Trace the seven side elevations, preserve the first geometry, construct the detailed bodies and compare their silhouettes against a second photographed angle. Record axle, rim, tyre and body-envelope checks from exported files.
+- [ ] Correct the additional details that these views reveal. Review the results against other views, including the back, then issue 360° and close-up sets and the playable build. The normal checkpoint ZIP, image, report, repository and site procedures still apply.

@@ -57,6 +57,22 @@ const assert=require("node:assert/strict");
           }
        }else await p.screenshot({path:dir+'/'+tag+'-art.jpg',quality:92});
     }
+    const n=await p.locator('#fleet button').count();
+    if(n>1){
+     assert.equal(n,8);
+     const names=new Set();
+     for(let i=0;i<n;i++){
+       await p.keyboard.press('Shift+ArrowRight');
+       const cur=await inspect();names.add(cur[0]);
+       assert(cur[3]>0&&cur[3]===cur[4]);
+       await p.locator('#kinds button').nth(0).click();
+       assert((await inspect())[3]>0);
+       await p.locator('#kinds button').nth(1).click();
+       assert((await inspect())[4]>0);
+       await p.locator('#kinds button').nth(3).click();
+     }
+     assert.equal(names.size,n);console.log("Model and reference switch passed",n);
+    }
     await p.setViewportSize({width:390,height:844});
     await p.locator('#kinds button').nth(3).click();
     let mobile=await inspect();

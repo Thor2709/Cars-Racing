@@ -40,7 +40,7 @@ async function proof(i,width=760){
  }
  console.log('Contact proofs available for',i,width);
 }
-function data(i,external=false,width=760){
+function data(i,external=false,width=760,posed=true){
  const {lens,shots}=index(i);
  const report=get('report/'+i+'.json');
  const page={i,name:C[i][0],sub:C[i][1],notes:C[i][2],check:C[i][3],scene:scenes[i],code:frames[i],source:sources[i],report,shots,lens,files:{},refs:{},portrait:{},artURL:'https://bdd.worldofcars-forum.fr/histoire/cars/personnage/'+names[i],filmURL:'https://i0.wp.com/imgs.screencaps.us/200/6-cars/full/cars-disneyscreencaps.com-'+frames[i]+'.jpg?ssl=1'};
@@ -60,7 +60,7 @@ function data(i,external=false,width=760){
    }
    const src=art?'../cars/fit/art'+i+'.png':'../../screen/'+i+'/Reference.jpg';
    page.refs[tag]=external?'Reference/'+tag+(art?'.png':'.jpg'):image(src);
-   page.portrait[tag]=external?'Portrait/'+tag+'.jpg':image(p);
+   if(posed)page.portrait[tag]=external?'Portrait/'+tag+'.jpg':image(p);
  }
  return page;
 }
@@ -88,6 +88,7 @@ async function main(){
  dir(out);dir(out+'/Cars');
  switch(op) {
   case 'proxy':for(let i of indexList)await proof(i,width);break;
+  case 'geometry':write(out+'/Geometry.html',indexList.map(i=>data(i,false,width,false)));break;
   case 'review':write(process.env.DEV?'test.html':out+'/Compare.html',indexList.map(i=>data(i,false,width)));break;
   case 'native':
    for(let i of indexList){

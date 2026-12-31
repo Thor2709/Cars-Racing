@@ -50,3 +50,5 @@ Use **T** or the time button to switch between Day, Sunset, Night and Dawn. On t
 
 Compare the [view above the garages](apex/media/track/03/02-Gerlach-comparison.jpg) and [individual game frames](apex/media/track/03). The [studio sets](apex/show/full) contain 1,152 4K views. Folders 0 to 7 hold Boost, DJ, Wingo, Snot Rod, Lightning McQueen, Sally, Doc Hudson and The King in that order. Open matching filenames in Original, Workshop and Current to compare the same angle across three stages. The [development report](apex/docs/Development.md) explains how the car outlines and camera fits were measured and where they still differ.
 
+
+[Download the eight-car comparison viewer](https://raw.githubusercontent.com/Thor2709/Cars-Racing/main/apex/show/Geometry.html) and open the saved HTML in your browser. Switch between the supplied mesh, the earlier revision and the current shape. The viewer uses smaller copies of the 4K renders for comparison on phones and desktops.

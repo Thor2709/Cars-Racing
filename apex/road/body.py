@@ -11,7 +11,6 @@ class Body(Forms):
   self.shoulder_drop=np.array([69.,76.,91.,53.,84.,89.,59.])[self.a]
   self.rail0,self.rail1,self.crown_drop=self.ref['glass']
   self.centres=np.array([self.nose,self.tail])
-  self.mouths=self.centres+np.array([self.fa-self.nose,self.ra-self.tail])*.495
  def hood(self,x,t):
   # The inboard edge is a little lower than the side peaks. A gentle
   # transverse crown is maintained even on nearly level bonnets.
@@ -58,7 +57,7 @@ class Body(Forms):
   if self.slot==8:
    crease=11*soften((t-.26)*19)+9*np.exp(-((t-.48)/.037)**2)+11*soften((t-.861)/.096)
   if self.slot==9:
-   inset*=.87;crease=10*soften((t-.11)*3.)
+   inset*=.835;crease=8*soften((t-.11)*3.)
   if self.slot==10:inset=108*t**2.3
   if self.slot==11:crease=9*soften((t-.161)*19)-7*soften((t-.804)*22)
   if self.slot==12:
@@ -68,7 +67,9 @@ class Body(Forms):
    crease=along*(47*soften((t-.11-x*.000012)*9)-32*soften((t-.32)*3.2)+14*soften((t-.833)*30))
   if self.slot==14:
    crease=14*soften((t-.067)*35)-7*soften((t-.456)*4)+18*soften((t-.741)*14)
-  w=w-inset*(1.-.94*flare)-crease*(1.-flare)
+  margin=soften((self.rock(x)+200-y)/220.)
+  roll=.94-.69*margin
+  w=w-inset*(1.-roll*flare)-crease*(1.-flare)
   return w
  def wrap(self,x,y,z):
   # Deform at the overhangs only. The exact opening at each wheel is
@@ -81,6 +82,9 @@ class Body(Forms):
   front=clamp(1-(x-self.nose)/(self.fa-self.arch[0]-self.nose-12))
   back=clamp(1-(self.tail-x)/(self.tail-self.ra-self.arch[1]-13))
   x=x+front**2*tangent(a,frac)-back**2*tangent(b,frac)
+  if self.slot==14:x=x+front**2*93.
+  if self.slot==13:x=x+front**2*62.
+  if self.slot==12:x=x+front**2*66*(1.-.18*frac**4)
   return P(x,y,z)
  def top(self,x,t,rise=0):
   x=clamp(x,self.nose,self.tail)
@@ -108,7 +112,8 @@ class Body(Forms):
   r=self.arch[i];b=self.axles[i];k=self.rad[i]
   theta=np.linspace(-pi/2,pi/2,49 if not self.detail else 79 if self.detail<2 else 113)
   stations=b+r*np.sin(theta)
-  return np.r_[b-r-7,stations,b+r+7]
+  # Add samples beyond the lip to avoid turning a large part of the sidewall at the opening.
+  return np.r_[b-r-np.array([54,32,19,11,7]),stations,b+r+np.array([7,11,19,32,54])]
  def panels(self):
   dense=self.detail>1
   sl=np.linspace(self.nose,self.tail,[66,108,163][self.detail])
@@ -127,7 +132,10 @@ class Body(Forms):
     self.sheet("Paint",self.top(u,v),[0,1,0])
    x,g=np.meshgrid(xi,np.linspace(0,1,[10,17,26][self.detail]))
    y=lerp(self.crown(x),self.underside(x),g)
-   self.sheet("Paint",self.wall(x,y,side),[0,0,side])
+   g=self.wall(x,y,side)
+   dx=self.wall(x+1,y,side)-self.wall(x-1,y,side)
+   dh=self.wall(x,y+1,side)-self.wall(x,y-1,side)
+   self.sheet('Paint',g,[0,0,side],norm=np.cross(dx,-dh))
    pts=self.wall(xi,self.underside(xi),side)
    off=pts.copy();off[:,2]-=side*42
    self.sheet("Rubber",np.stack([pts,off]),[0,-1,0])
@@ -135,24 +143,24 @@ class Body(Forms):
    # lips themselves are separate from the rotating wheel meshes.
    for j in range(2):
     a=self.opening(j);b=self.underside(a)
-    curve=self.wall(a,b,side,.6)
+    curve=self.wall(a,b,side,-self.ref['lip'][0]*.31)
     self.tube('Paint',curve,self.ref['lip'][0]*.462,7,axis=[0,0,1])
     liner=curve.copy();liner[:,2]=side*(self.track[j]*.5-self.tyres[j,0]*.58-78)
     self.sheet("Rubber",np.stack([curve,liner]),[0,-1,0])
     inside=liner.copy();inside[:,1]=np.minimum(self.rock(a),b-10)
     self.sheet("Well",np.stack([liner,inside]),[0,0,side])
    A=np.linspace(lo,hi,24);U=np.full_like(A,cut*side)
-   sill=self.top(A,U);base=sill.copy();base[:,2]=side*(self.rail0+25);base[:,1]=447
+   sill=self.top(A,U);base=sill.copy();base[:,2]=side*(self.rail0-45);base[:,1]=447
    self.sheet("Leather",np.stack([sill,base]),[0,0,-side])
    self.tube('Leather',sill- [0,7,0],8,6)
-  self.box('Leather',[(lo+hi)*.5,416,0],[hi-lo+93,72,self.rail0*2+82],18)
+  self.box('Leather',[(lo+hi)*.5,416,0],[hi-lo+93,72,self.rail0*1.804],18)
   for xx,sign in ((lo,1),(hi,-1)):
    v=np.r_[-t[(t<=cut)&(t>0)][::-1],t[t<=cut]]
    edge=self.top(xx,v);base=edge.copy();base[:,1]=431
    self.sheet('Leather',np.stack([edge,base]),[sign,0,0])
    self.tube('Leather',edge,11,6)
-  self.box('Well',[self.axis,208,0],[self.L-468,61,self.W*.56],18)
-  self.box('Well',[self.axis,241,0],[self.wb-self.rad.sum()-127,156,self.W*.85],21)
+  self.box('Well',[(self.tail+self.nose)*.5,265,0],[self.tail-self.nose-537,67,self.W*.495],18)
+  self.box('Well',[self.axis,259,0],[self.wb-self.rad.sum()-131,140,self.W*.699],21)
   for front in [True,False]:
    xx=self.nose if front else self.tail;d=-1 if front else 1
    lo=self.rock(xx)
@@ -263,7 +271,7 @@ class Body(Forms):
    # The inner dashboard below the windscreen.
    edge=np.linspace(begin,end,80)
    p=self.pane_side(edge,self.rail_floor(edge),side)
-   p1=p.copy();p1[:,1]=410
+   p1=p.copy();p1[:,1]=410;p1[:,2]*=.874
    self.sheet('Leather',np.stack([p,p1]),[0,0,-side])
   # Join the forward cowl and rear window to deck.
   for x,sign in ((self.roofStart,-1),(self.roofEnd,1)):

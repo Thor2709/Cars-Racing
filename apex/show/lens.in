@@ -102,7 +102,8 @@ const {pages,external}=/*PAGES*/;
 const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s)),press=(el,state)=>el.setAttribute('aria-pressed',String(state)),clamp=(a,l,h)=>Math.min(h,Math.max(l,a));
 const labels={Current:'Current model',Original:'Original GLB',Workshop:'Prior remodel',Reference:'Reference',Portrait:'Posed render'};
 const colours={Current:'#d4f46c',Original:'#ff8173',Workshop:'#ffbb68',Reference:'#42dff9'};
-let index=0,tab=0,loc=[0,0,2,0,0],car=pages[0],angles,primary='Reference',secondary='Portrait',baseline="Original",wipe=false,lines=false,zoom=1,x=0,y=0,drag=null,mid=50,autoplay=null;
+const posed=pages.every(p=>p.portrait.Film&&p.portrait.Print);
+let index=0,tab=0,loc=[0,0,2,0,0],car=pages[0],angles,primary='Reference',secondary=posed?'Portrait':'Current',baseline="Original",wipe=false,lines=false,zoom=1,x=0,y=0,drag=null,mid=50,autoplay=null;
 const file=()=>angles[loc[tab]],fitKey=()=>tab===0?'film':'art',ref=()=>tab?'Promotional art':'Film still',label=key=>key==='Reference'?ref():labels[key];
 const turn=i=>'0'+(i+1);
 const name=k=>k.replaceAll('-',' ');
@@ -139,7 +140,7 @@ function select(i){
 }
 function stop(){if(autoplay){clearInterval(autoplay);autoplay=null;}$('spin').textContent='Play 360°';press($('spin'),false);}
 function options(){
- let list=(tab<2?['Reference']:[]).concat(['Original','Workshop','Current'],tab<2?['Portrait']:[]);
+ let list=(tab<2?['Reference']:[]).concat(['Original','Workshop','Current'],tab<2&&posed?['Portrait']:[]);
  for(const el of [$('left'),$('right')]){
    el.replaceChildren(...list.map(item=>new Option(label(item),item)));
    el.value=el===$('left')?primary:secondary;
@@ -149,7 +150,7 @@ function mode(which,retain=false){
  stop();let was=tab;tab=which;angles=pick();
  if(!retain&&(was<2)!==(which<2)){
   primary=tab<2?'Reference':baseline;
-  secondary=tab<2&&!lines?'Portrait':'Current';
+  secondary=tab<2&&!lines&&posed?'Portrait':'Current';
  }
  loc[tab]=loc[tab]%angles.length;options();
  all('#kinds button').forEach((el,i)=>press(el,i===tab));

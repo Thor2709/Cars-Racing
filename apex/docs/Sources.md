@@ -52,3 +52,12 @@ These links identify the photographs used for comparison. They retain their crea
 | [Hospitality by Wouter Kingma](https://dutchgp.com/app/uploads/2023/07/Dutch-GrandPrix-4sept-foto-Wouter-Kingma-214-1920x1280.jpg) and [start](https://dutchgp.com/app/uploads/2024/12/46A1251-1-1439x847.jpg) | Cladding, banner width, fencing and temporary flags |
 
 The 2025 aerial mosaic is sampled in RD New coordinates for road colour. The shader uses those intensity changes alongside the scanned textures. Paint, hero signage, low-frequency shading and the procedural tyre streaks are separate elements. The virtual cameras and measured image-space residuals are reproducible from `track/camera_match.py` and the images at the linked sizes.
+
+## Road-car modelling and camera records
+
+The manifests in `apex/refs/motor1` onward pair local names with source URLs. `road/dimensions.json` and `road/traces.py` give the side-elevation control points and wheel measurements. `road/observations.json` identifies the perspective photographs, hub locations and traced perimeters at 800 pixels wide. `road/match.py` writes camera parameters and residuals. The stills and car marks belong to their respective owners.
+
+- Porsche Classic’s 944 Turbo and 911 Turbo 3.3 photographs are body-family comparisons. They do not document every Turbo S option.
+- Auto-Data supplied the DB5 view. The V540 and 4.3 Vantage views are from AstonMartins.com. Tim Cottingham is credited on the 4.3 photograph. The current Vantage rear view is from Aston Martin Media.
+- The front and rear [G11 reference photographs](https://commons.wikimedia.org/wiki/File:2017_BMW_740d_XDRIVE_M_Sport_Automatic_3.0_Front.jpg) are by Vauxford, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Cropped or framed versions in comparison sheets retain that licence. [Rear view](https://commons.wikimedia.org/wiki/File:2017_BMW_740d_XDRIVE_M_Sport_Automatic_3.0_Rear.jpg).
+- In the April 2016 BMW 730dX parts catalogue, a [17-inch 618 wheel](https://www.realoem.com/bmw/enUS/showparts?id=7C41-EUR-04-2016-G11-BMW-730dX&diagId=36_2213) has ET27 and the staggered [19-inch 647M pair](https://www.realoem.com/bmw/enUS/showparts?id=7C41-EUR-04-2016-G11-BMW-730dX&diagId=36_2258) has ET25 / ET39. Applying twice the offset change to the nominal 1,617 / 1,646 mm tracks gives an estimated 1,621 / 1,622 mm with those wheels, assuming identical hub faces.

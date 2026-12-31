@@ -36,7 +36,8 @@ white=ctx.texture((1,1),4,b'\xff'*4)
 def load(i,after):
  raw_input=after==-1
  after=after>0
- path=Path('../grid8/models/%d.glb'%i if raw_input else ('output/'+names[i]+'.glb' if os.getenv('HI') else '../build/models/%d.glb'%i) if after else '../../workshop/models/'+names[i]+'.glb')
+ path=Path('../grid8/models/%d.glb'%i if raw_input else ('output/'+names[i]+'.glb' if os.getenv('HI') and i<8 else '../build/models/%d.glb'%i) if after else '../../workshop/models/'+names[i]+'.glb')
+ if i>=8 and os.getenv("COACHWORK"):path=Path(os.environ["COACHWORK"])
  b=path.read_bytes();z=int.from_bytes(b[12:16],'little');d=json.loads(b[20:z+20]);memo={}
  def read(j):
   v=d['bufferViews'][j];offset=v.get('byteOffset',0)+z+28;return b[offset:offset+v['byteLength']]
@@ -144,7 +145,7 @@ def draw(model,c,floor):
   ground["mat"].write(M.T.astype("f").tobytes());ground["screen"]=(u/250-1,1-v/150,s*D,D);plane.render(gl.TRIANGLE_STRIP)
  ctx.enable(gl.DEPTH_TEST)
  tilt=1.-np.clip(np.sin(A)**2,.0,.99)*.52
- rake=[1.66,.463,1.45,.646,.904,1.16,.668,.857][i]
+ rake=[1.66,.463,1.45,.646,.904,1.16,.668,.857][i] if i<8 else 0
  bias=.003 if not os.getenv('EYES') else float(os.getenv('EYES'))
  prog['eyeShift'].value=(bias,sa*tilt*rake*.445,1.+rake*sb*.86)
  for mode,vao,d,mr,em,settings,portrait in batches:
@@ -232,6 +233,6 @@ def check(i,angles):
   draw(parts,c,a not in ('film','art')).save(f'tmp/{i}-{a}'+os.getenv('TAG','')+'.jpg',quality=95,subsampling=0)
  for x in res:x.release()
 if __name__=='__main__':
- for i in sys.argv[1]:
+ for i in ([int(sys.argv[1])] if os.getenv('COACHWORK') else sys.argv[1]):
   if 'FULL' in os.environ:make(int(i))
   else:check(int(i),sys.argv[2:] or ['film','0','90','180','225'])

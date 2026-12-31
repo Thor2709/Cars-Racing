@@ -40,7 +40,7 @@ if 'app' in parts:
  fromdir(app/'refs','round[0-9]* motor[0-9]* motorsky* dawns* *.py')
  fromdir(app/'cars','src/*.rs src/*.c src/*.cpp src/*.py src/*.glsl *.sh *.json align/*')
  fromdir(app/'astro','*.mjs *.cjs *.js *.json *.md')
- fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md *.glsl src/*')
+ fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md *.glsl src/* matches/*.json')
  fromdir(root/'Zandvoort','*.txt')
 if 'media' in parts:
  m=app/'media'/'track';m.mkdir(exist_ok=True,parents=True)
@@ -54,7 +54,7 @@ if 'media' in parts:
 if 'mesh' in parts:
  fromdir(app/'build','models/*.glb')
  fromdir(app/'cars','output/*.glb textures/*')
- fromdir(app/'road','models/*.glb output/*.glb textures/*')
+ fromdir(app/'road','first/*.glb models/*.glb output/*.glb textures/*')
  fromdir(root/'grid8/models','*.glb *.json')
 if 'studio' in parts:
  fromdir(root/'workshop','src/*.py src/*.cpp src/*.rs src/*.js src/*.cjs src/*.c *.md *.csv *.json fit/*.json fit/*.png models/*.glb')

@@ -1,0 +1,148 @@
+"""Export source glTF, including wheel origins, surface coatings and
+occlusion from the project Rust tracer. Units change only here.
+"""
+from pathlib import Path
+import io,json,struct,os,ctypes
+from collections import defaultdict
+from forms import *
+from scipy.sparse import csr_matrix
+from PIL import Image
+MATS={
+'Gloss':('14171b',.204,.34,.48),
+'Rubber':('222328',.737,.02),
+'Tyre':('232327',.65,.045),
+'Well':('0b0c0e',.77,.02),
+'Lime':('b4cf1e',.37,.25),
+'Cognac':('52291c',.57,.0),'Wood':('69331e',.25,.0,.42),
+'Leather':('262328',.608,.03),
+'Suede':('3b3a3e',.735,.02),
+'Glass':('4a606a',.105,.26,.91,.31),
+'Bright':('ebeff0',.155,.973,.071),
+'Alloy':('c3c5c8',.216,.811,.206),
+'Gunmetal':('66676b',.25,.781,.152),
+'Steel':('69696b',.32,.75),
+'Bead':('a4a5a9',.325,.57),
+'Heater':('854035',.55,.4),
+'Light':('e2e3e7',.186,.36,.48),
+'Shadow':('131416',.49,.17),
+'Gold':('b78536',.262,.69),
+'Ink':('f6f6ee',.376,.16),
+'Flag':('ac1812',.279,.24,.67),
+'Lens':('9c1c18',.16,.28,.84),
+'Amber':('f57a11',.163,.43,.77),
+'Lamp':('c7d4df',.17,.39,.74),
+'Clear':('c9d1dc',.079,.21,.86,.28),
+'Red glass':('dc1016',.149,.22,.84,.55),
+}
+def diffuse(hex):
+ return np.maximum(np.array(list(bytes.fromhex(hex)),float)/255,.0001)**2.2
+def visibility(parts,b):
+ groups={};offset=0;triangles=[]
+ for j,(name,m,v,n,uv,f) in enumerate(parts):
+  if m not in ('Glass','Clear','Red glass','Art','Letters'):triangles.append(f+offset)
+  groups[j]=slice(offset,offset+len(v));offset+=len(v)
+ P=np.vstack([a[2] for a in parts])*.001;N=np.vstack([a[3] for a in parts])
+ p=np.ascontiguousarray(P,'f');n=np.ascontiguousarray(N,'f')
+ f=np.ascontiguousarray(np.vstack(triangles),'u4')
+ runs=int(os.environ.get("RAYS",64 if b.detail>1 else 30))
+ if runs<=0:return {}
+ shade=ctypes.CDLL(str(root.parent/"cars/tmp/visibility.so")).visibility
+ A=ctypes.c_void_p;Z=ctypes.c_size_t
+ shade.argtypes=[A,A,Z,A,Z,Z,Z,A];shade.restype=None
+ out=np.empty(len(p),'f');threads=int(os.environ.get("THREADS","2"))
+ shade(p.ctypes.data,n.ctypes.data,len(p),f.ctypes.data,len(f),runs,threads,out.ctypes.data)
+ l,r=f[:,[0,1,1,2,2,0]].reshape(-1,2).T
+ ds=p[l]-p[r]
+ wt=clamp((dot(n[l],n[r])-.17)*1.466)/(1.+dot(ds,ds)/.0018)
+ M=csr_matrix((np.r_[wt,wt],(np.r_[l,r],np.r_[r,l])),shape=(len(p),len(p)))
+ S=M.sum(1).A1
+ for k in range(3):out=(M@out+out*(S*.24+1.81))/(S*1.24+1.81)
+ return {j:np.uint8(clamp(1-(1-out[sl])*(.72 if parts[j][0]=='Shell' else .55),.26,1)*255+.5) for j,sl in groups.items()}
+
+def export(b,path):
+ d=dict(asset=dict(version='2.0',generator='Apex Run • coachwork',extras=dict(title=b.spec['title'],colour=b.spec['paint'],units='metres',dimensions_mm=b.spec['dimensions'],wheels=b.spec['tyres'])),scene=0,scenes=[dict(nodes=[],name=b.spec['name'])],meshes=[],nodes=[],materials=[],textures=[],images=[],accessors=[],bufferViews=[],extensionsUsed=['KHR_materials_clearcoat','KHR_materials_emissive_strength'])
+ meshes=defaultdict(list);data=bytearray();mats={};images={}
+ def add(key,obj):
+  d[key].append(obj);return len(d[key])-1
+ def view(bytestring):
+  o=len(data);data.extend(bytestring);data.extend(bytes(-len(data)%4))
+  return add('bufferViews',dict(buffer=0,byteLength=len(bytestring),byteOffset=o))
+ def att(a,typ):
+  if typ=='SCALAR':t,code=('<u2',5123) if np.max(a)<65535 else ('<u4',5125)
+  elif typ=='VEC4':t,code='u1',5121
+  else:t,code='<f4',5126
+  raw=np.ascontiguousarray(a,dtype=t)
+  assert np.isfinite(raw).all()
+  obj=dict(bufferView=view(raw.tobytes()),componentType=code,type=typ,count=len(raw))
+  if code==5126:obj.update(min=raw.min(axis=0).tolist(),max=raw.max(axis=0).tolist())
+  if code==5121:obj.update(normalized=True)
+  return add('accessors',obj)
+ def texture(filename,sz):
+  key=(str(filename),sz)
+  if key in images:return images[key]
+  pic=Image.open(filename)
+  if sz and pic.width>sz:pic=pic.resize((sz,round(pic.height*sz/pic.width)),Image.Resampling.LANCZOS)
+  raw=io.BytesIO()
+  if 'A'in pic.mode:mime='image/png';pic.save(raw,'PNG',compress_level=7)
+  else:mime='image/jpeg';pic.save(raw,'JPEG',quality=95,subsampling=0)
+  ix=add('images',dict(name=filename.stem,bufferView=view(raw.getvalue()),mimeType=mime))
+  images[key]=dict(index=add('textures',dict(source=ix)))
+  return images[key]
+ def material(mat):
+  if mat in mats:return mats[mat]
+  name=mat
+  if mat=='Paint':
+   val=(b.spec['colour'],.258 if b.slot in [8,9] else .273,.14 if b.slot in (8,9) else .545,.935)
+   name="Pearl base and lacquer"
+  elif mat in ('Art','Letters'):val=('ffffff',.307,.29,.41)
+  else:val=MATS[mat]
+  colour,r,metal,*extra=val
+  alpha=extra[1] if len(extra)>1 else 1
+  p=dict(baseColorFactor=[*diffuse(colour),alpha],metallicFactor=metal,roughnessFactor=r)
+  m=dict(name=name,pbrMetallicRoughness=p,doubleSided=True)
+  ex={}
+  if extra:ex['KHR_materials_clearcoat']=dict(clearcoatFactor=extra[0],clearcoatRoughnessFactor=.133 if mat!='Glass' else .093)
+  if alpha<1:m.update(alphaMode='BLEND')
+  if mat in ('Art','Letters'):
+   p.update(baseColorTexture=texture(root/'textures'/f'{b.slot}.png',4096 if b.detail>1 else 2048))
+   m.update(alphaMode='MASK',alphaCutoff=.43)
+  if mat in ('Lamp','Lens'):
+   m.update(emissiveFactor=[1.,.01,.005] if mat=='Lens' else [.94,.962,1.])
+   ex['KHR_materials_emissive_strength']=dict(emissiveStrength=.007)
+   m['name']='Tail and brake' if mat=='Lens' else 'Headlamps'
+  if ex:m.update(extensions=ex)
+  mats[mat]=add('materials',m);return mats[mat]
+ parts=list(b.flatten())
+ if hasattr(b,'rig'):
+  from envelope import calibrate
+  calibrate(b,parts)
+  d['asset']['extras']['originalDeviationsMm']=b.before_mm
+ shade=visibility(parts,b)
+ tri=0
+ for j,(node,mat,p,n,uv,indices) in enumerate(parts):
+  v=(p-b.origins[node])[:,[2,1,0]]*.001
+  u=n[:,[2,1,0]]
+  f=indices[:,::-1]
+  nonzero=mag(np.cross(v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]))>1.e-11
+  f=f[nonzero]
+  if not len(f):continue
+  tri+=len(f)
+  a=dict(POSITION=att(v,'VEC3'),NORMAL=att(u,'VEC3'),TEXCOORD_0=att(uv,'VEC2'))
+  if j in shade:
+   oc=shade[j];a.update(COLOR_0=att(np.c_[oc,oc,oc,np.full_like(oc,255)],'VEC4'))
+  meshes[node].append(dict(attributes=a,material=material(mat),indices=att(f.ravel(),'SCALAR')))
+ for node,o in b.origins.items():
+  if not meshes[node]:continue
+  mesh=add('meshes',dict(primitives=meshes[node],name=node))
+  t=((o-b.origins['Shell'])[[2,1,0]]*.001).tolist()
+  ix=add('nodes',dict(name=node,mesh=mesh,translation=t))
+  if node=='Shell' and hasattr(b,'rig'):d['nodes'][ix]['extras']={'rig':b.rig}
+  if node.startswith(('Upright','Pod','Aerial','Mirrors')):d['nodes'][0].setdefault('children',[]).append(ix)
+  else:d['scenes'][0]['nodes'].append(ix)
+ d['buffers']=[dict(byteLength=len(data))]
+ if not images:del d['textures'],d['images']
+ js=json.dumps(d,separators=(',',':')).encode();js+=b' '*(-len(js)%4)
+ raw=struct.pack('<4sIII4s',b'glTF',2,28+len(js)+len(data),len(js),b'JSON')+js+struct.pack('<I4s',len(data),b'BIN\0')+data
+ path=Path(path);path.parent.mkdir(exist_ok=True,parents=True);path.write_bytes(raw)
+ print(path,tri,'triangles',len(raw),'bytes',flush=True)
+
