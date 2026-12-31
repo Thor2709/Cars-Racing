@@ -6,7 +6,7 @@ const V=T.Vector3,{clamp,damp,smoothstep,lerp,degToRad,radToDeg}=T.MathUtils;
 const up=new V(0,1,0),unit=new V(),axis=new V(),binormal=new V(),centre=new V(),focus=new V(),eye=new V(),forward=new V(),reverse=new V(),u=new V(),offset=new V();
 const deck=[1.06,1.52,1.29,1.38,1.12,1.04,1.35,1.08,1.01,1.01,1.12,1.08,1.01,.99,1.16];
 const nose=[2.35,2.02,2.21,2.3,2.31,2.24,2.32,2.43,2.04,2.05,2.12,2.31,2.17,2.25,2.44];
-export const angles=["Chase","Close","Bonnet","Bumper","Front","Aerial"];
+export const angles=["Chase","Close","Bonnet","Bumper","Front","Aerial","Driver"];
 // Exact step of a critically damped spring, stable across refresh rates.
 class Spring{
  constructor(){this.y=0;this.v=0;}
@@ -18,12 +18,13 @@ class Spring{
  }
 }
 export function chase(w){
+ const roof=new V(),head=new V();
  let first=true,previous=-1,lookBack=false,nearWall=1,orbitAngle=0;
  const heading=new V(),horizon=new V(),old=new V();
  const surge=new Spring(),roll=new Spring(),turn=new Spring(),pitch=new Spring(),surface=new Spring(),height=new Spring(),fov=new Spring();
- function pose(camera,s,f,id,mode,dt,conf,back=false,orbit=0){
+ function pose(camera,s,f,id,mode,dt,conf,back=false,orbit=0,car=null){
    const v=Math.abs(s[2]),fast=smoothstep(v,13.,76.),side=s[3],yaw=s[5];
-   const close=mode===1,low=mode===2||mode===3,front=mode===4;
+   const close=mode===1,seated=mode===6,low=mode===2||mode===3||seated,front=mode===4;
    const dtSafe=clamp(dt||0,0,.115);
    centre.copy(f.at(s[1],.01));
    const reset=first||mode!==previous||lookBack!==back||centre.distanceToSquared(old)>22*22;
@@ -53,7 +54,31 @@ export function chase(w){
    reverse.copy(forward).negate();
    u.copy(up).lerp(horizon,conf.bank/100).normalize();
    let requested=conf.fov+(conf.dynamic?fast*10.5:0);
-   if(low&&!back){
+   if(seated&&!back){
+      // The camera, cluster and steering all follow the sprung body. Aim
+      // from the car's own frame, never along a preview of the racing line.
+      const pilot=car?.seat;
+      if(pilot){
+        const M=car.body.matrixWorld;
+        eye.copy(pilot.point).applyMatrix4(M);
+        head.set(0,0,-1).transformDirection(M);
+        roof.set(0,1,0).transformDirection(M);
+      }else{
+        eye.copy(centre).addScaledVector(f.u,1.15);
+        head.copy(axis);roof.copy(f.u);
+      }
+      eye.addScaledVector(binormal,-.016*g*inertia)
+         .addScaledVector(axis,-.019*lon*inertia)
+         .addScaledVector(roof,(conf.seatHeight||0)*.01);
+      if(pilot?.interior)eye.addScaledVector(axis,(conf.seatDepth||0)*.01);
+      forward.copy(head).lerp(axis,.45*(1.-inertia)).normalize();
+      forward.applyAxisAngle(roof,-clamp(orbitAngle,-1.,1.)*(pilot?.interior?1.22:.61));
+      u.lerp(roof,.86).normalize();
+      const dip=pilot?.interior?(id===13?.071:id===12?.098:.121):.071;
+      focus.copy(eye).addScaledVector(forward,18.)
+        .addScaledVector(roof,-18.*dip-inertia*.17*lon);
+      requested=conf.fov+4+(conf.dynamic?fast*4.5:0);
+   }else if(low&&!back){
       const bonnet=mode===2;
       const cameraH=bonnet?deck[id]-.64*jounce+.51*tilt:.475;
       const longitudinal=bonnet?Math.min(nose[id]-0.45,id===3?1.64:1.12):nose[id]+.38;

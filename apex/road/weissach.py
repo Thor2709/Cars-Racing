@@ -218,7 +218,8 @@ def transaxle_rear(b):
  pocket=np.exp(-((lip[:,:,2]+455.)/106.)**6)
  lip[:,:,1]+=57.*pocket+32.*soften((abs(lip[:,:,2])-613.)/185.)
  b.sheet('Paint',lip,[1,-.5,0])
- b.sheet('Well',np.stack([lip[0],lip[0]+[-149,15,0]]),[0,-1,0])
+ from tubs import tray
+ b.sheet('Well',np.stack([lip[0],tray(b,lip[0]+[-149,15,0],1)]),[0,-1,0])
  a=lip[-1];r=stamped[0]
  A=np.linspace(0.,1.,13)[:,None,None]
  cross=lerp(a,r,A)

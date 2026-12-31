@@ -7,11 +7,11 @@ from audit import decode,batches,root
 from collections import Counter
 import numpy as np
 import sys,json
-def read(slot,stage):
+def read(slot,stage,side=False):
  doc,get=decode(root/stage/f'{slot}.glb')
  all_parts={m:(v,f.astype(int))for k,m,v,n,f in batches(doc,get)if k=='Shell'}
  paint='Pearl base and lacquer'
- openings=doc['asset']['extras']['openings']
+ openings=[doc['asset']['extras']['wingVents']] if side else doc['asset']['extras']['openings']
  labels=[t for end in openings for t in end]
  assert all(len(q)>0 for q in openings)
  # Assign a number once to each *exact* rim position, in exported float32.
@@ -46,7 +46,15 @@ def read(slot,stage):
  return out
 if __name__=='__main__':
  stage,dst=sys.argv[1:3]
- for i in list(map(int,sys.argv[3:]))or [12,13,14]:
+ for i in list(map(int,sys.argv[3:]))or list(range(9,15)):
+  if i>=9:
+   peek,_=decode(root/stage/f'{i}.glb')
+   if 'wingVents'in peek['asset']['extras']:
+    inf=read(i,stage,True)
+    where=root.parent/'dev/road05'/dst/str(i)
+    where.mkdir(exist_ok=True,parents=True)
+    (where/'gills.json').write_text(json.dumps(inf,indent=2)+'\n')
+    print(i,'side',len(inf),sum(q['edges']for q in inf),[(q['label'],q['unmatched'][:2],q['sameWinding'])for q in inf if q['unmatched'] or q['sameWinding']],flush=True)
   if i<12:continue
   inf=read(i,stage)
   where=root.parent/'dev/road05'/dst/str(i)

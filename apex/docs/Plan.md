@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 11:48 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 12:13 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -140,3 +140,14 @@ The 19:59 owner note asks for smaller actual files. Do not postpone loading, low
 
 - [x] Make the first short picture report with before-and-after images. The owner requested this in the 22:44 project note.
 - [ ] Continue with one concise sheet for each 30 minutes of active work. Use actual current renders and label test fixtures. Keep full galleries in the repository. Continue the separate complete ZIP, report and link at each release.
+
+#### 12:11 UTC · Suspension and the view from the driver’s seat
+
+- [x] Keep each half-hour update to one sheet, covering each change with images or measurements. This incorporates the 22:53 follow-up.
+- [x] Resolve wheel interference, test full 120 Hz laps in both mesh resolutions, check the default driver position and repeat manual steering and multi-lap tests.
+- [ ] Confirm the HD driver sight lines, repeat after packaging and explicitly inspect the 930 turbo lettering in the next pass. Include every resolved issue in the next checkpoint, with one combined project archive on GitHub and the full project ZIP set in Drive.
+
+#### 12:13 UTC · Fourth correction on all seven road cars
+
+- [x] Complete the fourth correction, 28 of 35 planned road-car revisions. Verify disc, tyre, caliper, wheel well, steering, instrument and pillar geometry in the exported files.
+- [ ] Address the 69 interior pixels, the tail script, fitting outliers and the finish and light response in pass five. Repeat the actual compressed runtime tests and the complete packaging process.

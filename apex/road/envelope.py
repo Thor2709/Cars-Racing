@@ -22,7 +22,7 @@ def calibrate(b,parts):
   return P(ax,ay,az)
  for k,group in enumerate(parts):
   name,mat,v,n,uv,f=group
-  if name not in main|{'Mirrors','Aerial'}:continue
+  if name not in main|{'Mirrors','Aerial','Fittings'}:continue
   orig=offset(v)
   # Analytic fields are separable. Estimate their diagonal Jacobian
   # over a tenth of a millimetre and carry the normals through it.
@@ -34,5 +34,7 @@ def calibrate(b,parts):
    for light in b.rig[field]:
     pt=np.array(light[:3])[::-1]*1000.+b.origins['Shell']
     light[:3]=(np.asarray(light[:3])-offset(pt[None,:])[0,::-1]*.001).tolist()
+  if hasattr(b,'fittings'):
+   b.fittings={tag:np.round(pt-offset(pt[None,:])[0],3).tolist()for tag,pt in b.fittings.items()}
   b.before_mm=np.round(error,3).tolist()
 

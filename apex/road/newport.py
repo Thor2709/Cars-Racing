@@ -24,7 +24,7 @@ def chrome_bar(b,front):
  level=410. if front else 421.
  v=np.linspace(-1.,1.,181);q=abs(v)
  W=795. if front else 802.
- r=349. if front else 484.
+ r=327. if front else 484.
  z=W*(1-(1-q)**1.62)*np.sign(v)
  x=centre-direction*(48.*q**2+r*q**6)
  y=level+10*q*q
@@ -363,7 +363,8 @@ def v540(b):
  b.sheet('Paint',bridge,[0,1,0])
  b.tube('Paint',g[2],4.7,7)
  b.tube('Shadow',g[0],5.8,6)
- b.sheet('Well',np.stack([g[0],g[0]+[269,7,0]]),[0,-1,0])
+ from tubs import tray
+ b.sheet('Well',np.stack([g[0],tray(b,g[0]+[269,7,0],0)]),[0,-1,0])
  cam=Field(b,face,[-1,0,0])
  blank=[(-523.,494.),(-530.,569.),(-517.,620.),(-497.,629.),(-408.,636.),(-373.,650.),(-362.,669.),(-336.,674.),
         (336.,674.),(362.,669.),(373.,650.),(408.,636.),(497.,629.),(517.,620.),(530.,569.),(523.,494.),(499.,481.),(0.,478.),(-499.,481.)]
@@ -386,9 +387,6 @@ def v540(b):
   C=P(19.,585.,sg*324.)
   b.lathe('Gloss',C,axis,[(-67.,27.),(-49.,79.),(-23.,99.),(-14.,101.),(3.,100.),(5.,89.)],41)
   roundlamp(b,C,axis,91.,True,'Bright',True)
-  # Side repeaters above and to the rear of the bumper wrap.
-  F=flank(b,sg)
-  chamber(b,F,'Amber',375.,602.,79.,27.,6.,11,5,'Bright')
   lower=Field(b,lambda z,y,d:face(z*sg,y,d),[-1,0,sg*.33])
   # Full-width yellow indicator with a clear outer lens.
   lower.plaque('Gloss',rect(671.,336.,152.,60.,9),9.,1.,4.,'Bright')

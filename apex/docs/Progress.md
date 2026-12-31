@@ -114,3 +114,11 @@ Published and tested the final Snot Rod references and portraits. Bundled the 16
 ### 11:48 UTC · Half-hour visual updates
 
 Added the owner's request for compact visual progress every 30 minutes. Saved and verified the first [comparison sheet](../media/updates/2026-12-31-1146.jpg). Next comparisons cover only changes in their interval.
+
+### 12:11 UTC · Suspension and the view from the driver’s seat
+
+The 22:53 project note requests all changed topics in the fewest possible files. Use one comparison image per half hour. Rebuilt the tubs, added caster and camber kinematics and corrected cockpit sight lines. The complete 120 Hz check found no intersections over seven recorded laps. The driver view exposes 598 of 598 printed scale marks at the standard seating position. Nine races added 208 finished car-laps.
+
+### 12:13 UTC · Fourth correction on all seven road cars
+
+Completed pass four on all seven production cars. [70 views and metrics](../media/road/05/04) plus [HD checks](Wheel-sweep-HD.json). Both resolutions cleared the wheel and gauge tests. The fifth pass still needs seam repairs, correct badge orientation, surface finishes, lighting and a new game build.

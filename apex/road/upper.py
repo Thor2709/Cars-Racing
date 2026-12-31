@@ -291,6 +291,9 @@ def sides(b):
   def pane(x,y):return b.pane_side(x,y,side,-5.2)
   facing=[0,0,side]
   region(b,'Paint',outline,casting,facing,edge=(side,lambda x,y:np.flatnonzero(abs(y-np.interp(x,xs,top))<.00005)))
+  # Padded inner face of the windscreen pillar.
+  lining=outline.intersection(shapely.box(b.wind[0]+89.,b.waist+11.,b.wind[1]+89.,b.H-35.))
+  region(b,'Dash',lining,lambda x,y:b.pane_side(x,y-9.,side,-13.),[0,0,-side],step=29.)
   rail='Bright' if b.slot in [10,11,12] else 'Gloss'
   for j,w in enumerate(windows):
    path=refine(np.float64(w.exterior.coords),16.)

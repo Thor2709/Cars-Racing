@@ -30,7 +30,9 @@ const drive={
  esp:toggle("Stability control",true,"Individual brake intervention during a slide."),
 };
 const camera={
- angle:buttons("Starting camera",angles),
+ angle:buttons("Starting camera",angles,0,"Driver looks out from the seat or the character’s eyes. Use C to cycle."),
+ seatHeight:range("Driver eye height",0,-4,4,1," cm","Adjust the Driver view above or below its neutral height."),
+ seatDepth:range("Driver seat position",0,-3,7,1," cm","Move the road-car camera forward to see more of the windscreen."),
  fov:range("Vertical field of view",55,40,82,1,"°"),
  distance:range("Follow distance",100,78,145,1,"%"),
  lift:range("Camera height",0,-62,105,1," cm"),

@@ -1,6 +1,7 @@
 from running import running
 from transfer import prepare
-from cabin import interior,mirrors,wipes
+from cabin import interior,wipes
+from fittings import mirrors
 from panels import exterior
 
 def dress(b):

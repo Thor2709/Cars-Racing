@@ -16,12 +16,20 @@ MATS={
 'Cognac':('52291c',.57,.0),'Wood':('69331e',.25,.0,.42),
 'Leather':('262328',.608,.03),
 'Suede':('3b3a3e',.735,.02),
+'Hide':('cbb9a0',.586,.032),'Russet':('6a4230',.622,.011),
+'Dash':('17181c',.69,.014),'Oak':('985b30',.299,.026,.63),
+'Needle':('fa602a',.31,.21),'Ivory':('f5eed0',.31,.04),
+'Halo':('73b3fc',.32,.12),
+'Driver display':('141e26',.277,.15,.72),
 'Glass':('334b50',.119,.21,.94,.565),
 'Privacy':('1b2b32',.128,.235,.96,.765),
 'Bright':('f5f5f4',.142,.943,.121),
 'Alloy':('c3c5c8',.216,.811,.206),
 'Gunmetal':('66676b',.25,.781,.152),
 'Steel':('69696b',.32,.75),
+'Disc':('98969a',.375,.76),
+'Silvered':('c6cfd3',.071,.979,.146),
+'Satin':('8a878a',.225,.825,.265),
 'Bead':('a4a5a9',.325,.57),
 'Heater':('854035',.55,.4),
 'Light':('e2e3e7',.186,.36,.48),
@@ -41,7 +49,7 @@ def diffuse(hex):
 def visibility(parts,b):
  groups={};offset=0;triangles=[]
  for j,(name,m,v,n,uv,f) in enumerate(parts):
-  if m not in ('Glass','Privacy','Clear','Red glass','Amber glass','Art','Letters'):triangles.append(f+offset)
+  if m not in ('Glass','Privacy','Clear','Red glass','Amber glass','Art','Letters','Gauges'):triangles.append(f+offset)
   groups[j]=slice(offset,offset+len(v));offset+=len(v)
  P=np.vstack([a[2] for a in parts])*.001;N=np.vstack([a[3] for a in parts])
  p=np.ascontiguousarray(P,'f');n=np.ascontiguousarray(N,'f')
@@ -97,7 +105,7 @@ def export(b,path):
    val=(b.spec['colour'],.258 if b.slot in [8,9] else .273,.14 if b.slot in (8,9) else .545,.935)
    name="Pearl base and lacquer"
   elif mat=='Glass' and b.slot in (10,11):val=('496469',.126,.19,.85,.445)
-  elif mat in ('Art','Letters'):val=('ffffff',.307,.29,.41)
+  elif mat in ('Art','Letters','Gauges'):val=('ffffff',.307,.29,.41)
   else:val=MATS[mat]
   colour,r,metal,*extra=val
   alpha=extra[1] if len(extra)>1 else 1
@@ -106,9 +114,15 @@ def export(b,path):
   ex={}
   if extra:ex['KHR_materials_clearcoat']=dict(clearcoatFactor=extra[0],clearcoatRoughnessFactor=.133 if mat!='Glass' else .093)
   if alpha<1:m.update(alphaMode='BLEND')
-  if mat in ('Art','Letters'):
+  if mat in ('Art','Letters','Gauges'):
    p.update(baseColorTexture=texture(root/'textures'/f'{b.slot}.png',4096 if b.detail>1 else 2048))
    m.update(alphaMode='MASK',alphaCutoff=.43)
+  if mat=='Gauges':
+   m.update(emissiveFactor=[1.,.98,.89],emissiveTexture=p['baseColorTexture'])
+   ex['KHR_materials_emissive_strength']=dict(emissiveStrength=.14)
+  if mat in ('Needle','Ivory','Halo'):
+   m['emissiveFactor']=p['baseColorFactor'][:3]
+   ex['KHR_materials_emissive_strength']=dict(emissiveStrength=.16)
   if mat in ('Lamp','Lens'):
    m.update(emissiveFactor=[1.,.01,.005] if mat=='Lens' else [.94,.962,1.])
    ex['KHR_materials_emissive_strength']=dict(emissiveStrength=.007)
@@ -116,18 +130,21 @@ def export(b,path):
   if ex:m.update(extensions=ex)
   mats[mat]=add('materials',m);return mats[mat]
  parts=list(b.flatten())
+ if hasattr(b,'rolling'):d['asset']['extras']['rollingAssembly']=b.rolling
  if hasattr(b,'rig'):
   from envelope import calibrate
   calibrate(b,parts)
   d['asset']['extras']['originalDeviationsMm']=b.before_mm
-  if hasattr(b,'press'):
+  if hasattr(b,'fittings'):d['asset']['extras']['fittingsMM']=b.fittings
+  if hasattr(b,'press') or hasattr(b,'sideCuts'):
    def opening(info):
     obj=info.copy();token=obj.pop('returnMaterial')
     batches=b.geo['Shell',token]
     obj['firstVertex']=sum(len(r[0])for r in batches[:obj.pop('batch')])
     obj['material']='Pearl base and lacquer' if token=='Paint' else token
     return obj
-   d['asset']['extras']['openings']=[[opening(x) for x in p.inspection] for p in b.press]
+   if hasattr(b,'sideCuts'):d['asset']['extras']['wingVents']=[opening(x)for x in b.sideCuts]
+   if hasattr(b,'press'):d['asset']['extras']['openings']=[[opening(x) for x in p.inspection] for p in b.press]
   if hasattr(b,'rails'):
    base=sum(len(batch[0])for batch in b.geo['Shell','Paint'][:b.railBatch])
    d['asset']['extras']['roofRailJoin']=[[base+i,k,g]for i,k,g in b.rails]
@@ -151,7 +168,7 @@ def export(b,path):
   t=((o-b.origins['Shell'])[[2,1,0]]*.001).tolist()
   ix=add('nodes',dict(name=node,mesh=mesh,translation=t))
   if node=='Shell' and hasattr(b,'rig'):d['nodes'][ix]['extras']={'rig':b.rig}
-  if node.startswith(('Upright','Pod','Aerial','Mirrors')):d['nodes'][0].setdefault('children',[]).append(ix)
+  if node.startswith(('Upright','Pod','Aerial','Mirrors','Fittings','Steering','SpeedHand','TachHand')):d['nodes'][0].setdefault('children',[]).append(ix)
   else:d['scenes'][0]['nodes'].append(ix)
  d['buffers']=[dict(byteLength=len(data))]
  if not images:del d['textures'],d['images']

@@ -36,6 +36,8 @@ export function combine(g) {
 import { MeshoptDecoder } from "meshoptimizer";
 import {prepareLevels,reducedFleet} from "./distance";
 import { install } from "./rig";
+import { controls } from './seat';
+import { dashboard } from './dashboard';
 import pic0 from './packed/0.webp';
 import pic1 from './packed/1.webp';
 import pic2 from './packed/2.webp';
@@ -112,7 +114,7 @@ export async function car(id, data) {
     if(upright){upright.position.set(0,0,0);wh.add(upright);}
     wh.add(rotor);
     root.add(wh);
-    wheels.push({ wh, rotor, y:wh.position.y, f: name[0] === "F" ? -1 : 1 });
+    wheels.push({ wh, rotor, x:wh.position.x, y:wh.position.y, f: name[0] === "F" ? -1 : 1 });
   }
   root.traverse((o) => {
     if (!o.isMesh) return;
@@ -141,6 +143,8 @@ export async function car(id, data) {
    };
    car.outfit(0);
   }
+  car.display=dashboard(body,id);
   car.driver=install(car);
+  car.seat=controls(body,id);
   return car;
 }

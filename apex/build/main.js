@@ -175,12 +175,19 @@ async function run() {
       root.position.copy(f.at(a[1],.003));
       root.quaternion.copy(f.quat);
       root.rotateY(-a[4]);
-      body.position.y=-a[11];
+      const pivot=w.pitch_pivot(car.id);
+      body.position.y=-a[11]+pivot*(1-Math.cos(a[10]));
+      body.position.z=-pivot*Math.sin(a[10]);
       body.rotation.z=a[9];
       body.rotation.x=a[10];
-      wheels.forEach(({wh,rotor,f,y},j)=>{
+      wheels.forEach(({wh,rotor,f,x,y},j)=>{
         const k=[0,2,1,3][j];
-        wh.rotation.y=f<0?-driveHUD.patches[i][16*k+9]:0;
+        const steer=f<0?driveHUD.patches[i][16*k+9]:0,stroke=a[18+k]+d[12+k];
+        // Steering first in world space. Incline the hub in its own
+        // plane and spin the rotor within the complete wheel transform.
+        wh.rotation.y=-steer;
+        wh.rotation.z=w.inclination(car.id,k,a[9],stroke,steer,d[15]-d[14]);
+        wh.position.x=x+w.lateral_shift(car.id,k,a[9],stroke);
         wh.position.y=y+d[12+k];
         rotor.rotation.x=-a[30+k];
       });
@@ -214,7 +221,7 @@ async function run() {
         innerHeight,
       );
     } else {
-      camera.pose(cam,a,f,chosen,view,cameraDt,prefs,lookBack,look);
+      camera.pose(cam,a,f,chosen,view,cameraDt,prefs,lookBack,look,fleet[chosen]);
     }
     cam.updateProjectionMatrix();
     dark=weather(hour,p,cam,mode==="menu");
@@ -226,6 +233,14 @@ async function run() {
        if(!car.root.visible)return;
        let lod=mode==="menu"||(i===0&&high)?0:distance>(high?44:24)?2:distance>(high?11.5:6.5)?1:0;
        car.lod(lod);
+       if(car.seat?.update){
+         const race=mode==="race",v=state[i];
+         const output=power[i]?.[0]||production[car.id-8].idle;
+         const rpm=race?output:production[car.id-8].idle+(inspect.demo===1?2400+920*Math.sin(5.*t):0);
+         if(car.display&&(i===0||distance<12))car.display(t,Math.hypot(v[2],v[3]),race?v[15]:0,v[0],prefs.imperial);
+         car.seat.update(i===0&&race&&view===6&&!lookBack,race?v[6]:0,
+                         race?Math.hypot(v[2],v[3]):0,rpm,dark);
+       }
        car.driver.update(cam,t,dark,state[i],drives[i],mode==="menu",inspect.demo,distance<90,inspect.lights,mode==='menu'?inspect.expression:0,mode==='menu'?inspect.travel**2*(3-2*inspect.travel):air[i][0],mode==="menu"?demoWear(inspect.wear):residue[i]);
     });
     updateWorld(cam,p,high,dark,t,mode,count);

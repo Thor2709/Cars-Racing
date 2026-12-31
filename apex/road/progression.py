@@ -5,12 +5,16 @@ Cameras remain locked to checkpoint 04. No render can replace the old originals.
 import os,time,sys,json
 from match import *
 from audit import metrics
+from rimview import hub_lens,Forms
 from pathlib import Path
 def angles(i):
  p=root.parent/'show/real'/str(i)/'lens.json'
  table=json.loads(p.read_text())
  c=json.loads((root/'oblique-lenses.json').read_text())[i-8]
  table["Oblique"]=c['camera']
+ b=Forms(i)
+ table["Wheel"]=hub_lens(b,0,1,87.,3.,.84)
+ table["RearWheel"]=hub_lens(b,1,1,107.,4.,.838)
  return table
 def preview(i,stage,dst,names):
  old=Path.cwd()

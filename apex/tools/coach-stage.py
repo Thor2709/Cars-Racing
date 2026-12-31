@@ -6,7 +6,7 @@ import sys,os,shutil,json,hashlib,statistics
 root=Path(__file__).resolve().parents[1]
 work=root/'dev/road05'
 stages=['body1','glass2','faces3','hardware4','finish5']
-labels=['Body sections and wheel housings','Roof, pillars and glazing','Nose, rear panels and optics','Wheels and trim','Materials and lighting']
+labels=['Body sections and wheel housings','Roof, pillars and glazing','Nose, rear panels and optics','Suspension, wheel assemblies, exterior fittings and cockpits','Materials and lighting']
 def read(p):return json.loads(p.read_text())
 def collect(num):
  phase=stages[num-1]
@@ -38,12 +38,27 @@ def collect(num):
    if i>=12:
     d['openings']=read(path/'apertures.json')
     assert all(not k['unmatched'] and k['sameWinding']==0 for k in d['openings']),d['openings']
+  if num>=4:
+   d['wheels']=read(path/'wheelcheck.json')
+   d['arches']=read(path/'arches.json')
+   d['fittings']=read(path/'fittings.json')
+   d['sideGrilles']=read(path/'gills.json') if (path/'gills.json').exists() else []
+   assert all(q['unpairedTyreEdgesAboveBead']==0 for q in d['wheels'].values())
+   assert all(not q['unmatched'] and q['sameWinding']==0 for q in d['sideGrilles'])
+   for key,q in d['arches'].items():
+    assert q['states']>12000
+    assert all(j['depthMM']<=0. for wall in q['interference'].values()for j in wall.values()if j), (i,key,q)
   d['renders']=[]
   target=out/f'{i:02}';target.mkdir(exist_ok=True)
   for f in sorted(path.glob('*.jpg')):
    if f.name.endswith('.building.jpg'):continue
    d['renders'].append(f.name)
    shutil.copy2(f,target/f.name)
+  if num==4:
+   for stage,key,filename in [('dialOld','driver','DriverBefore'),('dialC','driver','DriverAfter'),('driverH','detail','Instruments')]:
+    picture=work/stage/f'{i}-{key}.jpg'
+    d['renders'].append(filename+'.jpg')
+    shutil.copy2(picture,target/(filename+'.jpg'))
   for f in ['outline.png','second.png']:
    shutil.copy2(path/f,target/f)
   assert all(key+'.jpg' in d['renders'] for key in ('Profile','Oblique','Front','Rear'))
@@ -107,6 +122,28 @@ def collect(num):
      f"The later two Astons and the BMW have {len(gaps)} cut openings in six front and rear panels. Measured all {sum(k['edges']for k in gaps):,} rim edges in the exported GLBs. Exactly two faces meet at each edge with matching coordinates and opposite order. This is an exact float32 position check on the contact between panel and return. It does not test the rest of the mesh. The individual records include the design depth and minimum, median and maximum distance from the opening to the back of its tapered wall, in millimetres. Run `python presscheck.py draft verify`.",
      '',
      'Use [motor24](../../../../refs/motor24) for additional Porsche photographs. The two cameras in the [local comparison tool](../../../../tools/match-board.cjs) use the original photo files when present. Only the renders, traces, measurements and source links are published here.']
+ if num>=4:
+  apertures=[g for d in diffs for g in d['sideGrilles']]
+  wheels=[w for d in diffs for w in d['wheels'].values()]
+  features=[w for d in diffs for w in d['fittings']]
+  rig=read(step/'rolling.json')
+  total=sum(q['states']-(26 if k.startswith('F') else 1)for d in diffs for k,q in d['arches'].items())
+  lines+=['','### Fittings, driver position and rolling assemblies','',
+   f'Cut {len(apertures)} side openings through their body panels. All {sum(q["edges"]for q in apertures):,} opening edges meet a return surface with the opposite winding. Mapped {len(features)} centres of the mirrors, handles, fuel doors and vents onto the two fixed photographic views. The mean error is {statistics.mean(q["error"] for q in features):.2f} px at 800 px. The largest remaining errors include perspective and camera fit.',
+   '',
+   '| Car | Wheel style | Caliper to wheel | Caliper to rotor | Fittings, mean offset |',
+   '| --- | --- | ---: | ---: | ---: |']
+  for car,d,part in zip(specs,diffs,rig):
+   gap=lambda k:min(a[k]for a in d['wheels'].values())
+   lines.append(f'| {car["title"]} | {part["type"]} | {gap("spinningWheelToCaliperMM"):.2f} mm | {gap("rotatingDiscToCaliperMM"):.3f} mm | {statistics.mean(a["error"]for a in d["fittings"]):.2f} px |')
+  lines+=['',
+   'Each tyre now has model-specific sidewall art and grooves cut into the tread. The spokes, rim, wheel bolts and discs rotate inside the hub while the calipers follow the steering. The radius and width checks use the exported triangles. The disc and caliper dimensions are modelling estimates.',
+   '',
+   f'Compared the body with a convex tyre envelope at rest, at 25 steering positions per front wheel and at {total:,} moving wheel positions at 120 Hz. Tested one circuit lap per model. Results cover those poses and a numerical tolerance of 0.16 mm. Load-dependent tyre deformation, curb strikes and all possible accidents are outside this test.',
+   '',
+   'The new Driver view uses the eye position stored with each GLB. Steering follows rack displacement. Speed and tachometer needles follow live speed and rpm, including the anticlockwise instrument on the 2005 Vantage. The two most recent cabins include a working circuit display. Other switchgear and small dials are decorative. [Source manifest](../../../../refs/motor25) · [Wheel sweep](../../../../docs/Wheel-sweep.json) · [HD sweep](../../../../docs/Wheel-sweep-HD.json)',
+   '',
+   'For the moving test use `node tests/travel.cjs 8 9 10 11 12 13 14` from apex. In road, compile the two Rust libraries using the headers in `arches.py` and `wheelcheck.py`. Run `python arches.py draft verify --all`, `python wheelcheck.py draft verify` and `python trimcheck.py draft verify`. The body solver in `sweep.rs` prunes boxes only when a support plane separates the entire node. Its test suite compares the tree to a direct triangle search.']
  lines+=['','### Reproduce the measurements','',
   'Use the commit that first contains this folder. The hashes in [sources.json](sources.json) identify the modelling and review files. To produce the body, use Python with NumPy, SciPy, Shapely 2.1 or later, Pillow and the project’s native visibility tracer. The comparison scripts also use OpenCV, ModernGL with EGL and the native silhouette scanner. Run these checks from the road source folder after rebuilding the corresponding GLBs.','',
  'Use `python progression.py draft verify` and `python leaks.py draft verify` after compiling the local Rust helper as described in [leaks.py](../../../../road/leaks.py). Each path under `dev/road05/verify` is a fresh measurement. Published checkpoint masters are available separately in the [game releases](https://github.com/Thor2709/Cars-Racing/releases).']

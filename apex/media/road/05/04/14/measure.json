@@ -1,0 +1,1390 @@
+{
+ "stage": "draft",
+ "overlap": 0.95388,
+ "meanPx": 4.06,
+ "p95Px": 9.89,
+ "id": 14,
+ "spec_mm": [
+  5098,
+  1902,
+  1478,
+  3070,
+  890,
+  1621,
+  1622
+ ],
+ "mesh_mm": [
+  5098.0,
+  1902.0,
+  1478.0,
+  3070.0,
+  890.0,
+  1621.0,
+  1622.0
+ ],
+ "error_mm": [
+  0.0,
+  -0.0,
+  0.0,
+  0.0,
+  -0.0,
+  0.0,
+  0.0
+ ],
+ "with_handles_mm": 1916.684,
+ "with_tyres_mm": 1916.684,
+ "with_mirrors_mm": 2176.63,
+ "ground_mm": -0.0,
+ "tyre_radius_mm": [
+  351.55,
+  351.55,
+  351.3,
+  351.3
+ ],
+ "triangles": 565424,
+ "vertices": 348504,
+ "camera": [
+  36.53189297140492,
+  4.652817097152715,
+  -0.7327501904687391,
+  12.610232257302872,
+  180.93675052028956,
+  371.1285237725225,
+  136.43682737249497
+ ],
+ "otherCamera": {
+  "stage": "draft",
+  "overlap": 0.94763,
+  "meanPx": 5.8,
+  "p95Px": 12.54,
+  "glassIoU": 0.90995,
+  "glassPx": 0.948,
+  "screenIoU": 0.81524,
+  "screenPx": 1.009
+ },
+ "initial": {
+  "overlap": 0.95305,
+  "meanPx": 4.1,
+  "otherCamera": {
+   "stage": "../dev/coach04/output",
+   "overlap": 0.95147,
+   "meanPx": 5.3,
+   "p95Px": 13.02,
+   "glassIoU": 0.67478,
+   "glassPx": 0.856,
+   "screenIoU": 0.59269,
+   "screenPx": 1.574
+  }
+ },
+ "inspection": {
+  "slot": 14,
+  "width": 1000,
+  "height": 600,
+  "views": 34,
+  "total": 2,
+  "worst": {
+   "camera": "Tail",
+   "pixels": 2,
+   "largest": 1,
+   "materials": {
+    "Leather": 2,
+    "Suede": 0,
+    "Cognac": 0,
+    "Wood": 0,
+    "Hide": 0,
+    "Russet": 0,
+    "Dash": 0,
+    "Oak": 0,
+    "Gauges": 0,
+    "Ivory": 0,
+    "Needle": 0,
+    "Halo": 0,
+    "Driver display": 0
+   }
+  },
+  "counts": [
+   {
+    "camera": "Photo",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-000",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-015",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-030",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-045",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-060",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-075",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-090",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-105",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-120",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-135",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-150",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-165",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-180",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-195",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-210",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-225",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-240",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-255",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-270",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-285",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-300",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-315",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-330",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Orbit-345",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Roof",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Nose",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Tail",
+    "pixels": 2,
+    "largest": 1,
+    "materials": {
+     "Leather": 2,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Profile",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Reverse",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Front",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Rear",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Top",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   },
+   {
+    "camera": "Oblique",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0,
+     "Hide": 0,
+     "Russet": 0,
+     "Dash": 0,
+     "Oak": 0,
+     "Gauges": 0,
+     "Ivory": 0,
+     "Needle": 0,
+     "Halo": 0,
+     "Driver display": 0
+    }
+   }
+  ]
+ },
+ "edgeTrace": {
+  "slot": 14,
+  "outerSeamDegrees": 0.0301,
+  "maximumDegreesPerMillimetre": 0.619,
+  "p99": 0.23,
+  "peakX": 4146,
+  "peakY": 1029,
+  "samples": 61686
+ },
+ "roofSeams": [
+  {
+   "segments": 381,
+   "open": 0,
+   "orientation": 0,
+   "preJoinGapMM": 1.247
+  },
+  {
+   "segments": 381,
+   "open": 0,
+   "orientation": 0,
+   "preJoinGapMM": 1.247
+  }
+ ],
+ "opticsBefore": {
+  "slot": 14,
+  "stage": "../dev/coach04/output",
+  "views": [
+   {
+    "photo": "primary",
+    "unit": "pixels at 800 px across",
+    "front": true,
+    "reference": [
+     [
+      554.0,
+      202.0
+     ],
+     [
+      752.0,
+      188.0
+     ]
+    ],
+    "mesh": [
+     [
+      593.73,
+      207.79
+     ],
+     [
+      745.2,
+      192.11
+     ]
+    ],
+    "error": [
+     40.15,
+     7.95
+    ],
+    "offset": [
+     [
+      39.73,
+      5.79
+     ],
+     [
+      -6.8,
+      4.11
+     ]
+    ]
+   },
+   {
+    "photo": "oblique",
+    "unit": "pixels at 800 px across",
+    "front": false,
+    "reference": [
+     [
+      75.0,
+      158.0
+     ],
+     [
+      328.0,
+      205.0
+     ]
+    ],
+    "mesh": [
+     [
+      51.25,
+      186.84
+     ],
+     [
+      331.87,
+      242.02
+     ]
+    ],
+    "error": [
+     37.36,
+     37.22
+    ],
+    "offset": [
+     [
+      -23.75,
+      28.84
+     ],
+     [
+      3.87,
+      37.02
+     ]
+    ]
+   }
+  ],
+  "mean": 30.67,
+  "worst": 40.15
+ },
+ "optics": {
+  "slot": 14,
+  "stage": "draft",
+  "views": [
+   {
+    "photo": "primary",
+    "unit": "pixels at 800 px across",
+    "front": true,
+    "reference": [
+     [
+      554.0,
+      202.0
+     ],
+     [
+      752.0,
+      188.0
+     ]
+    ],
+    "mesh": [
+     [
+      556.21,
+      205.59
+     ],
+     [
+      755.85,
+      185.35
+     ]
+    ],
+    "error": [
+     4.22,
+     4.68
+    ],
+    "offset": [
+     [
+      2.21,
+      3.59
+     ],
+     [
+      3.85,
+      -2.65
+     ]
+    ]
+   },
+   {
+    "photo": "oblique",
+    "unit": "pixels at 800 px across",
+    "front": false,
+    "reference": [
+     [
+      75.0,
+      158.0
+     ],
+     [
+      328.0,
+      205.0
+     ]
+    ],
+    "mesh": [
+     [
+      68.66,
+      158.71
+     ],
+     [
+      324.91,
+      206.04
+     ]
+    ],
+    "error": [
+     6.38,
+     3.26
+    ],
+    "offset": [
+     [
+      -6.34,
+      0.71
+     ],
+     [
+      -3.09,
+      1.04
+     ]
+    ]
+   }
+  ],
+  "mean": 4.64,
+  "worst": 6.38
+ },
+ "openings": [
+  {
+   "label": "central lower intake",
+   "edges": 260,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 99.0,
+   "measuredSpanMM": [
+    97.602,
+    100.872,
+    106.126
+   ]
+  },
+  {
+   "label": "kidney grille",
+   "edges": 198,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 86.0,
+   "measuredSpanMM": [
+    81.04,
+    85.521,
+    87.961
+   ]
+  },
+  {
+   "label": "adaptive light cluster",
+   "edges": 202,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 86.0,
+   "measuredSpanMM": [
+    73.864,
+    80.253,
+    87.921
+   ]
+  },
+  {
+   "label": "outboard air inlet",
+   "edges": 164,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 91.0,
+   "measuredSpanMM": [
+    76.484,
+    89.025,
+    94.86
+   ]
+  },
+  {
+   "label": "kidney grille",
+   "edges": 198,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 86.0,
+   "measuredSpanMM": [
+    81.04,
+    85.521,
+    87.961
+   ]
+  },
+  {
+   "label": "adaptive light cluster",
+   "edges": 202,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 86.0,
+   "measuredSpanMM": [
+    73.864,
+    80.253,
+    87.921
+   ]
+  },
+  {
+   "label": "outboard air inlet",
+   "edges": 164,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 91.0,
+   "measuredSpanMM": [
+    76.484,
+    89.025,
+    94.86
+   ]
+  },
+  {
+   "label": "rear licence panel",
+   "edges": 192,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 33.0,
+   "measuredSpanMM": [
+    37.928,
+    55.857,
+    70.512
+   ]
+  },
+  {
+   "label": "L-shaped rear lamp",
+   "edges": 196,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 52.0,
+   "measuredSpanMM": [
+    22.897,
+    54.699,
+    66.426
+   ]
+  },
+  {
+   "label": "exhaust finisher",
+   "edges": 119,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 117.0,
+   "measuredSpanMM": [
+    102.449,
+    116.926,
+    126.764
+   ]
+  },
+  {
+   "label": "L-shaped rear lamp",
+   "edges": 196,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 52.0,
+   "measuredSpanMM": [
+    22.897,
+    54.699,
+    66.426
+   ]
+  },
+  {
+   "label": "exhaust finisher",
+   "edges": 119,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 117.0,
+   "measuredSpanMM": [
+    102.449,
+    116.926,
+    126.764
+   ]
+  }
+ ],
+ "wheels": {
+  "FL": {
+   "tyreRadiusMM": 351.55,
+   "sectionWidthMM": 245.0,
+   "discDiameterMM": 348.0,
+   "spinningWheelToCaliperMM": 31.16,
+   "rotatingDiscToCaliperMM": 0.91,
+   "unpairedTyreEdgesAboveBead": 0,
+   "faces": {
+    "casting": 13646,
+    "disc": 3102,
+    "fixedBrake": 1720
+   }
+  },
+  "FR": {
+   "tyreRadiusMM": 351.55,
+   "sectionWidthMM": 245.0,
+   "discDiameterMM": 348.0,
+   "spinningWheelToCaliperMM": 31.16,
+   "rotatingDiscToCaliperMM": 0.91,
+   "unpairedTyreEdgesAboveBead": 0,
+   "faces": {
+    "casting": 13646,
+    "disc": 3102,
+    "fixedBrake": 1720
+   }
+  },
+  "RL": {
+   "tyreRadiusMM": 351.3,
+   "sectionWidthMM": 275.0,
+   "discDiameterMM": 345.0,
+   "spinningWheelToCaliperMM": 23.86,
+   "rotatingDiscToCaliperMM": 0.91,
+   "unpairedTyreEdgesAboveBead": 0,
+   "faces": {
+    "casting": 13646,
+    "disc": 3102,
+    "fixedBrake": 1720
+   }
+  },
+  "RR": {
+   "tyreRadiusMM": 351.3,
+   "sectionWidthMM": 275.0,
+   "discDiameterMM": 345.0,
+   "spinningWheelToCaliperMM": 23.86,
+   "rotatingDiscToCaliperMM": 0.91,
+   "unpairedTyreEdgesAboveBead": 0,
+   "faces": {
+    "casting": 13646,
+    "disc": 3102,
+    "fixedBrake": 1720
+   }
+  }
+ },
+ "arches": {
+  "FL": {
+   "states": 19232,
+   "shapeMM": [
+    123.28,
+    351.55
+   ],
+   "interference": {}
+  },
+  "FR": {
+   "states": 19232,
+   "shapeMM": [
+    123.28,
+    351.55
+   ],
+   "interference": {}
+  },
+  "RL": {
+   "states": 19207,
+   "shapeMM": [
+    138.28,
+    351.3
+   ],
+   "interference": {}
+  },
+  "RR": {
+   "states": 19207,
+   "shapeMM": [
+    138.28,
+    351.3
+   ],
+   "interference": {}
+  }
+ },
+ "fittings": [
+  {
+   "feature": "mirror",
+   "photo": 0,
+   "reference": [
+    280,
+    108
+   ],
+   "mesh": [
+    277.88,
+    111.77
+   ],
+   "error": 4.323
+  },
+  {
+   "feature": "mirror",
+   "photo": 1,
+   "reference": [
+    715,
+    122
+   ],
+   "mesh": [
+    717.79,
+    119.6
+   ],
+   "error": 3.679
+  },
+  {
+   "feature": "door",
+   "photo": 0,
+   "reference": [
+    214,
+    128
+   ],
+   "mesh": [
+    221.23,
+    127.27
+   ],
+   "error": 7.269
+  },
+  {
+   "feature": "door",
+   "photo": 1,
+   "reference": [
+    667,
+    148
+   ],
+   "mesh": [
+    661.49,
+    149.02
+   ],
+   "error": 5.602
+  },
+  {
+   "feature": "second",
+   "photo": 0,
+   "reference": [
+    119,
+    114
+   ],
+   "mesh": [
+    119.24,
+    112.65
+   ],
+   "error": 1.375
+  },
+  {
+   "feature": "second",
+   "photo": 1,
+   "reference": [
+    567,
+    156
+   ],
+   "mesh": [
+    574.03,
+    161.73
+   ],
+   "error": 9.066
+  },
+  {
+   "feature": "vent",
+   "photo": 0,
+   "reference": [
+    337,
+    249
+   ],
+   "mesh": [
+    345.94,
+    248.98
+   ],
+   "error": 8.941
+  },
+  {
+   "feature": "vent",
+   "photo": 1,
+   "reference": [
+    724,
+    229
+   ],
+   "mesh": [
+    724.0,
+    230.1
+   ],
+   "error": 1.103
+  },
+  {
+   "feature": "fuel",
+   "photo": 0,
+   "reference": [
+    79,
+    112
+   ],
+   "mesh": [
+    74.72,
+    100.97
+   ],
+   "error": 11.828
+  },
+  {
+   "feature": "fuel",
+   "photo": 1,
+   "reference": [
+    495,
+    156
+   ],
+   "mesh": [
+    502.15,
+    163.28
+   ],
+   "error": 10.205
+  }
+ ],
+ "sideGrilles": [
+  {
+   "label": "air breather",
+   "edges": 149,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 27.0,
+   "measuredSpanMM": [
+    25.115,
+    29.321,
+    36.203
+   ]
+  },
+  {
+   "label": "air breather",
+   "edges": 149,
+   "unmatched": [],
+   "sameWinding": 0,
+   "designDepthMM": 27.0,
+   "measuredSpanMM": [
+    25.115,
+    29.321,
+    36.203
+   ]
+  }
+ ],
+ "renders": [
+  "Front.jpg",
+  "Nose.jpg",
+  "Oblique.jpg",
+  "Photo.jpg",
+  "Profile.jpg",
+  "Rear.jpg",
+  "RearWheel.jpg",
+  "Tail.jpg",
+  "Top.jpg",
+  "Wheel.jpg",
+  "DriverBefore.jpg",
+  "DriverAfter.jpg",
+  "Instruments.jpg"
+ ]
+}

@@ -139,6 +139,7 @@ class Body(Forms):
   theta=np.linspace(0,pi/2,[5,8,11][self.detail])
   cut=.54
   t=np.unique(np.r_[np.linspace(0,self.spinewidth,self.bands),cut,self.spinewidth+(1-self.spinewidth)*np.sin(theta)])
+  self.flanges={}
   for side in [-1,1]:
    for X,T in [(xi,t[t>=cut]),(xi[xi<=lo],t[t<=cut]),(xi[xi>=hi],t[t<=cut])]:
     if self.detail:forming.top_sheet(self,X,T,side)
@@ -154,35 +155,48 @@ class Body(Forms):
    if self.detail:
     # Match the wing edge normal to the first row of the sidewall.
     normals[0]=P(self.half(x[0],1)*side,0,-1)
+   self.flanges[side]=len(self.geo['Shell','Paint'])
    self.sheet('Paint',g,[0,0,side],norm=normals)
    # Carry the undertray outward to the returns at both sills.
    mid=xi[(xi>self.fa+self.arch[0]+8)&(xi<self.ra-self.arch[1]-8)]
    s=self.wall(mid,self.rock(mid)+3,side)
    self.sheet('Well',np.stack([s,s*P(1.,1.,.603)+P(0,22,0)]),[0,-1,0])
-   pts=self.wall(xi,self.underside(xi),side)
-   off=pts.copy();off[:,2]-=side*42
-   self.sheet("Rubber",np.stack([pts,off]),[0,-1,0])
+   if self.detail:
+    from tubs import tub,threshold
+    threshold(self,xi,side)
+   else:
+    pts=self.wall(xi,self.underside(xi),side)
+    self.sheet('Rubber',np.stack([pts,pts-P(0.,0.,side*42.)]),[0,-1,0])
    # Body returns inside the wheel arches, wheel-house liners and the
    # lips themselves are separate from the rotating wheel meshes.
    for j in range(2):
+    if self.detail:
+     forming.wing_lip(self,j,side)
+     tub(self,j,side)
+     continue
     a=self.opening(j);b=self.underside(a)
     curve=self.wall(a,b,side,-self.ref['lip'][0]*.31)
-    if self.detail:forming.wing_lip(self,j,side)
-    else:self.tube('Paint',curve,self.ref['lip'][0]*.462,7,axis=[0,0,1])
+    self.tube('Paint',curve,self.ref['lip'][0]*.462,7,axis=[0,0,1])
     liner=curve.copy();liner[:,2]=side*(self.track[j]*.5-self.tyres[j,0]*.58-78)
     self.sheet("Rubber",np.stack([curve,liner]),[0,-1,0])
     inside=liner.copy();inside[:,1]=np.minimum(self.rock(a),b-10)
     self.sheet("Well",np.stack([liner,inside]),[0,0,side])
    A=np.linspace(lo,hi,67 if self.detail else 24);U=np.full_like(A,cut*side)
-   sill=self.top(A,U);base=sill.copy();base[:,2]=side*(self.rail0-45);base[:,1]=447
-   self.sheet("Leather",np.stack([sill,base]),[0,0,-side])
-   self.tube('Leather',sill- [0,7,0],8,6)
+   sill=forming.deck(self,A,U) if self.detail else self.top(A,U)
+   base=sill.copy();base[:,2]=side*(self.rail0-45);base[:,1]=447
+   if self.detail:forming.padding(self,side,A,sill)
+   # Subdivide before pulling trim around the wheelhouses. A single
+   # straight chord from the new sill to the floor crosses the tyre.
+   u=np.linspace(0.,1.,17 if self.detail else 2)[:,None,None]
+   self.sheet('Leather',lerp(sill,base,u),[0,0,-side])
+   self.tube('Leather',sill- [0,12,0],7.6,6)
   length=min(hi,self.ra-self.arch[1]-119.) if self.detail else hi
   self.box('Leather',[(lo+length)*.5,416,0],[length-lo+93,72,self.rail0*1.804],18)
   for xx,sign in ((lo,1),(hi,-1)):
    v=np.r_[-t[(t<=cut)&(t>0)][::-1],t[t<=cut]]
-   edge=self.top(xx,v);base=edge.copy();base[:,1]=431
-   self.sheet('Leather',np.stack([edge,base]),[sign,0,0])
+   edge=forming.deck(self,xx,v) if self.detail else self.top(xx,v)
+   base=edge.copy();base[:,1]=431
+   self.sheet('Leather',lerp(edge,base,u),[sign,0,0])
    self.tube('Leather',edge,11,6)
   self.box('Well',[(self.tail+self.nose)*.5,265,0],[self.tail-self.nose-537,67,self.W*.495],18)
   self.box('Well',[self.axis,259,0],[self.wb-self.rad.sum()-131,140,self.W*.699],21)
@@ -202,6 +216,9 @@ class Body(Forms):
    for ix,sign in [(0,-1),(-1,1)]:g[:,ix]=self.wall(xx,y[:,ix],sign)
    self.sheet("Paint",g,[d,0,0])
    bottom=g[-1].copy();bottom[:,0]-=d*288;bottom[:,1]+=6
+   if self.detail:
+    from tubs import tray
+    bottom=tray(self,bottom,int(not front))
    self.sheet('Well',np.stack([g[-1],bottom]),[0,-1,0])
 
 

@@ -68,6 +68,8 @@ def wire(b,front,centre,dx=0):
  if front:b.rig['lamps'].append([*p,dx,-.077,-.997,.085])
  else:b.rig['stops'].append([*p,dx,.043,.999,.115])
 def exterior(b):
+ from fittings import handle,marker,fuel
+ from gills import intakes
  idx=b.slot;slot=b.a;bright='Bright' if idx in (10,11,12,14) else 'Gloss'
  # Cut lines follow the door outlines traced in each source elevation.
  for sg in (-1,1):
@@ -77,14 +79,12 @@ def exterior(b):
    c=open_cv(p,[20,29,28,19,39,32,24][slot])
    if j:c=c[len(c)//3:]
    s.seam('Shadow',c,2.45 if idx<=11 else 2.04,1.37,9)
-   x,y=b.grips[j]
-   y=min(y,b.sash(x)-40)
-   w=151 if idx!=10 else 107
-   if idx in (8,9,10,11,14):
-    if idx in (8,9,11,14):s.fill('Gloss',squircle(x,y,w*.904,39,24,.77),1.8)
-    s.plaque('Bright' if idx in (10,11) else 'Paint' if idx==14 else 'Gloss',rect(x,y+3,w,22 if idx==14 else 13,6),14.,8.,1.6,bright,3)
-    if idx<=11:s.plaque('Steel',squircle(x+64,y-8,15,15,12),10.,2.,1.9,'Bright',2)
-   else:s.plaque('Paint',rect(x,y,w,23,11),3,4,2.4,'Shadow',3)
+   # Door grips sit proud of the painted shell. Keep these projections
+   # distinct from the body datum for the dimensional inspection.
+   b.origins['Fittings']=b.origins['Shell']
+   b.part='Fittings'
+   handle(b,s,sg,j)
+   b.part='Shell'
   # Belt moulding, door sills and lower returns.
   u,v=b.axles
   ta=b.arch[0]+15;tb=b.arch[1]+15
@@ -106,53 +106,11 @@ def exterior(b):
    y=b.y(86)
    s.plaque('Paint',rect(b.axis+46,y,b.wb-931,31,10),10,3,2.7,'Shadow')
    s.seam('Bright',[(b.fa+529,y+3),(b.ra-470,y+3)],3.4,14)
-   s.fill('Amber',rect(b.fa+410,y-4,61,23,8),5.,5)
-  if idx==9:
-   # The vented Special Wishes quarter has a recessed opening and
-   # three horizontal guide vanes in place of the stone-guard decal.
-   x=b.ra-433
-   m=cv([(x-187,293),(x-164,630),(x-103,657),(x+24,620),(x+71,554),(x+15,339),(x-12,283)],31)
-   s.plaque('Well',m,6.4,0.,4.6,'Paint')
-   for n in range(3):
-    y=380.+91.*n
-    u=np.linspace(-1,1,17)
-    q=x-65+u*(99.+(2-n)*5)
-    p=b.wall(q,y+8*u+7*(1-u*u),sg,11.)
-    g=b.wall(q+9,y+6*u,sg,38.+10.*(1.-u**2))
-    blade=np.stack([p+[0,-8,0],g+[0,-3,0],g+[0,2,0],p+[0,8,0]])
-    b.sheet('Gloss',blade,[0,0,sg])
-    b.tube('Gunmetal',g+[0,3,0],2.2,5)
-   s.fill('Amber',rect(b.fa+349,639,63,23,7),6.,4)
-  if idx in (10,11,12,13):
-   start=b.fa+b.arch[0]+43
-   end=b.sides[0][0,0]-53
-   if idx==13:end+=270
-   data={10:(669,88,320),11:(672,65,379),12:(711,80,375),13:(724,147,433)}
-   y,h,w=data[idx];x=start+w*.5
-   if idx==10:
-    s.plaque("Steel",squircle(x,y,w,h,36,.586),6.,2.,5.8,'Bright')
-    for i in [-1,1]:s.seam('Shadow',[(x-w*.41,y+i*17),(x+w*.41,y+i*17)],6.6,13.)
-   if idx==11:
-    s.plaque('Gloss',cv([(start-55,y-h*.5),(start+w-35,y-h*.5),(start+w+35,y+h*.5),(start+14,y+h*.5)],11),3.,0.,3.,'Gloss')
-   if idx>=12:
-    f=cv([(start-10,y+h*.3),(start+33,y-h*.54),(start+w*.61,y-h*.52),(start+w,y+h*.52),(start+45,y+h*.43)],16)
-    s.plaque('Gloss',f,6.,2.,4.,'Gloss')
-    s.fill('Well',f,8.2)
-   s.seam('Gloss' if idx==13 else 'Bright',[(start-48,y),(start+50,y+3),(start+w+34,y+6)],9.2,17.8,13,8)
-   if idx==12:s.plaque('Bright',squircle(start+1,y-153,39,36,16),4.,4.,3.1,'Gloss')
-  if idx==14:
-   A=b.fa+b.arch[0]+43
-   s.plaque('Gloss',cv([(A,338),(A+82,388),(A+118,614),(A+64,641),(A+24,522)],18),6,2,4,'Steel')
-   s.seam('Bright',[(A+21,376),(A+64,450),(A+99,598)],6.1,12)
+  intakes(b,sg)
+  marker(b,sg)
+  fuel(b,sg)
   x=np.linspace(b.wind[0]+60,b.wind[-1]-119,60)
   b.tube(bright,b.wall(x,b.sash(x)-26,sg,2),4.9 if idx in (11,14) else 3.,7,axis=[0,0,1])
-  if (sg==1 and idx in (8,11,12,14))or(sg==-1 and idx in (9,10,13)):
-   xx=b.fa if idx==9 else b.ra
-   x0=xx+(-91 if idx==9 else 188)
-   y0=b.sash(x0)-118
-   shape=rect(x0,y0,189,141,31) if idx in (8,14) else squircle(x0,y0,129,118,31)
-   s.seam('Shadow',shape,2,1.,11)
-   if idx==10:s.fill('Bright',shape,4.,6.)
  # Bonnet panel divisions.
  if hasattr(b,'press'):return
  for sg in (-1,1):

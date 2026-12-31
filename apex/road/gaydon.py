@@ -245,6 +245,8 @@ def am6_rear(b):
  q=np.array([[112.,260.,872.],[82.,223.,886.],[74.,210.,905.],[85.,185.,907.],[117.,166.,898.],
              [353.,145.,767.],[483.,153.,699.]])
  floor=np.stack([P(b.L-x-156.*z*z-99*z**10,y+21.*z**8,z*w)for x,y,w in q])
+ from tubs import tray
+ floor=tray(b,floor,1)
  b.sheet('Gloss',floor,[1,-.22,0])
  for k,sg in [(0,-1.),(-1,1.)]:
   end=floor[:,k];inner=end-P(0.,0.,sg*121.)

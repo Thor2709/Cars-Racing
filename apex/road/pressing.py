@@ -142,7 +142,8 @@ class Press:
   b.sheet('Paint',np.stack([lip,edge]),[0,-1,0])
   target=edge.copy();target[:,1]+=8.
   target[:,0]=seam-self.sign*219.;target[:,2]*=.91
-  b.sheet('Well',np.stack([edge,target]),[0,-1,0])
+  from tubs import tray
+  b.sheet('Well',np.stack([edge,tray(b,target,0 if self.sign<0 else 1)]),[0,-1,0])
   self.surface=(S,H,g,fine)
  def pocket(self,contour,depth,sg=1,wall='Shadow',base='Well',taper=.96,axis=None,label=None):
   # Insert only physical openings. Badge outlines and skin seams sit on

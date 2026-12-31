@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 11:48 UTC
+## Development build 05 · 31 December, 12:13 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -51,6 +51,26 @@ The combined viewer includes 3,840-pixel portraits and 695-pixel previews. The [
 The 22:44 project note requests one brief before-and-after image for each 30 minutes of active development. Each update will identify the interval in UTC and distinguish test images from the live build. The [11:16 to 11:46 sheet](../media/updates/2026-12-31-1146.jpg) shows the driver view in the 944 Turbo S and the BMW's revised front wheel.
 
 Both the race and studio meshes passed the revolving brake tests after a pin on the high-detail calipers was moved. All seven models completed a lap in the instrumented test. The next task is to measure whether the tyres enter the liners and body under the recorded suspension movements. Driver camera position, moving instruments and the two modern central displays are in development. Checkpoint 04 remains live.
+
+### 12:11 UTC · Suspension and the view from the driver’s seat
+
+The follow-up project note at 22:53 asks each half-hour sheet to cover every changed topic. Keep one compact image per period, combining visual comparisons with measured results. Continue publishing full evidence in the repository and a complete Three.js ZIP in Drive at each actual checkpoint.
+
+The seven road cars now share a Rust suspension model with the renderer. Steering angle, caster, camber gain, corner travel and track-width changes affect the tyre contact point. Camber thrust enters the combined-slip tyre calculation before saturation. The DB5 and 1977 Vantage rear wheels follow a common axle angle. The linked-wheel model constrains tilt only. Their vertical loads are still integrated per corner. The film cars retain their previous wheel kinematics.
+
+Reworked the wheel tubs and undertrays, shortened the DB5 front bumper returns by 22 mm and allowed more space at the front of both the 930 and latest Vantage. Changed the pitch reference from ground level to mean hub height. A sample of maximum compression, droop and steering missed brief contact events, so the final test checks every simulated step. All 523,028 moving wheel poses on seven separate laps, 350 front-wheel steering positions and 28 neutral checks cleared in both test mesh resolutions. The closest measured gap was about 2.2 mm on the race mesh and 1.1 mm on the HD mesh. The envelope tolerance is 0.16 mm. The results apply to these laps and the named body parts. They cannot guarantee no contact at other settings or during accidents. [Measured poses and dial checks](Wheel-sweep.json)
+
+The original cockpit positions hid 56 of 598 scale marks. Adjusted four columns, two pairs of dials and the 930 column shroud. At default eye height with the wheel centred, the revised road cars expose all 598 marks. The 2005 Vantage has a counter-rotating rev counter and the two newest interiors show gear, speed and position on a live circuit map. The seat, column and linkage dimensions are estimated from reference images and suspension layout.
+
+The nine additional [multi-lap races](Suspension-races.json) covered 208 car-laps in production and mixed grids. Every car finished, with no stops reported or excessive lane departures flagged by that test. Separate tests cover reverse, stability and traction aids, braking, neutral steering on a curve and camera continuity. The 930 rear script is reversed in the inspection renders. Correct it during pass five. Checkpoint 04 remains live.
+
+### 12:13 UTC · Fourth correction on all seven road cars
+
+**28 of 35 road-car revisions have passed the stage checks.** The [fourth review](../media/road/05/04) has ten views of each car, two camera traces and measurements. It includes model-specific treads, castings, rotating discs, fixed calipers, side openings, handles, mirrors, cockpit assemblies and live instruments. The 49 exterior fitting marks project an average of 4.47 pixels away from the corresponding marks on the 800-pixel reference views. The BMW fuel door and the 2005 Vantage door handle are still over 10 pixels off in at least one view.
+
+The 12 side vents have 1,612 checked boundary edges. Roof joins passed on all 4,984 standard and 6,064 HD edges. Brake clearances at every rotation were positive, with a minimum 0.82 mm between rotating discs and stationary brake parts on the HD mesh. The [HD instrument and travel tests](Wheel-sweep-HD.json) also passed. The first seven pre-release cockpit comparisons are available in the review folders. Checkpoint 04 is unchanged.
+
+With opaque windows, the interior test still picked up 69 pixels across 238 views, including a group of five at the foot of the 1977 Aston windscreen. This is a high-priority fix for pass five, alongside badging, paint and lighting. The steering corrections above are independent of the remaining exterior work.
 
 ## Checkpoint 01 · Historical record
 

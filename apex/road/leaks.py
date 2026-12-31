@@ -6,7 +6,7 @@ from progression import *
 def raster(slot,stage):
  d,att=decode(root/stage/f'{slot}.glb')
  positions=[];faces=[];offset=0
- colors=['Background','Exterior','Openings','Leather','Suede','Cognac','Wood']
+ colors=['Background','Exterior','Openings','Leather','Suede','Cognac','Wood','Hide','Russet','Dash','Oak','Gauges','Ivory','Needle','Halo','Driver display']
  for name,m,v,n,f in batches(d,att):
   q=2 if m in ('Glass','Privacy') else colors.index(m) if m in colors[3:] else 1
   positions.append(v*[-.001,.001,-.001])
@@ -41,7 +41,7 @@ def study(i,stage,dst):
   area+=total
   if biggest>largest:
    largest=biggest
-   palette=np.array([[21,19,19],[101,85,67],[70,178,189],[249,231,42],[57,48,244],[0,180,242],[231,41,134]],np.uint8)
+   palette=np.array([[21,19,19],[101,85,67],[70,178,189],[249,231,42],[57,48,244],[0,180,242],[231,41,134],[78,170,41],[155,251,10],[210,120,14],[19,218,0],[54,47,226],[125,125,250],[222,88,54],[0,236,224],[116,223,215]],np.uint8)
    im=palette[img]
    cv2.putText(im,k,(15,32),cv2.FONT_HERSHEY_DUPLEX,.9,(226,245,235),1,cv2.LINE_AA)
    cv2.imwrite(str(dst/'inspect.png'),im)

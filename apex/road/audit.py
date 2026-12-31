@@ -44,7 +44,7 @@ def metrics(slot,folder='draft'):
  counts=[sum(len(a[-1]) for a in globs),sum(len(a[2]) for a in globs)]
  if __name__=='__main__':
   print(slot,'errors mm',np.around(dif,1),'lower envelope incl sidewalls, delta',round(np.ptp(edges[:,0])-b.W,2),'centre',round(main[:,2].min()+b.axis,1),round(main[:,2].max()+b.axis-b.L,1),'ground',total[:,1].min().round(3),'radius',np.round(np.array(tyres)-b.rad.repeat(2),1))
- return dict(id=slot,spec_mm=dim,mesh_mm=np.round(computed,3).tolist(),error_mm=dif.tolist(),with_tyres_mm=round(span[0],3),with_mirrors_mm=round(np.ptp(total[:,0]),3),ground_mm=round(total[:,1].min(),4),tyre_radius_mm=np.round(tyres,2).tolist(),triangles=counts[0],vertices=counts[1])
+ return dict(id=slot,spec_mm=dim,mesh_mm=np.round(computed,3).tolist(),error_mm=dif.tolist(),with_handles_mm=round(np.ptp(np.vstack([v for node,mat,v,n,f in globs if node in ('Shell','PodL','PodR','Fittings')])[:,0]),3),with_tyres_mm=round(span[0],3),with_mirrors_mm=round(np.ptp(total[:,0]),3),ground_mm=round(total[:,1].min(),4),tyre_radius_mm=np.round(tyres,2).tolist(),triangles=counts[0],vertices=counts[1])
 if __name__=='__main__':
  for slot in range(8,15):metrics(slot,sys.argv[1] if len(sys.argv)>1 else 'draft')
 

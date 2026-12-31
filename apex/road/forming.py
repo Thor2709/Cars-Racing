@@ -85,11 +85,11 @@ stations={
 # wing crown fraction, transverse shoulder drop, front and rear wrap, in mm.
 tooling={
  8:((33,31),18,4,.795,75,133,118),
- 9:((36,29),16,5,.742,107,108,159),
+ 9:((47,29),16,5,.742,107,108,159),
  10:((35,31),10,3,.791,111,152,152),
  11:((37,36),19,4,.841,71,112,113),
  12:((28,26),13,3,.746,104,172,175),
- 13:((29,27),15,4,.762,93,211,179),
+ 13:((37,32),15,4,.762,93,211,179),
  14:((36,37),17,4,.819,74,151,131)
 }
 def sections(b):
@@ -231,7 +231,7 @@ def wing_lip(b,j,side):
  theta=np.linspace(-pi*.5,pi*.5,73 if b.detail==1 else 117)
  width=b.roll_width;high=b.roll_height
  rows=[]
- for s,out in [(1.0,-.7),(.81,.37*high),(.34,high),(.14,high),(.036,.65*high),(0.,-1.6),(0.,-11.)]:
+ for s,out in [(1.0,-.7),(.81,.37*high),(.34,high),(.14,high),(.036,.65*high),(0.,-1.4),(0.,-3.2)]:
   rad=r+width*s
   xx=a+np.sin(theta)*rad;yy=h+np.cos(theta)*rad
   left=b.rock(xx[0])+5.;right=b.rock(xx[-1])+5.
@@ -239,13 +239,40 @@ def wing_lip(b,j,side):
   yy=np.r_[np.linspace(left,h,4)[:-1],yy,np.linspace(h,right,4)[1:]]
   rows.append(b.wall(xx,yy,side,out))
  b.sheet('Paint',np.stack(rows),[0,0,side])
- b.tube('Rubber',rows[-1],3.,5,axis=[0,0,1])
+ b.tube('Rubber',rows[-1],1.48,5,axis=[0,0,1])
  return rows[-1]
+def deck(b,x,t):
+ # Re-parameterize the top sheet around the actual daylight opening.
+ # The old cut left a horizontal ledge at 54 percent of the half-width
+ # under the steering column. Move the painted edge under the side rail.
+ a=np.abs(t)
+ ox=clamp(x,b.nose,b.tail)
+ blend=soften((ox-b.wind[0]+21.)/163.)*(1.-soften((ox-b.ra+(246. if b.slot in (12,13) else 116.))/(357. if b.slot in (12,13) else 414.)))
+ beam=b.pane_side(ox,b.rail_floor(ox),1,-17.)[...,2]
+ edge=lerp(.54,clamp(beam/b.half(ox),.60,.917),blend)
+ remap=np.where(a<=.54,a*edge/.54,1.-(1.-a)*(1.-edge)/.46)
+ return b.top(x,np.sign(t)*remap)
+def padding(b,side,stations,sill):
+ # A round, padded upper rail and a band of armrest trim inside the door.
+ # Keep the rear part away from the leading wall of the wheel tub.
+ x=stations
+ v=b.pane_side(x,b.rail_floor(x),side,-25.)
+ line=sill.copy()
+ line[:,2]=v[:,2]-side*9.
+ line[:,1]=np.minimum(sill[:,1]-12.,v[:,1]+14.)
+ l=clearance(b,line)
+ tuck=soften((x-b.ra+701.)/364.)[:,None]*P(0.,15.,0.)
+ arrays=[sill+P(0.,-4.,side*7.)-tuck,sill+P(0.,.41,side*3.)-tuck,
+         l+P(0.,5.,-side*5.),l-P(0.,1.,side*13.),l-P(0.,67.,side*3.)]
+ b.sheet('Dash',np.stack(arrays),[0,1,-side])
+ b.tube('Suede',l-P(0.,5.,side*14.),2.1,5,axis=[0.,1.,0])
+ if b.slot>=12:
+  b.tube('Satin',l-P(0.,35.,side*11.),3.44,6,axis=[0.,1.,0])
 def top_sheet(b,X,T,side):
  x,t=np.meshgrid(X,T*side)
- g=b.top(x,t)
- dx=b.top(x+.15,t)-b.top(x-.15,t)
- dt=b.top(x,t+.00009)-b.top(x,t-.00009)
+ g=deck(b,x,t)
+ dx=deck(b,x+.15,t)-deck(b,x-.15,t)
+ dt=deck(b,x,t+.00009)-deck(b,x,t-.00009)
  # Cross product is chosen for this grid's increasing column/row order.
  n=np.cross(dx,dt)*side
  shoulder=np.abs(t)>.99998
@@ -291,7 +318,7 @@ def interior_limits(b):
  # Keep the seat bolsters out of the wheelhouses. Transform the surface
  # normals using the same Jacobian as the vertex positions.
  for (name,mat),groups in b.geo.items():
-  if name!='Shell' or mat not in ('Cognac','Suede','Wood','Leather'):continue
+  if name!='Shell' or mat not in ('Cognac','Suede','Wood','Leather','Hide','Russet','Dash','Oak'):continue
   for k,(v,n,uv,ix) in enumerate(groups):
    v1=clearance(b,v)
    if not np.any(np.abs(v-v1)>1.e-6):continue

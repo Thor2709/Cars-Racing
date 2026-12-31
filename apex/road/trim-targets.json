@@ -1,0 +1,9 @@
+[
+ {"slot":8,"primary":{"mirror":[610,146],"door":[651,186],"repeater":[548,238]},"oblique":{"mirror":[627,191],"door":[544,239],"repeater":[698,257],"fuel":[423,205]}},
+ {"slot":9,"primary":{"mirror":[638,141],"door":[666,190],"repeater":[599,196]},"oblique":{"mirror":[152,134],"door":[222,182],"repeater":[110,174]}},
+ {"slot":10,"primary":{"door":[680,202],"vent":[605,261]},"oblique":{"mirror":[305,378],"door":[429,398],"vent":[305,416]}},
+ {"slot":11,"primary":{"mirror":[180,192],"door":[118,222],"repeater":[310,300],"vent":[215,277]},"oblique":{"mirror":[267,216],"door":[184,238],"vent":[331,271]}},
+ {"slot":12,"primary":{"mirror":[600,219],"door":[649,250],"vent":[530,282],"repeater":[538,315]},"oblique":{"mirror":[638,204],"door":[576,254],"vent":[671,248],"repeater":[668,276]}},
+ {"slot":13,"primary":{"mirror":[360,289],"door":[414,314],"vent":[334,326]},"oblique":{"mirror":[247,193],"door":[180,213],"vent":[312,238]}},
+ {"slot":14,"primary":{"mirror":[280,108],"door":[214,128],"second":[119,114],"vent":[337,249],"fuel":[79,112]},"oblique":{"mirror":[715,122],"door":[667,148],"second":[567,156],"vent":[724,229],"fuel":[495,156]}}
+]

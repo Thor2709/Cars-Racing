@@ -96,6 +96,13 @@ for num,key in enumerate(['body1','glass2','faces3','hardware4','finish5'],1):
   fromdir(proofs,'**/*.jpg **/*.png **/*.md **/*.json')
   fromdir(app/'tools','coach-stage.py checkpoint.py match-board.cjs')
   if num>=3:fromdir(app/'refs','motor24')
+  if num>=4:
+   fromdir(app/'refs','motor25')
+   fromdir(app/'road','textures/*.png')
+   fromdir(app/'tests','driverseat.cjs driverseat.js travel.cjs')
+   fromdir(app/'tools','wheel-proof.py')
+   fromdir(app/'docs','Wheel-sweep*.json Handling.json Suspension-races.json')
+   fromdir(app/'build','engine.wasm *.rs *.js',{'vehicles.js'})
   fromdir(app/'docs','*.md')
 print('Prepared',*sorted(parts),flush=True)
 

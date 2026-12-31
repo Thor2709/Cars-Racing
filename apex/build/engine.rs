@@ -2,6 +2,7 @@
 #![allow(static_mut_refs)]
 include!("impulse.rs");
 include!("patch.rs");
+include!("suspension.rs");
 include!("controls.rs");
 include!("roadcars.rs");
 include!("powertrain.rs");
@@ -217,7 +218,17 @@ pub unsafe extern "C" fn tick(
             } else {
                 (if front { 0.49 } else { -0.51 }) * rig[0]
             };
-            let y: f32 = if w % 2 == 0 { -0.5 } else { 0.5 } * rig[1 + w / 2];
+            let nominal=sign_side(w)*0.5*rig[1+w/2];
+            let delta=if front {ackermann(c.steer,nominal,rig[0])} else {0.};
+            let radius = rig[3+w];
+            // Sample all four links at the start of this substep so a
+            // coupled rear axle is independent of wheel iteration order.
+            let stroke=old_travel[w]+old_hubs[w];
+            let gamma=inclination(model,w,c.roll,stroke,delta,old_hubs[3]-old_hubs[2]);
+            let dy=lateral_shift(model,w,c.roll,stroke);
+            let contact_offset=radius*gamma.sin();
+            let y=nominal+dy+contact_offset*delta.cos();
+            let x=x-contact_offset*delta.sin();
             let (sn, cs) = c.heading.sin_cos();
             let track_x = c.lane + (y * cs + x * sn) / (1. + bank * bank).sqrt();
             let track_s = c.s + (x * cs - y * sn) / (1. - k * c.lane).max(0.64);
@@ -293,12 +304,6 @@ pub unsafe extern "C" fn tick(
                     1.32 + clean * 0.071 - (dyno.surface[w] - 86.).abs() * 0.0025
                 }
             };
-            let delta = if front {
-                ackermann(c.steer, y, rig[0])
-            } else {
-                0.
-            };
-            let radius = rig[3 + w];
             let drive_share = 0.5 * if front { drive_front } else { 1. - drive_front };
             let tractive = drive * drive_share;
             let mu_ratio = if material == 0 && !dirt {
@@ -337,6 +342,7 @@ pub unsafe extern "C" fn tick(
                 if kerb { 3 } else { material },
                 fz,
                 delta,
+                gamma,
                 sport,
             );
             c.angle[w] = (c.angle[w] + c.spin[w] * DT) % std::f32::consts::TAU;

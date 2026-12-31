@@ -8,6 +8,7 @@ const slots={
  front:[20,22,2010,417],back:[2066,22,2010,417],script:[18,510,2400,412],
  hub:[3000,488,900,900],crest:[32,990,1600,1034],mark:[1700,1040,1200,340],
  lettering:[24,2072,4032,292],frontTyre:[30,2410,1996,306],rearTyre:[2062,2410,1996,306],dial:[32,2790,1180,1180],
+ calliper:[1720,1430,1134,184],stamp:[2908,1430,1150,184],hand:[1720,1640,1512,392],mBadge:[3252,1650,801,350],
  rotor:[1290,2830,1180,1140],spec:[2510,2880,1510,442],paint:[2500,3500,1540,520]
 };
 const serif='DejaVu Serif',sans='DejaVu Sans',compact="Liberation Sans";
@@ -21,7 +22,7 @@ function patch(key,content,w,h){
  return '<g transform="translate('+(x+(a-sc*w)/2)+' '+(y+(b-sc*h)/2)+') scale('+sc+')">'+content+'</g>';
 }
 function plate(key,name,x){
- const early=x===2||x===3,uk=x>=2&&x<=5,black=early;
+ const uk=x>=2&&x<=5,black=x===2;
  const bg=black?K:uk&&key==='back'?'#ffc428':W,fg=black?S:K;
  let s=rect(1,1,518,106,fg,9)+rect(3,3,514,102,bg,8);
  if(x===6){
@@ -69,19 +70,61 @@ function roundel(){
 function stamp(key,i,circle=false){
  let s='';
  if(circle)s+=circ(600,600,562,K,S,13);
- if(i<2)s+='<g transform="translate(201 98) scale(1.33)">'+shield()+'</g>';
+ if(circle && (i===2||i===3)){
+  const face=i===2?'#a6abae':'#bdbfc1';
+  s=circ(600,600,576,face,'#f5f1df',35)+circ(600,600,475,face,'#343435',15)+circ(600,600,383,face,'#3d3735',16);
+  if(i===3)s+=line('M365 217 L752 219 926 545 720 904H399L230 553 346 327 725 326 787 428 412 429 328 553 445 793H670L784 552 724 495H365L414 614H637L609 682H521L472 629H358L461 759H658L729 586 643 491H414','#892515',13,'#a32525');
+  else s=circ(600,600,546,'#95999c','#ced1d2',16)+circ(600,600,437,'#a5a9ad','#464a4d',24)+circ(600,600,379,'#86898b','#eeeded',19);
+  return patch(key,s,1200,1200)
+ }
+ if(circle&&i===0) {
+  let seal=shield().replaceAll(G,'#b4b5b6').replaceAll(K,'#696969').replaceAll('#9c1a20','#656565').replaceAll('#75542a','#58595b').replaceAll('#271f18','#555657');
+  s=circ(600,600,590,'#bbbec1','#68686a',16)+'<g transform="translate(223 146) scale(1.23)">'+seal+'</g>'
+ } else if(i<2)s+='<g transform="translate(201 98) scale(1.33)">'+shield()+'</g>';
  else if(i<6)s+='<g transform="translate(0 356)">'+wings()+'</g>';
  else s+='<g transform="scale(2.344)">'+roundel()+'</g>';
  return patch(key,s,1200,1200);
 }
+const cluster=require('./cluster.json');
 function dial(i,r){
- let s=circ(500,500,486,K,S,7)+circ(500,500,463,"#151820",K,6);
- for(let j=0;j<61;j++){
-  let a=-139+j*4.6;let c=j>=[50,51,49,53,55,54,49][i]?"#ea4833":W;
-  s+='<g transform="rotate('+a+' 500 500)">'+rect(496,70,j%5?6:10,j%5?24:49,c)+'</g>';
-  if(j%5===0)s+=title(500+333*Math.sin(a*Math.PI/180),526-333*Math.cos(a*Math.PI/180),''+(r?Math.round(j*[8,8,7,7,8,8,6][i]/60*10)/10:Math.round(j*[280,300,280,280,320,340,260][i]/60)),52,W,400);
+ // Angles increase clockwise from twelve. The simulation reads these
+ // same endpoints from the cockpit manifest in the glTF file.
+ const [last,step,units,first,end,red]=cluster[i][r?'tach':'speed'];
+ const vintage=i===2||i===3,reverse=i===4&&r,digital=i>=5,cream=i===4;
+ const major=last/step,n=major*(r?5:4);
+ const ink=vintage?'#efeede':cream?'#ffffff':'#fafafa',rose=i<2?'#ff6d32':'#fb3822';
+ const face=cream?'#424546':digital?'#101621':vintage?'#1a1a19':'#181818';
+ let s=circ(500,500,490,face,vintage?'#aeaba6':K,6);
+ if(vintage)s+=circ(500,500,441,face,ink,3);
+ if(cream)s+=circ(500,500,474,face,'#acafa9',28)+circ(500,500,389,face,'#aeb1ae',12);
+ if(digital){
+   const accent=i===6?'#91b8de':'#b2d6af';
+   s+=circ(500,500,464,face,accent,8)+circ(500,500,312,'#131820','#414950',10);
  }
- s+=title(500,243,r?'× 1000':'km/h',46,W,500)+line('M490 507 L179 736 L514 504Z','#ce3019',6,'#d3461d')+circ(500,500,50,K,S,5);
+ const at=(a,r)=>[500+r*Math.sin(a*Math.PI/180),500-r*Math.cos(a*Math.PI/180)];
+ for(let j=0;j<=n;j++){
+  const value=j*last/n,a=first+j/n*(end-first);
+  const thick=j%(n/major)===0,c=value>=red?rose:ink;
+  let bg=rect(thick?495:497,61,thick?10:6,thick?54:24,c);
+  if(r&&value>=red)bg+=rect(491,16,18,36,rose);
+  s+='<g transform="rotate('+a+' 500 500)">'+bg+'</g>';
+  if(!thick)continue;
+  const [x,y]=at(a,cream?345:320);
+  s+=title(x,y+(r?27:20),''+(r?value/1000:value),r?78:56,c,vintage?500:600,compact);
+ }
+ if(cream){
+  if(!r)for(let j=0;j<=16;j++){
+    const a=first+20*j/(last*1.609344)*(end-first),[x,y]=at(a,248);
+    s+=title(x,y+12,String(j*20),31,'#dfdfdb',400,compact);
+  }
+  const x=reverse?215:785;
+  s+=rect(x-177,405,347,189,'#141611',26);
+  s+=title(x,511,reverse?'V8':'VANTAGE',reverse?68:41,'#adc179',600,compact,3);
+ }
+ s+=title(500,cream?699:640,r?'RPM × 1000':units,cream?41:43,ink,500,compact,2);
+ if(i<2)s+=title(500,338,r&&i===1?'turbo':'VDO',43,ink,500,compact,1,r?'italic':'normal');
+ if(vintage)s+=title(500,341,'SMITHS',42,ink,500,compact,3);
+ s+=circ(500,500,61,K,'#505251',6);
  return patch(r?'rotor':'dial',s,1000,1000);
 }
 async function one(i){
@@ -100,8 +143,27 @@ async function one(i){
    a+=patch(key,title(998,228,rubber,196,'#4a4846',700,sans,19),1996,306);
  }
  a+=patch('spec',title(755,197,i===2?'RADIAL  •  TUBE TYPE':'RADIAL  •  TUBELESS',94,'#38393b',500,sans,14)+title(755,361,'RADIAL PLY',89,'#323438',500,sans,21),1510,442);
+ // Lettering is a new drawing. Use dimensions from the same axle data
+ // as the wheel model, including cars with different rear tyre widths.
+ const mark=['P O R S C H E','P O R S C H E','','','ASTON MARTIN','ASTON MARTIN',''][i];
+ if(mark)a+=patch('calliper',title(567,133,mark,112,'#f1f3f1',500,i===5?serif:compact,i===5?7:2),1134,184);
+ a+=patch('stamp',title(575,130,i===3?'A V O N':i===2?'RADIAL':i>=4?'OUTSIDE':'RADIAL',119,'#494949',700,compact,11),1150,184);
+ a+=patch('mBadge',line('M0 324L170 24H295L125 324Z','#4ca4ef',0,'#4ca4ef')+line('M128 324L298 24H416L246 324Z','#264584',0,'#264584')+line('M249 324L419 24H539L369 324Z','#d72d35',0,'#d72d35')+line('M372 324L542 24H639L639 206L721 24H796V324H721V214L676 324H578V197L504 324Z',W,0,W),801,350);
+ let diagram='';
+ const gears=[5,4,5,5,6,8,8][i];
+ if(gears<7) {
+   const column=gears===4?[['1','2'],['3','4'],['R','']]:gears===5&&(i===2||i===3)?[['R','1'],['2','3'],['4','5']]:[['1','2'],['3','4'],['5',gears===6?'6':'R']];
+   for(let [a,[top,bottom]] of column.entries()){
+    const x=506+246*a;
+    diagram+=line('M'+x+' 117V'+(bottom?272:194),'#e0e3e6',14)+title(x,105,top,106,W,500,compact)+title(x,364,bottom,106,W,500,compact)
+   }
+   diagram+=line('M506 194H998',W,13);
+ } else diagram=title(756,244,'P  R  N  D',163,W,500,sans,2);
+ a+=patch('hand',diagram,1512,392);
  let buf=Buffer.from('<svg width="4096" height="4096" xmlns="http://www.w3.org/2000/svg">'+a+'</svg>');
- await sharp(buf).png().toFile('textures/'+car.id+'.png');
+ const file='textures/'+car.id+'.png';
+ await sharp(buf).png().toFile(file+'.writing');
+ fs.renameSync(file+'.writing',file);
 }
-(async()=>{fs.mkdirSync('textures',{recursive:true});fs.writeFileSync('uv.json',JSON.stringify(slots,null,1)+'\n');for(let i=0;i<7;i++)if(process.argv.length<3||process.argv.slice(2).includes(String(i+8)))await one(i)})().catch(e=>{console.error(e);process.exitCode=1})
+(async()=>{fs.mkdirSync('textures',{recursive:true});fs.writeFileSync('uv.json.writing',JSON.stringify(slots,null,1)+'\n');fs.renameSync('uv.json.writing','uv.json');for(let i=0;i<7;i++)if(process.argv.length<3||process.argv.slice(2).includes(String(i+8)))await one(i)})().catch(e=>{console.error(e);process.exitCode=1})
 
