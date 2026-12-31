@@ -53,7 +53,7 @@ void main(){
 """,fragment_shader=studio_shader())
 prog['base']=0;prog['orm']=1;prog['emit']=2
 white=ctx.texture((1,1),4,b'\xff'*4)
-def load(i,after,switches=None,comparison_indices=None):
+def load(i,after,switches=None,comparison_indices=None,geometry=None):
  raw_input=after==-1
  after=after>0
  path=Path('../grid8/models/%d.glb'%i if raw_input else ('output/'+names[i]+'.glb' if os.getenv('HI') and i<8 else '../build/models/%d.glb'%i) if after else '../../workshop/models/'+names[i]+'.glb')
@@ -140,6 +140,7 @@ def load(i,after,switches=None,comparison_indices=None):
   resources.extend([vao,vb,ix])
   batches.append((blend,vao,tex(p.get('baseColorTexture')),tex(p.get('metallicRoughnessTexture')),tex(m.get('emissiveTexture')),settings,m.get('name')=='Gaze'))
  from mat import shadow
+ if geometry is not None:geometry.update(vertices=np.vstack(verts),faces=np.vstack(faces))
  mat=shadow(verts,faces);room=ctx.texture((mat.shape[1],mat.shape[0]),1,mat.tobytes());room.repeat_x=room.repeat_y=False
  room.build_mipmaps();resources.append(room)
  return (sorted(batches,key=lambda k:k[0]),room,i),resources+list(memo.values()),np.vstack(verts)

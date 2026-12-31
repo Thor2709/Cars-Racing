@@ -148,3 +148,7 @@ Compared the closer range and distance geometry for seven road cars. The [13:46 
 ### 14:42 UTC · New photo comparisons and the packaged 05 build
 
 The independent photo check found four side-window regressions. The early Vantage is the first priority for a second profile. Seven HD masters and seven race models passed 1,046,056 combined wheel-position checks. Local 05 passed all 30 car byte comparisons and 15 full model loads. Cold race used 57.43 MB. No track changes or new playable cars. The 14:46 Drive edition adds comparison photographs and separate Volvo and Holden reference sheets.
+
+### 15:06 UTC · Private checkpoint 05 and individual film checks
+
+Checkpoint 05 is live on the private site. Verified the source tree, closed the five mobile layout failures, restored all named masters and measured eight new comparisons. Four projected areas improved and four fell. Freeze the models while collecting independent additional angles. The next delivery steps are the matching GitHub release, Drive archive set and verification.

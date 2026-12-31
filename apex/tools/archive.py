@@ -8,8 +8,11 @@ root=Path(__file__).resolve().parents[1]
 game=root/'build';web=Path(static).resolve();out=root/'release'
 out.mkdir(exist_ok=True)
 label='Apex-Run-ThreeJS-'+tag
-archive=out/(label+'.zip')
-staging=out/(label+'.writing')
+volume=Path(os.environ.get('APEX_ARCHIVE_DIR',out))
+volume.mkdir(exist_ok=True,mode=0o700)
+archive=volume/(label+'.zip')
+staging=volume/(label+'.writing')
+if archive.exists() or staging.exists():raise FileExistsError('Choose a new checkpoint or inspect the previous archive.')
 if archive.exists():raise FileExistsError('Keep prior checkpoint archives')
 assert re.fullmatch('[a-zA-Z0-9_-]+',tag)
 version=json.loads((game/'node_modules/three/package.json').read_bytes())['version']
@@ -65,5 +68,5 @@ with zipfile.ZipFile(staging) as z:
 staging.rename(archive)
 summary={k:v for k,v in snapshot.items() if k!='sha256'}
 summary.update(bytes=archive.stat().st_size,sha256=hashfile(archive),file=archive.name)
-(archive.with_suffix('.json')).write_text(json.dumps(summary,indent=2)+'\n')
+(out/(label+'.json')).write_text(json.dumps(summary,indent=2)+'\n')
 print(summary,flush=True)

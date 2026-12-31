@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 14:42 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 15:06 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -189,3 +189,10 @@ For each interval use one comparison image where practical. For every car touche
 #### 14:42 UTC · New photo comparisons and the packaged 05 build
 
 Verify camera assumptions with stationary views, especially for the 944, 930 and both recent Vantages. Retain unfavourable results. Review the first film galleries for the tuner sequence. Confirm the Volvo year, Red Hot VF II specification and axle loads. Separate every photo of auction paperwork and identification plates from candidates. Bundled size and race download must remain separate measurements. Publish 05 with complete ZIP coverage, per-car and track comparisons where changed, latest code, report and renewed site link after verification.
+
+#### 15:06 UTC · Private checkpoint 05 and individual film checks
+
+- [x] Finish five road-car passes, test both detail levels and publish 05 privately. Keep the 10–20× size target open. Record actual savings separately.
+- [x] Refit eight camera views for the owner and measure the supplied and current meshes with identical camera settings. Treat repeated imagery as a control.
+- [ ] Complete the fresh angle collection before further body work. Confirm natural body pitch, steering, aero hardware, left and right glass apertures and lamp housings using multiple independent sources.
+- [ ] Verify each recovery path, retain all earlier releases and keep the owner's private site link with the project. Each subsequent checkpoint still requires the full Three.js ZIP set and 30-minute visual reports during work.

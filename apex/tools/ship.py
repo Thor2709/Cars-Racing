@@ -2,7 +2,7 @@
 Usage from apex: python tools/ship.py 01. No source access is needed to recover a checkpoint.
 """
 from pathlib import Path
-import sys,hashlib,json,zipfile,collections,copy
+import sys,hashlib,json,zipfile,collections,copy,os
 tag=sys.argv[1]
 root=Path('release')
 name='Apex-Run-ThreeJS-'+tag
@@ -15,7 +15,7 @@ def group(path):
  if path in {'ThreeJS/aerial.jpg','ThreeJS/terrain.bin','ThreeJS/road.jpg','ThreeJS/sky.jpg'}:return 'A-Offline'
  if path.startswith('Hosted/') or path.startswith('ThreeJS/models/') and path.endswith('.glb'):return 'C-Meshes-and-website'
  return 'B-Project'
-archive=root/meta['file']
+archive=Path(os.environ.get('APEX_ARCHIVE_DIR',root))/meta['file']
 assert sha(archive)==meta['sha256']
 parts=collections.defaultdict(list)
 with zipfile.ZipFile(archive) as full:

@@ -99,7 +99,7 @@ fs.mkdirSync(folder,{recursive:true});
        await resize(x,y);
        const info=await p.evaluate(()=>{
           review.hud();
-          const boxes=Array.from(document.querySelectorAll("#touch button,#hud header button,#dash,#carTelemetry,#map,#pos,#time")).filter(el=>el.getClientRects().length>0);
+          const boxes=Array.from(document.querySelectorAll("#touch button,#hud header button,#dash,#carTelemetry,#map,#pos,#time,#center")).filter(el=>el.getClientRects().length>0);
           const report=[];
           for(const [idx,el] of boxes.entries()){
              const r=el.getBoundingClientRect(),key=el.id||el.dataset.k||'clock';
@@ -112,6 +112,22 @@ fs.mkdirSync(folder,{recursive:true});
           return report;
        });
        log("touch layout",x,y,info);
+       assert.deepEqual(info,[],"Race HUD overflow at "+x+" × "+y);
+       if(process.env.OLDER_LAYOUT && [320,844].includes(x)){
+          const prev=fs.readFileSync(path.resolve(process.env.OLDER_LAYOUT,"index.html"),"utf8");
+          const prior=Array.from(prev.matchAll(/<style>([\s\S]*?)<\/style>/g),q=>q[1]);
+          if(!prior.length)throw Error("Missing comparison CSS");
+          const current=await p.evaluate(()=>Array.from(document.querySelectorAll("style"),el=>el.textContent));
+          const setCss=styles=>p.evaluate(styles=>{
+            const tags=document.querySelectorAll("style");
+            if(tags.length!==styles.length)throw Error("Mismatched style elements");
+            tags.forEach((el,i)=>el.textContent=styles[i]);
+          },styles);
+          await draw();
+          await setCss(prior);await p.evaluate(()=>document.fonts.ready);
+          await snap("before-"+x);
+          await setCss(current);await p.evaluate(()=>document.fonts.ready);
+       }
        await snap('touch-'+x);
      }
      await p.evaluate(()=>review.settings.set("touch",1));

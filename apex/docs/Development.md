@@ -1,10 +1,18 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 14:42 UTC
+## Development build 05 · 31 December, 15:06 UTC
 
-**Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
+**Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
-The new work is still in testing. We froze the delivered models and circuit to measure the size of the same game before changing the meshes. The owner asked for a 10–20× reduction without any quality change or postponed downloads. **The actual reduction is smaller.** The complete website now occupies 182.6 MB versus 226.5 MB. Across all three passes the eight-car race download fell 12.6%. Even after removing every other file, the existing WebP images alone use 25.85 MB of the 38.44 MB required for the grid. A tenfold reduction of the old grid size would allow just 4.11 MB total. These tests found no lossless way to reach that budget.
+### Current release · 05
+
+All seven road vehicles received five rounds of body, glass, lamp, running gear and finishing work. See the [matched road-car review](AngleReview.json) and the separate [eight film-car checks](FilmAngles.json). The film cars retain their supplied geometry as the base, with the earlier revisions in place. They are playable, and all eight still need visual work. The two additional estate cars are in the reference collection stage. No track mesh changed in this release. The circuit, steering and handling are still under review.
+
+The complete deployed directory is **201.76 MB**, including the optional full-detail catalogue. A clean browser fetched **39.13 MB** to reach the grid and **57.43 MB** through the first eight-car race. Entering Night and Sky required no further data. The two offline game files total **95.44 MB**. Compared with 04, the site is 10.9% smaller, the race transfer fell 11.5% and the offline pair fell 31.4%. These numbers include the new models.
+
+### Controlled compression study · 04 content held constant
+
+The following measurements keep the models and circuit fixed to isolate the three lossless compression passes. The complete website in this controlled test dropped from 226.5 to 182.6 MB. The requested 10–20× reduction with immediate loading remains out of reach. The existing WebP images alone use 25.85 MB of the 38.44 MB required for the test grid. A tenfold reduction would allow just 4.11 MB total. None of the lossless methods tested reached that budget.
 
 | File bodies, decimal MB | Delivered 04 | Second pass | Third pass | Saved from 04 |
 | --- | ---: | ---: | ---: | ---: |
@@ -20,7 +28,7 @@ The new work is still in testing. We froze the delivered models and circuit to m
 
 These are body sizes on a clean browser profile over loopback before any HTTP text compression, headers or caching. Decoding needs additional computation and temporary memory. Measurements do not predict download times over an individual connection. The offline pair excludes project source, the full master catalogue and the rest of the checkpoint ZIP. A [machine-readable comparison](Compression.json) includes per-file counts and original SHA-256 hashes.
 
-The original checkpoint 04 models and reference cameras are retained through five rounds of work per road car. Model and track updates can change the sizes and will be measured again before a new release. The next publication will include the complete project ZIP, concise before-and-after comparisons and a refreshed private play link.
+The original checkpoint 04 models and reference cameras are retained for comparison through five rounds of work per road car. Each release includes a complete Three.js archive with all files verified independently from the playable website.
 
 ### 09:54 UTC · Bodywork and wheel housings
 
@@ -144,6 +152,14 @@ Six of seven silhouettes improved. The 930 was essentially unchanged, slightly d
 At 120 Hz the seven road cars made 523,028 moving wheel checks per resolution. Neither version reported a crossing of the body in these test laps. The 17 engine tests passed. The straight-line tests included assisted and unassisted stops, reverse and traction control. The new full models contain 4,863,913 triangles in total. All 15 race and 15 optional detailed models in the staged build decoded byte-for-byte. A local browser opened all 15 detail models. Cold grid and race fetched 39,127,394 and 57,432,057 cumulative bytes. Selecting night and opening the telescope added zero in this test. The whole build takes 201,762,958 bytes. Offline takes 95,444,532 bytes. This is an 11.5% reduction on the 04 cold race and 10.9% on the 04 site, including heavier geometry. The lossless target of 10–20 times smaller remains unmet.
 
 The 14:46 Drive set compares each car from three studio angles, the new photograph, a matched detail and the game at night. Two additional studies show reference improvements for the P2 V70 R and VF Sportwagon. Both wagons are in research. The open repository keeps original model renders, traced comparisons and source citations. The owner edition adds small photographic comparisons. No new mesh or circuit changes in this half hour. Review of new film frames, official stills, auction galleries and mechanical details continues. The live version remains 04 pending release checks.
+
+### 15:06 UTC · Private checkpoint 05 and individual film checks
+
+The owner-only site accepted version 6 on 31 December 2026. The deployed source is `27b2ecf12e6fa538e26f43c08cde6dc8500e8233`. The site rejected a 95.5 MiB Git upload. Four smaller batches carried the detailed car data and a final tree comparison verified the exact revision. The owner has not requested public access. The online date gate runs through 30 January 2027 in Amsterdam. It cannot guarantee a provider shutdown or uninterrupted hosting.
+
+We recovered all 15 detailed models with readable names and checked all 345,324,572 bytes. The offline pair reached the grid over a local server. Direct file URLs are restricted in the test browser. The screen-bounds check found a cropped map on five phone and tablet sizes. Removing the conflicting rule fixed all five. The [side-by-side game captures](../media/updates/2026-12-31-1516-99.jpg) show portrait and landscape.
+
+The [camera study](FilmAngles.json) uses the same view for each supplied and current car. Overlap improved for Boost, Wingo, Sally and Doc Hudson. DJ, Snot Rod, Lightning McQueen and The King lost area agreement. Doc went from 84.0% to 90.7%. The King went from 90.9% to 85.2%. Snot Rod repeats a frame seen in an earlier crop and is a control. Temporary expression, body roll, wheel pose, the camera fit and the small number of pixels on some cars all limit interpretation. These are diagnostic views. The bodies were unchanged this interval.
 
 ## Checkpoint 01 · Historical record
 

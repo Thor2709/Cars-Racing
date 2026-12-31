@@ -34,11 +34,13 @@ function whole(rows){
 // Comparison photographs are confined to the owner's review sheet.
 // The public rendering uses mesh renders, measured traces and citation text.
 function triple(item){
- const [a,b,ratio,left,top,source,label]=item;
- if(![ratio,left,top].every(Number.isFinite)||ratio<=0||ratio>900)throw Error("Invalid reference crop");
+ const [a,b,ratio,left,top,source,label,sourceMime='image/jpeg']=item;
+ if(![ratio,left,top].every(Number.isFinite)||ratio<=0||ratio>1000)throw Error("Invalid reference crop");
+ if(!['image/jpeg','image/png','image/webp'].includes(sourceMime))throw Error("Invalid image type");
  const privateFrame=process.env.OWNER_REVIEW==="1";
- const center=privateFrame?'<div><small>'+E(label)+'</small><div class="reference"><img src="'+data(source)+'" style="width:'+ratio+'%;left:'+left+'%;top:'+top+'%"></div></div>':'';
- return '<section class="triple"><div><small>04  /  Before</small>'+side(a)+'</div>'+center+'<div><small>05  /  After</small>'+side(b)+'</div></section>';
+ const center=privateFrame?'<div><small>'+E(label)+'</small><div class="reference"><img src="'+data(source,sourceMime)+'" style="width:'+ratio+'%;left:'+left+'%;top:'+top+'%"></div></div>':'';
+ const [before,after]=d.pairLabels||['04  /  Before','05  /  After'];
+ return '<section class="triple"><div><small>'+E(before)+'</small>'+side(a)+'</div>'+center+'<div><small>'+E(after)+'</small>'+side(b)+'</div></section>';
 }
 function table(c){
  if(!c)return '';
