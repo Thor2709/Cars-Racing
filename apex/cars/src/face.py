@@ -5,14 +5,14 @@ from PIL import Image
 eyes=[
  (.932,.208,.011,.095,.071),
  (1.143,.238,-.011,.11,.099),
- (1.103,.224,-.042,.112,.1),
+ (1.057,.201,-.020,.1045,.0735),
  (1.213,.231,-.043,.138,.129),
  (1.207,.193,.018,.102,.088),
  (1.017,.204,-.048,.114,.092),
  (1.293,.258,.051,.099,.092),
  (1.061,.253,.025,.097,.085)]
-tones=['9b8d9f','1062ac','97dc17','ee6924','bb1215','76a8d7','25366b','14b6e1']
-eye_color=['5076ad','4058a7','a7541d','3b9858','3386ab','389580','307cb2','aa542a']
+tones=['9b8d9f','1062ac','7fbe0f','ee6924','bb1215','76a8d7','25366b','14b6e1']
+eye_color=['5076ad','4058a7','7a491c','3b9858','3386ab','389580','307cb2','aa542a']
 def eyeprint(b,i,h,span,bias,rx,ry):
  # rectangular projection from vehicle front to keep the irises circular even on raked panels
  W=4096 if b.hi else 1536;H=W//2
@@ -51,7 +51,7 @@ def edge(i,x):
  t=x/.72;z=abs(t)
  f=[.951+.013*z-.013*t*t-.005*t,
     1.187+.021*z-.044*z**3-.014*t-.025*np.exp(-np.abs(x-.022)*51),
-    1.102+.096*z-.028*z*z-.018*t-.022*np.exp(-abs(x+.01)*45),
+    1.066-.008*z-.012*z*z-.003*t-.002*np.exp(-abs(x+.01)*28),
     1.238+.061*z-.027*z*z+.002*t-.023*np.exp(-np.abs(x)*31),
     1.292+.041*np.sin(z*2.1)-.074*z**3+.049*t-.026*np.exp(-abs(x-.024)*26),
     1.134+.054*np.sin(z*3.29)-.091*z**3-.011*t-.01*np.exp(-abs(x)*22),
@@ -105,7 +105,13 @@ def portrait(b,i):
   shut=P(x,close+t*(roof-close),.012+.017*np.sin(t*pi)+.006*np.exp(-t*16))
   new=unit(np.cross(np.gradient(shut,axis=1),np.gradient(shut,axis=0)))
   b.blink[id(b.geo[-1][2])]=((shut-V).reshape(-1,3),new.reshape(-1,3))
-  rad=.009 if i in (4,5) else .005
+  if i==2:
+   # The narrow horizontal crease is part of the moving eyelid.
+   ref=V[6]+F*.00065
+   b.tube('Brow underside',ref,.0018,sides=6)
+   arr=b.geo[-1][2]
+   b.blink[id(arr)]=(np.repeat(shut[6]-V[6],len(arr)//len(x),axis=0),None)
+  rad=.009 if i in (4,5) else (.0027 if i==2 else .005)
   b.tube('Lid edge',P(x,y,.012),rad,sides=8);edgeMotion()
   b.tube('Brow underside',P(x,y-.004,.005),rad*.8,sides=6);edgeMotion()
   if i in (4,5,6):

@@ -134,7 +134,10 @@ def rim(b,c,a,h):
  ring('Chrome' if i not in [4,7] else 'Gunmetal',.006,1.011,.011)
  if i in (0,1,2):
   tint=['Violet LED','Cyan','Mint'][i]
-  ring(tint,.014,.967,.018 if i!=1 else .023,96)
+  ring(tint,.018 if i==2 else .014,.967,[.018,.023,.034][i],96)
+  if i==2:
+   ring('Laser',.000,.915,.017,96)
+   ring('Mint',.025,.269,.023,74)
   ring('Chrome',-.023,.936,.007)
  if i==4:
   ring('Gold',.017,.995,.0095,94)
@@ -223,4 +226,3 @@ def setup(b):
    cover(b,c,a,r,width*1.02,l*1.021,.625)
    red(b,c+l*a*1.021,a,r*.625)
  b.w=0
-

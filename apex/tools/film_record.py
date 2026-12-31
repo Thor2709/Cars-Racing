@@ -43,4 +43,25 @@ if __name__=='__main__':
   proof('dj','e','nose front other port side rear starboard roof wide wires otherstack moving macro woofer press','macro track small otherstack wide press tail plate-off','DJ · side lights','[High detail](../../../../../cars/revision06/DJ.glb) · [Race model](../../../../../cars/revision06/1.glb) · [Measurements](../../../../../docs/DJStudy.md) · [First revision](../)',before='final',labels=('D','E'),suffix='lighting',description='This compares the first speaker rebuild (D) with the recalibrated lights (E) at the same exposure. Both are test models. The rear cabinet is included as a control. See the lamp section for the three side cameras with bloom and tone mapping.')
  elif sys.argv[1]=='boost':
   proof('boost','boost2','nose front left port rear wide right starboard high roof low wing guide lamps led bars bracket plate tail sidejet vent skirt lower pipe tanks print near bay deck end joint blade window spokes press regular lens','press tanks wing lamps plate bars vent-jet low-jet blade wide regular-brake','Boost','[High detail](../../../../cars/revision06/Boost.glb) · [Race model](../../../../cars/revision06/0.glb) · [Measurements and limitations](../../../../docs/BoostStudy.md)')
+ elif sys.argv[1]=='wingo':
+  proof('wingo','wc','front left nose port rear right starboard wide roof high low press follow glance door rack eyes face frontglass cap visor head otherhead inside vent bulbs heel inlets under side hips rim blade span thin rung ladder pylon rivets joins wings frame lower tail bars rake diodes rearbank mirror flank jets pipe plate','face head inside eyes press rearbank jets-jet bars span follow glance wide tail-brake visor plate-off wings','Wingo','[High detail](../../../../cars/revision06/Wingo.glb) · [Race model](../../../../cars/revision06/2.glb) · [Measurements and limitations](../../../../docs/WingoStudy.md)')
+  source=app/'dev/film06/wingo'
+  target=app/'media/film/06/wingo'
+  with (target/'README.md').open('a')as out:
+   print('\n## Detail retained in the race model\n\nView | Development master | Development race model\n---|---|---',file=out)
+   for k in ['head','rearbank','press','span','plate']:
+    labels=['06-fx-web-'+k+'.jpg','06-fx-fast-'+k+'.jpg']
+    if k=='plate':
+     install(source/'fx-web-wc-plate.jpg',target/labels[0])
+     labels[1]='06-fx-web-plate-off.jpg'
+     k='Plate, master only. Lights on and off'
+    else:install(source/('fx-fast-wc-'+k+'.jpg'),target/labels[1])
+    print(k+' | '+' | '.join('[!['+k+']('+name+')]('+name+')'for name in labels),file=out)
+   print('\n## Light scattering through the cover\n\nThe geometry and camera are identical in the first three frames.\n\nNo scatter | Initial | Selected | Lamps off\n---|---|---|---',file=out)
+   links=[]
+   for label in ['pre','wd','wc','wc-off']:
+    name='light-'+label+'.jpg'
+    install(source/('fx-web-'+label.split('-')[0]+'-head'+('-off'if label.endswith('-off')else '')+'.jpg'),target/name)
+    links.append('[!['+label+']('+name+')]('+name+')')
+   print(' | '.join(links),file=out)
  else:raise ValueError(sys.argv[1])

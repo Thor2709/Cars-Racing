@@ -172,3 +172,7 @@ The pre-facelift London press car and August 2016 M Sport are the primary compar
 Boost uses film06-02272, film06-02274, film06-02277 and promo06-022 in the [frozen library](ReferenceLibrary.json). Camera and control data are in [the rear study](BoostStudy.md). The supplied starting mesh retains its own source entry. The lower wing is an interpretation of the two bands of coloured lights.
 
 DJ uses film06-02260, film06-02255, film06-02320 and promo06-060, promo06-061 and promo06-064 from the same selection. [Trial settings](DJLightingTrials.json), [mask sensitivity](DJLightRevision.json) and [clearance](DJClearance.json) record revision E. Full film imagery remains outside the open repository. Links to the model builds and side-by-side renders are in the [DJ study](DJStudy.md).
+
+### Wingo · 31 December, 19:43 UTC
+
+User-supplied base file 2, with the original credits embedded. Frozen library entries film06-02291, 02294, 02297, 02301 and 02320 plus promo06-064 are the only photo references used in this revision. See [Wingo study](WingoStudy.md), [measured coordinates](../cars/wingo06.json) and [frame index](../refs/film-checks.psv). The reference frames stay in the private comparison. No new third-party model or music was added.

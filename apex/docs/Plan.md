@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 19:12 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 19:43 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -253,3 +253,9 @@ Finish the G11 source audit. Then test the older side opening on the 4.3 with th
 - [x] Rebuild Boost’s wing profiles, stencils, rear lamp banks, registration and outlet trim. Verify the master and race models, position tests and plate switch.
 - [ ] Inspect the other six supplied models, both new estates and remaining road-car details. Continue circuit, handling, engine, bonnet and sound work. Test the candidates on track, including transfer size and race frame times.
 - [ ] Maintain one owner sheet for each changed car per half hour. On a playable checkpoint, update the full Three.js ZIP set on Drive, site link, reports and GitHub release.
+
+#### 19:43 UTC · Wingo · lighting, expression and wing geometry
+
+- [x] Check Wingo’s optics, wing joints, blink surface and two lens settings. Both master and race exports passed the geometry and screen checks.
+- [ ] Inspect Snot Rod’s blower, exposed drive, hot outlets and rear tyres against the locked library. Continue with Lightning McQueen, Sally, Doc and The King. Check Wingo’s window reflections, film glare, flame shape and blades again in the moving race scene.
+- [ ] Keep one Drive sheet per changed car every half hour. Put the full Three.js ZIP on Drive for each actual checkpoint, with its site link, and retain all earlier assignments.

@@ -124,6 +124,8 @@ def export(i,sz):
   z=mat(key,P.pop('rough',.32),P.pop('metal',.09),P.pop('coat',.3))
   z['pbrMetallicRoughness'].update(baseColorTexture=embed(pic,key))
   if 'pbr' in P:z['pbrMetallicRoughness']['metallicRoughnessTexture']=embed(P.pop('pbr'),key+' PBR')
+  if key=='Registration' and i==2:
+   z.update(emissiveFactor=[.16,.529,.19],emissiveTexture=z['pbrMetallicRoughness']['baseColorTexture'])
   if key=='Registration' and i==0:
    z.update(emissiveFactor=[.294,.264,.525],emissiveTexture=z['pbrMetallicRoughness']['baseColorTexture'])
   z.update(P)

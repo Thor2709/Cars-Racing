@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 19:12 UTC
+## Development build 05 · 31 December, 19:43 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -228,6 +228,14 @@ The geometry and basic electrical checks passed on both GLBs. The close-up on th
 [Boost](BoostStudy.md) has a revised double wing, end plates, separate lamp cartridges, a lighted plate, woven sleeves and shaped exhaust fairings. The mean distance between the rear lights and four marked points in each of two views fell from 21.07 to 2.54 and from 18.71 to 4.75 source pixels. The far tank graphic is still about 32 pixels out. These measures used the same film frames that guided the work.
 
 [DJ](DJStudy.md) now has a second speaker revision. E follows 18 emission trials. The fraction of near-white centre pixels fell to zero in three views. Both colour scores improved in all three, including the moving view. Violet coverage is now low in the close image. The [eight detail comparisons](TunerDetail.json) show what changes on the race meshes. Both high-detail and both race GLBs passed validation. The 71 model revision pairs, eight master-to-race pairs and two owner sheets are inspection evidence. Checkpoint 05 is still live. The car changes are candidates for 06. No track, physics, sky or sound change is included in these two sheets.
+
+### 19:43 UTC · Wingo · lighting, expression and wing geometry
+
+The [Wingo study](WingoStudy.md) pairs 53 studio and 16 night views with the same cameras on the 05 master and the 06 test asset. The Drive edition shows the film sources between the paired renders. The [gallery](../media/film/06/wingo/) also compares race and master detail. The body keeps its 4K artwork. Thirty new front optics, a flatter blinking visor, fender graphics, roof and rim lights, the vent mesh, staggered brake lamps, plate wiring, exhaust mounting and all ten blade joints were revised.
+
+The front lamp mean fell from 19.42 to 4.30 px and the angled view from 10.10 to 4.65. Direct image comparisons put the visible iris centres within 2.68 px on average. The cover now spreads the primary beams. At a threshold of 235 the bright area measures about 19,544 equivalent pixels against 19,234 in the source. Very bright highlights, the close wing camera and the side windows remain uncertain. Neither GLB had a validation error or warning.
+
+The sheet for 19:16–19:46 covers Wingo alone. Three tuner candidates now exist for 06. The game, Drive ZIP and site remain at checkpoint 05. No track changes in this interval. The next complete checkpoint still requires the full Three.js project ZIP on Drive, the release and evidence on GitHub, and a verified update of the site link.
 
 ## Checkpoint 01 · Historical record
 

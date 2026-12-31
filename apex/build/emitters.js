@@ -6,6 +6,9 @@ import {roadSpill} from './spill';
 const illumination=/*glsl*/`
  uniform mat4 shellSpace;
  uniform int fixtureCount;
+ #ifdef PROJECTOR_COVER
+ uniform vec3 projectorA,projectorB;
+ #endif
  uniform vec4 fixturePos[14],fixtureTint[14],fixturePower;
  vec3 reflectedLamps(vec3 posV,vec3 nV,vec3 pigment,float metal,float r){
    if(fixtureCount==0)return vec3(.0);
@@ -37,6 +40,31 @@ const illumination=/*glsl*/`
       float specular=falloff*finish*pow(highlight,5.+19.*finish)*(1.37+.97*metal);
       rays+=tone.rgb*(power*(bounce*broad*falloff+specular));
    }
+   #ifdef STACKED_WING
+    // Diffuse return from the full width of the boot panel, softly cut
+    // off at the fences. Treat the underside separately from the top.
+    if(Q.z>1.27 && Q.y>1.35){
+      float taper=smoothstep(1.25,1.74,Q.z);
+      float underside=.22+.78*smoothstep(.0,.73,-N.y);
+      float along=1.-smoothstep(.42,.68,abs(Q.x));
+      float fall=1./(1.+1.18*(Q.y-1.4)*(Q.y-1.4));
+      rays+=vec3(.13,.87,.21)*bounce*(.31*fixturePower.x*fall*underside*along*(.18+.82*taper));
+    }
+   #endif
+   #ifdef PROJECTOR_COVER
+    // Transmitted light scattered in the outer glazing. Distance to the
+    // bulb along the sightline keeps the patch on the correct lens as the
+    // head turns. Side windows use the same material and receive no light.
+    if(Q.z < -1.55 && fixturePower.y>0. && V.z<-.31){
+      vec3 origin=Q.x>0.?projectorA:projectorB;
+      vec3 ray=Q-origin;
+      vec3 plane=ray-dot(ray,V)*V;
+      float r2=dot(plane,plane)*381.;
+      float facing=smoothstep(.44,.966,-V.z);
+      float scatter=19.7*exp(-r2)+.91*exp(-.194*r2);
+      rays+=vec3(.89,1.,.941)*(fixturePower.y*facing*scatter);
+    }
+   #endif
    return rays;
  }
 `;
@@ -68,14 +96,16 @@ export function illuminate(body,id){
     fit(.931,1.966,1.496,.513,0x00eaff,.68);
   }
   if(id===2){
-    fit(.553,2.459,1.283,.421,0x35ff8d,.798);
-    fit(.534,1.493,1.264,.428,0x1bff86,.828);
-    fit(.541,2.052,1.422,.365,0x18c788,.359);
-    fit(.426,.337,-2.14,.876,0xa827ff,.348);
+    fit(.553,2.459,1.283,.591,0x33ee72,.289);
+    fit(.534,1.493,1.264,.513,0x19ef6f,.36);
+    fit(.541,2.052,1.422,.544,0x32cd6f,.337);
+    fit(.426,.337,-2.14,.876,0xa827ff,.203);
+    fit(.947,.365,-1.246,.61,0x09ff67,.443);
+    fit(.978,.358,1.122,.59,0x0bff71,.457);
   }
   if(rig.lamps.length){
     const [x,y,z,dx,dy,dz]=rig.lamps[0];
-    fit(x+dx*.057,y+dy*.057,z+dz*.057,.249,id===3||id===6||id>=8&&id<=11?0xffd28a:0xb8d8ff,.546,1);
+    fit(x+dx*.057,y+dy*.057,z+dz*.057,.249,id===3||id===6||id>=8&&id<=11?0xffd28a:id===2?0xe7fffa:0xb8d8ff,.546,1);
   }
   if(rig.stops.length){
     const [x,y,z]=rig.stops[0];
@@ -94,10 +124,16 @@ export function illuminate(body,id){
      if(!m.isMeshStandardMaterial)return;
      if(m.name==='Gaze'||m.name==='Eyelid assembly'||m.name==='Windshield portrait')return;
      const hook=m.onBeforeCompile.bind(m),key=m.customProgramCacheKey();
-     m.customProgramCacheKey=()=>key+"-spill";
+     const lens=id===2 && m.name==='Glass' && rig.lamps.length===2;
+     m.customProgramCacheKey=()=>key+(lens?"-spill-projector":id===2?"-spill-stacked":"-spill");
      m.onBeforeCompile=(s,r)=>{
        hook(s,r);Object.assign(s.uniforms,props);
-       s.fragmentShader=illumination+s.fragmentShader.replace("#include <opaque_fragment>",`
+       if(lens){
+         const A=rig.lamps.find(p=>p[0]>0),B=rig.lamps.find(p=>p[0]<0);
+         s.uniforms.projectorA={value:new T.Vector3().fromArray(A)};
+         s.uniforms.projectorB={value:new T.Vector3().fromArray(B)};
+       }
+       s.fragmentShader=(lens?'#define PROJECTOR_COVER\n':id===2?'#define STACKED_WING\n':'')+illumination+s.fragmentShader.replace("#include <opaque_fragment>",`
        outgoingLight+=reflectedLamps(vViewPosition,normal,diffuseColor.rgb,metalnessFactor,roughnessFactor);
        #include <opaque_fragment>`);
      };

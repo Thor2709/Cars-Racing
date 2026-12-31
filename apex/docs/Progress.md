@@ -188,3 +188,7 @@ Built and read back both DJ candidates. Saved the [five-camera measurements](DJM
 ### 19:12 UTC · Boost and DJ · light and mesh comparisons
 
 [Boost](BoostStudy.md) and [DJ](DJStudy.md) have new master and race candidates. There are 48 Boost pairs, 23 DJ pairs, eight size comparisons and individual sheets. Verified the lamp switches and source projection calculations. Both test cars need driving and performance tests before release.
+
+### 19:43 UTC · Wingo · lighting, expression and wing geometry
+
+Wingo now has a 424,342-triangle master and a 208,211-triangle racing model. [Study and outstanding details](WingoStudy.md) · [Comparison](../media/updates/2026-12-31-1946-02.jpg) · [Gallery](../media/film/06/wingo/). Sampled optics and aerofoil ends fit within the surrounding surfaces. Six source images guided the work. Exact glare, wing profile, body proportions and the driving view are still open.

@@ -8,7 +8,7 @@ const clamp=T.MathUtils.clamp;
 const color=(hex)=>new T.Color(hex);
 const Vec=T.Vector3;
 const neon=[0xd000ff,0x00ccff,0x15ff79,0xff7114,0xff4000,0xe4e7ff,0xffe8ca,0x47bcff];
-const lamp=[0xc9dfff,0xa7d3ff,0xd2dfff,0xffcf81,0xffffff,0xf4f6ff,0xffdd91,0xffffff,0xffd892,0xffd497,0xffc581,0xffda9b,0xfff8ee,0xe0f0ff,0xe2ecff];
+const lamp=[0xc9dfff,0xa7d3ff,0xeafff9,0xffcf81,0xffffff,0xf4f6ff,0xffdd91,0xffffff,0xffd892,0xffd497,0xffc581,0xffda9b,0xfff8ee,0xe0f0ff,0xe2ecff];
 const film=[0xbb16ff,0x226bff,0x63ff12,0xff721a];
 const rake=[1.66,.463,1.45,.646,.904,1.16,.668,.857];
 
@@ -120,7 +120,7 @@ export function install({body,id,wheels,root}){
       light("Headlamps",bulbs*(2.8+4.3*dark)*(driver.full?1.39:1));
       light("Tail and brake",bulbs*(.75+1.81*dark)+brake*9.8);
     }
-    if(id===0)light("Registration",bulbs*(.19+.81*dark));
+    if(id===0||id===2)light("Registration",bulbs*(.19+.81*dark));
     light("Side markers",bulbs*3.8);
     light("Accent LEDs",strip*(3.4+dark*2.53));
     light("Cabinet lights",strip*(2.9+dark*1.89));

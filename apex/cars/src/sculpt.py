@@ -126,7 +126,13 @@ def sculpt(i,quality):
    mid=(v.max(0)+v.min(0))/2
    v=(v-mid)@A.T+mid;n=n@A.T
   v=morph(i,v,w,p)
-  if i==2:f=f[:,::-1];n=-n
+  if i==2:
+   f=f[:,::-1];n=-n
+   if m in (0,3) and not w:
+    # Open both lower projector shelves by 15 mm. Lens and beltline share
+    # the offset, easing it out before the upper seam and central scoops.
+    x,y,z=v.T
+    y-=.015*np.exp(-((y-.674)/.078)**2)*np.clip((abs(x)-.266)/.091,0,1)*np.clip((z-1.493)/.185,0,1)
   if i==5 and m in (6,7) and not w:
    # Replace the original strip with optics on the movable lid
    x,y,z=v[f].mean(1).T
@@ -140,6 +146,9 @@ def sculpt(i,quality):
    from survey import chunks
    # Exclude the flat legacy teeth and backing cards. Preserve the outer fascia.
    unwanted=[{0,1,3,6,18,19,24,25,29,45,46},{11,25,26,28,36,41,44,45,47,54,57,62,70,72,79,85,91,96,99},{16,18,20,23,26,31,32,35,45},{9,10,12,13},{1,2,5,6,7,9,10,14,15,16,17,18,19,20,21,25,26,28,30,31,32,33,34,38,39,41,42,43,44,45,46,47,48,49,50,51,52},{9,10,11,12,13,15,16,17,18,19,20,21,32,33,34,35},{2,4,5,6,7,9,24,25,59,63,68,69,70,71},{1,6,7,9,10,11,13,14,17}][i]
+   if i==2:
+    # Discard all 30 legacy cylindrical lamp backs with the old lenses.
+    unwanted|={8,11,12,13,15,19,21,24,25,27,28,29,30,33,34,40,41,42,43,44,46,47,48,49,50,51,53,56,57,59}
    keep=np.ones(len(f),bool)
    for k,J,_ in chunks(v,f):
     if k in unwanted:keep[J]=False
