@@ -1,0 +1,142 @@
+{
+ "note": "Mask-only projection hypothesis in camera space, frozen body and lens. Changes cannot be applied as a free translation to the car. The door, seals, mirrors, roof and pillars must be rebuilt together. Train on three views. Withhold the other seven angles, including a second independent profile. The fit sees one car per generation. See observations for specification and lens limitations. No vehicle geometry changed.",
+ "parameters": {
+  "forward_m": 0.1685675544632456,
+  "up_m": -0.02761967362876514,
+  "longitudinalScale": 1.0416415058082094,
+  "verticalScale": 0.9091010216940745,
+  "slope": 0.004605282801838353
+ },
+ "samples": [
+  {
+   "photo": "av2005-011.jpg",
+   "fit": true,
+   "body04": 0.92487,
+   "body05": 0.94188,
+   "glass04": 0.88621,
+   "glass05": 0.60464,
+   "trial": 0.76204,
+   "hubError": [
+    0.58,
+    7.83
+   ]
+  },
+  {
+   "photo": "av2005-006.jpg",
+   "fit": true,
+   "body04": 0.9354,
+   "body05": 0.95855,
+   "glass04": 0.79956,
+   "glass05": 0.65372,
+   "trial": 0.7495,
+   "hubError": [
+    0.33,
+    9.88
+   ]
+  },
+  {
+   "photo": "av2005-014.jpg",
+   "fit": true,
+   "body04": 0.91445,
+   "body05": 0.9328,
+   "glass04": 0.64949,
+   "glass05": 0.74203,
+   "trial": 0.75037,
+   "hubError": [
+    3.88,
+    0.42
+   ]
+  },
+  {
+   "photo": "av2005-021.jpg",
+   "fit": false,
+   "body04": 0.94392,
+   "body05": 0.95522,
+   "glass04": 0.83767,
+   "glass05": 0.60701,
+   "trial": 0.77506,
+   "hubError": [
+    1.24,
+    5.9
+   ]
+  },
+  {
+   "photo": "av2005-001.jpg",
+   "fit": false,
+   "body04": 0.92726,
+   "body05": 0.94911,
+   "glass04": 0.82982,
+   "glass05": 0.67642,
+   "trial": 0.71917,
+   "hubError": [
+    0.34,
+    8.07
+   ]
+  },
+  {
+   "photo": "av2005-019.jpg",
+   "fit": false,
+   "body04": 0.9189,
+   "body05": 0.93971,
+   "glass04": 0.58664,
+   "glass05": 0.68927,
+   "trial": 0.68796,
+   "hubError": [
+    3.03,
+    0.21
+   ]
+  },
+  {
+   "photo": "av2005-007.jpg",
+   "fit": false,
+   "body04": 0.93002,
+   "body05": 0.9461,
+   "glass04": 0.69799,
+   "glass05": 0.7217,
+   "trial": 0.71732,
+   "hubError": [
+    0.35,
+    7.43
+   ]
+  },
+  {
+   "photo": "a66pc-025.jpg",
+   "fit": false,
+   "body04": 0.89611,
+   "body05": 0.913,
+   "glass04": 0.65274,
+   "glass05": 0.71545,
+   "trial": 0.69775,
+   "hubError": [
+    5.52,
+    0.54
+   ]
+  },
+  {
+   "photo": "a66pc-021.jpg",
+   "fit": false,
+   "body04": 0.91984,
+   "body05": 0.92204,
+   "glass04": 0.70383,
+   "glass05": 0.54899,
+   "trial": 0.6433,
+   "hubError": [
+    0.7,
+    5.7
+   ]
+  },
+  {
+   "photo": "avnsw-011.jpg",
+   "fit": false,
+   "body04": 0.93722,
+   "body05": 0.95164,
+   "glass04": 0.83269,
+   "glass05": 0.5427,
+   "trial": 0.62692,
+   "hubError": [
+    0.46,
+    8.71
+   ]
+  }
+ ]
+}

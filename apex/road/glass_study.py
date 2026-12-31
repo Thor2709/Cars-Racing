@@ -7,9 +7,17 @@ def read(file):return json.loads(Path(file).read_text())
 # The three training views for each Porsche use one camera body and a
 # single physical car. A second vehicle is completely withheld.
 parser=argparse.ArgumentParser()
-parser.add_argument('slot',type=int,choices=(8,9,10,11,12),default=12,nargs='?')
-slot=parser.parse_args().slot
-if slot==12:
+parser.add_argument('slot',type=int,choices=(8,9,10,11,12,13),default=12,nargs='?')
+parser.add_argument('--vantage',action='store_true',help='Compare on the vt studies with metadata and optional hard hub constraints')
+args=parser.parse_args()
+slot=args.slot
+if slot==13 or args.vantage:
+ assert slot in (12,13)
+ tags=['vt'+k for k in 'acdbehijkl']
+ count=3
+ result_path='VantageGlass-'+str(slot)+'.json'
+ note='Train on three views. Withhold the other seven angles, including a second independent profile. The fit sees one car per generation. See observations for specification and lens limitations.'
+elif slot==12:
  tags=['am06a','am06b','am06c','am06d','assessment']
  count=2
  result_path='Glass06.json'
@@ -46,7 +54,7 @@ for tag in tags:
  ref=np.vstack(item['glass'])
  avg=p.mean(0)
  hull=p[ConvexHull(p,qhull_options='QJ').vertices]
- groups.append(dict(tag=tag,obs=item,cam=cam,pts=p,faces=f,ref=ref,hw=hw,hull=hull,lens=lens))
+ groups.append(dict(tag=tag,obs=item,cam=cam,pts=p,faces=f,batches=faces,ref=ref,hw=hw,hull=hull,lens=lens))
 a=np.linspace(0,2*np.pi,44,endpoint=False)
 rays=np.stack([np.cos(a),np.sin(a)])
 def support(p):return (p@rays).max(0)
@@ -76,7 +84,11 @@ for j,g in enumerate(groups):
  target=np.zeros((g['hw'][0]*2,1600),np.uint8)
  for loop in ob['glass']:cv2.fillPoly(target,[np.int32(np.array(loop)*2)],1)
  def scan(x):
-  mesh=texture(SimpleNamespace(p=trial(g['pts'],x),f=g['faces']),g['cam'],g['hw'],2)
+  # Close small raster gaps within one glass material only. Joining
+  # all panes first can incorrectly bridge the gap across a B pillar.
+  mesh=np.zeros_like(target)
+  for faces0 in g['batches']:
+   mesh|=texture(SimpleNamespace(p=trial(g['pts'],x),f=faces0),g['cam'],g['hw'],2)
   _,ids,stats,_=cv2.connectedComponentsWithStats(mesh,8)
   keep=stats[:,cv2.CC_STAT_AREA]>=80;keep[0]=0
   m=keep[ids].astype('uint8')

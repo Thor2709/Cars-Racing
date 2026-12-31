@@ -38,6 +38,9 @@ uniform vec2 pupil;
  lit+=newOptics==1?lampReturn(Eye,N,a,m,rough):reflectedLamps(Eye,N,a,m,rough);
  """
  return src.replace('lit+=emiss*',sample+'lit+=emiss*')
+# A 2.56 m fixed near plane clipped the bumpers in wide-angle shots.
+# Use the same depth range for floor and body. Respect a 3 m envelope
+# around the model. Retain the previous precision for distant cameras.
 prog=ctx.program(vertex_shader="""#version 330
 in vec3 p,n;
 in vec2 uv;
@@ -53,7 +56,7 @@ void main(){
  vec3 v=mat*(p-vec3(0,.85,0));
  v.xy+=pupil;
  float d=screen.w-v.z;
- gl_Position=vec4(v.xy*screen.z*vec2(.004, .00666666667)+screen.xy*d,d*.95-5.0,d);
+ gl_Position=vec4(v.xy*screen.z*vec2(.004, .00666666667)+screen.xy*d,d*.95-clamp(1.40*(screen.w-3.),.10,5.),d);
  tex=uv;norm=mat*n;visibility=occ;Eye=vec3(-v.xy,d);altitude=p.y;
 }
 """,fragment_shader=studio_shader())
@@ -160,7 +163,7 @@ void main(){
  vec3 v=mat*vec3(pt.x,-.85,pt.y);X=pt;
  v.xy+=pupil;
  float d=screen.w-v.z;
- gl_Position=vec4(v.xy*screen.z*vec2(.004,.00666666667)+screen.xy*d,d*.95-5.,d);
+ gl_Position=vec4(v.xy*screen.z*vec2(.004,.00666666667)+screen.xy*d,d*.95-clamp(1.40*(screen.w-3.),.10,5.),d);
 }
 """,fragment_shader="""#version 330
 in vec2 X;

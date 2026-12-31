@@ -150,3 +150,9 @@ Two 944 and four 930 collections add 318 checked files. A related 1989 M030 and 
 ### DB5 and 1977 Vantage follow-up
 
 [Source-by-source assessment and lens assumptions](AstonStudy.md) · [392 additions in groups 81, 84, 85, 88 and 91](ReferenceLibrary.json) · [68,278 same-car pair checks](AstonRepeats.json) · [Lamp observations](AstonLamps.json) · [Window checks](AstonPartitions.json). The 1965 Gooding car is a 3995 cc left-hand-drive example. Keep the two 4.2-litre DB5 conversions separate. The restored blue first production Vantage, automatic silver prototype and manual red car differ in wheels, guards, number plate and engine equipment.
+
+### Vantage 4.3 and current coupe
+
+[Study, galleries and test limitations](VantageStudy.md) · [Early UK and press](../refs/motor92) · [Australian and Dubai galleries](../refs/motor96) · [Register, groups 93, 94, 95 and 97](ReferenceLibrary.json) · [Duplicate screening](VantageRepeats.json) · [Fixed end views](VantageLamps.json)
+
+The NSW vehicle and the press and dealer cars can differ in ride height, market, paint and options. Two elevated US frames have estimated lenses. The 17-car register includes 2327 candidates at this stage.

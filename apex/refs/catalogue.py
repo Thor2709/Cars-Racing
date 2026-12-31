@@ -18,6 +18,10 @@ import aston_views
 group_names.update({91:'Gooding, manual V8 and 3995 cc DB5',81:'DB5 and 1977 V8 Vantage, whole vehicles',84:'Works and RS Williams, external checks',85:'DB5 and 1977 details, hardware and cabin',88:'DB5 press, restoration, V8 Vantage production car'})
 which[10]+=' db63 db64 db65 dbworks rdb64 rdb65 db60th dbpress dbrest good65'
 which[11]+=' dbbolt vb77 good77'
+import vantage_views
+group_names.update({93:'Early UK 4.3, 2024 dealer and press views',94:'4.3 details',95:'Current coupe and component views',97:'Australian 4.3 and Dubai coupe'})
+which[12]+=' av2005 bm05 avnsw'
+which[13]='bm24 avpress1 avpress2 avpress3 avpress4 avmaker dubai25'
 owner={v:k for k,V in which.items()for v in V.split()}
 p2views={
  1:'high front three-quarter',2:'front three-quarter',3:'front three-quarter',4:'side facing left',5:'rear three-quarter',6:'high rear',7:'rear',
@@ -67,6 +71,7 @@ def select(n,row,poses):
   if z in ('press43','pr1989','p1987b','p1989','a66pe','a66pc','vfr','ssv1','ssv2','ssvfS','ssvfS2','g11iaa','g11launch','g11uk','mSport','early944','aft77'):
    grouping='related'
    limit='Model year, market, transmission or appearance may differ. Confirm any shared part independently.'
+  if z in vantage_views.limits:grouping,view,limit=vantage_views.classify(z,num)
   if z in aston_views.limits:grouping,view,limit=aston_views.classify(z,num)
   if z in porsche_views.limits:grouping,view,limit=porsche_views.classify(z,num)
   if z=='p1988b':limit='Silver Rose car. Do not transfer paint colour, decals or every market-specific feature.'

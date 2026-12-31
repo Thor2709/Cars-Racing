@@ -112,21 +112,39 @@ def end_camera(obs,shapes):
   return np.array([az+az0,el,roll,f/sc,sc,u,v,*pupil])
  s=np.ptp(trace[:,0])/np.mean([np.ptp(q[:,0])for q in clouds])
  p=center(trace)
- for _ in range(6):
-  c=cam([0.,obs['pitch'],0.,s,*p])
-  pix=[project(q,c)for q in clouds]
-  s*=np.ptp(trace[:,0])/np.mean([np.ptp(q[:,0])for q in pix])
-  p+=center(trace)-np.mean([center(q)for q in pix],axis=0)
+ radius=max(np.linalg.norm(q,axis=1).max() for q in clouds)
+ # A short lens can place a weak-perspective initial guess inside
+ # the mesh. Bracket the camera outside the entire bounding sphere.
+ near=f/s<2.2*radius
+ dmin=radius+.12 if near else max(3.45,radius+.12)
+ if near:
+  for _ in range(4):
+   loD,hiD=dmin,radius+3*f/s
+   for _ in range(26):
+    D=(loD+hiD)/2
+    c=cam([0.,obs['pitch'],0.,f/D,*p])
+    widths=[np.ptp(project(q,c)[:,0]) for q in clouds]
+    if np.mean(widths)>np.ptp(trace[:,0]):loD=D
+    else:hiD=D
+   s=f/D
+   p+=.5*(center(trace)-np.mean([center(project(q,c)) for q in clouds],axis=0))
+ else:
+  for _ in range(6):
+   c=cam([0.,obs['pitch'],0.,s,*p])
+   pix=[project(q,c)for q in clouds]
+   s*=np.ptp(trace[:,0])/np.mean([np.ptp(q[:,0])for q in pix])
+   p+=center(trace)-np.mean([center(q)for q in pix],axis=0)
  target=support(trace)
  def error(x):
   c=cam(x)
   boundary=np.mean([support(project(q,c))for q in clouds],axis=0)
-  diff=np.r_[boundary-target,2.*x[0],.65*(x[1]-obs['pitch']),3.*x[2]]
+  neutral=obs.get('alignmentWeight',1.)
+  diff=np.r_[boundary-target,2.*neutral*x[0],.65*(x[1]-obs['pitch']),3.*neutral*x[2]]
   return diff
  lo=[-11.,-11.,-4.,.67*s,*(p-100.)]
- hi=[11.,22.,4.,min(f/3.45,1.32*s),*(p+100.)]
+ hi=[11.,22.,4.,min(f/dmin,1.32*s),*(p+100.)]
  def solve(y):
-  x=[y,obs['pitch'],0.,s,*p]
+  x=np.clip([y,obs['pitch'],0.,s,*p],np.add(lo,.00001),np.subtract(hi,.00001))
   return least_squares(error,x,bounds=(lo,hi),loss='soft_l1',f_scale=3.,max_nfev=90)
  tries=[solve(y) for y in [0.,-2.3,2.3]]
  opt=min((v for v in tries if v.success),key=lambda v:v.cost)

@@ -172,3 +172,7 @@ Added [318 Porsche images and the six-gallery study](PorscheStudy.md) to the ref
 ### 17:13 UTC · DB5 and 1977 Vantage · Independent cameras and lamp tests
 
 Indexed 392 photographs including independent Gooding, Works, RS Williams and Dylan Miles views. Checked 68,278 same-subject pairs on all 489 classic Aston candidates. Fitted ten cameras per car. Verified both pane trials plus eye positions and 18 lamp projections. Retain 05 in production. The new evidence concerns the body audit. No claim of millimetre accuracy.
+
+### 17:42 UTC · Vantage glazing, lights and camera checks
+
+[Two generations of Vantage](VantageStudy.md). Two sheets covering 28 views, 12 insets and independent rear diagrams. 247 further files in the register. No clipped vertices remain across 32 close renders. Early quarter overlap is 18.4% and reaches 58.4% in the projected trial. The live slot 12 and 13 models are still 05.

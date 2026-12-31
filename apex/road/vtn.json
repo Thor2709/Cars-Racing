@@ -1,0 +1,508 @@
+[
+ {
+  "slot": 12,
+  "ref": "avnsw-001.jpg",
+  "group": 97,
+  "credit": "Collecting Cars · NSW 4.3",
+  "width": 800,
+  "height": 533,
+  "yaw": 0,
+  "pitch": 2,
+  "dist": 9,
+  "roll": 0,
+  "hubs": [],
+  "perimeter": [
+   [
+    172,
+    338
+   ],
+   [
+    178,
+    262
+   ],
+   [
+    193,
+    252
+   ],
+   [
+    214,
+    240
+   ],
+   [
+    235,
+    219
+   ],
+   [
+    254,
+    178
+   ],
+   [
+    273,
+    155
+   ],
+   [
+    283,
+    150
+   ],
+   [
+    342,
+    143
+   ],
+   [
+    404,
+    142
+   ],
+   [
+    453,
+    144
+   ],
+   [
+    512,
+    151
+   ],
+   [
+    524,
+    158
+   ],
+   [
+    544,
+    187
+   ],
+   [
+    566,
+    226
+   ],
+   [
+    587,
+    242
+   ],
+   [
+    612,
+    253
+   ],
+   [
+    622,
+    262
+   ],
+   [
+    624,
+    328
+   ],
+   [
+    619,
+    420
+   ],
+   [
+    613,
+    431
+   ],
+   [
+    562,
+    432
+   ],
+   [
+    556,
+    418
+   ],
+   [
+    475,
+    414
+   ],
+   [
+    380,
+    415
+   ],
+   [
+    247,
+    410
+   ],
+   [
+    239,
+    430
+   ],
+   [
+    186,
+    430
+   ],
+   [
+    176,
+    412
+   ]
+  ],
+  "screen": [
+   [
+    241,
+    223
+   ],
+   [
+    258,
+    184
+   ],
+   [
+    276,
+    160
+   ],
+   [
+    340,
+    155
+   ],
+   [
+    411,
+    154
+   ],
+   [
+    478,
+    157
+   ],
+   [
+    516,
+    160
+   ],
+   [
+    533,
+    182
+   ],
+   [
+    556,
+    223
+   ],
+   [
+    483,
+    217
+   ],
+   [
+    392,
+    215
+   ],
+   [
+    291,
+    217
+   ]
+  ],
+  "end": "front",
+  "apertures": {
+   "combination": [
+    [
+     201,
+     268,
+     293,
+     312
+    ],
+    [
+     509,
+     269,
+     600,
+     312
+    ]
+   ],
+   "grille": [
+    [
+     266,
+     305,
+     536,
+     359
+    ]
+   ],
+   "inlet": [
+    [
+     277,
+     374,
+     525,
+     402
+    ]
+   ],
+   "badge": [
+    [
+     384,
+     280,
+     417,
+     289
+    ]
+   ],
+   "sides": [
+    [
+     180,
+     194,
+     218,
+     218
+    ],
+    [
+     577,
+     194,
+     615,
+     218
+    ]
+   ]
+  },
+  "remarks": "Lower intake and bright bars visible in full sun. Camera likely cropped from the wide A7R V negative.",
+  "heightPriorM": 0.91,
+  "heightBasis": "Approximate from bonnet or roof visibility and horizon. Test alternate heights. No known tripod height.",
+  "alignmentWeight": 24,
+  "optics": {
+   "body": "A7R V",
+   "focalMm": 70,
+   "sensorWidthMm": 35.7,
+   "crop": 1.5292035398230088,
+   "sourceWidth": 6215,
+   "scaleBasis": "Assume full-sensor capture and horizontal crop from 9504 px"
+  }
+ },
+ {
+  "slot": 13,
+  "ref": "dubai25-001.jpg",
+  "group": 97,
+  "credit": "Collecting Cars · Dubai",
+  "width": 800,
+  "height": 534,
+  "yaw": 0,
+  "pitch": 2,
+  "dist": 13,
+  "roll": 0,
+  "hubs": [],
+  "perimeter": [
+   [
+    137,
+    315
+   ],
+   [
+    141,
+    255
+   ],
+   [
+    166,
+    240
+   ],
+   [
+    184,
+    225
+   ],
+   [
+    209,
+    188
+   ],
+   [
+    239,
+    142
+   ],
+   [
+    260,
+    113
+   ],
+   [
+    276,
+    108
+   ],
+   [
+    332,
+    101
+   ],
+   [
+    393,
+    100
+   ],
+   [
+    475,
+    101
+   ],
+   [
+    538,
+    108
+   ],
+   [
+    550,
+    111
+   ],
+   [
+    564,
+    124
+   ],
+   [
+    586,
+    157
+   ],
+   [
+    613,
+    205
+   ],
+   [
+    630,
+    232
+   ],
+   [
+    660,
+    248
+   ],
+   [
+    669,
+    255
+   ],
+   [
+    670,
+    412
+   ],
+   [
+    667,
+    454
+   ],
+   [
+    657,
+    464
+   ],
+   [
+    601,
+    464
+   ],
+   [
+    590,
+    447
+   ],
+   [
+    488,
+    454
+   ],
+   [
+    394,
+    455
+   ],
+   [
+    217,
+    447
+   ],
+   [
+    207,
+    462
+   ],
+   [
+    150,
+    462
+   ],
+   [
+    141,
+    452
+   ]
+  ],
+  "screen": [
+   [
+    210,
+    209
+   ],
+   [
+    246,
+    146
+   ],
+   [
+    263,
+    121
+   ],
+   [
+    309,
+    116
+   ],
+   [
+    389,
+    113
+   ],
+   [
+    478,
+    114
+   ],
+   [
+    548,
+    119
+   ],
+   [
+    575,
+    153
+   ],
+   [
+    603,
+    208
+   ],
+   [
+    494,
+    199
+   ],
+   [
+    392,
+    197
+   ],
+   [
+    310,
+    201
+   ]
+  ],
+  "end": "front",
+  "apertures": {
+   "combination": [
+    [
+     166,
+     248,
+     244,
+     322
+    ],
+    [
+     562,
+     249,
+     639,
+     321
+    ]
+   ],
+   "grille": [
+    [
+     209,
+     326,
+     593,
+     434
+    ]
+   ],
+   "inlet": [
+    [
+     152,
+     333,
+     193,
+     414
+    ],
+    [
+     612,
+     332,
+     653,
+     411
+    ]
+   ],
+   "badge": [
+    [
+     375,
+     302,
+     427,
+     310
+    ]
+   ],
+   "sides": [
+    [
+     145,
+     166,
+     186,
+     195
+    ],
+    [
+     628,
+     164,
+     673,
+     193
+    ]
+   ]
+  },
+  "remarks": "165 mm front for checking bonnet scallops, bumper ducts and primary intake against a closer 24 mm camera. Exclude the plate.",
+  "heightPriorM": 1.02,
+  "heightBasis": "Approximate from bonnet or roof visibility and horizon. Test alternate heights. No known tripod height.",
+  "alignmentWeight": 24,
+  "optics": {
+   "body": "Z9",
+   "focalMm": 165,
+   "sensorWidthMm": 35.9,
+   "crop": 1,
+   "sourceWidth": 2000,
+   "scaleBasis": "Assume the full horizontal field survived export"
+  }
+ }
+]

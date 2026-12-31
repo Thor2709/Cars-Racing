@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 17:13 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 17:42 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -229,3 +229,7 @@ Verify camera assumptions with stationary views, especially for the 944, 930 and
 - [ ] Compare the DB5 04 quarter curve with the shorter proposal. Check lamp spacing against boot and bumper geometry.
 - [ ] Rebuild the 1977 vent divider, rear screen, front openings and four lamp positions. Preserve appropriate plate, scoop and lip. Recheck other V540 examples.
 - [ ] Review the 4.3 and current Vantage, then the G11. Continue to separate year, powertrain, glass, lamps, underbody and trim. Maintain owner updates, live version and complete verified archive at each release.
+
+#### 17:42 UTC · Vantage glazing, lights and camera checks
+
+Finish the G11 source audit. Then test the older side opening on the 4.3 with the newer shell and lower tail lamps, checking two rear views. Test the modern rear window and reflector positions before moving the outlets. Retain both 04 and 05 for every new comparison. Keep a complete ZIP for each playable release.

@@ -37,9 +37,9 @@ def main(slot):
  d,att=decode(root/'output'/f'{slot}.glb')
  shape=list(batches(d,att))
  poses=[]
- window=get(root.parent/'docs'/f'Glass06-{slot}.json')
- for sample0,letter in zip(window['samples'],'acdbehi'):
-  tag='hm'+letter
+ window=get(root.parent/'docs'/(f'Glass06-{slot}.json'if slot<12 else f'VantageGlass-{slot}.json'))
+ for sample0,letter in zip(window['samples'],'acdbehi'if slot<12 else 'acdbehijkl'):
+  tag=('hm'if slot<12 else 'vt')+letter
   lens=get(tag+'-lenses.json')[str(slot)];cam=np.array(lens['camera'])
   ob=next(r for r in get(tag+'.json')if r['slot']==slot)
   assert ob['ref']==sample0['photo']==lens['ref']
@@ -60,7 +60,7 @@ def main(slot):
  limit=np.array([.113]*3+[.13]*3+[.26]*3+[.2,.23,.42])
  opt=least_squares(residual,zero,bounds=(-limit,limit),loss='soft_l1',f_scale=3,max_nfev=150)
  assert opt.success
- out=dict(slot=slot,method='Train on hma, hmc and hmd only. Compare each window separately. Continuously interpolate shared lateral, vertical and forward offsets over three stations on each side. Preserve topology. Last three coefficients are shifts per metre of height. The Vantage vent pane shares the main sheet in the model. Masks alone are never a bodywork revision.',stations_m=[-1.55,-.85,.10],out_up_forward_m=opt.x[:9].reshape(3,3).tolist(),perHeight=opt.x[9:].tolist(),samples=[])
+ out=dict(slot=slot,method=('Train on hma, hmc and hmd only.' if slot < 12 else 'Train on vta, vtc and vtd only.')+' Compare each window separately. Continuously interpolate shared lateral, vertical and forward offsets over three stations on each side. Preserve topology. Last three coefficients are shifts per metre of height. The 1977 Vantage vent pane shares the main sheet in the model. Masks alone are never a bodywork revision.',stations_m=[-1.55,-.85,.10],out_up_forward_m=opt.x[:9].reshape(3,3).tolist(),perHeight=opt.x[9:].tolist(),samples=[])
  for tag,cam,parts,refs,goals,ob,p in poses:
   base=np.zeros((ob['height']*2,1600),np.uint8)
   goalm=[]
@@ -74,6 +74,14 @@ def main(slot):
    # Rasterize together to apply the same morphological close at the divider.
    v=np.vstack([deform(p,x)for p,f in parts]);f=np.vstack([parts[0][1],parts[1][1]+len(parts[0][0])])
    q=texture(SimpleNamespace(p=v,f=f),cam,(ob['height'],800),2)
+   # On the modern cars the rear quarter is Privacy and the door
+   # Glass. The pipeline closes each material independently.
+   if slot>=12:
+    assert len({m for name,m,_,_,_ in shape if name=='Shell'and m in ('Glass','Privacy')})==2
+    q=mm[0]|mm[1]
+   _,ids,stats,_=cv2.connectedComponentsWithStats(q,8)
+   keep=stats[:,cv2.CC_STAT_AREA]>=80;keep[0]=False
+   q=keep[ids].astype('uint8')
    r=goalm[0]|goalm[1]
    return dict(door=iou(mm[0],goalm[0]),quarter=iou(mm[1],goalm[1]),whole=iou(q,r)),q,r
   before,q,r=score(zero)
@@ -89,4 +97,10 @@ def main(slot):
   out['samples'].append(dict(photo=p['photo'],fit=p['fit'],base=before,segmented=after))
  return out
 if __name__=='__main__':
- (root.parent/'docs/AstonPartitions.json').write_text(json.dumps([main(i)for i in (10,11)],indent=1)+'\n')
+ import argparse
+ parser=argparse.ArgumentParser()
+ parser.add_argument('--vantage',action='store_true')
+ both=parser.parse_args().vantage
+ name='VantagePartitions.json' if both else 'AstonPartitions.json'
+ slots=(12,13) if both else (10,11)
+ (root.parent/'docs'/name).write_text(json.dumps([main(i)for i in slots],indent=1)+'\n')

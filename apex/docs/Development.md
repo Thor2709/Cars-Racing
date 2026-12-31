@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 17:13 UTC
+## Development build 05 · 31 December, 17:42 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -200,6 +200,12 @@ Four withheld views per car reveal a regression in the side openings despite hig
 The [Aston comparison](AstonStudy.md) adds 392 candidates, 136 at UHD or larger, 20 fresh cameras, 18 end-view sensitivity checks and two glazing trials. Each owner sheet has ten complete views and six details. The public [DB5](../media/updates/2026-12-31-1716-10.jpg) and [V8](../media/updates/2026-12-31-1716-11.jpg) versions omit the photography. The images compare 04 and 05 while planning 06. No new body has shipped.
 
 The measured 05 DB5 quarter opening matched 58.5% of the traced area on four held photographs. A separate shape test reached 76.2%. The 1977 front lamp offset shrank from 17–19 px to 4–6 px once a high camera fit was checked against the physical scene. The low red car also suggests a small offset. Preserve the scoop closure, separate spoiler, plate variants and transmission differences. The V8 backlight is too large. Both V8 side glass trials failed in two of four held views.
+
+### 17:42 UTC · Vantage glazing, lights and camera checks
+
+[Full study and sources](VantageStudy.md) · [4.3 comparison](../media/updates/2026-12-31-1746-12.jpg) · [Current comparison](../media/updates/2026-12-31-1746-13.jpg)
+
+Measured 14 poses and six close-ups per car, using 247 additional candidates and checking 58,446 pairs for repeats. Fixed clipping in the comparison renderer, checked 20 alternative wheel constraints, retraced 18 side openings at higher magnification and tested the lights, outlets and screens in eight end views. The original early car had closer side glass than the current build. Moving the opening toward the front and reshaping the quarter improves the 05 proposal but still leaves the older shape ahead on seven held views. The current coupe has excess rear glass width in two different lenses. No mesh edits or game deployment in this study. Keep the complete Drive ZIP and checksums with each playable checkpoint.
 
 ## Checkpoint 01 · Historical record
 

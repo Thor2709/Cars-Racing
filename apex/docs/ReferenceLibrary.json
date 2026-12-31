@@ -1,21 +1,21 @@
 {
  "scope": "Reference search for 17 vehicles. Counts include unsuitable photos, related trims and repeated angles. File resolution includes the background. Refer to subject-specific notes before drawing conclusions. No redistribution rights are implied.",
  "counts": {
-  "files": 2080,
-  "distinctContent": 2077,
-  "largerThanHD": 1267,
-  "atLeastUHD": 530,
+  "files": 2327,
+  "distinctContent": 2323,
+  "largerThanHD": 1473,
+  "atLeastUHD": 597,
   "filesWithFilmNotes": 94,
   "filmObservations": 119,
   "byStatus": {
    "excluded": 44,
    "appearance": 69,
-   "detail": 396,
+   "detail": 516,
    "review": 204,
    "related": 979,
    "unassigned": 173,
-   "observed": 207,
-   "supplementary": 8
+   "observed": 326,
+   "supplementary": 16
   }
  },
  "roster": [
@@ -35503,6 +35503,4206 @@
    "status": "detail",
    "view": "Wing vent",
    "restriction": "Manufacturer press photos. Use one version per pose. Confirm the variant and model year."
+  },
+  {
+   "photo": "av2005-000.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5528.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1662299,
+   "sha256": "436c315cd13a8dc568f7f6c066f3da2c74d8c24de560c281cd33a48c3cbe6a69",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-001.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5530.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1913719,
+   "sha256": "11c67a297b9763543d07cff9bbea9cabf1851b991563e19dc98ab91090a099e9",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-002.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5531.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1978278,
+   "sha256": "7a4514b74e19dc622aa3a20bb5759cfd42e02b22491823ffcd8d6714704028fa",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-003.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5543.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1739646,
+   "sha256": "f06dd62f2b473ba2de7893af4093f852bdfb47966d1dbad7327aa669d688bdea",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Head-on",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-004.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5545.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1296882,
+   "sha256": "742bb65a9b06feab920fa5beaa7d768db13df1d86a84620bc4f5664bce2634d7",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Head-on",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-005.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5549.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1424701,
+   "sha256": "ecceadd41f91a327f2e4183d2c6f4871112113d33b2d8b9f85669f545f91fbf1",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-006.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5550.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1562112,
+   "sha256": "35b5287b1abe387588c4c5e0a9af50326470378d85e2735fd95a28cb8ed55883",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-007.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5551.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1123286,
+   "sha256": "d5f64c82fc38f9daa0dd238f43a56b10b322255511c4efcf6eeb88607c9c01c2",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-008.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5553.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1208471,
+   "sha256": "4f82bf23c29bfdb629163d9a2bac937d824bd5a6338b680e2497909ad1b2e16d",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-009.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5557.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1848844,
+   "sha256": "cd48823a50d63e03ddeb09275d6d217dbdabf682b872f82a36b0a6972327fe08",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-010.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5555.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1752090,
+   "sha256": "1ed01fec95eb9751e87a22e562ed3d9e751d06dee0b305de9af7f5e429e59932",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-011.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5561.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1446599,
+   "sha256": "2f84ff50c73a559c0228fe987b2cc953228b8a2d8ce4d7351212db2f7c95e2f1",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-012.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5562.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1569752,
+   "sha256": "2890d6d4a7327ce5b6918ef52daa68ff5d90d912868280c3915ff6bb4dd009b5",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-013.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5586.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1198364,
+   "sha256": "299defab02ff457cf629f012462f214af7f0f99c964a2555b78cc591353ad250",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-014.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5587.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1183876,
+   "sha256": "302acf2c162534bbb0605f2194bf9a0cce629a92dc098d50b2d89fb61ff836ec",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-015.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5588.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1567704,
+   "sha256": "e6a43f5286420293da24ab6f68996c1b55700c617a71ac514fec33a9b83b7154",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-016.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5591.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1822078,
+   "sha256": "4dcac4bc84fd87c22d0eefb713012102db5ac5efb2d92c4c060332672559893f",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-017.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5621.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1866740,
+   "sha256": "2be8575ea8b03fb1c27c4de440f852a817cabdfefa61b05568a76d8804185a2a",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-018.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5617.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1810745,
+   "sha256": "d0cee4fcc2e76750876a72febafd2bfc1a09dc998248c21f12df3b76aba4af33",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-019.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5630.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1741442,
+   "sha256": "65c80fc48883df513a2a0b95ec5b07d89861c628f93ee06beeb1c8044e348a69",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Opposite rear",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-021.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5634.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1271969,
+   "sha256": "1613aad54b0c109dd95b840b65db0b0354a8a00f334a8665042110345bddf9a5",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Opposite profile",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-027.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5533.jpg",
+   "width": 2000,
+   "height": 2996,
+   "format": "JPEG",
+   "bytes": 2649541,
+   "sha256": "789d1cc9f6cd3c312417c53d3984fc36df1f07e02e8f1fd7a52da58bfd5a6850",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Distant exterior",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-033.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5515.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1547464,
+   "sha256": "d1c5c24bdc042f3b9bd36484f426fbc5e6162256ffcae6e63ae69e9db703c3be",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Grille",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-039.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5521.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1262890,
+   "sha256": "32ff9065a1dbabb50927e2832a448dc19481f07cf9c987bb3a01c9ec00f2697a",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Mirror and pillar",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-045.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5572.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1386546,
+   "sha256": "7dbbfe1eef484838e47b075bcfcff04e2da82f1554a8972ff7f893ff8b4a1a06",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Mirror",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-051.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5581.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1354799,
+   "sha256": "55e6e6d1f3ad9f2f1f8ac18c7340d5213a0a2fe830ea1ec13944b74d51911d0c",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Exhaust",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-057.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5597.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1009042,
+   "sha256": "8c629fd850cb67188649c0c1f134bf84ccd17805120389d0044130965693057d",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Steering wheel",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-063.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5604.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1529110,
+   "sha256": "edeebf8ee64afe2dea1cd95419da5e7f6e90f71a4269ce2c42dff6d961da7da0",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Centre stack",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-069.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5611.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1170551,
+   "sha256": "762a981899e24c5ae38e12a352e175c4a6b93d3a114149163396ee8002a00016",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Instruments",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-075.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5645.jpg",
+   "width": 2000,
+   "height": 2996,
+   "format": "JPEG",
+   "bytes": 2644523,
+   "sha256": "52974a850aace6a67c4c6c3dd687774c299fd5847e8572a7331f6ebadf49c343",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Seats",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-081.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5508.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1493944,
+   "sha256": "551d20bb8d875f9c59e1a59d88578f8674c1b76a5a637a2f7bfc17c1a64d52d6",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Road wheel",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-087.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5569.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1368946,
+   "sha256": "2317a4ab7a7e1f62d829baae1ecdde39eabbbfd5ddf30ce625d7a4f729015218",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Road wheel",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-093.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5539.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1498218,
+   "sha256": "f935761756e8009fccf63563301f51ca1c6f1664e8be5f75098872edac33f30f",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Full bay",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "bm24-000.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/30fe7ede-9675-426c-8443-4c6bdc06c7c1/untitled-1-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 888953,
+   "sha256": "624bc34b07ade3b795a5a724f408288e06c16b9bec9f168bd63f475883386937",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-001.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/d472d65f-6edb-45de-bfb1-96f65fc11823/untitled-2-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 983751,
+   "sha256": "1237440933a0dc071d6c23b2beab8cf165050d8d3f72dc0ae057c6be0993a57f",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-002.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/b42b1efc-822b-4cdf-be44-4faab2fe3082/untitled-3-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 841241,
+   "sha256": "7b26422cb7e8d9d36792dee5e7f5300ef02c727535fa7900fe88357768220578",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-003.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/7d0e4708-cece-4285-8978-bee518a1709f/untitled-12-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 964101,
+   "sha256": "9843a900838d7e67db7180c5a0cb3433f158ea0cbc1ec01f078f10d1bb18763c",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-004.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/e4d8a367-f5a8-4f7f-bf7e-d924393316c9/untitled-14-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 1010778,
+   "sha256": "7d86fe825040d3626dab1f1e50f1bd211efb8db5adaeeadb83f8c8f7488a9873",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Head-on",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-005.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/74259f34-0665-44c9-9543-8eefa9641c80/untitled-16-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 998543,
+   "sha256": "e88fc1406d254876b9e78f0b62a9aa0ba1b0cf9d9b662fc906204e95026251c3",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-006.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/b266dbed-3d30-4597-8117-552c77d523ee/untitled-18-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 969211,
+   "sha256": "08fa52c6462a78371624e49d858213f07c1b92b39143f0eb35f9cc73a2ffd746",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-007.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/e3a85436-5549-4747-91b9-cdeb64c67e6c/untitled-19-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 903716,
+   "sha256": "c17a4e8d91f91166ec095300504d969c3d76d9d57324ea3b567e1503f46d5b37",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-008.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/a3e829e0-8b49-494c-90e3-7c70a0b5dc0e/untitled-15-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 964486,
+   "sha256": "c2f7150a8dcbc64952185da987a4f0e1cd1b7b569a5952df3131e4d3a40fbff4",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-009.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/190a87a6-fd06-408f-9a75-d134a9e1518c/untitled-13-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 905482,
+   "sha256": "91f17a82a9d163161df499ce0a42fa4dc80dd8af9b73e16b1d23c842b18db1d0",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-010.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/a40e9f63-111f-4394-af19-40ee5b01d1ce/untitled-17-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 869482,
+   "sha256": "3d4136bf1038f9032ca88e8a00422cb7b60a5b6830ed80d6289ef19729decd50",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-011.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/822d5f61-e0fd-4420-8280-cab13fb7f39b/untitled-20-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 984040,
+   "sha256": "22457c07f3837e7152c3422cd905ea6e4657873ae35c98cfbe7feb494c4c90c1",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-012.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/c8639cc8-e150-4cb6-a183-4905647360cf/untitled-25-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 958259,
+   "sha256": "daa49e04687927e2c3c384372b99a58fdbda8c51e0d0056d010b2e29b81b9319",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "High rear quarter",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-013.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/551db922-6ce6-4afc-8439-9c16e62603ba/untitled-22-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 934902,
+   "sha256": "c98f38cc77e29753969c6ce88fc5f888e9de69960d0f9f6e9f54ea7db2f48193",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Opposite profile",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-014.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/049cba14-fcce-491d-a302-6a979d1f0be8/untitled-21-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 823309,
+   "sha256": "a8cd549947d48af9060b00957c18c9b445466879bf1a33ccd25ecfb7f10029ab",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Tyre, strake",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-015.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/578f3b95-e4d1-4c2d-a3ea-bf8cd5fba9f2/untitled-24-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 961082,
+   "sha256": "7991af6c49bb0abc09581264476f9fb775b00962bc87a71fe60f8a9ae93e5b9d",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Engine",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-016.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/91e6ae3f-9728-4e97-a334-253654fd42cd/untitled-23-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 1002778,
+   "sha256": "98ed9878754e56e50eb68af25ad61bf4cb7dc977aeb6bc693eabb5096cdbc986",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Door",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-017.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/68b283df-4347-4292-a1ec-38999e59b716/untitled-4-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 832654,
+   "sha256": "6e7df6e9294bab2eec954f3ed1f4f6c5c24a2ca0a8b6b176d0009f437493c8f2",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Cabin",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-018.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/4033f98b-4df5-414b-bd54-442a963122d0/untitled-6-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 961232,
+   "sha256": "4ebb94eac6c0fdfb5fb7e40e841b7ea5001adc9cc693b2e6300e7c51116120a6",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Cabin",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-019.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/60e265fe-bc8b-4c27-8cab-e6bc25e986e7/untitled-8-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 798858,
+   "sha256": "aac7330846485f95acd80985cc53bf9127e55ec0df8f0810b784ffd5cc124c7c",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Cabin",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-020.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/2e0a853a-74d3-4bd5-997b-78991e671bb3/untitled-10-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 815798,
+   "sha256": "2b85298a296ded48e62485224958e743067bc36eef44f57a2b312cf6c63d61ec",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Cabin",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-021.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/becd0b91-ed81-4b12-9069-b820425c6ec2/untitled-5-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 863007,
+   "sha256": "04e9cb96c9f4d5f762f2ba71f813a7679c35a22197a815c9e917ef35a3129928",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Cabin",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-022.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/7df0ac1b-f97e-44cd-a0c0-91f040395bc7/untitled-7-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 1018388,
+   "sha256": "6d5e1d2aa331781e78b678a9300c402a5f07286dd1b7f0adb8979c3b3893db83",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Cabin",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-023.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/de8aca73-486e-44aa-bda2-8706147a7fc7/untitled-9-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 799002,
+   "sha256": "0b9ee5df8cd2d63d1a172bb8f8d43235eb29262644fcb9c649196cddaa0f0d17",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Cabin",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm24-024.jpg",
+   "url": "https://www.bramley.com/blobs/stock/14694/images/5c5164cd-80fb-44f3-8f24-ddf2cd62e652/untitled-11-of-25.jpg",
+   "width": 2737,
+   "height": 1826,
+   "format": "JPEG",
+   "bytes": 959994,
+   "sha256": "fb29987a51b3f244a5fbf9fbfdee11cea51f2b3cbc32200ad7ce1682e9a46b9a",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Dash",
+   "restriction": "Bramley, silver launch-specification coupe. Verify wheels and option pack before transferring details to the green car."
+  },
+  {
+   "photo": "bm05-000.jpg",
+   "url": "https://www.bramley.com/blobs/carsales/images/20091023_bramley40_001%20(1).jpg",
+   "width": 640,
+   "height": 480,
+   "format": "JPEG",
+   "bytes": 259348,
+   "sha256": "342ea5a948766813c95d5ae10f13da378f12ded90f8fc9b225bb253dff0fa8c4",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Bramley, 4.3. Small images, use for visual checks only."
+  },
+  {
+   "photo": "bm05-001.jpg",
+   "url": "https://www.bramley.com/blobs/carsales/images/20091023_bramley40_002%20(1).jpg",
+   "width": 640,
+   "height": 480,
+   "format": "JPEG",
+   "bytes": 242339,
+   "sha256": "fb212ce80ac697fbfa8a4644dc501a8db4368c29deca8c45a644a3125b6b237e",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Bramley, 4.3. Small images, use for visual checks only."
+  },
+  {
+   "photo": "bm05-002.jpg",
+   "url": "https://www.bramley.com/blobs/carsales/images/20091023_bramley40_005%20(1).jpg",
+   "width": 640,
+   "height": 480,
+   "format": "JPEG",
+   "bytes": 233372,
+   "sha256": "96ec044e59611b225de23fece43c96c731f909297abf2245600152f004eea49f",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Bramley, 4.3. Small images, use for visual checks only."
+  },
+  {
+   "photo": "bm05-003.jpg",
+   "url": "https://www.bramley.com/blobs/carsales/images/20091023_bramley40_003%20(1).jpg",
+   "width": 640,
+   "height": 480,
+   "format": "JPEG",
+   "bytes": 229194,
+   "sha256": "860280fefc7e46bf2c64aab4e7ed1f9d4f715edeb42e9c6f64c7f587022d7605",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Bramley, 4.3. Small images, use for visual checks only."
+  },
+  {
+   "photo": "bm05-004.jpg",
+   "url": "https://www.bramley.com/blobs/carsales/images/20091023_bramley40_004%20(1).jpg",
+   "width": 640,
+   "height": 480,
+   "format": "JPEG",
+   "bytes": 213269,
+   "sha256": "70164dec8ca2a8fbfd2677a90f10727dd3c7f00f4872c743aa97c4691188975b",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Bramley, 4.3. Small images, use for visual checks only."
+  },
+  {
+   "photo": "bm05-005.jpg",
+   "url": "https://www.bramley.com/blobs/carsales/images/20091023_bramley40_007%20(1).jpg",
+   "width": 640,
+   "height": 480,
+   "format": "JPEG",
+   "bytes": 169240,
+   "sha256": "4fc426afcd9e869d705c6dcae51a809a6e479625560d5fce65d74c7f12951f45",
+   "group": 93,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Cabin",
+   "restriction": "Bramley, 4.3. Small images, use for visual checks only."
+  },
+  {
+   "photo": "avpress1-009.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/2f74006c008ec63c2f18ef3399490ab2.jpg",
+   "width": 7500,
+   "height": 5000,
+   "format": "JPEG",
+   "bytes": 6967908,
+   "sha256": "b035f806c54b289bf6abe621b4d1df0d03fcde7d2305ac66b36b61d5f5a63181",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "High side",
+   "restriction": "Aston Martin press. Silver launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress1-014.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/6243f5bd0d568d64556cbbca053cd4f1.jpg",
+   "width": 7500,
+   "height": 5000,
+   "format": "JPEG",
+   "bytes": 6402063,
+   "sha256": "8951d5eaecb938f7f87a4e9523172f00afd566e7f95d5f98a254251e19119727",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Drive modes",
+   "restriction": "Aston Martin press. Silver launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress1-015.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/f7c1ace933114a619af766818af1ca84.jpg",
+   "width": 7500,
+   "height": 5000,
+   "format": "JPEG",
+   "bytes": 6027990,
+   "sha256": "f9f41c78dd703769c479c928c7b5c2077d6504ae510676ac6f5c9eae322385a2",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Drive modes",
+   "restriction": "Aston Martin press. Silver launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress1-016.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/69c328fae4c735af2bf219229308c07e.jpg",
+   "width": 7500,
+   "height": 5000,
+   "format": "JPEG",
+   "bytes": 5248137,
+   "sha256": "73874e2ea6e5be9ff68b7a6bfac2646ccd25419afdb7a387c9fa18550814068a",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Console",
+   "restriction": "Aston Martin press. Silver launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress1-017.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/1bbfdfc242bd3d22a22191a65bfe85d0.jpg",
+   "width": 7500,
+   "height": 5000,
+   "format": "JPEG",
+   "bytes": 9590241,
+   "sha256": "5725b963bf5ee81f6d4f9e2ead85b7bd80f22f55d11af3b2deda8d1873786614",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Instrument panel",
+   "restriction": "Aston Martin press. Silver launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress1-018.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/93a161badca1783c04a705d9f9207bfa.jpg",
+   "width": 7500,
+   "height": 5000,
+   "format": "JPEG",
+   "bytes": 9652646,
+   "sha256": "075fd9bac04b1b120ce7f3750773f049b63ba63767ee3209c7e40cf2e2ac29be",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Instrument panel",
+   "restriction": "Aston Martin press. Silver launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress1-019.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/1d93900d1170eaa0a387ef60ec01e880.jpg",
+   "width": 7500,
+   "height": 5000,
+   "format": "JPEG",
+   "bytes": 10368545,
+   "sha256": "3c1df00e78e6f8adaa5ddc5f2dd21aeff1d55e6712c65cff1ca07773e3a21598",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Instrument panel",
+   "restriction": "Aston Martin press. Silver launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress2-009.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/5419d7d2236eb549680d648d43cd1330.jpg",
+   "width": 8256,
+   "height": 5504,
+   "format": "JPEG",
+   "bytes": 5252886,
+   "sha256": "d26729ee1b29ac49414928187851f4078967c332a83a88e032d825f0022be511",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Yellow launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress2-014.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/85ae754a004afd861daf894854f62613.jpg",
+   "width": 5500,
+   "height": 3667,
+   "format": "JPEG",
+   "bytes": 3294361,
+   "sha256": "42bd48feb39d29f496afcdd212160e0f88dda8786e66f60f383344fbdead0cda",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Yellow launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress2-015.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/1e5296453d084313c49f682ae72ac662.jpg",
+   "width": 5500,
+   "height": 3667,
+   "format": "JPEG",
+   "bytes": 3153117,
+   "sha256": "87d09b7c670edfdd5dbb50402d1c23841544e7625edf82e984701c1216269233",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Yellow launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress2-016.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/a3c682e72d2efc7949e51ad41401d32d.jpg",
+   "width": 5500,
+   "height": 3667,
+   "format": "JPEG",
+   "bytes": 2868592,
+   "sha256": "65b5313ebe5a63a6fd54f07c51a16cc344fbb3771056e3456a7f4a50989fbc9e",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Yellow launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress2-017.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/86bec672dbbdd3ee0bda9e89f158dd29.jpg",
+   "width": 5500,
+   "height": 3667,
+   "format": "JPEG",
+   "bytes": 2861786,
+   "sha256": "4251167783ad86ffec0445976e130b58446e6f780f7cd16e35d5d25734074db2",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Yellow launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress2-018.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/66ef31ab7f0ee32ee68a6218bb9bae5e.jpg",
+   "width": 5500,
+   "height": 3667,
+   "format": "JPEG",
+   "bytes": 2964262,
+   "sha256": "e061e94fdf9ae1afe564ca4db7bd64377d021946d77bf0ad28e639025df6b682",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Yellow launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress2-019.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/4dd201f418a8ef8ea06dbb5086f5756a.jpg",
+   "width": 5500,
+   "height": 3667,
+   "format": "JPEG",
+   "bytes": 2328751,
+   "sha256": "8da201cbc0c9a3878f7f2674b59c6771ac38d560f16704052bcd3b58f02f90d1",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Yellow launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress3-009.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/f15adcdff6f0410c52a5871fc92b5ffd.jpg",
+   "width": 8256,
+   "height": 5504,
+   "format": "JPEG",
+   "bytes": 6564326,
+   "sha256": "3eada9c7cd4c885e0ace2448d8d2be183df45cac85d150a31d3a8a36ded6c706",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Aston Martin press. Ion Blue launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress3-014.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/847b22f515b8d9d3dab62cb44ac5f117.jpg",
+   "width": 8256,
+   "height": 5504,
+   "format": "JPEG",
+   "bytes": 4022345,
+   "sha256": "ebde72d5066ff8d0f6d631be61eff5010bf0b75b2e48cfb7184d233832bb385a",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Dash",
+   "restriction": "Aston Martin press. Ion Blue launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress3-015.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/79dfbf8ac85d4d027fd76f18cd990017.jpg",
+   "width": 8256,
+   "height": 5504,
+   "format": "JPEG",
+   "bytes": 4081893,
+   "sha256": "a68b117686af881440d7962ed99150d1bcb526c0410415a6cb82bed990a8efa0",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Sill",
+   "restriction": "Aston Martin press. Ion Blue launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress3-016.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/1f2ee7207ef8f6eb57445465e0c66090.jpg",
+   "width": 8256,
+   "height": 5504,
+   "format": "JPEG",
+   "bytes": 4107010,
+   "sha256": "1379a39f6dd498f8a5fb23041f19879a687bc650c520bcf363f36f7415bef419",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Speaker",
+   "restriction": "Aston Martin press. Ion Blue launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress3-017.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/efe788c342cc251f61500966526b4c71.jpg",
+   "width": 8256,
+   "height": 5504,
+   "format": "JPEG",
+   "bytes": 4097619,
+   "sha256": "bafb95ee20d656157e39d683d74c9363292db758b0454f7528c074d146264037",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Paint",
+   "restriction": "Aston Martin press. Ion Blue launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress3-018.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/c118a2fb4934e8e4241d0a216a2fb872.jpg",
+   "width": 8256,
+   "height": 5504,
+   "format": "JPEG",
+   "bytes": 4295749,
+   "sha256": "3b3d355326cb72f823808d7e9a2388277c3d573a9dc1275fffd6bd19e3e1ab8f",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Console",
+   "restriction": "Aston Martin press. Ion Blue launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress3-019.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/9ec748857fcbb9a902b4faa9bbe17b38.jpg",
+   "width": 8256,
+   "height": 5504,
+   "format": "JPEG",
+   "bytes": 4642571,
+   "sha256": "7c7e14a39e8b94e564c6ac322af23de981fc5879838579da97ec1e2d24d8f00b",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Console",
+   "restriction": "Aston Martin press. Ion Blue launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress4-009.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/bca800176da07255f12513f64a133275.jpg",
+   "width": 5568,
+   "height": 3712,
+   "format": "JPEG",
+   "bytes": 4075059,
+   "sha256": "e5065faa88716d4d4b46cd131611e8c237487d5e0faa955216c933b2810781fb",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Orange launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress4-014.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/5be5cf12eba8c0576f7941ca15104c2d.jpg",
+   "width": 5504,
+   "height": 8256,
+   "format": "JPEG",
+   "bytes": 3315155,
+   "sha256": "efa45dd088ce0c53fc9b2a256eeda742ac86d26fc8ae307c98d9e9e5c83fe62a",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Orange launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress4-015.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/161628a4978da625a8a5d0c974439dc9.jpg",
+   "width": 5504,
+   "height": 8256,
+   "format": "JPEG",
+   "bytes": 3738964,
+   "sha256": "264e4d271f8c0990f45533d7802f97cd7e18342824bc283c71b28fe55e73b96b",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Orange launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress4-016.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/880a9c6be6f78645e8bf4395d497a885.jpg",
+   "width": 5504,
+   "height": 8256,
+   "format": "JPEG",
+   "bytes": 3803783,
+   "sha256": "5ddb55c6360a247c6a709c1f701129a4078234ce4e1427f75de06ee0a53bf8d9",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Orange launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress4-017.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/395de02e462d08fb5a694903418f139e.jpg",
+   "width": 4957,
+   "height": 7435,
+   "format": "JPEG",
+   "bytes": 2908935,
+   "sha256": "5880789e5bdae6f18c68e166e83a7ad4a35e3cb6758f5a728544506e2f60ad1e",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Orange launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress4-018.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/513556b84a81786c5a3696e793bfeb93.jpg",
+   "width": 5504,
+   "height": 8256,
+   "format": "JPEG",
+   "bytes": 3982334,
+   "sha256": "bca9d1336020ff3a64e7c6cb88986fef5fa1418b6cdd3e062386f56172a447cc",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Orange launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "avpress4-019.jpg",
+   "url": "https://media.astonmartin.com/wp-content/uploads/2024/10/918678f5c22da59f901f60248f629c2b.jpg",
+   "width": 4677,
+   "height": 7016,
+   "format": "JPEG",
+   "bytes": 2761821,
+   "sha256": "784a6035707cd284ac731e90a1b4fb1be2d9a95b54d7e812c2743b56f49bca0b",
+   "group": 93,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Outdoor front quarter",
+   "restriction": "Aston Martin press. Orange launch car. Check year, trim and equipment separately. Count crops only once."
+  },
+  {
+   "photo": "av2005-020.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5633.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1252200,
+   "sha256": "ee46c47f265e72a29cdf846577dd6bc5ac220bc18d20e8c250f32e74f5a6ed3a",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Opposite rear",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-022.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5624.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1238321,
+   "sha256": "746b32462326856260e7822634ec549bdbbc51ecb2f9ec85fb4041c223c33d0e",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Opposite side",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-023.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5625.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1289873,
+   "sha256": "5938b1a39c92ff9f4b5cddefc04d17f169ec1101a0ca8be6768756ee88ef7f32",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Opposite side",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-024.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5626.jpg",
+   "width": 2000,
+   "height": 2996,
+   "format": "JPEG",
+   "bytes": 2137451,
+   "sha256": "0a26e363e6c4200fed7f451c2a180fb2da39b574bc678a8fb78075dc9bdcdac1",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Distant exterior",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-025.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5619.jpg",
+   "width": 2000,
+   "height": 2996,
+   "format": "JPEG",
+   "bytes": 2114321,
+   "sha256": "37fc5c339f4c1c7981581b92527488adbdff054d41399524a2987864a3c487af",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Distant exterior",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-026.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5592.jpg",
+   "width": 2000,
+   "height": 2996,
+   "format": "JPEG",
+   "bytes": 2520400,
+   "sha256": "2e531fe779be0972b646a699f822f7ebcad940af25a3842e79b5b4516f931ca7",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Distant exterior",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-028.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5559.jpg",
+   "width": 2000,
+   "height": 2996,
+   "format": "JPEG",
+   "bytes": 2580949,
+   "sha256": "cd01417133de47fa50d31f0949d4c9ff3a8133a8a37cd87d830ee4af9b566fa6",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Distant exterior",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-029.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5628.jpg",
+   "width": 2000,
+   "height": 2996,
+   "format": "JPEG",
+   "bytes": 1957988,
+   "sha256": "2571fee55738df7a9f3b5df5e7abf679d17ad37c78136948119aa45cdb0b226a",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Distant exterior",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-030.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5512.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1529870,
+   "sha256": "6078ad3ed95d85c5882cd2e8b6cec3ae4a5c00812c26614aab790f5ab2be7983",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Headlamp",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-031.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5513.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1474922,
+   "sha256": "a64f599d5dbfd2c9421ccc129384f4aa94119487ef6b5745f4ca287e6c03c480",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Crest",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-032.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5514.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1436299,
+   "sha256": "93256a4f03fa1cf86a6dffd88cca57a94577eea6178d2e317cfa3b61715f043e",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Crest",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-034.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5516.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1677257,
+   "sha256": "39d94a0b506907bbcf8f9d44dd7dff754bf3d8c158d2be1e70f2340bd0d5f89a",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Headlamp",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-035.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5517.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1867628,
+   "sha256": "149f09d6e31de026aea8ef20bf0ef7c5303d6ddb8b2d06ca471f77fb7561fb25",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Headlamp",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-036.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5518.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1453146,
+   "sha256": "df3454085e18c2773b764704cfc12fc0ab40ae7e19e9021ffeca676dd2fb0841",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Bonnet vent",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-037.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5519.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1361120,
+   "sha256": "ea3a2c42962fc2c086d0ffdb928de493a462ebe5e06e58b9d8989fb85da48717",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Bonnet vent",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-038.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5520.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1404709,
+   "sha256": "1bcc7bcf5fc451237badbe02fefc1e6045592d442d52c2eea859c93a964d8ec2",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Strake",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-040.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5523.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1452591,
+   "sha256": "9b4cdf2cb1dabbab57569a67e737d4c33e3ccc3af117db18d38dcbf5b913400d",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Mirror and pillar",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-041.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5524.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1276311,
+   "sha256": "c9bc03eaef73749312babead337baab06e8f3af2aab51ec0b165a8eead683828",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Handle",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-042.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5525.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1219882,
+   "sha256": "3bb9a210df16bf6d008cc3db6ddb5d75fbb96cd321e0bdc0dbd1e0a78f175f19",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Quarter trim",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-043.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5570.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1491665,
+   "sha256": "8c432a6f45ace7c27b21b8bdc9ed815f90aa6677b788432fdff2fe3e611ac1fc",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Strake",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-044.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5571.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1207763,
+   "sha256": "009d7b47f13d101584ce5cad1b7620a632217538f0239637c50e8081467eec7a",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Strake",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-046.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5573.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1500976,
+   "sha256": "c4d15d43741a50e37f2cbb3cb236b365cf3136c17bbe624910ff5f64f1fbe01c",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Pillar and mirror",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-047.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5574.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1263199,
+   "sha256": "7edae74b1d564d8b604a2dbe9551815653325d8123339e4357913b6965ee314e",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Handle",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-048.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5578.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1159596,
+   "sha256": "ef4c1d0ac6a9d4c2efd9ee73d1e6fca7ad47efbb900efbf4d363767f1be317a1",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Rear lens",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-049.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5579.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1266477,
+   "sha256": "35d9d3c97ec7978f91f1548da59aa9ad2d0e922207f234610fb34a5c6916e953",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Boot emblem",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-050.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5580.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1383296,
+   "sha256": "f7a40cf6a817a92384ce87d471c6251bf06e9b57d75ecaf635e73357da2024b8",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Rear lens",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-052.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5582.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1718182,
+   "sha256": "73031d7e642cf9c6c620a8c1f15ba56ec319b4bd6165be87e1e152b84b3c9e50",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Exhaust",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-056.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5596.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1163825,
+   "sha256": "a0bc7407e15fde089a68142eb37ee97de73d03069b63dd74cb8752a3030134c7",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Console",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-060.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5601.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1539289,
+   "sha256": "ce9e217280db6456371013344ef1721500dadbb3c7ac6dc2b05d27cf60abeab4",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Cabin",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-064.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5605.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1211245,
+   "sha256": "77ba0ee7881632f02e779340c71b316e6b19ea5b536fce597ee03751c9bb3b8a",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Radio",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-068.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5609.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1263071,
+   "sha256": "8a4c127a0708ff630ee02fb238738724bb3cff7e317eee777b571915d7990db8",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Instruments",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-072.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5641.jpg",
+   "width": 2000,
+   "height": 2996,
+   "format": "JPEG",
+   "bytes": 2624219,
+   "sha256": "af1a157f534a01dfe5fc7c1687feaa6c6b61879ee99fce9dfc8ad8d0a2e5dfc8",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Seats",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-076.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5613.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1643230,
+   "sha256": "0ffc3914fce09df93a44e5e87cc2c458509c36853bba47ed61c8fd30c48fd24c",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Seats",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-080.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5507.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1338725,
+   "sha256": "e8a63882b2f3fcaaaa434f0318e0c754d98e60a3d5e87267b956020b7d5e6bdb",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Road wheel",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-084.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5511.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1350887,
+   "sha256": "7f99e98cc75fedf614a7f7b5f661c165267a64f84affd2904a7e47061332add8",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Road wheel",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-088.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5575.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1376130,
+   "sha256": "b0816ec8584e7cae4510dae11c3e03078f77180ff200565e1316c4c32e26c09e",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Road wheel",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-089.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5534.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1370100,
+   "sha256": "5cecab4160ee06f8e592cea3ea5aa773136bb6911765629be10cebcc9a2ae9df",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Engine cover",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-090.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5535.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1413655,
+   "sha256": "0d6e6c3c50a11ef187a8abc90ddd84b2b24e5c59cac149d3dfb179a17f66846f",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Engine cover",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-091.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5536.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1011489,
+   "sha256": "67789dd0199da9fabf0c0f80c5bd9612ed2b83d26c7b78915e3309429e423674",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Filler cap",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-092.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5537.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1522360,
+   "sha256": "7e6ff087cc50b23f225711e099f6baf269992a181417f4e766abd497f9e6379e",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Strut",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-094.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5540.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1451064,
+   "sha256": "5b5da8af5b7d00f366c1d88cd88ab1b0801b43085e2c03430e9327d9f6618a94",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Full bay",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-095.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5542.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1606691,
+   "sha256": "776b3a682adf1e8d97d9b73c584deee9b96fad2cdfa704d65ba8b5b526f17c74",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Full bay",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-096.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5647.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1413407,
+   "sha256": "4a5801f8ac72674f2cb7baa1c3929955436f99d2a10eefaa3a2de85cc6d68fda",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Brace",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-097.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5649.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1292293,
+   "sha256": "2ab594800efac1cfe2bb978583d38e92f7d0b3c02b9a14c65cda343d6c6bce41",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "4.3 legend",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "av2005-098.jpg",
+   "url": "https://images.collectingcars.com/003707/DSC-5651.jpg",
+   "width": 2000,
+   "height": 1335,
+   "format": "JPEG",
+   "bytes": 1358784,
+   "sha256": "10d4521c485cde3ded934e2659dfd7d6519c92a94c99ade7219ce7a62b39fd37",
+   "group": 94,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Tool kit",
+   "restriction": "Collecting Cars, UK, 4.3 manual. Verify equipment and ride height. Do not reproduce the registration."
+  },
+  {
+   "photo": "avmaker-035.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/scrollable/desktop/02_ngv-enp-desktop.jpg",
+   "width": 1920,
+   "height": 1080,
+   "format": "JPEG",
+   "bytes": 165999,
+   "sha256": "9c834bb6eb402ce7c045d17d9c79548d286c24227f7b49121bf1779f95e13254",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-037.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/02_ngv-engineering-desktop-alt.jpg",
+   "width": 1218,
+   "height": 720,
+   "format": "JPEG",
+   "bytes": 131991,
+   "sha256": "3f88d38695c12716e62fb40f5e2006749afa29044400d78546e69aa4a7d03a39",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Engine",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-040.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/tiles/01_engine_v2.jpg",
+   "width": 740,
+   "height": 1040,
+   "format": "JPEG",
+   "bytes": 86112,
+   "sha256": "e46e850aab2e2094efe049495842fa55a7b084a8a166f7497131c9c76af905de",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "supplementary",
+   "view": "Powertrain overlay",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-042.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/tiles/03_handling.jpg",
+   "width": 740,
+   "height": 1040,
+   "format": "JPEG",
+   "bytes": 83777,
+   "sha256": "96eabef06d24c6345b763fc45f33b62f51e9db3fb4401a80c0297e6b0d06f906",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-044.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/tiles/02_transmission.jpg",
+   "width": 740,
+   "height": 1040,
+   "format": "JPEG",
+   "bytes": 91068,
+   "sha256": "7644b2ec426b34261ec20ca2faac62682c43c30ce2748ea6d05a7ef81a39701a",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "supplementary",
+   "view": "Cutaway",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-046.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/tiles/04_chassis.jpg",
+   "width": 740,
+   "height": 1040,
+   "format": "JPEG",
+   "bytes": 60236,
+   "sha256": "fbdbf830dc0f4c6528a9af31e6b502f3fe63d75e0b49e72729c91e8a134c65e1",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-048.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/tiles/05_brakes.jpg",
+   "width": 740,
+   "height": 1040,
+   "format": "JPEG",
+   "bytes": 49224,
+   "sha256": "8f8d99462a59307a0cdd60230d6fb32c59a0c97afc806dece4b9c55f0ec13e2e",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Brake",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-050.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-engine-01.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 79010,
+   "sha256": "d3675ffd09e25909a86d9fbfad348c725b7b397fc66bc6287bedcfb8c8186279",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-053.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-engine-02.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 91262,
+   "sha256": "2e02de1c40669bd8962d1953d62b4ff5b742865961bcf002533c58ea8595f634",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-055.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-engine-03.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 157847,
+   "sha256": "d36dd1bb7df64f977f2ae8b051d2b9c4f993176d33a3d6abe3f7bb3c14ea4487",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "supplementary",
+   "view": "Powertrain overlay",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-057.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-engine-04.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 125270,
+   "sha256": "3108bb220e0345555f074a07d7ffef6f2cd1ad54a388af0545d5a51ba1057ca0",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Light",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-059.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-engine-05.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 135451,
+   "sha256": "84b743e54fb3fe48f2ba98841ac0e402cf1c0dcfb40ad648d154f9947c3b3302",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Engine",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-061.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-handling-02.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 96554,
+   "sha256": "39450d024080a12f498e0feab3447eb147251de74238d1c2e96e0f570621c24f",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Steering",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-063.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/03_handling_v2.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 106939,
+   "sha256": "618a99d84514200d9c0a8b54806215a264d914a677dde80ebcc4c6ca41f6a2c7",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "supplementary",
+   "view": "Chassis overlay",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-065.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-handling-03.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 54114,
+   "sha256": "b6cb03174f3bd37ca688ec53e2fb19b1305fcf067f43630504390404e634ac07",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Strake",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-067.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-transmission-01.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 77407,
+   "sha256": "c2a2a2c8837f2ab9fbcb70a85b891c800b5d180cceafe75c2bc7ad18ee93f5c9",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-069.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/02_transmission_v2.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 122734,
+   "sha256": "6fa2b0aa7b4516fa2a1ef67786789272b73b0b1d8d900f11054ca6da4f27e650",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "supplementary",
+   "view": "Graphic",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-071.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-chassis-01_v2.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 100556,
+   "sha256": "3020fddf09c3afba394f5b1fc64fab5237df9ccf99e403ee806e0110a77b23eb",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "supplementary",
+   "view": "Cutaway",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-073.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-chassis-02.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 149181,
+   "sha256": "6e8874fc49d1b753f30b5e99f173651ff8f078ce551d239724853eeb1922407a",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "supplementary",
+   "view": "Cutaway",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-075.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-chassis-03.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 119727,
+   "sha256": "c9cb091fbf2dce69ae1f4d62b3680d04fd8a8f4f3ac5066623295233aa5569d1",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-077.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-handling-01.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 140076,
+   "sha256": "21fcc438dfbebc8ae32f28cf3e645fc4fadef13180e3a75fdee44256307e5d03",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "supplementary",
+   "view": "Cutaway",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-079.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-breaks-01_v2.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 105576,
+   "sha256": "e6d8bc10882909fd83e21fd28a6408e6a7f7fb4d0ff0c412fd2a244a5ec15bf9",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Rim",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-081.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-breaks-02_v2.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 73537,
+   "sha256": "643acf10365fbe458863e840354b379d7b24a3b3418f8adb30e6c60131dd054c",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Brake",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-091.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/interior/tiles/04_audio.jpg",
+   "width": 740,
+   "height": 1040,
+   "format": "JPEG",
+   "bytes": 95829,
+   "sha256": "5a999906c7fb91c5fed176939cdb63a6eef76176ca40f5d9ffea97f32ee11bbb",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Speaker",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-093.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/interior/tiles/05_infotainment.jpg",
+   "width": 740,
+   "height": 1040,
+   "format": "JPEG",
+   "bytes": 105489,
+   "sha256": "7d6ef73cc76ed4a67869b3286fcd074dc9ac1461ea1a8168060e524561a8c812",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Infotainment",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-095.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/interior/tiles/06_connected_car.jpg",
+   "width": 740,
+   "height": 1040,
+   "format": "JPEG",
+   "bytes": 76280,
+   "sha256": "6a4ef360b0cde39c107e3e191d18533a7f64a5a4bc5c04179a1a90660d525216",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Rotary control",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-099.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/interior/overlays/interior-styling-01.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 75963,
+   "sha256": "ea213a82e2d9fb30edef24fb91e8d86d1f5546722829b061d960af69db8b35d8",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Seat",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-101.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/interior/overlays/interior-centreconsole-02_v2.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 154901,
+   "sha256": "14ae381b5f41bc478edc13e0ca5af759bfda81f4bad789a5bfec35014af19706",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Console",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-103.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/interior/overlays/interior-touchscreen-03.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 146800,
+   "sha256": "4c6bc5c0d17b31bf807c8a2966ed80881dc75838e51dd07ac9e6d78130c64025",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Console",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-105.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/interior/overlays/interior-audio-04_v2.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 87402,
+   "sha256": "356654b3b02e5c9d3f580c0ab2be3befa974c40f17194ae5acda1c5e41ca9e42",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Speaker",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-109.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/interior/overlays/interior-connectedcar-06.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 108664,
+   "sha256": "aa90b633c1fc8485c287b4cf65824b5cc01ee3af4cf129a40bb9df619a343f7e",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Steering",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-129.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/engineering-and-performance/overlays/enp-chassis-04.jpg",
+   "width": 980,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 89939,
+   "sha256": "0102d1202c1bae2927679af69168ac5adaa138f89446b84d657f43c4fdf10626",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year.",
+   "sameBytesAs": "maker13-129.jpg"
+  },
+  {
+   "photo": "avmaker-135.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/explore-grid/01_ngv-configurator-desktop.jpg",
+   "width": 900,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 120935,
+   "sha256": "3767894d71ba8a6b0722cc46f64f742ad48d86a41527f05a3960f5bf612e1b0b",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Wing",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-137.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/explore-grid/02_ngv-enquire-desktop.jpg",
+   "width": 900,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 63003,
+   "sha256": "a49a3efa6088b1ee8374d225e495d3a1648776174457c7f6eb8280af7eb70ddf",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Paddle",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "avmaker-139.jpg",
+   "url": "https://www.astonmartin.com/-/media/models---vantage-coupe/explore-grid/03_ngv-create-desktop.jpg",
+   "width": 900,
+   "height": 1200,
+   "format": "JPEG",
+   "bytes": 64319,
+   "sha256": "a4883a60f95dd802b2d20f887a95e465745a41b4170c17a2498344b3ac48ce09",
+   "group": 95,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Headrest",
+   "restriction": "Aston Martin, current Vantage page. Some images are illustrations or crops. Verify specification by model year."
+  },
+  {
+   "photo": "dubai25-000.jpg",
+   "url": "https://images.collectingcars.com/083710/23-12-25-JJBB-06.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 969518,
+   "sha256": "f2a21f319c6754209fbab3e154f298390e15d6c3279d52d6f7fc3e69ce18048f",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-001.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5604.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 450387,
+   "sha256": "a598c4e82ba11320fd5e8ff763766050f17679b127dfcba132c97878e0b9cc39",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-002.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5610.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 470995,
+   "sha256": "93687525eb0e520546518d0063d1fcdd25f9256690fc55d546c5c7675d2ce542",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-003.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5662.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 489422,
+   "sha256": "25f849685dfbe95b621e8159d12e227b82af74cd95522db4d84453f814d2a25d",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-004.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5764.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 426989,
+   "sha256": "9e42b07e6561546b76fa86e65ac8061127be8bc769f58c1722cb9904be2d7438",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-005.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5749.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 466412,
+   "sha256": "83e328ab0630d0be5fc6706fc55df0a264e522167b746f623d05e28fa07123c1",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-006.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5754.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 473447,
+   "sha256": "0d91b5157bc03e43b538cd70c758ab87047392230f05e14b989740ca9ebf1bd5",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-007.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5712.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 467236,
+   "sha256": "0d625a12eb0ba14d4c69485c50f7700f3ab9776b1efd6e9f5539ec911912f19f",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-008.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5620.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 445874,
+   "sha256": "d2a66dc65f0bba94e6d192ff14b3f2e4f5cc65ec153ae33bf21f4fce91c17267",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-009.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5609.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 437663,
+   "sha256": "3d99c052db7e0e08b0900bc67969f714c8d8480aa5880f76afe44de7fd535c7e",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-010.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5614.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 446053,
+   "sha256": "b9d8ae867766a8853d176e43cc49caa0f99035e9f24f862aa5968e5c32d9344a",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-011.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5666.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 475404,
+   "sha256": "f485919b71ba7a32f3c3ee0601983befbb1d5f265f377953278b9f4d774fa761",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-012.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5672.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 463283,
+   "sha256": "9eb7978a61fc006a0e5997df76c9bf8cc7f4bc0993954ea7ce355037d4daa4af",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-013.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5606.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 524422,
+   "sha256": "7a4af388e0d20aa47bb9a3e80e282ec14167fcdbbefc9ed9efbf505db173ddf2",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Distant front",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-014.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5607.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 508605,
+   "sha256": "a5db40f635444843f6c0a4c2831482304f2e6e2f2a6d2ffbd40aedaa835b860d",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Distant front",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-015.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5612.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 512070,
+   "sha256": "733d4e0df3abd24dd1fae2ad90c1a16af153bb61dd5e2d4bcc0b3aa0172c40f3",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Distant front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-016.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5613.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 510044,
+   "sha256": "2475c814c11d9fc3129da2b4bbda1e8c69a6216b8b99a6c35ca4885dda492407",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-017.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5615.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 467337,
+   "sha256": "4dfda2c002ca583322746513d2846f612873608157c38686493c6515a4f97a73",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-018.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5616.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 537899,
+   "sha256": "7e0f67a6823075c11eb58f248d9a4ac0813d7b871d78f46e98712597f688456a",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Distant front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-019.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5618.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 527703,
+   "sha256": "39b66f71a913e07547d7b0d7791e4ef4b788332e742164dff8fb62a1c971b0c4",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Distant front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-020.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5664.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 577774,
+   "sha256": "44c2de6d0115c8d476745b05e389d24c89783c6094d7f15f1f352addb4236139",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Distant profile",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-026.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5676.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 547519,
+   "sha256": "11ffd9f17ba158b52cb26f475b4724c2c702340fb3dc0ade9e4287ed509d2058",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Distant front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-035.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5722.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 453843,
+   "sha256": "6f666094aa0fa35137cfa74f128aa99def2d294d48ac33bfb6f27151dbfc54fe",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-042.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5753.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 432635,
+   "sha256": "be2d7c2ccbb474e50e9335296a6aee8b44d87fafee43621a38c667af079fe9f9",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-051.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5625.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 482891,
+   "sha256": "c7022ed9dff4fc60d6570ccd0b5f24685921909a7324ba46dc8ae50ab7237e34",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Nose and grille",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-060.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5638.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 513414,
+   "sha256": "87c3deb026b1ab31f2f78d73877fa97095064c942c7611f634baaca1136a5bac",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Headlamp",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-070.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5690.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 497592,
+   "sha256": "3826a339484e2496d4a52a34d1204daa42ae59bd8d013d847b1c5cc311112e63",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Strake, sill",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-074.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5702.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 330994,
+   "sha256": "a5433e590638d10996ecb5924f5b77df3f2839a5b865c55f232bf5b54b0bf79e",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Side glass, mirror",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-081.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5741.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 327119,
+   "sha256": "2f9780ddd570b69e8528c8966b03e23b6a3256c7b589acd3a346399c054c3378",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Quarter and filler cap",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-091.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5772.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 621331,
+   "sha256": "ce9d819f327f233a540b662699ea85a6a0ea4700c570e2760efea1ae8b5aa98a",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Rear duct and reflector",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-102.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5789.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 378140,
+   "sha256": "53ea9c895baeea573842d1eb201b590744cd4ec85c802d00b949fd3305d8bb09",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Spoiler and crest",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-115.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5728.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 474472,
+   "sha256": "0164f48783a2a2fea92fba50a945e9f358b37bdd96574008b8977f07198f0899",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Wheel and strake",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-130.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5532.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 408946,
+   "sha256": "159d59f3f70253a3ae289ea4b36b50096ee8976b6188ba8d05dad66e06ee1822",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Air vent",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-150.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5566.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 450319,
+   "sha256": "2098f9f45983ba4e1e57c5572e4cfd911542619aa339e1055458321cedf3d0f6",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Console",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "dubai25-166.jpg",
+   "url": "https://images.collectingcars.com/083710/SS1-5603.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 396035,
+   "sha256": "770261a4b9f54f534402e57300d346588a30adfffb6c6e3d631514a8f299e19f",
+   "group": 97,
+   "subject": "Vantage 2025",
+   "slots": [
+    13
+   ],
+   "status": "detail",
+   "view": "Seat and console",
+   "restriction": "Dubai coupe, check the model year, equipment and left-hand drive. Verify the trim separately."
+  },
+  {
+   "photo": "avnsw-000.jpg",
+   "url": "https://images.collectingcars.com/095814/8-12-26KR24.jpg",
+   "width": 2000,
+   "height": 1333,
+   "format": "JPEG",
+   "bytes": 2418270,
+   "sha256": "4edb2dcc97ae38fedf94885e02cb16f1e029566b88f0c4eecb518e82e015f5be",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-001.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-12.jpg",
+   "width": 6215,
+   "height": 4143,
+   "format": "JPEG",
+   "bytes": 2081242,
+   "sha256": "3ff7e994d1c0d0f0f15e5ddc1fce6aa5a10fc1bd0a9683a1e1a4aefbb5e24615",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-002.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-33.jpg",
+   "width": 6554,
+   "height": 4369,
+   "format": "JPEG",
+   "bytes": 2485039,
+   "sha256": "93e56be5c9634a0ec206b77817a03eec448cd9dc0f7dfe1dae82b6e7c2beeb4c",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-003.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-02.jpg",
+   "width": 7880,
+   "height": 5253,
+   "format": "JPEG",
+   "bytes": 3457252,
+   "sha256": "78ea7c4f07d883b630d55d6417fff828ce0ac3ebb3ae64683f755504615d826e",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-004.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-37.jpg",
+   "width": 7413,
+   "height": 4942,
+   "format": "JPEG",
+   "bytes": 3362918,
+   "sha256": "fb8525f72f370e83f40b8e89b650d3233997b66038b34a3522ab486c0344cebe",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-005.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-41.jpg",
+   "width": 7296,
+   "height": 4864,
+   "format": "JPEG",
+   "bytes": 2872359,
+   "sha256": "ec6f4ee17ae9533bcaa206134e5c68caa09ef91dc10c38cb1aa2d269cd1257af",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-006.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-54.jpg",
+   "width": 7309,
+   "height": 4873,
+   "format": "JPEG",
+   "bytes": 3314839,
+   "sha256": "d163fdb0230674fed213a39f6faea14acb4380028ec7df1b8266e923eaf3c677",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-007.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-58.jpg",
+   "width": 7241,
+   "height": 4827,
+   "format": "JPEG",
+   "bytes": 2846100,
+   "sha256": "2e7c840fb82ea54938ab6dfb7f31e5f10c8e9fd79dd980d8a72919171528eddf",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-008.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-29.jpg",
+   "width": 6520,
+   "height": 4347,
+   "format": "JPEG",
+   "bytes": 2644064,
+   "sha256": "37d41ad6e2fe0d229c0a8cb58c79a697dbd44f72daf9cefcecd31ba3d8da5759",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-009.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-11.jpg",
+   "width": 6018,
+   "height": 4012,
+   "format": "JPEG",
+   "bytes": 2093080,
+   "sha256": "40e57e6b2947b214b260c47c4b75b3538fc757ec62ccb63596a0dc871a27114e",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-010.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-32.jpg",
+   "width": 6482,
+   "height": 4321,
+   "format": "JPEG",
+   "bytes": 2531171,
+   "sha256": "33a2f46d8ba5a081d351a1c18920e8f059d3561f770e46cad7ab2eaf1e1932da",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-011.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-01.jpg",
+   "width": 8459,
+   "height": 5639,
+   "format": "JPEG",
+   "bytes": 4278121,
+   "sha256": "fa8b5f92c1ad324aa4972effa1fac59a37139c13e2611deafebd931caffc81f1",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-012.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-36.jpg",
+   "width": 7156,
+   "height": 4771,
+   "format": "JPEG",
+   "bytes": 3340073,
+   "sha256": "49545fe17180e218a430213498e0b8eab809072ebd284abf428931a54d16bafd",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-013.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-40.jpg",
+   "width": 7027,
+   "height": 4685,
+   "format": "JPEG",
+   "bytes": 2966980,
+   "sha256": "d6fc4d08f1a2ba45efc0dacb3c9aff9b4ff3045d3f93d64a30a22c1513b8412a",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-014.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-53.jpg",
+   "width": 7170,
+   "height": 4780,
+   "format": "JPEG",
+   "bytes": 3249464,
+   "sha256": "f791fbd572982852fb9570c0f2359ec101bf856c0ae893e262f761675e2c5126",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-015.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-57.jpg",
+   "width": 7067,
+   "height": 4711,
+   "format": "JPEG",
+   "bytes": 2931689,
+   "sha256": "82b16f81f963266adf44c22411bc7e86f1965d9b8bc28e0d36f6195d6ef27513",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-016.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-28.jpg",
+   "width": 6471,
+   "height": 4314,
+   "format": "JPEG",
+   "bytes": 2833572,
+   "sha256": "c1c6feb5d257dfb9ac0bd5d558044bc71b2684b5ea8da4590c3156ff39a79404",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-017.jpg",
+   "url": "https://images.collectingcars.com/095814/highlights-02.jpg",
+   "width": 4322,
+   "height": 5403,
+   "format": "JPEG",
+   "bytes": 13496621,
+   "sha256": "ffe259acd524bdde01f86679f535b57753ceb5cf0ed02a85018084891508d520",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-018.jpg",
+   "url": "https://images.collectingcars.com/095814/highlights-08.jpg",
+   "width": 5425,
+   "height": 6781,
+   "format": "JPEG",
+   "bytes": 20681007,
+   "sha256": "3eb8ffa314b091e51371582fe3d3668bf0f628485a397b73208b96ec3a7a23ef",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Front quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-019.jpg",
+   "url": "https://images.collectingcars.com/095814/highlights-01.jpg",
+   "width": 5846,
+   "height": 7308,
+   "format": "JPEG",
+   "bytes": 22371919,
+   "sha256": "490daf677b5610b7075d26fd344380cae47ff7082d5c642c42bf3dc2cb7a8389",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Profile",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-020.jpg",
+   "url": "https://images.collectingcars.com/095814/highlights-10.jpg",
+   "width": 5424,
+   "height": 6780,
+   "format": "JPEG",
+   "bytes": 23448987,
+   "sha256": "86816eb425243cdc290b7e49ffa78f5f83062c0880b1e4d75c196c9011bed4c8",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear quarter",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-024.jpg",
+   "url": "https://images.collectingcars.com/095814/highlights-09.jpg",
+   "width": 4734,
+   "height": 5918,
+   "format": "JPEG",
+   "bytes": 16478216,
+   "sha256": "93fde3cc0e14bb195d94779de8c6a91135f3803361f187c62815f642363dffe4",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "observed",
+   "view": "Rear",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-029.jpg",
+   "url": "https://images.collectingcars.com/095814/highlights-05.jpg",
+   "width": 5785,
+   "height": 7231,
+   "format": "JPEG",
+   "bytes": 21775012,
+   "sha256": "81b620b5cd61652a822d685a4ed837ed4ff5b613dd389fc4a7afddaacb2622ab",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Front, partial",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-035.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-06.jpg",
+   "width": 5034,
+   "height": 3356,
+   "format": "JPEG",
+   "bytes": 1196587,
+   "sha256": "28e60af65c6bd2388602cb30951a0b4064a672b101bd9df2d56eeec95515770f",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Mirror, pillar and seal",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-042.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-15.jpg",
+   "width": 7717,
+   "height": 5145,
+   "format": "JPEG",
+   "bytes": 2612802,
+   "sha256": "8032ad239a98263e87507ffa2e6651df98d43e7b633c8500f9489b0202716ce0",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Nose, lamps and grille",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-049.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-22.jpg",
+   "width": 4206,
+   "height": 2804,
+   "format": "JPEG",
+   "bytes": 1212128,
+   "sha256": "97326ee70e4b0f4f668181646ea3fda00d5d3d30003f892c37cf57bfca4478e1",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Bonnet crest",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-052.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-25.jpg",
+   "width": 7075,
+   "height": 4717,
+   "format": "JPEG",
+   "bytes": 2336432,
+   "sha256": "1dadc6de04d8f553442d0371d9a21cb96d596c4f6c86dc16312d1b02ee42f408",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Wipers and windscreen",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-060.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-39.jpg",
+   "width": 8802,
+   "height": 5868,
+   "format": "JPEG",
+   "bytes": 4553349,
+   "sha256": "179b2b9a76566da8a11a839016c40a3854c31c8bd1fcf3d3bf837968f927d321",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Rear arch and lamp",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-063.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-44.jpg",
+   "width": 7980,
+   "height": 5320,
+   "format": "JPEG",
+   "bytes": 3044279,
+   "sha256": "b3fa62aa319a39efd138eb848e1d6ecaa59a1fa14877e0caef3bfb978d02c174",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Rear, boot and valance",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-066.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-47.jpg",
+   "width": 6645,
+   "height": 4430,
+   "format": "JPEG",
+   "bytes": 1915260,
+   "sha256": "32f38e275475c5269bfb7a2e95b83374110cd517509349f5fedb6a19f17d2df4",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Tail lamp, filler cap",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-072.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-55.jpg",
+   "width": 7674,
+   "height": 5116,
+   "format": "JPEG",
+   "bytes": 3184737,
+   "sha256": "6e7fabb61b841ed13010e8ea6724035e660c6619f7d99a9c21cb99a5f75a055a",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Tail and arch",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-078.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-63.jpg",
+   "width": 6026,
+   "height": 4017,
+   "format": "JPEG",
+   "bytes": 1809408,
+   "sha256": "de7e2a57b5b38e0db4765b3287e3e180230af960d0fd5a2789928cdca34d312a",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Mirror and lower windscreen",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-085.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-168.jpg",
+   "width": 9193,
+   "height": 6129,
+   "format": "JPEG",
+   "bytes": 3584928,
+   "sha256": "3dadee42c7697df3edb490f3cd4a53394e9d582272b71045ed739489a135313f",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Seats and console",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-099.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-145.jpg",
+   "width": 5577,
+   "height": 3718,
+   "format": "JPEG",
+   "bytes": 1399946,
+   "sha256": "490390154a8c0bc10b00522108740aea2c9f941d05a15de57fee22b0eac91146",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Radio",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-115.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-162.jpg",
+   "width": 8526,
+   "height": 5684,
+   "format": "JPEG",
+   "bytes": 3245710,
+   "sha256": "14e7ed266965b287bad90d70b50ce3d29b38ab9626f72e1daea6b89081605f60",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Seat",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-130.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-120.jpg",
+   "width": 6396,
+   "height": 4264,
+   "format": "JPEG",
+   "bytes": 1697133,
+   "sha256": "3d827caa5148e1f49841625db3f3661b0fc5c6192a60b385b6dbdb5b5e37a538",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Door trim",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-154.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-097.jpg",
+   "width": 8518,
+   "height": 5679,
+   "format": "JPEG",
+   "bytes": 4357625,
+   "sha256": "491cba4c4ac587a11f1f7aa7eb974d2cc9b56f2b090b8a37fb2084f2ce523901",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Boot lip, carpet",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-160.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-103.jpg",
+   "width": 8637,
+   "height": 5758,
+   "format": "JPEG",
+   "bytes": 3107536,
+   "sha256": "5489d63c1975848a901c17b964da0833573c360215bee46b35d3ed13f94f591c",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Open hatch",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-170.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-71.jpg",
+   "width": 5870,
+   "height": 3913,
+   "format": "JPEG",
+   "bytes": 2074839,
+   "sha256": "1e0cf813db3b73e01f24a0c8f39fbf2da40e0164f9d90e3b8cc5dff52bb27fbd",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Boot release notice",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
+  },
+  {
+   "photo": "avnsw-180.jpg",
+   "url": "https://images.collectingcars.com/095814/sales-84.jpg",
+   "width": 7587,
+   "height": 5058,
+   "format": "JPEG",
+   "bytes": 2965316,
+   "sha256": "10cb2fb386238ce9fe99277a20c6df1af8a12d845ba3673d5f7cc8b5c668f768",
+   "group": 97,
+   "subject": "V8 Vantage 2005",
+   "slots": [
+    12
+   ],
+   "status": "detail",
+   "view": "Scuttle and brace",
+   "restriction": "Australian 4.3. Check model year and market details against the first UK cars. Do not reproduce the registration."
   }
  ]
 }
