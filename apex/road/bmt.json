@@ -1,0 +1,270 @@
+[
+ {
+  "slot": 14,
+  "ref": "g11sample10-002.jpg",
+  "group": 101,
+  "credit": "AutoScout24 · January 2017 xDrive M Sport",
+  "width": 800,
+  "height": 600,
+  "yaw": 0,
+  "pitch": 2,
+  "dist": 14,
+  "roll": 0,
+  "hubs": [],
+  "perimeter": [
+   [
+    167,
+    304
+   ],
+   [
+    175,
+    261
+   ],
+   [
+    184,
+    239
+   ],
+   [
+    210,
+    211
+   ],
+   [
+    267,
+    167
+   ],
+   [
+    276,
+    164
+   ],
+   [
+    294,
+    137
+   ],
+   [
+    323,
+    102
+   ],
+   [
+    336,
+    96
+   ],
+   [
+    369,
+    93
+   ],
+   [
+    451,
+    93
+   ],
+   [
+    508,
+    96
+   ],
+   [
+    526,
+    102
+   ],
+   [
+    542,
+    118
+   ],
+   [
+    578,
+    166
+   ],
+   [
+    621,
+    197
+   ],
+   [
+    656,
+    228
+   ],
+   [
+    670,
+    249
+   ],
+   [
+    682,
+    297
+   ],
+   [
+    679,
+    337
+   ],
+   [
+    666,
+    401
+   ],
+   [
+    650,
+    415
+   ],
+   [
+    603,
+    434
+   ],
+   [
+    559,
+    435
+   ],
+   [
+    474,
+    438
+   ],
+   [
+    335,
+    437
+   ],
+   [
+    289,
+    433
+   ],
+   [
+    237,
+    434
+   ],
+   [
+    198,
+    419
+   ],
+   [
+    182,
+    398
+   ],
+   [
+    171,
+    350
+   ]
+  ],
+  "screen": [
+   [
+    278,
+    165
+   ],
+   [
+    300,
+    129
+   ],
+   [
+    323,
+    105
+   ],
+   [
+    334,
+    101
+   ],
+   [
+    388,
+    99
+   ],
+   [
+    479,
+    99
+   ],
+   [
+    521,
+    103
+   ],
+   [
+    542,
+    127
+   ],
+   [
+    573,
+    166
+   ],
+   [
+    443,
+    167
+   ]
+  ],
+  "end": "front",
+  "apertures": {
+   "main": [
+    [
+     179,
+     232,
+     280,
+     308
+    ],
+    [
+     560,
+     231,
+     669,
+     310
+    ]
+   ],
+   "fog": [
+    [
+     188,
+     354,
+     241,
+     372
+    ],
+    [
+     597,
+     354,
+     655,
+     373
+    ]
+   ],
+   "kidneys": [
+    [
+     272,
+     266,
+     425,
+     353
+    ],
+    [
+     424,
+     267,
+     565,
+     353
+    ]
+   ],
+   "badge": [
+    [
+     406,
+     240,
+     434,
+     257
+    ]
+   ],
+   "lower": [
+    [
+     175,
+     339,
+     274,
+     423
+    ],
+    [
+     563,
+     341,
+     671,
+     424
+    ]
+   ],
+   "middle": [
+    [
+     263,
+     370,
+     578,
+     431
+    ]
+   ]
+  },
+  "remarks": "Second parked xDrive M Sport, illuminated rings. Dark paint highlights the elevation of the chrome and the inward rake on each side of the grille.",
+  "heightPriorM": 1.32,
+  "heightBasis": "Parked. Estimated camera at roof height from roof visibility and converging verticals. Sweep height and effective focal length.",
+  "alignmentWeight": 11,
+  "optics": {
+   "body": "Unknown lens",
+   "focalMm": 27,
+   "sensorWidthMm": 36,
+   "crop": 1,
+   "sourceWidth": 1600,
+   "scaleBasis": "Assumed 27 mm full-frame equivalent. Repeat at alternative focal lengths and camera heights."
+  }
+ }
+]

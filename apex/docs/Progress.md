@@ -176,3 +176,7 @@ Indexed 392 photographs including independent Gooding, Works, RS Williams and Dy
 ### 17:42 UTC · Vantage glazing, lights and camera checks
 
 [Two generations of Vantage](VantageStudy.md). Two sheets covering 28 views, 12 insets and independent rear diagrams. 247 further files in the register. No clipped vertices remain across 32 close renders. Early quarter overlap is 18.4% and reaches 58.4% in the projected trial. The live slot 12 and 13 models are still 05.
+
+### 18:10 UTC · G11 glass and the 17-car reference audit
+
+[BMW, G11](BMWStudy.md). Two exported bodies and 114 paired projection tests. All seven primary profiles and three straight rear views improved. Two close corners lost overlap. No changes to gameplay or public availability in this interval. The next changes address the measured discrepancies in the supplied film-car meshes.

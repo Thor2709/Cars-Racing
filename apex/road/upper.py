@@ -63,14 +63,19 @@ def init(b):
  b.roofStart,b.roofEnd=x[0],x[-1]
  b.roof=CubicSpline(x,y,bc_type='natural')
  b.rail0,b.rail1,b.crown_drop,b.waist,b.bow,b.tuck,b.forward,b.aft,b.pivot=profile[slot]
- front,back=openings[slot]
+ b.screens=openings[slot]
+ layout=lights[slot]
+ if slot==14 and b.revision>=6:
+  from bmw06 import daylight
+  b.screens,layout=daylight(b.screens[0])
+ front,back=b.screens
  b.wind=np.asarray([*front[:2],*back[:2]],dtype='d')
- b.windows=[np.float64(group) for group in lights[slot]]
+ b.windows=[np.float64(group) for group in layout]
  # Follow the front and rear edge of the newly measured door frame.
  for side,st in enumerate(b.sides):
   path=st.copy()
   if not side:
-   delta=lights[slot][0][0][0]-path[0,0]
+   delta=layout[0][0][0]-path[0,0]
    path[0,0]+=delta*.67
    if slot!=14:
     edge=b.windows[1][-1,0]-[28,24,26,25,31,24][b.a]
@@ -219,7 +224,7 @@ def roof(b):
  def rail(x,z):
   return skin(b,x,clamp(z/600.,-1.,1.))
  def laminated(x,z):return rail(x,z)-P(0.,2.7,0.)
- slots=openings[b.slot]
+ slots=b.screens
  paths=[screen(slot) for slot in slots]
  boundaries=[shapely.Polygon(s)for s in paths]
  sheet=shapely.box(b.roofStart,-600,b.roofEnd,600)
@@ -284,7 +289,9 @@ def sides(b):
  if allowed.is_empty:raise ValueError('Invalid daylight opening')
  windows=[]
  for n,path in enumerate(b.windows):
-  ring=fillet(path,49. if n and b.slot in [10,11,14] else 34.)
+  radius=49. if n and b.slot in [10,11,14] else 34.
+  if b.slot==14 and b.revision>=6:radius=(26.,19.,18.)[n]
+  ring=fillet(path,radius)
   mask=shapely.Polygon(ring).intersection(allowed)
   if mask.geom_type!='Polygon':mask=max(shapely.get_parts(mask),key=lambda a:a.area)
   mask=mask.simplify(.15,preserve_topology=True)
@@ -310,7 +317,10 @@ def sides(b):
    glass=region(b,label,w,pane,facing)
    close(b,surround,glass,w,label,('Right'if side>0 else'Left')+' '+str(j+1))
    seal(b,path,casting,facing,rail,True)
-   if b.slot==14 and j:
+   if b.slot==14 and b.revision>=6 and j==2:
+    from bmw06 import finisher
+    finisher(b,side,windows,casting)
+   if b.slot==14 and b.revision<6 and j:
     # Fixed rear quarter pane ahead of the return in the C pillar.
     segment=w.intersection(shapely.LineString([(3583,943.),(3472,1440.)]))
     if segment.geom_type=='LineString' and not segment.is_empty:
@@ -331,4 +341,3 @@ def cabin(b):
  roof(b)
  sides(b)
  stitch(b)
-

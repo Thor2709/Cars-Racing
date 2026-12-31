@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 17:42 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 18:10 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -233,3 +233,10 @@ Verify camera assumptions with stationary views, especially for the 944, 930 and
 #### 17:42 UTC · Vantage glazing, lights and camera checks
 
 Finish the G11 source audit. Then test the older side opening on the 4.3 with the newer shell and lower tail lamps, checking two rear views. Test the modern rear window and reflector positions before moving the outlets. Retain both 04 and 05 for every new comparison. Keep a complete ZIP for each playable release.
+
+#### 18:10 UTC · G11 glass and the 17-car reference audit
+
+- [x] Register the G11 evidence, inspect 21 poses, repeat at alternate lens settings and build two test bodies. Save the second [GLB](../road/revision06/14.glb) alongside 05.
+- [ ] Refine the two weaker quarters, mirror mount, door cuts, lower lamp strips and tail clusters. Test at near and far race distances.
+- [ ] Apply the measured film details to the supplied masters, beginning with the rear audio array and lighting. Compare the shapes and materials against the locked views. Continue on the other road cars, both estates, engine and sound work, and the circuit.
+- [ ] Keep half-hour owner sheets and dated reports current. Each playable release still needs the complete verified Three.js ZIP set, GitHub update and owner-only Site check.

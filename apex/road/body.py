@@ -5,7 +5,8 @@ from forms import *
 import forming,upper
 from scipy.interpolate import PchipInterpolator,CubicSpline
 class Body(Forms):
- def __init__(self,slot,detail=1):
+ def __init__(self,slot,detail=1,revision=5):
+  self.revision=revision
   super().__init__(slot,detail)
   self.a=slot-8
   self.spinewidth=[.817,.729,.789,.828,.77,.776,.824][self.a]
@@ -342,4 +343,3 @@ class Body(Forms):
    arc=self.roof_skin(x,np.linspace(-1,1,39));q=arc.copy()
    q[:,1]=np.minimum(q[:,1],self.hood(q[:,0],q[:,2]/self.half(q[:,0])))-16
    self.sheet('Paint',np.stack([arc,q]),[sign,0,0])
-

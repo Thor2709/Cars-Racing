@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 17:42 UTC
+## Development build 05 · 31 December, 18:10 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -206,6 +206,14 @@ The measured 05 DB5 quarter opening matched 58.5% of the traced area on four hel
 [Full study and sources](VantageStudy.md) · [4.3 comparison](../media/updates/2026-12-31-1746-12.jpg) · [Current comparison](../media/updates/2026-12-31-1746-13.jpg)
 
 Measured 14 poses and six close-ups per car, using 247 additional candidates and checking 58,446 pairs for repeats. Fixed clipping in the comparison renderer, checked 20 alternative wheel constraints, retraced 18 side openings at higher magnification and tested the lights, outlets and screens in eight end views. The original early car had closer side glass than the current build. Moving the opening toward the front and reshaping the quarter improves the 05 proposal but still leaves the older shape ahead on seven held views. The current coupe has excess rear glass width in two different lenses. No mesh edits or game deployment in this study. Keep the complete Drive ZIP and checksums with each playable checkpoint.
+
+### 18:10 UTC · G11 glass and the 17-car reference audit
+
+[BMW study](BMWStudy.md) · [05 and 06 master comparison](../media/updates/2026-12-31-1816-14.jpg) · [Test body](../road/revision06/14.glb)
+
+A second, fully exported G11 test body adds a separate fixed pane on both rear doors and a wider heated rear windscreen. Each pane meets its own cut and seal. All 3,012 tested edges meet correctly. Against the primary photographs, the seven profile views improve from 77.6% to 83.9% mean overlap and three rear views from 73.3% to 88.3%. Two close quarters get worse. The opposite front lamps, rear cluster span, fog strip, mirror and brightwork still need revisions. These numbers measure the marked glass only.
+
+The BMW search adds 259 files and 21 matched cameras. The 17-car reference register now has 2,586 candidates, including repeats and related variants. This concludes the first dedicated research round on the requested cars. Keep the existing library for subsequent changes and record missing shots. The rolling comparison covers 21 full views, twelve detail views, trial outlines and six lighting checks. Checkpoint 05 remains the playable and archived build. The comparison and candidate are working files for 06.
 
 ## Checkpoint 01 · Historical record
 

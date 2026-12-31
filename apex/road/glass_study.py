@@ -7,11 +7,16 @@ def read(file):return json.loads(Path(file).read_text())
 # The three training views for each Porsche use one camera body and a
 # single physical car. A second vehicle is completely withheld.
 parser=argparse.ArgumentParser()
-parser.add_argument('slot',type=int,choices=(8,9,10,11,12,13),default=12,nargs='?')
+parser.add_argument('slot',type=int,choices=(8,9,10,11,12,13,14),default=12,nargs='?')
 parser.add_argument('--vantage',action='store_true',help='Compare on the vt studies with metadata and optional hard hub constraints')
 args=parser.parse_args()
 slot=args.slot
-if slot==13 or args.vantage:
+if slot==14:
+ tags=['bm'+k for k in 'acdbehijknopqrs']
+ count=3
+ result_path='BMWGlass.json'
+ note='Use left profile and two left corners from London. Withhold twelve views including eight views of other cars, all six end views excluded. Hub heights, crop, focal lengths, camera heights and tyre loads are uncertain.'
+elif slot==13 or args.vantage:
  assert slot in (12,13)
  tags=['vt'+k for k in 'acdbehijkl']
  count=3
@@ -46,6 +51,10 @@ for tag in tags:
  for name,mat,v,normal,f in model:
   if name!='Shell' or mat not in ('Glass','Privacy'):continue
   keep=normal[f].mean(1)[:,0]*side>.725
+  if slot==14:
+   # The rear camera glass shares Privacy. Even its few surviving
+   # vertices shift a convex support line by more than one metre.
+   keep &= np.abs(v[f][:,:,0].mean(1))>500.
   if not np.any(keep):continue
   ids,index=np.unique(f[keep],return_inverse=True)
   pts.append(v[ids]*np.array([-.001,.001,-.001]))

@@ -47,6 +47,8 @@ if 'app' in parts:
  fromdir(app/'astro','*.mjs *.cjs *.js *.json *.md')
  fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md p2-cameras.txt *.glsl src/* matches/*.json')
  fromdir(root/'Zandvoort','*.txt')
+if 'candidates' in parts:
+ fromdir(app/'road','revision06/*.glb')
 if 'updates' in parts:
  fromdir(app/'docs','*.md')
  fromdir(app/'tools','interval.cjs checkpoint.py')
@@ -113,4 +115,3 @@ for num,key in enumerate(['body1','glass2','faces3','hardware4','finish5'],1):
    fromdir(app/'build','engine.wasm *.rs *.js',{'vehicles.js'})
   fromdir(app/'docs','*.md')
 print('Prepared',*sorted(parts),flush=True)
-

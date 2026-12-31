@@ -1,0 +1,29 @@
+{
+ "14": {
+  "ref": "g11uk-018.jpg",
+  "pose": "fixed",
+  "end": "rear",
+  "camera": [
+   179.98906223173051,
+   -0.7563204823774168,
+   0.06227133955092549,
+   19.919491117807873,
+   189.65232371827378,
+   414.7595846631496,
+   270.83406868236403,
+   400.0,
+   266.5
+  ],
+  "hubErrorPx": [],
+  "optics": {
+   "body": "Unknown lens",
+   "focalMm": 170,
+   "sensorWidthMm": 36,
+   "crop": 1,
+   "sourceWidth": 1920,
+   "scaleBasis": "Assumed 170 mm full-frame equivalent. Repeat at alternative focal lengths and camera heights."
+  },
+  "focalPixels": 3777.777777777778,
+  "method": "end silhouette and symmetric prior. See scaleBasis for EXIF or assumed field of view. No lamp or window marks used."
+ }
+}

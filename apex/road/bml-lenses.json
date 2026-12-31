@@ -1,0 +1,29 @@
+{
+ "14": {
+  "ref": "g11sample1-004.jpg",
+  "pose": "fixed",
+  "end": "front",
+  "camera": [
+   0.06229922619982414,
+   19.12399867970556,
+   -0.05973572747826687,
+   4.168535104426688,
+   133.27357012433336,
+   396.8244471195192,
+   184.93970969178704,
+   400.0,
+   300.0
+  ],
+  "hubErrorPx": [],
+  "optics": {
+   "body": "Unknown lens",
+   "focalMm": 25,
+   "sensorWidthMm": 36,
+   "crop": 1,
+   "sourceWidth": 5712,
+   "scaleBasis": "Assumed 25 mm full-frame equivalent. Repeat at alternative focal lengths and camera heights."
+  },
+  "focalPixels": 555.5555555555555,
+  "method": "end silhouette and symmetric prior. See scaleBasis for EXIF or assumed field of view. No lamp or window marks used."
+ }
+}

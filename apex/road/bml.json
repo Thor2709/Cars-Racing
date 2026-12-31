@@ -1,0 +1,266 @@
+[
+ {
+  "slot": 14,
+  "ref": "g11sample1-004.jpg",
+  "group": 101,
+  "credit": "AutoScout24 · August 2016 M Sport",
+  "width": 800,
+  "height": 600,
+  "yaw": 0,
+  "pitch": 2,
+  "dist": 14,
+  "roll": 0,
+  "hubs": [],
+  "perimeter": [
+   [
+    174,
+    322
+   ],
+   [
+    178,
+    285
+   ],
+   [
+    186,
+    255
+   ],
+   [
+    201,
+    231
+   ],
+   [
+    250,
+    185
+   ],
+   [
+    262,
+    172
+   ],
+   [
+    283,
+    131
+   ],
+   [
+    305,
+    104
+   ],
+   [
+    318,
+    96
+   ],
+   [
+    351,
+    92
+   ],
+   [
+    404,
+    91
+   ],
+   [
+    477,
+    95
+   ],
+   [
+    493,
+    110
+   ],
+   [
+    512,
+    136
+   ],
+   [
+    531,
+    169
+   ],
+   [
+    574,
+    208
+   ],
+   [
+    598,
+    236
+   ],
+   [
+    610,
+    264
+   ],
+   [
+    619,
+    306
+   ],
+   [
+    611,
+    369
+   ],
+   [
+    601,
+    394
+   ],
+   [
+    585,
+    408
+   ],
+   [
+    555,
+    422
+   ],
+   [
+    512,
+    423
+   ],
+   [
+    461,
+    430
+   ],
+   [
+    357,
+    431
+   ],
+   [
+    306,
+    428
+   ],
+   [
+    244,
+    429
+   ],
+   [
+    210,
+    416
+   ],
+   [
+    191,
+    401
+   ],
+   [
+    179,
+    360
+   ]
+  ],
+  "screen": [
+   [
+    269,
+    172
+   ],
+   [
+    289,
+    135
+   ],
+   [
+    305,
+    112
+   ],
+   [
+    320,
+    106
+   ],
+   [
+    406,
+    103
+   ],
+   [
+    481,
+    106
+   ],
+   [
+    502,
+    132
+   ],
+   [
+    524,
+    169
+   ],
+   [
+    410,
+    174
+   ]
+  ],
+  "end": "front",
+  "apertures": {
+   "main": [
+    [
+     184,
+     247,
+     276,
+     322
+    ],
+    [
+     516,
+     242,
+     607,
+     317
+    ]
+   ],
+   "fog": [
+    [
+     194,
+     355,
+     247,
+     374
+    ],
+    [
+     547,
+     353,
+     600,
+     372
+    ]
+   ],
+   "kidneys": [
+    [
+     271,
+     287,
+     394,
+     359
+    ],
+    [
+     396,
+     284,
+     520,
+     356
+    ]
+   ],
+   "badge": [
+    [
+     385,
+     262,
+     406,
+     278
+    ]
+   ],
+   "lower": [
+    [
+     184,
+     347,
+     266,
+     404
+    ],
+    [
+     527,
+     343,
+     605,
+     401
+    ]
+   ],
+   "middle": [
+    [
+     260,
+     370,
+     530,
+     418
+    ]
+   ]
+  },
+  "remarks": "Above both kidneys, parked and unlit. Extremely curved ends and darker roof behind the glare. Mirrors excluded.",
+  "heightPriorM": 1.4,
+  "heightBasis": "Parked. Estimated camera at roof height from roof visibility and converging verticals. Sweep height and effective focal length.",
+  "alignmentWeight": 11,
+  "optics": {
+   "body": "Unknown lens",
+   "focalMm": 25,
+   "sensorWidthMm": 36,
+   "crop": 1,
+   "sourceWidth": 5712,
+   "scaleBasis": "Assumed 25 mm full-frame equivalent. Repeat at alternative focal lengths and camera heights."
+  }
+ }
+]

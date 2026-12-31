@@ -54,6 +54,17 @@ function triple(item){
  const [before,after]=d.pairLabels||['04  /  Before','05  /  After'];
  return '<section class="triple"><div><small>'+E(before)+'</small>'+side(a)+'</div>'+center+'<div><small>'+E(after)+'</small><div style="position:relative">'+side(b)+marks(false)+'</div></div></section>';
 }
+function gallery(section){
+ const count=section.compact?2:1;
+ if(!Array.isArray(section.items)||!section.items.length)return "";
+ const title=section.heading?'<div class="figurehead">'+E(section.heading)+'</div>':"";
+ const body=section.items.map(function(item){
+  let html=triple(item);
+  if(process.env.OWNER_REVIEW!=="1")html='<small class="shot">'+E(item[6])+'</small>'+html;
+  return '<div class="slot">'+html+'</div>';
+ }).join("");
+ return title+'<div class="gallery g'+count+'">'+body+'</div>';
+}
 function table(c){
  if(!c)return '';
  const [top,...values]=c.rows;
@@ -93,6 +104,15 @@ aside>div+div{border-left:2px solid #304450;padding-left:24px}
 figure{margin:0;width:100%;position:relative;overflow:hidden;aspect-ratio:1.625;background:#0f1726}
 figure img{position:absolute;height:auto}
 legend{position:absolute;top:0;left:0;font:600 21px/1.06 Body;background:rgba(7,17,29,.90);padding:9px 16px;color:#d4e6f2}
+.gallery{display:grid;gap:11px 24px;margin:0 0 25px}
+.gallery.g2{grid-template-columns:1fr 1fr}
+.gallery.g2 .triple{gap:6px}
+.gallery.g2 .triple small{font-size:18px}
+.gallery .slot{min-width:0}
+.gallery .triple small{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+.gallery .shot{font-size:22px;display:block;margin-bottom:5px;color:#f1c681}
+.gallery .triple{margin:0}
+.gallery+.figurehead{border-top:1px solid #38475c;padding-top:19px}
 .triple{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:12px;margin:0 0 10px}
 .triple>div{min-width:0}
 .triple small{display:block;margin:0 0 6px;font-size:23px;color:#b3ced9}
@@ -114,6 +134,7 @@ footer{margin-top:29px;color:#9db2c4;font-size:24px}
 <h1>${E(d.title)}</h1>
 <div class=bar><div>${E(d.first||'Before')}</div><div>${E(d.last||'After')}</div></div>
 ${whole(d.whole)}
+${d.galleries?d.galleries.map(gallery).join("")+'<div class="legend">'+E(d.credit)+'</div>':""}
 ${d.comparison?d.comparison.map(triple).join("")+'<div class="legend">'+E(d.credit)+'</div>':""}
 ${d.rows.map(([x,y,name,txt])=>'<section class="row"><article>'+[x,y].map(side).join('')+'</article><div class=caption><span>'+E(name)+'</span>'+E(txt)+'</div></section>').join('')}
 ${table(d.chart)}
@@ -132,6 +153,9 @@ return body;
   await p.evaluate(async()=>{
    await document.fonts.ready;
    await Promise.all(Array.from(document.images,i=>i.decode()));
+   for(const label of document.querySelectorAll(".gallery .triple small")){
+     if(label.scrollWidth>label.clientWidth)throw Error("Long caption "+label.textContent);
+   }
    if(document.documentElement.scrollWidth>1960)throw Error("Overflow");
    for(const a of document.querySelectorAll("article")){
     if(Math.abs(a.children[0].getBoundingClientRect().height-a.children[1].getBoundingClientRect().height)>5)throw Error("Use matched aspect ratios");

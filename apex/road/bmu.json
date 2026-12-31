@@ -1,0 +1,256 @@
+[
+ {
+  "slot": 14,
+  "ref": "g11sample10-005.jpg",
+  "group": 101,
+  "credit": "AutoScout24 · January 2017 xDrive M Sport",
+  "width": 800,
+  "height": 600,
+  "yaw": 180,
+  "pitch": 2,
+  "dist": 17,
+  "roll": 0,
+  "hubs": [],
+  "perimeter": [
+   [
+    134,
+    366
+   ],
+   [
+    139,
+    302
+   ],
+   [
+    150,
+    281
+   ],
+   [
+    158,
+    275
+   ],
+   [
+    176,
+    248
+   ],
+   [
+    204,
+    215
+   ],
+   [
+    227,
+    181
+   ],
+   [
+    263,
+    139
+   ],
+   [
+    282,
+    126
+   ],
+   [
+    305,
+    122
+   ],
+   [
+    370,
+    120
+   ],
+   [
+    466,
+    121
+   ],
+   [
+    509,
+    124
+   ],
+   [
+    528,
+    131
+   ],
+   [
+    569,
+    173
+   ],
+   [
+    594,
+    216
+   ],
+   [
+    629,
+    253
+   ],
+   [
+    649,
+    279
+   ],
+   [
+    662,
+    294
+   ],
+   [
+    668,
+    358
+   ],
+   [
+    662,
+    409
+   ],
+   [
+    649,
+    473
+   ],
+   [
+    631,
+    495
+   ],
+   [
+    599,
+    505
+   ],
+   [
+    555,
+    508
+   ],
+   [
+    509,
+    504
+   ],
+   [
+    387,
+    508
+   ],
+   [
+    288,
+    505
+   ],
+   [
+    251,
+    501
+   ],
+   [
+    214,
+    504
+   ],
+   [
+    167,
+    494
+   ],
+   [
+    147,
+    451
+   ]
+  ],
+  "screen": [
+   [
+    208,
+    215
+   ],
+   [
+    233,
+    180
+   ],
+   [
+    259,
+    151
+   ],
+   [
+    276,
+    140
+   ],
+   [
+    322,
+    135
+   ],
+   [
+    459,
+    135
+   ],
+   [
+    526,
+    138
+   ],
+   [
+    550,
+    158
+   ],
+   [
+    592,
+    216
+   ],
+   [
+    489,
+    217
+   ],
+   [
+    397,
+    217
+   ]
+  ],
+  "end": "rear",
+  "apertures": {
+   "combination": [
+    [
+     139,
+     277,
+     292,
+     343
+    ],
+    [
+     509,
+     276,
+     664,
+     346
+    ]
+   ],
+   "reflector": [
+    [
+     151,
+     367,
+     213,
+     385
+    ],
+    [
+     589,
+     370,
+     651,
+     387
+    ]
+   ],
+   "outlet": [
+    [
+     161,
+     464,
+     253,
+     498
+    ],
+    [
+     548,
+     466,
+     643,
+     501
+    ]
+   ],
+   "badge": [
+    [
+     385,
+     271,
+     415,
+     303
+    ]
+   ]
+  },
+  "remarks": "Illuminated rear. Centre and outer bars, bright strip, segmented black diffuser and both outlets. Reflected sun near outer lenses.",
+  "heightPriorM": 1.32,
+  "heightBasis": "Parked. Estimated camera at roof height from roof visibility and converging verticals. Sweep height and effective focal length.",
+  "alignmentWeight": 11,
+  "optics": {
+   "body": "Unknown lens",
+   "focalMm": 27,
+   "sensorWidthMm": 36,
+   "crop": 1,
+   "sourceWidth": 1600,
+   "scaleBasis": "Assumed 27 mm full-frame equivalent. Repeat at alternative focal lengths and camera heights."
+  }
+ }
+]

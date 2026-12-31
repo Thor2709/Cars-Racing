@@ -156,3 +156,9 @@ Two 944 and four 930 collections add 318 checked files. A related 1989 M030 and 
 [Study, galleries and test limitations](VantageStudy.md) · [Early UK and press](../refs/motor92) · [Australian and Dubai galleries](../refs/motor96) · [Register, groups 93, 94, 95 and 97](ReferenceLibrary.json) · [Duplicate screening](VantageRepeats.json) · [Fixed end views](VantageLamps.json)
 
 The NSW vehicle and the press and dealer cars can differ in ride height, market, paint and options. Two elevated US frames have estimated lenses. The 17-car register includes 2327 candidates at this stage.
+
+### 2016 BMW 730d xDrive M Sport
+
+[Photo groups and limitations](BMWStudy.md) · [Discovery](../refs/motor98) · [Additional listings](../refs/motor100) · [Trim variants](../refs/motor99) · [Walkarounds](../refs/motor101) · [Interior, controls and engine](../refs/motor102) · [View notes](../refs/bmw_views.py)
+
+The pre-facelift London press car and August 2016 M Sport are the primary comparisons. A January 2017 example and two late-2015 profiles help test the result. Exclude incompatible lower trim, registration numbers, personal documents, altered wheels and unsupported appearance assumptions. The candidate uses newly generated geometry. Photography remains with each source.
