@@ -1,3 +1,4 @@
+import {modes} from "./lamps";
 import {angles} from "./chase";
 
 const $=id=>document.getElementById(id);
@@ -10,7 +11,9 @@ const toggle=(title,def,desc)=>({title,def,desc});
 const race={
  laps:range("Race distance",1,1,72,1," laps","One to 72 laps. The grid starts behind the timing line."),
  strength:buttons("Opponent pace",["Rookie","Club","Pro","Expert"],1,"Changing the pace affects your opponents only."),
- time:buttons("Time of day",["Midday","Sunset","Night","Dawn"]),
+ time:buttons("Time of day",["Midday","Sunset","Night","Dawn"],0,"Press T to cycle. Sunset gives warm golden-hour light. The sky viewer opens with N from the grid."),
+ lamps:buttons("Headlights",modes,0,"Press L to switch. Automatic uses low beam at sunset, night and dawn."),
+ fog:toggle("Front fog lamps",false,"With low beam on the 944, 930, 1977 Vantage and BMW."),
  hints:toggle("Brake hints",true,"Shows a suggested entry speed. Steering stays manual."),
  imperial:toggle("Show mph",false),
  map:toggle("Track map",true),
@@ -30,7 +33,9 @@ const drive={
  esp:toggle("Stability control",true,"Individual brake intervention during a slide."),
 };
 const camera={
- angle:buttons("Starting camera",angles),
+ angle:buttons("Starting camera",angles,0,"Driver looks out from the seat or the character’s eyes. Use C to cycle."),
+ seatHeight:range("Driver eye height",0,-4,4,1," cm","Adjust the Driver view above or below its neutral height."),
+ seatDepth:range("Driver seat position",0,-3,7,1," cm","Move the road-car camera forward to see more of the windscreen."),
  fov:range("Vertical field of view",55,40,82,1,"°"),
  distance:range("Follow distance",100,78,145,1,"%"),
  lift:range("Camera height",0,-62,105,1," cm"),
@@ -61,7 +66,7 @@ export function setup(w, handlers){
  for(const [name,o] of Object.entries(all)){
    const v=defaults[name];
    prefs[name]=o.def;
-   if(name==="audio"||name==="time")continue;
+   if(name==="audio")continue;
    if(typeof o.def==="boolean"?typeof v==="boolean":Number.isInteger(v)&&(o.items?o.items[v]!==undefined:v>=o.min&&v<=o.max))prefs[name]=v;
  }
  function engine(){

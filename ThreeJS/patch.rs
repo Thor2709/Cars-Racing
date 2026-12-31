@@ -103,6 +103,7 @@ impl Contact {
         surface: u8,
         fz: f32,
         steer: f32,
+        inclination: f32,
         sport: bool,
     ) -> (f32, f32) {
         let (sn, cs) = steer.sin_cos();
@@ -124,7 +125,8 @@ impl Contact {
             0.139
         };
         let kappa_peak = if loose { 0.209 } else { 0.139 };
-        let alpha = (-cross / speed.abs().max(4.65)).atan();
+        let alpha = (-cross / speed.abs().max(4.65)).atan()
+            + camber_slip(inclination, speed, loose);
         let a = if loose { 0.51 } else { 0.287 };
         // At very low speed the bristles relax in time as well as distance.
         let mix = (DT * speed.abs().max(11.) / a).min(1.);
@@ -237,11 +239,11 @@ mod contact_checks {
         let mut p = Contact::default();
         let mut wheel = 50.;
         let f = p.forces(
-            16., 0., &mut wheel, 0.32, 1.24, 1., 0., 0., 0, 0, 3500., 0., true,
+            16., 0., &mut wheel, 0.32, 1.24, 1., 0., 0., 0, 0, 3500., 0., 0., true,
         );
         assert!(f.0.abs() < 0.005 && f.1 == 0.);
         let f = p.forces(
-            16., 2., &mut wheel, 0.32, 1.24, 1., 9000., 0., 0, 0, 0., 0.02, true,
+            16., 2., &mut wheel, 0.32, 1.24, 1., 9000., 0., 0, 0, 0., 0.02, 0., true,
         );
         assert!(f.0 == 0. && f.1 == 0. && wheel > 50.);
     }

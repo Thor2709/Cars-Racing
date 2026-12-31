@@ -1,12 +1,14 @@
 import * as T from "three";
+import {headlight,roadLights} from "./lamps";
 import {deposit} from "./scrub";
 import {flame} from "./afterfire";
 import {illuminate} from "./emitters";
+import {brakeProxy} from './spill';
 const clamp=T.MathUtils.clamp;
 const color=(hex)=>new T.Color(hex);
 const Vec=T.Vector3;
 const neon=[0xd000ff,0x00ccff,0x15ff79,0xff7114,0xff4000,0xe4e7ff,0xffe8ca,0x47bcff];
-const lamp=[0xc9dfff,0xa7d3ff,0xd2dfff,0xffcf81,0xffffff,0xf4f6ff,0xffdd91,0xffffff,0xffefc3,0xffe6af,0xffd384,0xffdc92,0xf6f6ff,0xdde9ff,0xe2ebff];
+const lamp=[0xc9dfff,0xa7d3ff,0xd2dfff,0xffcf81,0xffffff,0xf4f6ff,0xffdd91,0xffffff,0xffd892,0xffd497,0xffc581,0xffda9b,0xfff8ee,0xe0f0ff,0xe2ecff];
 const film=[0xbb16ff,0x226bff,0x63ff12,0xff721a];
 const rake=[1.66,.463,1.45,.646,.904,1.16,.668,.857];
 
@@ -87,13 +89,15 @@ export function install({body,id,wheels,root}){
  let rise=-1,lastTime=-1;
  const light=(name,power)=>{ const set=materials.get(name);if(set)for(const mat of set)mat.emissiveIntensity=power; };
  const eye=new Vec(),amp=new T.Vector4();
- const driver={trim,lampColor,jetColor,rig,amp};
- driver.update=(cam,t,dark,a,d,preview,demo,near,lights,expression=0,deployed=0,deposits)=>{
+ const driver={trim,lampColor,jetColor,rig,amp,full:false,reverse:false,fog:false};
+ driver.update=(cam,t,dark,a,d,preview,demo,near,lights,expression=0,deployed=0,deposits,fog=false)=>{
     residue.value.fromArray(deposits);
     const brake=preview?(demo===2?1.:0):a[14];
     const gas=preview?(demo===1?.98:demo===2?.24:0):d[0];
     const flash=id>=4?0:preview?(demo===1?.94+.05*Math.sin(20*t):0):d[3];
-    let bulbs=lights<0?(id>=8&&id<=11&&dark<.05?0:clamp(.255+dark*1.4,0,1)):lights;
+    driver.full=lights===2;
+    driver.reverse=id>=8&&(preview?demo===3:a[15]<0);
+    let bulbs=headlight(id,lights,dark);
     if(pods.length){
       const open=+(bulbs>0);
       if(lastTime<0||lastTime>t||!near)rise=open;
@@ -108,9 +112,14 @@ export function install({body,id,wheels,root}){
       bulbs*=T.MathUtils.smoothstep(rise,.64,.991);
     }
     const strip=lights===0?0:.52+.48*dark;
-    amp.set(id<3?strip:0,rig.lamps.length?bulbs:0,rig.stops.length?brake:0,flash);
-    light("Headlamps",bulbs*(2.8+4.3*dark));
-    light("Tail and brake",bulbs*(.75+1.81*dark)+brake*9.8);
+    driver.fog=!!(fog&&bulbs&&!driver.full&&materials.has("Fog lamp"));
+    const glowStop=id<8?brake:+(brake>.013);
+    amp.set(id<3?strip:0,rig.lamps.length?bulbs:0,rig.stops.length?glowStop:0,flash);
+    if(id>=8)roadLights(id,lights,dark,bulbs,brake,driver.reverse,driver.fog,light);
+    else{
+      light("Headlamps",bulbs*(2.8+4.3*dark)*(driver.full?1.39:1));
+      light("Tail and brake",bulbs*(.75+1.81*dark)+brake*9.8);
+    }
     light("Side markers",bulbs*3.8);
     light("Accent LEDs",strip*(3.4+dark*2.53));
     light("Cabinet lights",strip*(2.9+dark*1.89));
@@ -187,8 +196,11 @@ export function lightBank(scene){
         let car=fronts[i].car,{amp,rig,lampColor}=car.driver;
         let q=rig.lamps[0];
         local(s,car,0,q[1],q[2]-.19);
-        local(s.target,car,0,-.36,q[2]-13.);
-        s.intensity=amp.y*(13+dark*51);
+        const {full,fog}=car.driver;
+        local(s.target,car,full?0:.52,full?.08:-.36,q[2]-(full?31.:13.));
+        s.angle=full?.284:fog?.509:.442;
+        s.distance=full?83:49;
+        s.intensity=amp.y*(13+dark*51)*(full?2.65:1);
         s.color.copy(lampColor);
       }
       if(active[i]){
@@ -201,7 +213,7 @@ export function lightBank(scene){
            p.intensity=amp.w*(side?2.83:.719)*(1+.15*Math.sin(49*t));
         }else if(type===2){
            p.color.setHex(0xff1703);
-           local(p,car,0,rig.stops[0][1]-.141,rig.stops[0][2]+.851);
+           brakeProxy(rig,p.position).applyMatrix4(car.body.matrixWorld);
            p.intensity=amp.z*.476;
         }else{
            p.color.copy(trim);
