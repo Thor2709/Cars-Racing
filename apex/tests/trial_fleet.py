@@ -40,6 +40,12 @@ def run(slot,ids):
    (root/'docs/SallyPose.json').write_text(json.dumps(poses,indent=1)+'\n')
    if os.getenv('APEX_TYRE_ALL')=='1':
     check('python',str(root/'tests/sally_support.py'),str(b),env={'APEX_TYRE_ALL':'0'})
+  if 6 in ids and os.getenv('APEX_TYRE_PROBE')=='1':
+   poses=json.loads(check('node',str(root/'tests/wheel_pose.cjs'),str(b),'6',env={'APEX_TYRE_ALL':'0'}))
+   (root/'docs/DocPose.json').write_text(json.dumps(poses,indent=1)+'\n')
+   if os.getenv('APEX_TYRE_ALL')=='1':
+    check('python',str(root/'tests/doc_steering.py'),'--save')
+    check('python',str(root/'tests/sally_support.py'),str(b),'--doc',env={'APEX_TYRE_ALL':'0'})
   cycle=json.loads(check('node','../tests/headers.cjs'))
   handling=check('node','../tests/dynamics.cjs',*map(str,ids))
   sessions=[]

@@ -35,7 +35,7 @@ function whole(rows){
 // The public rendering uses mesh renders, measured traces and citation text.
 function triple(item){
  const [a,b,ratio,left,top,source,label,sourceMime='image/jpeg',measure]=item;
- if(![ratio,left,top].every(Number.isFinite)||ratio<=0||ratio>1000)throw Error("Invalid reference crop");
+ if(![ratio,left,top].every(Number.isFinite)||ratio<=0||ratio>1200)throw Error("Invalid reference crop");
  if(!['image/jpeg','image/png','image/webp'].includes(sourceMime))throw Error("Invalid image type");
  const privateFrame=process.env.OWNER_REVIEW==="1";
  const marks=reference=>{

@@ -192,3 +192,7 @@ Verified the 50 McQueen entries in the frozen library. Matched promo 068, 072, 0
 [Study and reproduction](SallyStudy.md) · [Pose and feature marks](../cars/sally06.json) · [Camera registration](../cars/sally06-camera.json) · [Rack poses](SallyTurn.json)
 
 The source model is the supplied GLB in slot 5. Studio 010 and film 12700 show the wheel, marker, headlights, mouth and body hardware. Film 12733 and 12765 show the flank. Film 12755 and 12759 show different expressions, 12774 and promo 031 show the retracted rear lid and promo 020 shows the illuminated marker. These entries come from the [fixed source directory](ReferenceLibrary.json). The original images stay in the private review. The comparison renders use the exported geometry, with and without the Three.js lighting pass. Measurements from the game use its own Rust model, recorded positions and tyre envelope. They are simulation checks.
+
+### Doc Hudson · 06 measurement pass
+
+The five rows for slot 6 in [the film inspection index](../refs/film-checks.psv) cover Promo 001, 013 and 075, Studio 015 and French 033. They were read at source resolution and verified against [the library hashes](ReferenceLibrary.json). Disney and Pixar artwork is used for measurement and the owner review. The public gallery contains renders of the supplied and revised models. [Study and limitations](DocStudy.md).

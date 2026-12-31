@@ -107,10 +107,11 @@ def load(i,after,switches=None,comparison_indices=None,geometry=None):
       co=np.cos(r);si=np.sin(r)
       mat=np.array([[1,0,0],[0,co,-si],[0,si,co]]);o=np.asarray(node['translation'])*ax
       v=(v-o)@mat+o;n=n@mat
-     if i==5 and after and os.getenv('SALLY_TURN') and node['name']in ('FR','FL','UprightFR','UprightFL'):
+     turn={5:'SALLY_TURN',6:'DOC_TURN'}.get(i)
+     if turn and after and os.getenv(turn) and node['name']in ('FR','FL','UprightFR','UprightFL','RedFR','RedFL'):
       # Apply the same local roll, steering and track shift as the player car.
       side=int(node['name'].endswith('FL'))
-      _,delta,roll,shift=json.loads(os.environ['SALLY_TURN'])[side]
+      _,delta,roll,shift=json.loads(os.environ[turn])[side]
       co=np.cos(delta);si=np.sin(delta);cr=np.cos(roll);sr=np.sin(roll)
       mat=np.array([[co,0,-si],[0,1,0],[si,0,co]])@np.array([[cr,-sr,0],[sr,cr,0],[0,0,1]])
       v=(((v*ax-node['translation'])@mat.T)+node['translation']+[shift,0,0])*ax

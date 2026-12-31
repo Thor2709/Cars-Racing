@@ -33,8 +33,8 @@ def wallprint(b):
     x=center+u*802;y=185
     d.polygon([(x-52,y+39),(x-11,y-33),(x+47,y-33),(x+16,y+1),(x+54,y+1),(x-27,y+54),(x-2,y+21)],(211,199,175))
   elif i==6:
-   word('SUPER • TRACK',center,1057,103,(193,185,167),0)
-   word('6.70 − 15',center+775,302,44,(109,106,101),0)
+   # The street tyres have a separate white insert. Keep competition tyres black.
+   pass
   else:
    word(['ZR-7','STEREO','AERO','DRAG RADIAL','','SPORT','',''][i],center,610,91,(46,44,45),1)
    word('ROTATION  ➤',center-631,350,45,(47,45,48),0)
@@ -75,7 +75,8 @@ def cover(b,c,a,r,w,l,rad):
  if i==3:
   b.lathe('Stripe',c,a,[(.879*r,.991*w),(.868*r,.998*w),(.846*r,1.012*w)],120)
  if i==6 and b.w<5:
-  b.lathe('Coach',c,a,[(.83*r,1.017*w),(.796*r,1.027*w),(.69*r,1.02*w),(.638*r,1.015*w)],112)
+  from glidewell import whitewall
+  whitewall(b,c,a,r,w)
  # In the absence of tread blocks on dry race rubber, keep the film stock cars slick.
  if b.hi and i not in (4,7) and not (i==3 and r>.5):
   for k in range(51):
@@ -140,6 +141,10 @@ def rim(b,c,a,h):
   brake(b,c-a*.508*h,a,h)
   steel(b,c,a,h)
   return
+ if i==6:
+  from glidewell import hubcap
+  hubcap(b,c,a,h)
+  return
  # three steps of the machined outer lip and the interior barrel
  profile('Gunmetal',[(1.01,-.38),(.989,-.023),(.96,.006),(.939,-.01),(.895,-.08),(.877,-.51)])
  profile(mat,[(1.016,-.047),(1.008,.001),(.992,.016),(.964,.016),(.948,-.006),(.921,-.053),(.897,-.08),(.874,-.112),(.871,-.233)])
@@ -151,13 +156,6 @@ def rim(b,c,a,h):
    ring('Laser',.000,.915,.017,96)
    ring('Mint',.025,.269,.023,74)
   ring('Chrome',-.023,.936,.007)
- if i==6:
-  profile('Alloy',[(.985,-.051),(.893,-.014),(.769,-.011),(.716,.03),(.61,.041),(.601,.045),(0,.045)])
-  profile('Chrome',[(.812,-.005),(.824,.027),(.813,.055),(.773,.092),(.677,.135),(.531,.176),(.34,.197),(.168,.214),(0,.219)])
-  for r0 in [.62,.66,.704]:ring('Gunmetal',.144-(r0-.62)*.42,r0,.0055)
-  b.disc('Red acrylic',c+.226*h*a,a,h*.114,.009,36)
-  b.tri('Platinum',[c+.232*h*a+h*(z*x+v*y) for z,v in [(0,.091),(-.083,-.049),(.083,-.049)]],a)
-  return
  brake(b,c-a*.288*h,a,h)
  stock=i==7
  if stock:
@@ -225,7 +223,7 @@ def setup(b):
   width=np.ptp(v[:,0])*.5
   width*=[.934,.902,.966,.98,.969,.983,.827,.98][i]
   b.hubs[w]=c
-  rad=[.804,.826,.77,.659 if w%2==0 else .476,.642,.759,.614,.617][i]
+  rad=[.804,.826,.77,.659 if w%2==0 else .476,.642,.759,.692,.617][i]
   l=width*[.993,.978,.944,.962,.944,.99,.985,.913][i]
   b.bearings[w]=(c,a,r,width,l,rad)
   cover(b,c,a,r,width,l,rad)

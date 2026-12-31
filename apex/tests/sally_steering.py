@@ -5,7 +5,8 @@ The signed penetration is a static indicator at fixed ride height.
 from pathlib import Path
 import numpy as np,json,sys,struct,subprocess
 APP=Path(__file__).resolve().parents[1]
-def rig():
+def rig(slot=5):
+ assert slot in (5,6)
  return json.loads(subprocess.check_output(['node','-e',"""
 const m=new WebAssembly.Module(require('fs').readFileSync('engine.wasm'))
 const sim=new WebAssembly.Instance(m).exports
@@ -13,8 +14,13 @@ console.log(JSON.stringify([1,0].map(k=>Array.from({length:41},(_,i)=>{
  const input=i/20-1,steer=sim.front_wheel_lock(5,k,input)
  return [input,steer,sim.inclination(5,k,0,0,steer,0),sim.lateral_shift(5,k,0,0)]
 }))))
-"""],cwd=APP/'build'))
-def scan(file,log=False,races=None):
+""".replace("(5,k",f"({slot},k")],cwd=APP/'build'))
+def scan(file,log=False,races=None,slot=5):
+ assert slot in (5,6)
+ # Broad phase encloses every possible cut through the front wheel.
+ z0,z1=(-1.72,-.61) if slot==5 else (-2.262,-1.064)
+ side0=.324 if slot==5 else .29
+ names=('FR','FL') if slot==5 else ('FR','FL','RedFR','RedFL')
  blob=file.read_bytes()
  m=struct.unpack('<I',blob[12:16])[0]
  d=json.loads(blob[20:20+m])
@@ -30,7 +36,7 @@ def scan(file,log=False,races=None):
   pts=a(mesh['attributes']['POSITION'])
   faces=a(mesh['indices']).reshape(-1,3)
   tri=pts[faces]
-  pick=(np.abs(tri[:,:,0]).max(1)>.34)&(tri[:,:,1].min(1)<.84)&(tri[:,:,2].min(1)<-.61)&(tri[:,:,2].max(1)>-1.72)
+  pick=(np.abs(tri[:,:,0]).max(1)>(.34 if slot==5 else .293))&(tri[:,:,1].min(1)<.84)&(tri[:,:,2].min(1)<z1)&(tri[:,:,2].max(1)>z0)
   tri=tri[pick]
   if not len(tri):continue
   # Coarse or long faces need dense interior and edge samples.
@@ -42,11 +48,11 @@ def scan(file,log=False,races=None):
    positions.append((bary@f).reshape(-1,3))
  pos=np.unique(np.vstack(positions).round(6),axis=0)
  result={}
- for name,cfg in zip(('FR','FL'),rig()):
+ for name,cfg in zip(names,rig(slot)*(len(names)//2)):
   node=next(n for n in d['nodes']if n['name']==name)
   center=np.array(node['translation'])
   s=np.sign(center[0])
-  shell=pos[pos[:,0]*s>.324]
+  shell=pos[pos[:,0]*s>side0]
   # Rotation about the X axle cannot enlarge the radial profile.
   spin=np.vstack([a(p['attributes']['POSITION'])for p in d['meshes'][node['mesh']]['primitives']])
   rad=np.hypot(spin[:,1],spin[:,2]);R=rad.max()
@@ -92,7 +98,7 @@ def scan(file,log=False,races=None):
   result[name]=dict(tests=len(marks),samples=len(shell),straight=report(marks[20]),worst=report(min(marks)),minimumLock=report(marks[0]),maximumLock=report(marks[-1]))
   if races:
    probes=[]
-   index=5 if name=='FR' else 9
+   index=5 if name.endswith('FR') else 9
    for frames in races:
     values=[]
     for row in frames['frames']:

@@ -83,6 +83,13 @@ def move(i,v,w,centres,ctrl,eps=0):
   from mcqueen_form import sweep
   mask=(w==0)&(dest[:,2]<-1.458)
   dest[mask]=sweep(dest[mask])
+ if i==6:
+  # Give the front tyre a pocket above the shoulder under combined bump
+  # and heave. Use the same smooth displacement on the body, trim and
+  # secondary livery. Tangent-plane normals are updated in use().
+  mask=((w==0)|(w==9))&(dest[:,2]>1.11)&(dest[:,2]<2.19)
+  from hudson_well import flare
+  dest[mask]=flare(dest[mask])
  return dest
 def use(b):
  path=Path(f'align/match{b.i}.json')

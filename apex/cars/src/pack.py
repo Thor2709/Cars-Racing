@@ -67,6 +67,9 @@ def export(i,sz):
   else:z=mat("Lens and trim",.24,.18,.44)
   Q=z['pbrMetallicRoughness']
   if k!=None and max(get(k).size)>8:Q['baseColorTexture']=texture(k)
+  if i==6 and k==paint[i]:
+   z["extensions"]["KHR_materials_clearcoat"].update(clearcoatFactor=.428,clearcoatRoughnessFactor=.219)
+   Q["metallicFactor"]=.814
   if k in [paint[i],rim[i]]:Q['metallicRoughnessTexture']=texture(k,"metal")
   if 'baseColorFactor' in P:Q['baseColorFactor']=P['baseColorFactor']
   if z['name']=="Glass" and not (i==6):Q['baseColorFactor']=[.045,.078,.115,P.get('baseColorFactor',[0,0,0,1])[-1]] if not (i==2) else [.51,.72,.88,.78]
@@ -121,6 +124,7 @@ def export(i,sz):
    ids[label]=len(d['materials']);coord[label]=((j+.5)/len(ar),.5)
   z['pbrMetallicRoughness'].update(baseColorTexture=embed(Image.fromarray(a0),key+' finishes'),metallicRoughnessTexture=embed(Image.fromarray(mr),key+' PBR'))
   if key=='Eyelid assembly':z['extensions']=dict(KHR_materials_clearcoat=dict(clearcoatFactor=.52,clearcoatRoughnessFactor=.183))
+  if key=='Eyelid assembly' and i==6:z['extensions']['KHR_materials_clearcoat'].update(clearcoatFactor=.114,clearcoatRoughnessFactor=.28)
   if key not in ('Metal and rubber','Eyelid assembly'):
    z.update(emissiveFactor=[1.,1.,1.],emissiveTexture=embed(Image.fromarray(em),key+' emit'),extensions={'KHR_materials_emissive_strength':{'emissiveStrength':5.}})
   push('materials',z)

@@ -65,6 +65,10 @@ def undertray(b):
   u=(z-z0)/(zmax-z0)
   v=bottom+.017*(1.-sin(pi*u))
   r=x0+.148*sin(pi*u)**2
+  if i==6:
+   from fairing import blend
+   g=blend(z,z2-.711,z2-.409)
+   r=r*(1.-g)+.421*g
   if i==5:
    # Front skid plate wraps inboard of both steered tyres and their wells.
    from fairing import blend
@@ -120,6 +124,8 @@ def setup(b):
     # Keep the lower arm behind the tyre at maximum inner lock.
     start-=a*.032
     end-=a*.018
+   if b.i==6 and w%2==0:
+    start-=a*.061
    b.tube('Chassis',[start,end],.021,sides=8)
    b.disc('Seal',end+F*.017,F,.033,.038,13)
    b.bolt(end+F*.021,F,.0096)

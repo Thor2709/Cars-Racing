@@ -149,6 +149,10 @@ def sculpt(i,quality):
    if i==2:
     # Discard all 30 legacy cylindrical lamp backs with the old lenses.
     unwanted|={8,11,12,13,15,19,21,24,25,27,28,29,30,33,34,40,41,42,43,44,46,47,48,49,50,51,53,56,57,59}
+   if i==6:
+    # Companion arches / V, spears, central ornament, old mirror, static lid
+    # returns. These parts now use free-standing trim and fitted glass.
+    unwanted|={11,12,13,14,15,16,22,38,43,44,45,46,47,48,52,53,61,62,64,65,72}
    keep=np.ones(len(f),bool)
    for k,J,_ in chunks(v,f):
     if k in unwanted:keep[J]=False
@@ -165,6 +169,24 @@ def sculpt(i,quality):
    if i==6:
     x,y,z=v[f].mean(1).T
     u,q=uv[f].mean(1).T
+    # Clear the original inboard suspension boxes and reshape the well
+    # to the tyre at full outer and inner lock. The exposed arch retains
+    # the tangent at its crown, including the fender emblem.
+    left,up,fore=v.T
+    inner=(np.abs(left)>.574)&(np.abs(left)<.655)&(fore>1.196)&(fore<2.06)&(up<.77)
+    left[inner]*=.633
+    side=(np.abs(left)>.85)&(up<.778)&(fore>1.19)&(fore<2.075)
+    radial=np.hypot(fore-1.634,up-.379)
+    ease=np.clip((.43-radial)/.065,0,1)*side
+    fore+=.071*(fore-1.634)*ease
+    up+=.059*np.clip(up-.379,0,None)*ease
+    # Replace the thin, protruding lower apron with the continuous return.
+    keep&=~((z>2.061)&(y<.382)&(u<.134))
+    # UV island for the painted-in triangular repeaters.
+    keep&=~((np.abs(x)>.953)&(z>1.624)&(z<1.91)&(u>.42)&(u<.472)&(q>.746)&(q<.795))
+    # Remove the lip rail alone. The grille surround shares its edge with
+    # the painted hood and remains part of the main body.
+    keep&=~((z>2.17)&(q>.577)&(q<.615)&(u>.232)&(u<.519)&(y>.547)&(y<.621))
     # The single-piece lower bumper is replaced with a swept, moving blade.
     keep&=~((z>1.97)&(q>.619)&(q<.703)&(u>.183)&(y<.554))
    f=f[keep]

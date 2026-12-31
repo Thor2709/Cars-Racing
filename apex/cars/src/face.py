@@ -9,10 +9,10 @@ eyes=[
  (1.213,.231,-.043,.138,.129),
  (1.15,.201,-.019,.104,.076),
  (.996,.205,-.039,.115,.077),
- (1.293,.258,.051,.099,.092),
+ (1.283,.25,.011,.100,.081),
  (1.061,.253,.025,.097,.085)]
 tones=['9b8d9f','1062ac','7fbe0f','ee6924','bb1215','76a8d7','25366b','14b6e1']
-eye_color=['5076ad','4058a7','7a491c','3b9858','2879a5','389580','307cb2','aa542a']
+eye_color=['5076ad','4058a7','7a491c','3b9858','2879a5','389580','4684a5','aa542a']
 def eyeprint(b,i,h,span,bias,rx,ry):
  # rectangular projection from vehicle front to keep the irises circular even on raked panels
  W=4096 if b.hi else 1536;H=W//2
@@ -31,13 +31,15 @@ def eyeprint(b,i,h,span,bias,rx,ry):
    phi=az+.009*np.sin(az*17+3*d)+.004*np.sin(az*86-d*13)
    strands=(np.sin(141*phi+7*d)*.17+np.sin(207*phi-6*d)*.125+np.cos(284*phi+15*d)*.065+np.cos(45*az+3*d)*.105)
    bright=(.85+.63*Y)*(1.+strands)*np.maximum(.18,1-.89*cl((d-.84)*7))
+   if i==6:bright*=np.clip(.649+.438*Y-.322*X,.189,1.44)
    col=np.float32([4,6,10])+bright[...,None]*color
    col+=np.exp(-((d-.599-.017*np.sin(phi*35))/.038)**2)[...,None]*[34,23,12]
    col+=np.exp(-((d-.899)/.023)**2)[...,None]*[6,8,15]
    pupil=.565 if i!=3 else .52
    u=cl((pupil+.012-d)*61)[...,None]
    col=col*(1-u)+u*np.float32([5,4,11])
-   for bx,by,r,k in [(-.295,-.464,.11,1),(-.179,-.562,.047,.83),(.389,-.127,.023,.8)]:
+   catches=[(.539,-.214,.094,1),(.57,-.244,.039,.86)] if i==6 else [(-.295,-.464,.11,1),(-.179,-.562,.047,.83),(.389,-.127,.023,.8)]
+   for bx,by,r,k in catches:
     dist=np.hypot(X-bx,Y-by)
     w=cl((r-dist)*62+.5)*k
     col+=np.exp(-np.square(dist/(r*1.65)))[...,None]*[20,24,29]
@@ -55,7 +57,7 @@ def edge(i,x):
     1.238+.061*z-.027*z*z+.002*t-.023*np.exp(-np.abs(x)*31),
     1.251+.014*np.sin(z*2.53)-.059*z**3-.009*t-.009*np.tanh(132*(x+.021)),
     1.064+.033*np.sin(z*3.49)-.064*z**3-.013*t-.016*np.exp(-abs(x-.041)*23),
-    1.317-.065*z**1.78-.018*t,
+    1.33-.046*z**2.87-.009*t,
     1.129+.012*z-.021*z**3-.012*t-.014*np.exp(-abs(x+.021)*46)][i]
  return f
 def portrait(b,i):
@@ -90,6 +92,17 @@ def portrait(b,i):
   ok=(roof>sill+.004)
   x,y,roof,sill=x[ok],y[ok],roof[ok],sill[ok]
   y=np.clip(y,sill+.001,roof-.002)
+  if i==6:
+   # Return the narrow lower eyelid inside the split glass. The upper
+   # eyelid slides forward on blink to meet it without exposing the sclera.
+   lid=sill+np.clip(.024+.016*(x/.72)**2,0,np.maximum(0.,y-sill-.007))
+   ts=np.array([0.,.058,.208,.765,.96,1.])[:,None]
+   b.spec('Lower lid',tones[i],.398,.143)
+   b.spec('Eyelid',tones[i],.398,.143)
+   b.sheet('Lower lid',P(x,sill+ts*(lid-sill),.0074+.003*np.sin(ts*pi)))
+   b.tube('Lid sill',P(x,lid,.009),.0027,sides=6)
+   b.spec('Lid sill','0d182c',.348,.112)
+   b.tube('Platinum',P(x,sill+.002,.009),.005,sides=6)
   close=sill-.004
   def edgeMotion():
    q=b.geo[-1][2]

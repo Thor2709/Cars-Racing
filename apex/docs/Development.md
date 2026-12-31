@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 21:10 UTC
+## Development build 05 · 31 December, 21:43 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -266,6 +266,12 @@ All 16 entrants finished the two isolated lap tests. The candidate was closer on
 The new 06 development model has five-spoke wheels, revised brakes, fitted amber cells and reflector bowls, new door pulls and locks, a revised face and more clearance under the front end. The wheel centres are on a common front axle. Steering in the game accounts for most of the apparent width difference in Studio 010. The measured height still falls short by 26 pixels with steering. The side frame 12733 has slightly worse height and marker errors. The programme still needs body, glass, lamp and expression work.
 
 The first static test missed contact in bump travel. I reshaped the wheel wells and repeated both races. All 16 cars finished the two checks. The 66,824 front-wheel positions cleared the sampled body surfaces. The full replay includes 155 direct retests where a conservative Rust bound was inconclusive. Results apply to those two simulated laps. The film source is the owner’s uploaded asset and fixed study library. This is a development revision. The playable release remains 05.
+
+### 21:43 UTC · Doc Hudson · measured grille, wheels and on-track clearance
+
+Rebuilt the front grille, V supports, enamel, lamp optics, lower blade, hood ornament, mirror and Hornet plaque. The new chrome and whitewall wheel has four rolled steps and its own lettering. The red wheels, number 51 livery and radio remain available. Across five fixed front views, 58 of 69 marked features came closer to their targets. The centre of the inner arch still has a slightly worse median. The parked tyre fits the marked width at a fitted 26.3° wheel angle and remains about 15 pixels too tall. The upper side crease needs more work. No source shows the complete rear, roof or broadside.
+
+The original wheel envelope reached 45.88 mm into the assembly. Both current front wheel sets clear the sampled surfaces at 41 steering settings and through two recorded 120 Hz Zandvoort laps, including 797 direct retests. Both GLBs passed validation and all 16 cars finished. See [Doc’s measurements](DocStudy.md) and [the 05 and 06 gallery](../media/film/06/doc/README.md). This remains a development model. The playable site and complete ZIP are still at 05.
 
 ## Checkpoint 01 · Historical record
 

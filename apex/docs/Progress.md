@@ -208,3 +208,7 @@ Five of the eight revised film-car candidates now have a 06 master, race mesh an
 ### 21:10 UTC · Sally · matching the stance and testing both front wheel wells
 
 [Sally comparison](SallyStudy.md) covers nine registered views, the full body, daylight and night details, both spoiler positions and the half-travel state. Fitted five-spoke wheels, grips, amber lenses and a new expression. Corrected the 25.13 mm front hub offset. Found and resolved static and moving tyre overlap at the tested surface points. Class and mixed fields finished. Two of the eight film bodies remain for this round of inspection.
+
+### 21:43 UTC · Doc Hudson · measured grille, wheels and on-track clearance
+
+Seven of the eight supplied character GLBs now have 06 candidates. Doc has a new grille, lamp assemblies, wheels, hardware and tyre clearances. His wheel tests cover 132,596 positions for the red and chrome alternatives. The 58 closer marks describe component placement in five views. They cannot measure movie accuracy as a percentage. A closer look at the wheel travel and glass is still needed. The King is next. [Results](DocStudy.md) · [Render pairs](../media/film/06/doc/README.md).

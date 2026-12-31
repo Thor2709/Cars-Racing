@@ -121,4 +121,19 @@ if __name__=='__main__':
     a='06-fx-web-'+k+'.jpg';b='06-race-'+k+'.jpg'
     install(source/('fx-fast-yli-'+k+'.jpg'),target/b)
     print(k+' | [![Detailed]('+a+')]('+a+') | [![Race]('+b+')]('+b+')',file=out)
+ elif sys.argv[1]=='doc':
+  proof('doc','dh','nose front left port rear right wide starboard roof high base face lip bow seal arch side tyre hub fin signal lamp topper screen round boot rearstop outlet fab fleet radio pit circuit sidecrest still grille crest brace blade inner lowers join edge glint hoodtip forehead bead mirror bonnet stance pass bend medal foot rail flute tooth beam hood vane fender wall rubber mould lid dusk chrome badge stays mouth casting louvre charm fins glare sky decal redrim station curve beamface strip crestside cowl plaque wheel cap script pillar visor trim handle glass rearhub run oval flare elbow lap eyes turnstation turncap turnwheel turnpass turnwall turnlap turnrun','nose-day nose face-smile signal-day screen-blink lamp lamp-day front-day station-day face-focus nose-off signal rear-brake rear-day sidecrest-day hub-day rearstop-brake screen-focus lip-smile seal-day starboard','Doc Hudson','[Detailed model](../../../../cars/revision06/Doc%20Hudson.glb) · [Race model](../../../../cars/revision06/6.glb) · [Measurements and limitations](../../../../docs/DocStudy.md)',description='The same cameras compare the live 05 and development 06 cars. These neutral inspections use the detailed models. Keys starting with turn apply the measured steering to both columns. The front views on dirt use the focused expression. Dusk uses the red wheels, fab and fleet show the period livery, and pit and radio include the headset. Lighting pairs use Three.js with the race lamp controls on a separate stage. The five source photographs are in the private comparison only.')
+  target=app/'media/film/06/doc'
+  source=app/'dev/film06/doc'
+  with (target/'README.md').open('a')as out:
+   print('\n## Intermediate checks\n\nThese show why the intermediate models changed. Lower sample counts and smaller proof images were used in early trials. D and E show the race model in the studio, with a larger gap above the tyre in D. The final column always shows the detailed model.\n\nChange | Trial | Current\n---|---|---',file=out)
+   for key,tag,note in [('signal','da','Rail visible through the small lamp'),('bow','da','Early arch and brace junction'),('hub','db','Ring geometry before opening the well'),('tyre','dc','Static pass, interference on compression'),('hub','dd','Room for suspension travel, distorted badge'),('hub','de','Straighter badge, tyre touching under load'),('seal','df','Blunt upper ends on the braces'),('face','df','Bumper, enamel and rail alignment'),('vane','dg','Missing upper V in the exported mesh')]:
+    a='trial-'+tag+'-'+key+'.jpg';install(source/(tag+'-'+key+'.jpg'),target/a)
+    b='06-'+key+'.jpg'
+    print(note+' | [![Trial]('+a+')]('+a+') | [![Current]('+b+')]('+b+')',file=out)
+   print('\n## Same game lighting at both levels of detail\n\nThe two models use the same car, camera and light settings for this comparison. The standard 810-pixel stage keeps the live post effects enabled.\n\nView | Detailed | Race\n---|---|---',file=out)
+   for k in 'nose-day nose lamp signal-day hub-day rear-brake'.split():
+    a='06-fx-web-'+k+'.jpg';b='06-race-'+k+'.jpg'
+    install(source/('fx-fast-dh-'+k+'.jpg'),target/b)
+    print(k+' | [![Detailed]('+a+')]('+a+') | [![Race]('+b+')]('+b+')',file=out)
  else:raise ValueError(sys.argv[1])

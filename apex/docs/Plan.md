@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 21:10 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 21:43 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -275,3 +275,7 @@ Recheck McQueen’s rear glass and wing together against promo 071. Compare the 
 #### 21:10 UTC · Sally · matching the stance and testing both front wheel wells
 
 Continue with Doc Hudson and The King. Keep the steering and compression checks for future releases. Recheck Sally’s bumper overlap, projected rim height, glass brightness and expression in motion. Repack the full roster, then complete the game, performance, mixed-race, offline and delivery checks before promoting 06. Maintain the half-hour owner sheets, Drive stop and instruction checks, the site record and the full Three.js ZIP at every playable checkpoint. Keep the open circuit, road-car, estate, control, engine and acoustic work on the plan.
+
+#### 21:43 UTC · Doc Hudson · measured grille, wheels and on-track clearance
+
+Complete The King’s registered views, side graphics, front numbers, wheels and wing. Then validate all eight together with the other cars. Retain the static and moving checks for both sets of Doc’s wheels. Keep his side crease, roof, hub depth, reflections and steering fit on the refinement list. Keep the road cars, estates, engine bays, sound, race controls, photoreal track and performance passes active. Check Drive for a stop or new instructions. Keep monitored development sheets to one per changed subject each half-hour. Deliver a complete Three.js ZIP, play link, sources and reports on each numbered release.
