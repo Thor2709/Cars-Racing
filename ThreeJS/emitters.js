@@ -73,7 +73,7 @@ export function illuminate(body,id){
   }
   if(rig.lamps.length){
     const [x,y,z,dx,dy,dz]=rig.lamps[0];
-    fit(x+dx*.057,y+dy*.057,z+dz*.057,.249,id===3||id===6?0xffd28a:0xb8d8ff,.546,1);
+    fit(x+dx*.057,y+dy*.057,z+dz*.057,.249,id===3||id===6||id>=8&&id<=11?0xffd28a:0xb8d8ff,.546,1);
   }
   if(rig.stops.length){
     const [x,y,z]=rig.stops[0];

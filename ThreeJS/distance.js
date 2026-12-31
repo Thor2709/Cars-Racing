@@ -4,7 +4,8 @@
 import * as T from "three";
 import {MeshoptDecoder} from "meshoptimizer";
 import buffers from "./packed/distance.bin";
-const batches=Array.from({length:8},()=>new Map());
+import production from './production.json';
+const batches=Array.from({length:8+production.length},()=>new Map());
 let pending;
 export function prepareLevels(){
  if(!pending)pending=MeshoptDecoder.ready.then(()=>{

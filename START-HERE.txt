@@ -1,7 +1,7 @@
-Apex Run    /    Zandvoort    /    Checkpoint 03
+Apex Run    /    Zandvoort    /    Checkpoint 04
 
 Extract the entire archive and open ThreeJS/play.html in a WebGL 2 browser.
-The offline game needs no network service. The separately hosted version lives
+Keep ThreeJS/vehicles.js beside the HTML. The two need no server. The web app lives
 in Hosted/. Serve that directory over HTTP for the web build.
 
 ThreeJS/ holds the complete runtime project and Three.js 0.188.0.
@@ -12,4 +12,5 @@ a Rust toolchain for wasm32-unknown-unknown to rebuild the simulation.
 
 The hashes in CHECKPOINT.json cover every copied file in the three named
 directories. The original report records the scope and source credits.
-The separate full-resolution models are optional inspection downloads.
+The optional full-precision 4K masters are compressed in Hosted/masters/.
+To extract ordinary GLBs offline run node ThreeJS/extract.cjs from this folder.

@@ -1,4 +1,8 @@
 import * as T from "three";
+import {engineSound} from "./engine-sound";
+import {setup,pace} from "./setup";
+import {chase,angles} from "./chase";
+import {instrumentsInRace,fmt,gamepad} from "./inrace";
 import {reflectionsOnCircuit} from "./reflection";
 import {widerShadows} from "./shadow";
 import {optics,broadcast} from "./optics";
@@ -8,7 +12,9 @@ import {lightBank} from "./rig";
 import {demoWear} from "./scrub";
 import {stargaze} from "./stargaze";
 import {inspection} from "./inspection";
-import { car, specs, cards } from "./cars";
+import { specs, cards, production } from "./cars";
+import {garage} from "./garage";
+import {instruments} from "./instruments";
 import { world, frame, L, road, V, groundModel } from "./world";
 import wasm from "./engine.wasm";
 import { skies } from "./daylight";
@@ -24,6 +30,8 @@ async function run() {
   const residue=Array.from({length:8},(_,i)=>new Float32Array(w.memory.buffer,w.residue()+16*i,4));
   const air=Array.from({length:8},(_,i)=>new Float32Array(w.memory.buffer,w.aero_data()+16*i,4));
   const drives=Array.from({length:8},(_,i)=>new Float32Array(w.memory.buffer,w.drive_data()+96*i,24));
+  if(specs.length!==w.catalogue_len())throw Error("Game catalogue mismatch");
+  const power=Array.from({length:8},(_,i)=>new Float32Array(w.memory.buffer,w.power_data()+32*i,8));
   const renderer = new T.WebGLRenderer({
     canvas: $("scene"),
     antialias: true,
@@ -37,8 +45,9 @@ async function run() {
   const skyTask=skies(),courseTask=(async()=>{w.reset(L);return await world(grounds,w,stationTV)})();
   const weather=atmosphere(renderer,scene,await skyTask),output=optics(renderer,stationTV),emit=lightBank(scene);
   let hour=0,dark=0,high=true;
-  const fleet = await Promise.all(specs.map((v, i) => car(i))),
-    keys = {};
+  const keys={};
+  const reviewMode=new URLSearchParams(location.search).has('review');
+  const eager=reviewMode&&!location.search.includes("stream");
   let dirty = true;
   let chosen = 0,
     mode = "menu",
@@ -52,151 +61,80 @@ async function run() {
     last = performance.now(),
     sound = false,
     audio;
+  const camera=chase(w),driveHUD=instrumentsInRace(w,state,drives,specs);
+  const padState=new Array(20).fill(false);
+  let cameraDt=0,lookBack=false,look=0,gas=0,stop=0,steer=0,boost=0,hand=false,reversing=false;
+  let adaptive=1,frameSeconds=0,frameCount=0,framesShown=0;
+  const settings=setup(w,{
+    racing:()=>mode==="race",before(){releaseControls();},after(){dirty=true;last=performance.now();},
+    changed(key,val){
+      if(key==="time")setHour(val);
+      if(key==="audio"&&sound!==val)toggleSound();
+      if(key==="angle")view=val;
+      if(key==="render"||key==="quality"){
+         adaptive=1;high=prefs.quality!==2;resize();
+      }
+      dirty=true;
+    }
+  });
+  const {prefs}=settings;
+  high=prefs.quality!==2;
+  if(reviewMode&&location.search.includes("quick")){prefs.quality=2;high=false;}
   const m = $("map").getContext("2d");
   const inspect=inspection(()=>dirty=true,id=>select(id));
-  const setHour=h=>{hour=h;for(const el of document.querySelectorAll(".clock")){el.textContent=hours[hour];el.title=hours[hour]+" • Switch to "+hours[(hour+1)%hours.length]+" (T)"};dirty=true;};
+  const setHour=h=>{hour=h;prefs.time=h;for(const el of document.querySelectorAll(".clock")){el.textContent=hours[hour];el.title=hours[hour]+" • Switch to "+hours[(hour+1)%hours.length]+" (T)"};dirty=true;};
   const clock=()=>setHour((hour+1)%hours.length);
   const lens=stargaze(()=>dirty=true,()=>hour,setHour);
   $("nightView").onclick=lens.enter;
   document.querySelectorAll(".clock").forEach(el=>el.onclick=clock);
   setHour(hour);
-  function graphics(){high=!high;$("graphics").textContent=high?"Fine":"Fast";resize();}
+  function graphics(){settings.set("quality",(prefs.quality+1)%3);}
   $("graphics").onclick=graphics;
-  fleet.forEach((car,i)=>{
+  specs.forEach((car,i)=>{
     const btn=document.createElement("button"),pic=new Image(),span=document.createElement("span");
     btn.className="card";pic.src=cards[i];pic.alt="";
     span.textContent=specs[i][0];btn.append(pic,span);btn.onclick=()=>select(i);$("cars").append(btn);
   });
   w.reset(L);
-  fleet.forEach((v) => scene.add(v.root));
   const updateWorld=await courseTask;
   const cast=contact(scene);
   const shades=widerShadows(renderer,grounds,weather);
   const mirrors=reflectionsOnCircuit(renderer,scene,grounds);
-  for(let car of fleet){shades.install(car.root);mirrors.install(car.root);}
+  const garageManager=garage(scene,shades,mirrors,()=>dirty=true,eager);
+  const {fleet}=garageManager;
+  const group=instruments(w,()=>chosen,select,()=>mode==="menu");
+  if(eager)await Promise.all(specs.map((_,i)=>garageManager.ready(i)));
+  else await garageManager.ready(0);
+  let mixed=false,staging=null,grid=[];
+  function refreshGrid(){
+    w.use_mixed(+mixed);
+    grid=Array.from({length:8},(_,i)=>w.grid_id(chosen,i));
+    $("mixed").textContent=mixed?"Mixed grid":chosen<8?"Film grid":"Road grid";
+    $("mixed").setAttribute("aria-pressed",String(mixed));
+    $("mixed").title="Change grid • "+grid.map(i=>specs[i][0]).join(" · ");
+  }
+  $("mixed").onclick=()=>{mixed=!mixed;refreshGrid();};
   function resize() {
     renderer.shadowMap.enabled=high;
     dirty = true;
-    renderer.setPixelRatio(Math.min(high?1.55:1.0, (high?2250:1340)/Math.max(innerHeight,innerWidth), devicePixelRatio));
+    const raw=Math.min(high?1.55:1.0,(high?2250:1340)/Math.max(innerHeight,innerWidth),devicePixelRatio);
+    renderer.setPixelRatio(Math.max(.26,raw*prefs.render*.01*adaptive));
     renderer.setSize(innerWidth, innerHeight, false);
     cam.aspect = innerWidth / innerHeight;
     cam.updateProjectionMatrix();
   }
   resize();
   addEventListener("resize", resize);
-  const compact = fleet.slice(),
-    imported = new Map();
-  let current = -1,
-    ticket = 0,
-    wantHD = location.protocol.startsWith("http")&&!location.search.includes("lite");
-  const status = $("quality");
-  const masterNames = specs.map(
-    ([n], i) => (i === 4 ? "Lightning McQueen" : n) + ".glb",
-  );
-  // Retire GPU objects only once all passes have completed with the new scene.
-  // ImageBitmap sources may be shared with clones. Leave their lifetime to the
-  // browser when the last loader, material and depth-pass reference is gone.
-  const retired=[];
   function draw(){
     output(scene,cam,dark,high,mode==="race");
-    while(retired.length)dispose(retired.pop());
+    garageManager.finish(mode==="race"||staging?grid:[chosen]);
   }
-  const dispose = (vehicle) => {
-    const seen = new Set();
-    vehicle.root.traverse((obj) => {
-      if (!obj.isMesh) return;
-      obj.geometry.dispose();
-      for (const texture of Object.values(obj.material)) {
-        if (texture?.isTexture && !seen.has(texture)) {
-          seen.add(texture);
-          texture.dispose();
-        }
-      }
-      obj.material.dispose();
-    });
-  };
-  async function highResolution() {
-    const id = chosen,
-      serial = ++ticket;
-    if (current === id && wantHD) return;
-    if (current >= 0) {
-      const old = fleet[current];
-      scene.remove(old.root);
-      fleet[current] = compact[current];
-      scene.add(fleet[current].root);
-      old.lod(0);
-      retired.push(old);
-      current = -1;
-      dirty = true;
-    }
-    if (!wantHD) {
-      status.textContent = "Load 4K";
-      return;
-    }
-    const file = imported.get(masterNames[id]);
-    if (!file && location.protocol === "file:") {
-      status.textContent = "Load 4K";
-      return;
-    }
-    status.textContent = "Loading…";
-    try {
-      const data = file
-        ? await file.arrayBuffer()
-        : await fetch("Masters/" + encodeURIComponent(masterNames[id])).then(
-            (r) => {
-              if (!r.ok) throw Error("4K model missing");
-              return r.arrayBuffer();
-            },
-          );
-      if (ticket !== serial) return;
-      const model = await car(id, data);
-      if (ticket !== serial) {
-        dispose(model);
-        return;
-      }
-      scene.remove(fleet[id].root);
-      fleet[id] = model;
-      scene.add(model.root);
-      shades.install(model.root);mirrors.install(model.root);
-      current = id;
-      dirty = true;
-      status.textContent = "4K on";
-    } catch (error) {
-      if (serial === ticket) {
-        status.textContent = "Load 4K";
-        wantHD = false;
-      }
-      console.warn(error.message);
-    }
-  }
-  status.onclick = () => {
-    if (current === chosen) {
-      wantHD = false;
-      highResolution();
-      return;
-    }
-    if (!imported.has(masterNames[chosen]) && location.protocol === "file:")
-      $("masters").click();
-    else {
-      wantHD = true;
-      highResolution();
-    }
-  };
-  $("masters").onchange = async (e) => {
-    for (const f of e.target.files)
-      if (masterNames.includes(f.name)) imported.set(f.name, f);
-    e.target.value = "";
-    if (!imported.has(masterNames[chosen])) {
-      status.textContent = "Choose " + masterNames[chosen];
-      return;
-    }
-    wantHD = true;
-    await highResolution();
-  };
   function select(id) {
     dirty = true;
-    chosen = (id + 8) % 8;
-    highResolution();
+    chosen = (id + specs.length) % specs.length;
+    garageManager.focus(chosen);
+    refreshGrid();
+    group.selected(chosen);
     let [name, _, accent, kind, power, weight] = specs[chosen];
     $("name").textContent = name.toUpperCase();
     $("details").textContent = kind + "   ·   " + power + "   ·   " + weight;
@@ -207,7 +145,7 @@ async function run() {
     Array.from($("cars").children).forEach(
       (el, i) => (el.hidden = i >> 2 !== chosen >> 2),
     );
-    $("switch").textContent = chosen < 4 ? "More cars  ›" : "‹  Tuners";
+    $("switch").title="Next group · "+["Racers","Classics","Modern","Tuners"][chosen>>2];
     w.reset(L);
     state[0][0] = -40;
     state[0][1] = -2.13;
@@ -215,10 +153,10 @@ async function run() {
     inspect.commit(chosen);
   }
   function position() {
+    for(const car of fleet)if(car)car.root.visible=false;
     if(lens.open){
       let f=frame(3830),p=f.p;
       lens.pose(cam,f);
-      for(const car of fleet)car.root.visible=false;
       dark=weather(hour,p,cam,false);
       shades.update(p,hour,high);
       emit([],p,anim,dark);cast([],dark);
@@ -227,7 +165,9 @@ async function run() {
     }
     const visible=[];
     for (let i = 0; i < 8; i++) {
-      const car=fleet[(i+chosen)%8],{root,body,wheels}=car,a=state[i],d=drives[i];
+      const car=fleet[grid[i]];
+      if(!car)continue;
+      const {root,body,wheels}=car,a=state[i],d=drives[i];
       root.visible=mode==="race" || i===0;
       if(!root.visible)continue;
       if(car.outfit)car.outfit(inspect.wardrobe);
@@ -240,7 +180,7 @@ async function run() {
       body.rotation.x=a[10];
       wheels.forEach(({wh,rotor,f,y},j)=>{
         const k=[0,2,1,3][j];
-        wh.rotation.y=f<0?-a[6]:0;
+        wh.rotation.y=f<0?-driveHUD.patches[i][16*k+9]:0;
         wh.position.y=y+d[12+k];
         rotor.rotation.x=-a[30+k];
       });
@@ -274,26 +214,7 @@ async function run() {
         innerHeight,
       );
     } else {
-      let target = frame(a[0] + Math.min(16, 7 + a[2] * 0.13)).at(
-        a[1] * 0.85,
-        1.12,
-      );
-      cam.fov = (cam.aspect <= 1 ? 78 : 59) + a[2] * 0.139;
-      if (view === 0) {
-        let back = frame(a[0] - 7.2);
-        cam.position.copy(back.at(a[1] - 0.9 * a[4], 2.86));
-        cam.lookAt(target);
-      } else if (view === 1) {
-        cam.position.copy(f.at(a[1], 1.22, 1.32));
-        cam.lookAt(target);
-      } else if (view === 2) {
-        cam.position.copy(f.at(a[1] - 1, 1.18, 8));
-        cam.lookAt(f.at(a[1], 0.82));
-      } else {
-        cam.position.copy(f.at(a[1] - 9, 16, -16));
-        cam.lookAt(f.at(a[1], 0, 4));
-      }
-      cam.rotateZ(0.52 * Math.atan(f.bank));
+      camera.pose(cam,a,f,chosen,view,cameraDt,prefs,lookBack,look);
     }
     cam.updateProjectionMatrix();
     dark=weather(hour,p,cam,mode==="menu");
@@ -301,7 +222,8 @@ async function run() {
     const t=mode==="menu"?anim:time;
     visible.forEach((car,i)=>{
        const distance=cam.position.distanceTo(car.root.position);
-       car.root.visible=distance<350;
+       car.root.visible=distance<(high?350:240)&&(!state[i][16]||time-state[i][16]<3.38);
+       if(!car.root.visible)return;
        let lod=mode==="menu"||(i===0&&high)?0:distance>(high?44:24)?2:distance>(high?11.5:6.5)?1:0;
        car.lod(lod);
        car.driver.update(cam,t,dark,state[i],drives[i],mode==="menu",inspect.demo,distance<90,inspect.lights,mode==='menu'?inspect.expression:0,mode==='menu'?inspect.travel**2*(3-2*inspect.travel):air[i][0],mode==="menu"?demoWear(inspect.wear):residue[i]);
@@ -310,10 +232,9 @@ async function run() {
     // Keep a stationary probe free of the player's own lighting and tyre shadow.
     if(high){emit([],p,t,dark);cast([],dark);}
     mirrors.update(f,p,a[1],high,hour,mode==='menu',fleet);
-    emit(visible,p,t,dark);cast(visible,dark);
+    const lit=visible.filter(c=>c.root.visible);
+    emit(lit,p,t,dark);cast(lit,dark);
   }
-  const fmt = (t) =>
-    Math.floor(t / 60) + ":" + (t % 60).toFixed(3).padStart(6, "0");
   function place() {
     return w.rank();
   }
@@ -323,11 +244,20 @@ async function run() {
     $("time").textContent = fmt(time);
     $("center").textContent =
       count > 0 ? Math.ceil(count) : time < 0.72 ? "GO" : "";
-    $("speed").textContent = Math.round(a[2] * 3.6);
+    driveHUD.update(prefs,chosen,time,auto,framesShown,gas);
     $("nitrous").hidden=chosen>=4;
+    document.querySelector('[data-k="ShiftLeft"]').hidden=chosen>=4;
+    $("shaft").hidden=chosen<8;
+    if(chosen>=8){
+      const [rpm,kw,torque,boost,front]=power[0];
+      const c=production[chosen-8];
+      $("shaft").textContent=Math.round(rpm||c.idle)+" rpm   ·   "+Math.round(kw)+" kW   ·   "+Math.round(torque)+" Nm";
+      $("split").hidden=!c.nominalSplit;
+      $("split").textContent="Drive "+Math.round(front*100)+" / "+Math.round((1-front)*100);
+    }else $("split").hidden=true;
     $("tank").style.width=(100*drives[0][1])+"%";
     $("nitrous").classList.toggle("active",drives[0][2]>.05);
-    $("gear").textContent = a[15];
+
     $("rpm").style.width = Math.min(a[17] * 100, 100) + "%";
     $("tyre").textContent =
       "Tyres " +
@@ -335,14 +265,8 @@ async function run() {
       "°C   ·   " +
       Math.round(100 * a[13]) +
       "% load";
-    let slow = !auto && a[2] > w.advisory() + 2;
-    $("mode").style.color = slow ? "#ff9a61" : "white";
-    $("mode").textContent = auto
-      ? "Spectating"
-      : slow
-        ? "Brake · " + Math.round(w.advisory() * 3.6) + " km/h"
-        : "Steering assist";
     $("drive").style.background = auto ? "#f4601d" : "#1b2636";
+    if(!prefs.map)return;
     m.clearRect(0, 0, 530, 455);
     m.beginPath();
     const xy = ([x, z]) => [x * 0.47 - 80, z * 0.47 - 218];
@@ -372,78 +296,90 @@ async function run() {
   }
   function toggleSound() {
     sound = !sound;
+    prefs.audio=sound;
     soundIcon();
-    if (sound && !audio) {
-      const ctx = new AudioContext(),
-        gain = ctx.createGain(),
-        filter = ctx.createBiquadFilter();
-      filter.type = "lowpass";
-      gain.gain.value = 0;
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-      const osc = [1, 1.013, 2, 3].map((t) => {
-        let o = ctx.createOscillator();
-        o.type = "sawtooth";
-        o.connect(filter);
-        o.start();
-        return o;
-      });
-      audio = { osc, gain, ctx, filter };
+    try{
+      if(sound&&!audio)audio=engineSound();
+      if(sound)audio.ctx.resume().catch(mute);else audio?.mute();
+    }catch{mute();}
+    function mute(){
+      sound=prefs.audio=false;soundIcon();settings.update();
+      driveHUD.announce("Audio unavailable");
     }
-    audio?.ctx.resume();
   }
-  function updateAudio() {
-    if (!audio) return;
-    const { ctx, gain, filter, osc } = audio,
-      t = ctx.currentTime,
-      r = state[0][17];
-    gain.gain.setTargetAtTime(
-      sound && !paused && mode === "race" ? 0.026 : 0,
-      t,
-      0.05,
-    );
-    filter.frequency.setTargetAtTime(170 + 900 * r, t, 0.04);
-    osc.forEach((o, i) =>
-      o.frequency.setTargetAtTime(
-        (26 + 123 * r) * [1, 1.013, 2, 3][i],
-        t,
-        0.02,
-      ),
-    );
+  function updateAudio(){
+    audio?.update(sound&&!paused&&mode==="race"&&!settings.open,prefs,grid,state,drives,power,driveHUD.patches,view);
   }
-  function race(ai) {
+  async function race(ai) {
+    if(staging)return;
+    if(group.open)group.close();
+    if(grid.some(id=>!fleet[id])){
+      const job=staging=new AbortController();
+      const panel=$("gridLoad");
+      panel.hidden=false;
+      const count=n=>$("gridProgress").textContent="Preparing grid   "+n+" / 8";
+      count(0);
+      $("abortRace").textContent="Cancel";
+      const cancel=()=>{
+        job.abort();staging=null;panel.hidden=true;dirty=true;
+      };
+      $("abortRace").onclick=cancel;
+      try{
+        await garageManager.prepare(grid,count,job.signal);
+        if(job.signal.aborted)return;
+        staging=null;panel.hidden=true;
+      }catch(e){
+        if(!job.signal.aborted){
+          console.warn(e.message);
+          $("gridProgress").textContent="A car could not load. Try starting again.";
+          $("abortRace").textContent="Back to grid";
+        }
+        return;
+      }
+    }
     if(lens.open)lens.leave();
     if(inspect.open)inspect.leave();
+    releaseControls();
     auto = ai;
-    view = 0;
+    view = prefs.angle;
+    camera.reset();frameSeconds=frameCount=framesShown=0;
     mode = "race";
+    $("fps").textContent="";
     document.activeElement.blur();
     count = 3;
     time = acc = 0;
     paused = false;
-    w.reset(L);
+    w.distance_laps(prefs.laps,pace[prefs.strength]);
+    w.reset(L);last=performance.now();
     $("menu").hidden = $("overlay").hidden = true;
     $("hud").hidden = false;
     hud();
   }
   function home() {
     paused = false;
-    mode = "menu";
+    $("fps").textContent="";
+    mode="menu";releaseControls();adaptive=1;high=prefs.quality!==2;resize();
     $("menu").hidden = false;
     $("overlay").hidden = $("hud").hidden = true;
     select(chosen);
   }
   function modal(end = false) {
-    paused = true;
+    if(paused)return;
+    paused = true;audio?.mute();
     $("overlay").hidden = false;
     $("heading").textContent = end
       ? "FINISH   /   P" + place()
       : mode === "menu"
         ? "CONTROLS"
         : "PAUSED";
-    $("desc").innerHTML = end
-      ? specs[chosen][0] + "   ·   " + fmt(time) + "   ·   One lap"
-      : "W / ↑ Accelerate &nbsp; · &nbsp; S / ↓ Brake<br>A / D or ← / → Steer with assistance<br>Shift &nbsp; Tuner boost &nbsp; · &nbsp; Space &nbsp; Auto<br>T &nbsp; Time of day &nbsp; · &nbsp; L &nbsp; Lights<br>N &nbsp; Explore the night sky<br>I &nbsp; Inspect &nbsp; · &nbsp; G &nbsp; Graphics<br>C &nbsp; Change camera &nbsp; · &nbsp; M &nbsp; Sound<br>R &nbsp; Restart &nbsp; · &nbsp; Esc &nbsp; Pause";
+    releaseControls();
+    $("standings").hidden=mode==="menu";
+    const tip=mode==="race"?driveHUD.board(grid,prefs.laps,end):"";
+    $("desc").innerHTML=end
+        ?specs[chosen][0]+"   ·   "+fmt(state[0][16])+"<br>"+tip
+        :mode==="race"?"Lap "+Math.min(prefs.laps,driveHUD.score[0][0]+1)+" / "+prefs.laps+"   ·   "+fmt(time)
+        :"WASD or arrows   ·   Steer, accelerate and brake<br>Q   Reverse   ·   E   Handbrake   ·   Shift   Boost<br>F   Recover   ·   Space   Auto driver<br>C   Camera   ·   Hold V   Look back<br>T   Time   ·   L   Lights   ·   M   Audio   ·   O   Settings<br>I   Inspect   ·   N   Sky   ·   D   Specifications<br>X   Grid type   ·   G   Graphics<br>R   Restart   ·   Esc   Pause<br><br>Controller   ·   Left stick to steer, triggers for throttle and brake, A to boost, B for handbrake, Y to change view, X to recover. Hold LB to reverse or RB to look back.";
+    $("rescue").hidden=$("restartBtn").hidden=mode==="menu"||end;
     $("resume").textContent = end
       ? "RACE AGAIN"
       : mode === "menu"
@@ -452,15 +388,33 @@ async function run() {
     $("resume").onclick = () => {
       paused = false;
       $("overlay").hidden = true;
+      last=performance.now();
       if (end) race(auto);
     };
     $("return").hidden = mode === "menu";
   }
   $("help").onclick = () => modal();
+  $("watch").onclick = () => race(true);
+  $("rescue").onclick = ()=>{recover();$("resume").click();};
+  $("restartBtn").onclick=()=>race(auto);
+  function recover(){
+    if(mode!=="race"||state[0][16])return;
+    w.recover_player();camera.reset();auto=false;releaseControls();driveHUD.announce("Back on track");
+  }
+  function nextView(){
+    view=(view+1)%angles.length;driveHUD.announce(angles[view]);
+  }
+  function changeAuto(){auto=!auto;releaseControls();driveHUD.announce(auto?"Auto on":"Manual control");}
+  function releaseControls(){
+     swipe=null;setAxis(0);
+     for(const k in keys)keys[k]=0;
+     gas=stop=steer=look=boost=0;hand=lookBack=reversing=false;
+     w.control_device(0,0);w.handbrake(0);
+  }
   $("start").onclick = () => race(false);
-  $("drive").onclick = () => (auto = !auto);
+  $("drive").onclick = changeAuto;
   $("pause").onclick = () => modal();
-  $("camera").onclick = () => (view = (view + 1) % 4);
+  $("camera").onclick = nextView;
   $("return").onclick = home;
   $("sound").onclick = toggleSound;
   soundIcon();
@@ -471,7 +425,10 @@ async function run() {
   addEventListener("keydown", (e) => {
     if (e.repeat) return;
     let k = e.code;
-    keys[k] = 1;
+    if(staging){if(k==="Escape")$("abortRace").click();return;}
+    if(group.open||settings.open||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(!paused)keys[k]=1;
+    if(mode==="race"&&!paused&&["KeyW","KeyS","KeyA","KeyD","KeyQ","KeyE","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(k))auto=false;
     if (
       [
         "Space",
@@ -484,16 +441,18 @@ async function run() {
     )
       e.preventDefault();
     if (paused) {
+      if (k === "KeyO"){settings.show();return;}
       if (k === "Escape" || k === "Enter") $("resume").click();
       return;
     }
     if (lens.open){lens.key(k,e);return;}
     if(k==="KeyN"&&mode==="menu"&&!inspect.open){lens.enter();return;}
+    if (k==="KeyO"&&!inspect.open){settings.show();return;}
     if (k==="KeyT")clock();
     if (k==="KeyG")graphics();
     if (k==="KeyL")inspect.lamp();
     if (k === "KeyM") toggleSound();
-    if (k === "Enter" && document.activeElement.tagName === "BUTTON") {
+    if (k === "Enter" && document.activeElement.tagName === "BUTTON" && mode==="menu" && document.activeElement.matches(":focus-visible")) {
       document.activeElement.click();
       return;
     }
@@ -507,31 +466,103 @@ async function run() {
     }
     if (mode === "menu") {
       if(k==="KeyI")inspect.enter();
+      if(k==="KeyD"&&!e.ctrlKey&&!e.metaKey)group.show();
+      if(k==="KeyX")$("mixed").click();
       if (k === "ArrowLeft" || k === "ArrowRight")
         select(chosen + (k === "ArrowLeft" ? -1 : 1));
       if (k === "Enter" || k === "Space") race(k === "Space");
     } else {
       if (k === "Escape" || k === "KeyP") modal();
-      if (k === "KeyC") view = (view + 1) % 4;
-      if (k === "Space") auto = !auto;
+      if(k==="KeyC")nextView();
+      if(k==="KeyF")recover();
+      if(k==="Space")changeAuto();
       if (k === "KeyR") race(auto);
     }
   });
   addEventListener("keyup", (e) => (keys[e.code] = 0));
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&mode==="race"&&!paused)modal();});
   addEventListener("blur", () => {
     for (let k in keys) keys[k] = 0;
-    if (mode === "race" && !paused) modal();
+    if (mode === "race" && !paused && !settings.open) modal();
   });
+  const pad=$("steerPad");
+  let swipe=null,axis=0;
+  function setAxis(x){
+    const v=Math.min(1,Math.max(-1,x));
+    axis=Math.sign(v)*Math.max(0,Math.abs(v)-.05)/.95;
+    pad.style.setProperty("--thumb",(50+35*axis).toFixed(2)+"%");
+    pad.setAttribute("aria-valuenow",Math.round(axis*100));
+  }
+  function dragAxis(e){
+    if(e.pointerId!==swipe)return;
+    const rect=pad.getBoundingClientRect();
+    setAxis((e.clientX-rect.x-.5*rect.width)/(.4*rect.width));
+    if(axis!==0)auto=false;
+  }
+  pad.onpointerdown=e=>{
+    if(swipe!==null||mode!=="race"||paused)return;
+    swipe=e.pointerId;
+    pad.setPointerCapture(e.pointerId);dragAxis(e);
+  };
+  pad.onpointermove=dragAxis;
+  pad.onpointerup=pad.onlostpointercapture=pad.onpointercancel=e=>{
+    if(swipe===e.pointerId){swipe=null;setAxis(0);}
+  };
   for (let btn of document.querySelectorAll("[data-k]")) {
     btn.onpointerdown = (e) => {
       btn.setPointerCapture(e.pointerId);
       keys[btn.dataset.k] = 1;
       if(btn.dataset.k!=="ShiftLeft")auto=false;
     };
-    btn.onlostpointercapture = () => (keys[btn.dataset.k] = 0);
+    btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=()=>keys[btn.dataset.k]=0;
   }
-  $("switch").onclick = () => select(chosen < 4 ? 4 : 0);
+  $("switch").onclick = () => select((((chosen>>2)+1)%4)*4);
   select(0);
+  function controller(){
+    const pad=gamepad(prefs,padState,key=>{
+      if(key==="pause"){
+        if(paused)$("resume").click();else modal();
+      }else if(!paused){
+        if(key==="camera")nextView();
+        if(key==="recover")recover();
+        if(key==="auto")changeAuto();
+      }
+    });
+    if(paused)return;
+    const digital=(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0);
+    const analog=!digital&&(swipe!==null||!!pad);
+    steer=digital||(swipe!==null?axis:pad?.steer||0);
+    reversing=!!(keys.KeyQ||pad?.reverse);
+    hand=!!(keys.KeyE||pad?.hand);
+    gas=reversing?1:Math.max(keys.KeyW||keys.ArrowUp||0,pad?.gas||0);
+    stop=Math.max(keys.KeyS||keys.ArrowDown||0,pad?.stop||0);
+    boost=keys.ShiftLeft||keys.ShiftRight||pad?.boost||0;
+    lookBack=!!(keys.KeyV||pad?.back||reversing);
+    look=pad?.look||0;
+    if(auto&&(Math.abs(steer)>.02||gas>.035||stop>.035||hand||reversing))auto=false;
+    w.control_device(+analog,+reversing);
+    w.handbrake(+hand);
+  }
+  function monitor(dt){
+    // Adapt after consecutive frames, ignoring stalls during shader creation.
+    if(dt<=0)return;
+    if(dt>.6&&framesShown>3&&prefs.quality===0&&high){high=false;adaptive=.78;resize();}
+    frameSeconds+=Math.min(.6,dt);frameCount++;framesShown++;
+    if(frameSeconds<.75||frameCount<6)return;
+    const rate=frameCount/frameSeconds;
+    $("fps").textContent=Math.round(rate)+" fps   ·   "+renderer.domElement.width+" × "+renderer.domElement.height;
+    frameCount=frameSeconds=0;
+    if(prefs.quality!==0)return;
+    const target=[30,45,60][prefs.rate];
+    const was=adaptive;
+    if(rate<target*.79){
+       if(high&&(adaptive<=.78||rate<target*.42)){
+         high=false;adaptive=1;resize();return;
+       }
+       adaptive=Math.max(.56,adaptive-.14);
+    }else if(rate>target*.978)adaptive=Math.min(1,adaptive+.055);
+    if(was!==adaptive)resize();
+  }
   function step(now) {
     if(globalThis.__apexWindow && !globalThis.__apexWindow()){
       if(audio?.ctx)audio.ctx.close().catch(()=>{});
@@ -541,23 +572,19 @@ async function run() {
     const elapsed = Math.max(0, (now - last) / 1000),
       dt = Math.min(elapsed, 0.25);
     last = now;
-    if (!paused) {
+    if(mode==="race"&&!settings.open)controller();
+    if (!paused&&!group.open&&!settings.open) {
+      cameraDt=dt;
       anim += dt;
       if(mode==="menu"&&chosen===5&&inspect.slide(dt))dirty=true;
       if (mode === "race") {
-        count -= elapsed;
+        monitor(elapsed);
+        const green=Math.max(0,dt-Math.max(count,0));
+        count -= dt;
         if (count <= 0) {
-          acc += dt;
+          acc += green;
           while (acc >= 1 / 120) {
-            time = w.tick(
-              keys.KeyW || keys.ArrowUp || 0,
-              keys.KeyS || keys.ArrowDown || 0,
-              (keys.KeyD || keys.ArrowRight || 0) -
-                (keys.KeyA || keys.ArrowLeft || 0),
-              +auto,
-              chosen,
-              keys.ShiftLeft||keys.ShiftRight||0,
-            );
+            time=w.tick(gas,stop,steer,+auto,chosen,boost);
             acc -= 1 / 120;
             if (state[0][16]) {
               modal(true);
@@ -567,7 +594,7 @@ async function run() {
         }
         hud();
       }
-      if (dirty || mode !== "menu" || (inspect.open&&(chosen===1||chosen===3||inspect.demo))) {
+      if (dirty || mode !== "menu" || (!lens.open&&fleet[chosen]?.driver.moving) || (inspect.open&&(chosen===1||chosen===3||inspect.demo))) {
         position();
         draw();
         dirty = false;
@@ -578,7 +605,11 @@ async function run() {
   }
   if(new URLSearchParams(location.search).has('review')){
     window.review={
-      cam,scene,fleet,renderer,w,drives,air,state,residue,inspect,lens,select,position,render:draw,
+      cam,scene,fleet,renderer,w,drives,air,state,power,residue,inspect,lens,select,position,render:draw,group,garageManager,
+      driveHUD,settings,prefs,camera,modal,hud,nextView,controller,
+      get auto(){return auto},get view(){return view},get paused(){return paused},
+      get audio(){return audio},get inputs(){return {steer,gas,stop,hand,boost,reversing,lookBack,look}},
+      get grid(){return grid.slice()},
       get hour(){return hour},set hour(i){setHour(i);},
       race,home,step,clock,get mode(){return mode},get chosen(){return chosen},
       set dt(v){anim=v;dirty=true;},set speed(v){time=v},set view(v){view=v},set high(v){high=v;resize()},
