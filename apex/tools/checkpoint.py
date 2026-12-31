@@ -12,7 +12,10 @@ def install(src,dst=None):
  if src.stat().st_size>98000000: raise ValueError('Use a release asset for '+str(src))
  if src.suffix in ('.cjs','.js','.rs','.cpp','.py','.sh','.md','.txt','.json','.html','.in') or re.match(r'(round|motor)\d+$',src.name):
   s=src.read_text()
-  if src.suffix=='.py':s=s.replace('coef@A.T','matrix_product').replace('tor@o.matrix_world','matrix_product').replace('cf@A1.T','matrix_product')
+  if src.suffix=='.py':
+   # Matrix multiplication in Python can resemble an email address. Inspect textual content.
+   import tokenize,io
+   s='\n'.join(t.string for t in tokenize.generate_tokens(io.StringIO(s).readline) if t.type in (tokenize.COMMENT,tokenize.STRING))
   if re.search(r'(?i)(?:(?:github_pat_|ghp_)[\dA-Za-z_]{12,}|api[_-]?key=\S{9,}|[?&](?:token|signature)=\S{9,}|-----BEGIN (?:RSA |EC )?PRIVATE KEY|authorization:\s*bearer\s*[a-z0-9_-]{12,}|\b[A-Z0-9][A-Z0-9+._-]+@[A-Z\d._-]+\.\w{2,})',s):
    print('Skipped for inspection',src.relative_to(root),flush=True);return
  dest=out/(src.relative_to(root) if dst is None else dst)
