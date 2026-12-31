@@ -166,3 +166,9 @@ The pre-facelift London press car and August 2016 M Sport are the primary compar
 ### DJ · detailed sound system
 
 [Speaker study](DJStudy.md) uses the same frozen library of supplied model provenance, film frames 2255, 2260 and 2320 and promotional references 060, 061 and 064. [Frame assignments](../refs/film-checks.psv) and [observed centres](../cars/dj06.json) separate the camera and centre measurements. The preview uses models derived from the supplied DJ GLB, its documented credit and the local Three.js rig. Film images remain in the owner comparison. [Screen-space measurements](DJColour.json) use fixed digital thresholds and do not imply physical lamp readings.
+
+## Boost and DJ · 19:11 UTC
+
+Boost uses film06-02272, film06-02274, film06-02277 and promo06-022 in the [frozen library](ReferenceLibrary.json). Camera and control data are in [the rear study](BoostStudy.md). The supplied starting mesh retains its own source entry. The lower wing is an interpretation of the two bands of coloured lights.
+
+DJ uses film06-02260, film06-02255, film06-02320 and promo06-060, promo06-061 and promo06-064 from the same selection. [Trial settings](DJLightingTrials.json), [mask sensitivity](DJLightRevision.json) and [clearance](DJClearance.json) record revision E. Full film imagery remains outside the open repository. Links to the model builds and side-by-side renders are in the [DJ study](DJStudy.md).

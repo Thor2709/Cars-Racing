@@ -25,7 +25,13 @@ def install(src,dst=None):
  # Publish by replacement, never by writing into an existing shared inode.
  tmp=dest.with_name(dest.name+'.pending-copy')
  if tmp.exists() or tmp.is_symlink():raise FileExistsError(tmp)
- shutil.copy2(src,tmp)
+ # Allow verified immutable inspection pairs and atomically swapped candidates
+ # to share storage on a single scratch volume. Normal installations copy.
+ shared=src.is_relative_to(app/'media/film/06') or any(
+      src.is_relative_to(app/group/'revision06') for group in ['road','cars'])
+ if shared and src.suffix in ('.glb','.jpg') and os.getenv('APEX_LINK_MEDIA')=='1' and src.stat().st_dev==dest.parent.stat().st_dev:
+  os.link(src,tmp)
+ else:shutil.copy2(src,tmp)
  os.replace(tmp,dest)
 def fromdir(base,groups,skip=()):
  base=Path(base)

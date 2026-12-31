@@ -9,7 +9,7 @@ def install(b):
  b.spec('Rear violet','7454ad',.25,.19,'9747ff',1.19)
  for key,color,rough,metal in [('Kevlar','332945',.481,.211),('Spun alloy','5d5365',.249,.689),('Rubber','201923',.643,.06),('Felt','191626',.849,.034),('Turntable','1d1c2c',.239,.452),('Mesh','352741',.466,.32)]:
   b.spec(key,color,rough,metal)
- for key,col,em,power in [('Neon purple','6d0dd6','9000ff',2.25),('Cone lamp','15fad9','00ffd9',3.21),('Rear trace','09d055','04c12f',1.54),('Axial','1db4fb','15a7eb',1.07),('Trim light','689acb','2576ff',.84),('Acoustic green','277363','02bf3e',.91),('Spectrum','5bf3f0','67eee2',2.1)]:
+ for key,col,em,power in [('Neon purple','6d0dd6','1c0080',5),('Cone lamp','15fad9','005a5c',5),('Rear trace','09d055','04c12f',1.54),('Axial','1db4fb','15a7eb',1.07),('Trim light','689acb','2576ff',.84),('Acoustic green','277363','02bf3e',.91),('Spectrum','5bf3f0','67eee2',2.1)]:
   b.spec(key,col,.255,.252,em,power)
  b.spec('Cobalt fibre','1148e2',.283,.193,'0d34ff',1.92)
  b.spec('Copper band','997459',.297,.689,'80472c',.49)
@@ -45,19 +45,19 @@ def lens_pair(b,c,a,x,y,r,n,orientation):
  # Cast C-shaped cyan light pipes. Each lens has a round cap at both
  # ends. They surround a dark central bore without intersecting it.
  for arc in (orientation,orientation+pi):
-  t=np.linspace(arc+.773,arc+pi-.773,max(10,b.seq(n//2)))
+  t=np.linspace(arc+.696,arc+pi-.696,max(10,b.seq(n//2)))
   ray=np.cos(t)[:,None]*x+np.sin(t)[:,None]*y
-  line=c+r*(.218*ray+.113*a)
+  line=c+r*(.239*ray+.113*a)
   # Flatten the optical dome in the axial direction. The line ends
   # terminate in hemispheres, not an open edge to a tube.
   angles=np.linspace(0,tau,11 if b.hi else 8)
-  cross=np.array([np.cos(angles)*.103,np.sin(angles)*.046]).T
+  cross=np.array([np.cos(angles)*.115,np.sin(angles)*.046]).T
   shell=line[:,None,:]+r*(ray[:,None,:]*cross[None,:,0:1]+a*cross[None,:,1:2])
   b.sheet('Cone lamp',shell,closed=True,flip=True)
   for k,sg in [(0,-1),(-1,1)]:
    tangent=np.cross(a,ray[k])*sg
    lng=np.linspace(0,pi*.5,6 if b.hi else 4)
-   caps=line[k]+r*(np.cos(lng)[:,None,None]*(ray[k]*cross[None,:,0:1]+a*cross[None,:,1:2])+.103*np.sin(lng)[:,None,None]*tangent)
+   caps=line[k]+r*(np.cos(lng)[:,None,None]*(ray[k]*cross[None,:,0:1]+a*cross[None,:,1:2])+.115*np.sin(lng)[:,None,None]*tangent)
    b.sheet('Cone lamp',caps,closed=True,flip=k!=0)
  b.disc('Carbon',c+.120*r*a,a,r*.115,.04*r,20)
  b.ring('Dark enamel',c+.117*r*a,a,.111*r,r*.009,n//2,sides=5)
@@ -82,23 +82,23 @@ def crown(b,c,a,r,n,angle,style):
     center=V[-2][3]
     b.disc('Ink',center,a,r*.038,.011*r,13)
     b.bolt(center+.006*r*a,a,r*.024)
-  gap=.238 if side else .201
+  gap=.269 if side else .201
   phi=(t+gap,t+pi/2-gap)
   shell='Neon purple' if side else 'Rear violet'
-  b.ring(shell,c+.074*r*a,a,r*.842,r*(.092 if side else .043),n//3,phi,sides=9)
+  b.ring(shell,c+.074*r*a,a,r*.842,r*(.079 if side else .043),n//3,phi,sides=9)
   b.ring('Violet',c+.037*r*a,a,r*.947,r*.024,n//3,phi,sides=6)
   if b.hi:
    # Bevelled end beads and an inner clear reflector ridge, sized to
    # leave all four gaps visibly open.
    for theta in phi:
     axis=cos(theta)*x+sin(theta)*y
-    dist=.092 if side else .043
+    dist=.079 if side else .043
     delta=np.linspace(-pi/2,pi/2,7)
     p=c+.074*r*a+.842*r*axis
     b.lathe(shell,p,np.cross(a,axis),np.c_[np.cos(delta),np.sin(delta)]*r*dist,10)
-   b.ring('Dark enamel',c+.061*r*a,a,r*(.739 if side else .79),r*.007,n//3,phi,sides=5)
+   b.ring('Dark enamel',c+.061*r*a,a,r*(.748 if side else .79),r*.007,n//3,phi,sides=5)
  if side:
-  b.ring('Dark enamel',c+.097*r*a,a,.343*r,.018*r,n,sides=6)
+  b.ring('Dark enamel',c+.097*r*a,a,.371*r,.015*r,n,sides=6)
   lens_pair(b,c,a,x,y,r,n,angle+pi*.5)
  else:
   # A separate annulus of pale light at the base of the X, visible

@@ -1,0 +1,717 @@
+{
+ "criterion": "Mean absolute 8-bit channel difference of colour medians plus 84 times near-white share difference and 20 times hue-mask coverage difference. Calculate each circuit separately. The two controls share a window and affect each other.",
+ "notes": "Side glass. Trial selection uses macro only. Track is part of the same shot. Small is another cut with distance blur. Screen-space JPEG plus approximate circle masks. Side illumination only. Lower is better. The sensitivity check changes all mask radii by 10 percent in either direction.",
+ "observations": [
+  {
+   "image": "film06-02260.jpg",
+   "view": "macro",
+   "radii": [
+    140,
+    83,
+    76,
+    140
+   ],
+   "checks": [
+    {
+     "multiplier": 1.0,
+     "samples": {
+      "film": {
+       "centre": {
+        "rgb": [
+         109,
+         253,
+         245
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.76576
+       },
+       "rim": {
+        "rgb": [
+         128,
+         6,
+         243
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.51432
+       }
+      },
+      "D": {
+       "centre": {
+        "rgb": [
+         82,
+         181,
+         188
+        ],
+        "nearWhite": 0.25319,
+        "colourFraction": 0.41598
+       },
+       "rim": {
+        "rgb": [
+         220,
+         57,
+         251
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.68157
+       }
+      },
+      "E": {
+       "centre": {
+        "rgb": [
+         121,
+         215,
+         228
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.62072
+       },
+       "rim": {
+        "rgb": [
+         122,
+         4,
+         247
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.3847
+       }
+      }
+     },
+     "difference": {
+      "D": {
+       "centre": 80.2636,
+       "rim": 53.6783
+      },
+      "E": {
+       "centre": 25.2341,
+       "rim": 6.5924
+      }
+     }
+    },
+    {
+     "multiplier": 0.9,
+     "samples": {
+      "film": {
+       "centre": {
+        "rgb": [
+         108,
+         254,
+         246
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.81442
+       },
+       "rim": {
+        "rgb": [
+         129,
+         6,
+         243
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.46914
+       }
+      },
+      "D": {
+       "centre": {
+        "rgb": [
+         86,
+         183,
+         192
+        ],
+        "nearWhite": 0.30977,
+        "colourFraction": 0.3955
+       },
+       "rim": {
+        "rgb": [
+         217,
+         61,
+         250
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.71342
+       }
+      },
+      "E": {
+       "centre": {
+        "rgb": [
+         124,
+         216,
+         230
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.65733
+       },
+       "rim": {
+        "rgb": [
+         127,
+         4,
+         247
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.4125
+       }
+      }
+     },
+     "difference": {
+      "D": {
+       "centre": 83.3991,
+       "rim": 54.8856
+      },
+      "E": {
+       "centre": 26.4751,
+       "rim": 3.7995
+      }
+     }
+    },
+    {
+     "multiplier": 1.1,
+     "samples": {
+      "film": {
+       "centre": {
+        "rgb": [
+         109,
+         252,
+         244
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.7058
+       },
+       "rim": {
+        "rgb": [
+         125,
+         7,
+         243
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.48714
+       }
+      },
+      "D": {
+       "centre": {
+        "rgb": [
+         76,
+         179,
+         185
+        ],
+        "nearWhite": 0.20908,
+        "colourFraction": 0.3737
+       },
+       "rim": {
+        "rgb": [
+         229,
+         59,
+         252
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.53819
+       }
+      },
+      "E": {
+       "centre": {
+        "rgb": [
+         121,
+         214,
+         228
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.52646
+       },
+       "rim": {
+        "rgb": [
+         124,
+         4,
+         247
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.31298
+       }
+      }
+     },
+     "difference": {
+      "D": {
+       "centre": 79.2047,
+       "rim": 56.021
+      },
+      "E": {
+       "centre": 25.5868,
+       "rim": 6.1499
+      }
+     }
+    }
+   ]
+  },
+  {
+   "image": "film06-02255.jpg",
+   "view": "track",
+   "radii": [
+    154,
+    90,
+    87,
+    145
+   ],
+   "checks": [
+    {
+     "multiplier": 1.0,
+     "samples": {
+      "film": {
+       "centre": {
+        "rgb": [
+         110,
+         250,
+         242
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.75497
+       },
+       "rim": {
+        "rgb": [
+         128,
+         6,
+         244
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.49704
+       }
+      },
+      "D": {
+       "centre": {
+        "rgb": [
+         84,
+         181,
+         190
+        ],
+        "nearWhite": 0.24369,
+        "colourFraction": 0.41381
+       },
+       "rim": {
+        "rgb": [
+         156,
+         54,
+         218
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.72059
+       }
+      },
+      "E": {
+       "centre": {
+        "rgb": [
+         121,
+         214,
+         228
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.62061
+       },
+       "rim": {
+        "rgb": [
+         113,
+         3,
+         238
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.47288
+       }
+      }
+     },
+     "difference": {
+      "D": {
+       "centre": 76.2932,
+       "rim": 38.471
+      },
+      "E": {
+       "centre": 23.0205,
+       "rim": 8.4832
+      }
+     }
+    },
+    {
+     "multiplier": 0.9,
+     "samples": {
+      "film": {
+       "centre": {
+        "rgb": [
+         109,
+         252,
+         245
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.80228
+       },
+       "rim": {
+        "rgb": [
+         127,
+         6,
+         244
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.45778
+       }
+      },
+      "D": {
+       "centre": {
+        "rgb": [
+         87,
+         184,
+         192
+        ],
+        "nearWhite": 0.29855,
+        "colourFraction": 0.40873
+       },
+       "rim": {
+        "rgb": [
+         139,
+         57,
+         208
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.81903
+       }
+      },
+      "E": {
+       "centre": {
+        "rgb": [
+         123,
+         215,
+         229
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.67604
+       },
+       "rim": {
+        "rgb": [
+         115,
+         3,
+         224
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.56209
+       }
+      }
+     },
+     "difference": {
+      "D": {
+       "centre": 80.6159,
+       "rim": 40.225
+      },
+      "E": {
+       "centre": 24.8581,
+       "rim": 13.7529
+      }
+     }
+    },
+    {
+     "multiplier": 1.1,
+     "samples": {
+      "film": {
+       "centre": {
+        "rgb": [
+         110,
+         245,
+         239
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.68828
+       },
+       "rim": {
+        "rgb": [
+         124,
+         9,
+         242
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.4572
+       }
+      },
+      "D": {
+       "centre": {
+        "rgb": [
+         80,
+         179,
+         188
+        ],
+        "nearWhite": 0.20128,
+        "colourFraction": 0.36697
+       },
+       "rim": {
+        "rgb": [
+         221,
+         57,
+         251
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.54016
+       }
+      },
+      "E": {
+       "centre": {
+        "rgb": [
+         120,
+         214,
+         228
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.5259
+       },
+       "rim": {
+        "rgb": [
+         117,
+         4,
+         245
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.34421
+       }
+      }
+     },
+     "difference": {
+      "D": {
+       "centre": 72.3337,
+       "rim": 52.9925
+      },
+      "E": {
+       "centre": 20.5809,
+       "rim": 7.2598
+      }
+     }
+    }
+   ]
+  },
+  {
+   "image": "film06-02320.jpg",
+   "view": "small",
+   "radii": [
+    20,
+    13,
+    12,
+    20
+   ],
+   "checks": [
+    {
+     "multiplier": 1.0,
+     "samples": {
+      "film": {
+       "centre": {
+        "rgb": [
+         122,
+         229,
+         213
+        ],
+        "nearWhite": 0,
+        "colourFraction": 1.0
+       },
+       "rim": {
+        "rgb": [
+         107,
+         58,
+         241
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.2021
+       }
+      },
+      "D": {
+       "centre": {
+        "rgb": [
+         96,
+         189,
+         192
+        ],
+        "nearWhite": 0.27093,
+        "colourFraction": 0.49324
+       },
+       "rim": {
+        "rgb": [
+         188,
+         67,
+         237
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.5797
+       }
+      },
+      "E": {
+       "centre": {
+        "rgb": [
+         127,
+         215,
+         230
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.69707
+       },
+       "rim": {
+        "rgb": [
+         129,
+         14,
+         245
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.28963
+       }
+      }
+     },
+     "difference": {
+      "D": {
+       "centre": 61.8933,
+       "rim": 38.8853
+      },
+      "E": {
+       "centre": 18.0586,
+       "rim": 25.0839
+      }
+     }
+    },
+    {
+     "multiplier": 0.9,
+     "samples": {
+      "film": {
+       "centre": {
+        "rgb": [
+         122,
+         229,
+         213
+        ],
+        "nearWhite": 0,
+        "colourFraction": 1.0
+       },
+       "rim": {
+        "rgb": [
+         108,
+         62,
+         240
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.12717
+       }
+      },
+      "D": {
+       "centre": {
+        "rgb": [
+         98,
+         190,
+         194
+        ],
+        "nearWhite": 0.30032,
+        "colourFraction": 0.47608
+       },
+       "rim": {
+        "rgb": [
+         136,
+         68,
+         202
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.45427
+       }
+      },
+      "E": {
+       "centre": {
+        "rgb": [
+         130,
+         215,
+         231
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.70059
+       },
+       "rim": {
+        "rgb": [
+         134,
+         15,
+         246
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.21003
+       }
+      }
+     },
+     "difference": {
+      "D": {
+       "centre": 63.0386,
+       "rim": 30.542
+      },
+      "E": {
+       "centre": 19.3215,
+       "rim": 27.9905
+      }
+     }
+    },
+    {
+     "multiplier": 1.1,
+     "samples": {
+      "film": {
+       "centre": {
+        "rgb": [
+         121,
+         228,
+         213
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.98871
+       },
+       "rim": {
+        "rgb": [
+         106,
+         52,
+         240
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.29028
+       }
+      },
+      "D": {
+       "centre": {
+        "rgb": [
+         93,
+         187,
+         190
+        ],
+        "nearWhite": 0.2339,
+        "colourFraction": 0.48337
+       },
+       "rim": {
+        "rgb": [
+         214,
+         66,
+         250
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.62819
+       }
+      },
+      "E": {
+       "centre": {
+        "rgb": [
+         125,
+         214,
+         229
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.65407
+       },
+       "rim": {
+        "rgb": [
+         127,
+         12,
+         246
+        ],
+        "nearWhite": 0,
+        "colourFraction": 0.33696
+       }
+      }
+     },
+     "difference": {
+      "D": {
+       "centre": 60.4211,
+       "rim": 50.7582
+      },
+      "E": {
+       "centre": 18.0261,
+       "rim": 23.2669
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

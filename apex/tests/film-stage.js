@@ -43,7 +43,32 @@ function dispose(root){
  });for(const q of links)q.dispose();
 }
 
-window.mount=async({id,tag,width})=>{
+// Match the packed DJ emitter table. Read the actual swatches back
+// first. Tests must fail on a different palette, rather than re-colour it.
+function swatchTest(root){
+ let lamp;
+ root.traverse(o=>{if(o.material?.name==='Cabinet lights')lamp=o.material});
+ const ref=lamp.emissiveMap,src=ref.image;
+ if(src.width!==24||src.height!==4)throw Error('Expected the six swatches from the first 06 test body');
+ const c=document.createElement('canvas');c.width=24;c.height=4;
+ const ctx=c.getContext('2d');ctx.drawImage(src,0,0);
+ const initial=ctx.getImageData(0,0,24,4).data;
+ const first=[...initial.slice(8*4,8*4+3),...initial.slice(12*4,12*4+3)];
+ if(first.join(',')!=='100,0,177,0,208,177')throw Error('Stale fixture order '+first);
+ const table=new T.DataTexture(initial.slice(),24,4,T.RGBAFormat,T.UnsignedByteType);
+ table.colorSpace=ref.colorSpace;table.flipY=ref.flipY;
+ table.magFilter=ref.magFilter;table.minFilter=ref.minFilter;
+ table.wrapS=ref.wrapS;table.wrapT=ref.wrapT;
+ table.generateMipmaps=true;lamp.emissiveMap=table;
+ ref.dispose();
+ return swatches=>{
+  for(let j=0;j<2;j++)for(let y=0;y<4;y++)for(let x=0;x<4;x++){
+    table.image.data.set(swatches[j],4*(y*24+8+j*4+x));
+  }
+  table.needsUpdate=true;
+ };
+}
+window.mount=async({id,tag,width,tune})=>{
  if(car){scene.remove(car.root);dispose(car.root);car=null;}
  renderer.setSize(width,Math.round(.6*width));
  const raw=await fetch('/car/'+tag);
@@ -53,7 +78,7 @@ window.mount=async({id,tag,width})=>{
  root.updateMatrixWorld(true);
  const d=install({body,root,id,wheels:[]});
  scene.add(root);root.updateMatrixWorld(true);
- car={id,root,body,driver:d};
+ car={id,root,body,driver:d,tune:tune?swatchTest(root):null};
  return [d.rig.neon.length,d.rig.stops.length,d.rig.lamps.length];
 };
 export function aim(lens) {
@@ -75,9 +100,10 @@ export function aim(lens) {
  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
  camera.updateMatrixWorld(true);
 }
-window.take=({shot,mode,seconds,fx})=>{
+window.take=({shot,mode,seconds,fx,swatches})=>{
  const {driver:d,root}=car;
  aim(shot.camera);
+ if(car.tune)car.tune(swatches);
  const preview=true;
  const night=mode!=='day'?1:0,demo=mode==='jet'?1:mode==='brake'?2:0;
  const lights=mode==='off'||!night?0:2;

@@ -184,3 +184,7 @@ Indexed 392 photographs including independent Gooding, Works, RS Williams and Dy
 ### 18:41 UTC · DJ · speaker rebuild and controlled night inspection
 
 Built and read back both DJ candidates. Saved the [five-camera measurements](DJMeasurement.json), [clearance and glTF checks](DJClearance.json), [light measurements](DJColour.json) and [comparison](DJStudy.md). The high-detail GLB has 564,978 triangles. The race GLB has 276,650. Checked the actual index buffers and moved the count in the exporter past the collapsed-triangle filter. Both upper rows are visible. The rear cover clears all 41,510 detailed and 14,463 race samples tested. The impression of cyan still differs under full game lighting.
+
+### 19:12 UTC · Boost and DJ · light and mesh comparisons
+
+[Boost](BoostStudy.md) and [DJ](DJStudy.md) have new master and race candidates. There are 48 Boost pairs, 23 DJ pairs, eight size comparisons and individual sheets. Verified the lamp switches and source projection calculations. Both test cars need driving and performance tests before release.

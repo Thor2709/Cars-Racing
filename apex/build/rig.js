@@ -120,6 +120,7 @@ export function install({body,id,wheels,root}){
       light("Headlamps",bulbs*(2.8+4.3*dark)*(driver.full?1.39:1));
       light("Tail and brake",bulbs*(.75+1.81*dark)+brake*9.8);
     }
+    if(id===0)light("Registration",bulbs*(.19+.81*dark));
     light("Side markers",bulbs*3.8);
     light("Accent LEDs",strip*(3.4+dark*2.53));
     light("Cabinet lights",strip*(2.9+dark*1.89));
@@ -224,4 +225,3 @@ export function lightBank(scene){
     }
  };
 }
-

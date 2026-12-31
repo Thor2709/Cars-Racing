@@ -24,7 +24,7 @@ def hues(pixels):
   a=np.column_stack([r[sel],g[sel],b[sel]])
   return dict(share=round(np.mean(sel).item(),5),rgbMedian=np.rint(255*np.median(a,axis=0)).astype(int).tolist())
  return dict(cyan=describe(cyan),violet=describe(purple),white=describe((r>.88)&(g>.88)&(b>.88)),pixels=len(r))
-def compare(mode):
+def sample(mode,source=None):
  view=images['macro']
  x0,y0,w=view['crop']
  if mode=='source':
@@ -32,7 +32,7 @@ def compare(mode):
   xy=np.asarray(get(base/'cars/dj06.json')['side'][0]['points'])
   scale=1.
  else:
-  img=load(out/('fx-web-'+mode+'-macro.jpg'))
+  img=load(source if source else out/('fx-web-'+mode+'-macro.jpg'))
   scale=img.shape[1]/w
   xy=(np.array(table['live'if mode=='live'else 'proposed']['predicted'])-[x0,y0])*scale
  h,w=img.shape[:2];rows,cols=np.mgrid[:h,:w]
@@ -41,7 +41,10 @@ def compare(mode):
   d=(np.square(rows-y)+np.square(cols-x))/(r*scale)**2
   labels[(d>=.37)&(d<=1.11)]=2
   labels[d<.38**2]=1
- return dict(centres=hues(img[labels==1]),rings=hues(img[labels==2]))
+ return img[labels==1],img[labels==2]
+def compare(mode):
+ a,b=sample(mode)
+ return dict(centres=hues(a),rings=hues(b))
 if __name__=='__main__':
  data={name:compare(name)for name in ['source','live','final']}
  for name in ('live','final'):

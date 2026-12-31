@@ -38,7 +38,7 @@ def setup(b):
   for x0,word,fg,bg in [(62,month,'#171922','#f2e8bf'),(842,year,'#812920' if i!=0 else '#283058','#e1b366' if i!=0 else '#c4d8e9')]:
    d.rounded_rectangle((x0,42,x0+117,122),7,fill=bg,outline='#383b4e',width=3)
    typeface(img,word,x0+11,56,96,51,fg)
- width=[693,0,612,866,0,827,861][i];height=235 if i!=3 else 258
+ width=[613,0,612,866,0,827,861][i];height=235 if i!=3 else 258
  for ox,oy,tint in [(3,5,'#130f15' if i in [3,6] else '#9d9da6'),(-2,-2,'#fff4de'),(0,0,'#'+front)]:
   typeface(img,label,(1024-width)//2+ox,141+oy if i!=3 else 125+oy,width,height,tint,edge=2)
  if not b.hi:img=img.resize((512,256),Image.Resampling.LANCZOS)
@@ -48,6 +48,6 @@ def setup(b):
  for sign in (-1,1):
   b.tube('Gunmetal' if i==0 else 'Alloy',[c+w*.51*sign*x-y*.509*h,c+w*.51*sign*x+y*.509*h],.006,sides=7)
   b.tube('Gunmetal' if i==0 else 'Alloy',[c-y*.504*h*sign-x*.507*w,c-y*.504*h*sign+x*.507*w],.006,sides=7)
+  if i==0:continue # fasteners on the plate carrier in boost_tail
   for k in [-1,1]:
    b.bolt(c+x*w*sign*.282+y*h*k*.382+a*.002,a,.0053)
-

@@ -1,8 +1,10 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 18:41 UTC
+## Development build 05 · 31 December, 19:12 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
+
+**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [BMW](BMWStudy.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
 
 ### Current release · 05
 
@@ -220,6 +222,12 @@ The BMW search adds 259 files and 21 matched cameras. The 17-car reference regis
 The [DJ study](DJStudy.md) covers a new high-detail candidate and a race candidate, plus a [29-pair gallery](../media/film/06/dj/). The geometry includes 21 speaker faces, a moving diaphragm, surround and dust cap per driver, a revised rear arch, a swept cover and continuous guides along the hatch and wing. The two small side centres improved in three fixed views. The clearest mean dropped from 26.36 to 2.46 source pixels. The two rears improved only modestly. One of the small hubs is less accurate in the moving shot.
 
 The geometry and basic electrical checks passed on both GLBs. The close-up on the night stage exposed a new problem. The centre mask has 25.3% near-white pixels under the lens effects, versus 1.2% before and none in the still. The game remains on 05 while this and the remaining fit issues are addressed. The [comparison sheet](../media/updates/2026-12-31-1846-01.jpg) separates the camera test from the neutral studio views.
+
+### 19:12 UTC · Boost and DJ · light and mesh comparisons
+
+[Boost](BoostStudy.md) has a revised double wing, end plates, separate lamp cartridges, a lighted plate, woven sleeves and shaped exhaust fairings. The mean distance between the rear lights and four marked points in each of two views fell from 21.07 to 2.54 and from 18.71 to 4.75 source pixels. The far tank graphic is still about 32 pixels out. These measures used the same film frames that guided the work.
+
+[DJ](DJStudy.md) now has a second speaker revision. E follows 18 emission trials. The fraction of near-white centre pixels fell to zero in three views. Both colour scores improved in all three, including the moving view. Violet coverage is now low in the close image. The [eight detail comparisons](TunerDetail.json) show what changes on the race meshes. Both high-detail and both race GLBs passed validation. The 71 model revision pairs, eight master-to-race pairs and two owner sheets are inspection evidence. Checkpoint 05 is still live. The car changes are candidates for 06. No track, physics, sky or sound change is included in these two sheets.
 
 ## Checkpoint 01 · Historical record
 

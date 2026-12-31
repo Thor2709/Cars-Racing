@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 18:41 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 19:12 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -246,3 +246,10 @@ Finish the G11 source audit. Then test the older side opening on the 4.3 with th
 - [x] Fit three side frames and two rears from the fixed library. Rebuild both speaker banks, seal the corners, retain bass motion, recut the hatch and fit rear light guides. Compare 05 and the new test version under the same studio and Three.js lights.
 - [ ] Reduce white clipping, restore the deep violet ring hue and test both circuits from the side and rear. Inspect the wing edge, expression, front lip, wheel stance, mirrors and exhaust colours. Repeat on the race model before promotion.
 - [ ] Keep the 30-minute owner sheets separate from playable checkpoints. On promotion, repeat game and delivery checks, update Sites and place the complete Three.js project ZIP and verification record in Drive.
+
+#### 19:12 UTC · Boost and DJ · light and mesh comparisons
+
+- [x] Reduce DJ’s side cabinet clipping, compare 18 combinations and check three shots at three mask sizes.
+- [x] Rebuild Boost’s wing profiles, stencils, rear lamp banks, registration and outlet trim. Verify the master and race models, position tests and plate switch.
+- [ ] Inspect the other six supplied models, both new estates and remaining road-car details. Continue circuit, handling, engine, bonnet and sound work. Test the candidates on track, including transfer size and race frame times.
+- [ ] Maintain one owner sheet for each changed car per half hour. On a playable checkpoint, update the full Three.js ZIP set on Drive, site link, reports and GitHub release.

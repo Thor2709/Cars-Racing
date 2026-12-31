@@ -5,13 +5,13 @@
     "side": -1,
     "counts": 8520,
     "inside": 8520,
-    "minGapMm": 4.3761
+    "minGapMm": 6.5467
    },
    {
     "side": 1,
     "counts": 8520,
     "inside": 8520,
-    "minGapMm": 9.5206
+    "minGapMm": 11.6043
    }
   ],
   "hatch": {
@@ -27,8 +27,8 @@
   "contourSamples": 232,
   "mesh": {
    "path": "DJ.glb",
-   "sha256": "66f12d0e38e0037b28ed6bb166c729f64582721a0d6dc6bc5c980286883ea5b4",
-   "bytes": 39447592,
+   "sha256": "db629e941b84e51501b51ae7a2ff3bd7d113645fee5c6e48210d0f7e72abf96f",
+   "bytes": 39447588,
    "triangles": 564978,
    "dimensionsM": [
     2.243157,
@@ -47,13 +47,13 @@
     "side": -1,
     "counts": 2408,
     "inside": 2408,
-    "minGapMm": 6.1199
+    "minGapMm": 7.9815
    },
    {
     "side": 1,
     "counts": 2408,
     "inside": 2408,
-    "minGapMm": 11.3695
+    "minGapMm": 13.2176
    }
   ],
   "hatch": {
@@ -69,7 +69,7 @@
   "contourSamples": 232,
   "mesh": {
    "path": "1.glb",
-   "sha256": "0d8d055523679097582ae3f599d50be791d3103c24947d24d71bdf7495b63bb3",
+   "sha256": "a7760180efb4f58d5075ca33b65f5752502b2105ccc982aefaca4e0478b3809c",
    "bytes": 12197900,
    "triangles": 276650,
    "dimensionsM": [

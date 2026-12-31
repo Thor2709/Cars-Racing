@@ -10,6 +10,9 @@ const fx=process.env.FX==='1';
 const hi=process.env.FAST!== '1',width=Number(process.env.PX||1100);
 if(!Number.isInteger(id)||id<0||id>7||![...tags,study].every(s=>/^[a-z0-9_-]+$/.test(s))||width<500||width>4000)throw Error('Invalid selection');
 const root=path.join(build,'../dev/film06');
+const tune=process.env.CABINET==='1';
+const skip=Number(process.env.SKIP||0);
+const palettes=tune?JSON.parse(fs.readFileSync(path.join(build,'../cars/dj06-colours.json'))):[null];
 const dir=path.join(root,study),shots=JSON.parse(fs.readFileSync(path.join(dir,'views.json')));
 function model(tag) {
  const base=tag==='live'?path.join(build,hi?'../cars/output':'models'):path.join(root,'builds',tag);
@@ -37,17 +40,17 @@ for(const tag of tags)fs.accessSync(model(tag));
   await p.goto('http://127.0.0.1:'+server.address().port,{timeout:120000});
 
   for(const tag of tags){
-    console.log(tag,await p.evaluate(options=>window.mount(options),{id,tag,width}));
-    for(const item of views.trim().split(/\s+/)){
+    console.log(tag,await p.evaluate(options=>window.mount(options),{id,tag,width,tune}));
+    for(const [n,swatches] of palettes.entries())if(n>=skip)for(const item of views.trim().split(/\s+/)){
      const [key,mode='on',stamp='1.54']=item.split(':'),seconds=Number(stamp);
      if(!shots[key]||!/^[a-z0-9_-]+$/.test(key)||!['on','day','off','jet','brake'].includes(mode)||!Number.isFinite(seconds))throw Error('Bad shot '+item);
-     const file=path.join(dir,(fx?'fx-':'')+(hi?'web-':'fast-')+tag+'-'+item.replaceAll(':','-')+'.jpg');
-     const [image,triangles,calls]=await p.evaluate(settings=>window.take(settings),{shot:shots[key],mode,seconds,fx});
+     const file=path.join(dir,(tune?'cab'+n+'-':'')+(fx?'fx-':'')+(hi?'web-':'fast-')+tag+'-'+item.replaceAll(':','-')+'.jpg');
+     const [image,triangles,calls]=await p.evaluate(settings=>window.take(settings),{shot:shots[key],mode,seconds,fx,swatches});
      const frame=Buffer.from(image,'base64');
      if(error)throw error;
      if(frame.length<5900)throw Error('Empty view '+file+' '+frame.length);
      fs.writeFileSync(file+'.tmp',frame);fs.renameSync(file+'.tmp',file);
-     console.log(Math.round((Date.now()-started)*.001),tag,item,frame.length,triangles,calls);
+     console.log(Math.round((Date.now()-started)*.001),tag,n,item,frame.length,triangles,calls);
     }
   }
  }finally{await b.close();server.close()}
