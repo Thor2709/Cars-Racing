@@ -42,7 +42,7 @@ if 'app' in parts:
  fromdir(app/'show','*.cjs *.in *.md report/*.json report/*.jpg')
  fromdir(app/'track','*.rs *.py *.cjs *.md *.cpp')
  fromdir(app/'tools','*.py *.cjs *.json *.rs',{'static-publish.cjs'})
- fromdir(app/'refs','round[0-9]* motor[0-9]* motorsky* dawns* *.py')
+ fromdir(app/'refs','round[0-9]* motor[0-9]* motorsky* dawns* *.py *.psv')
  fromdir(app/'cars','src/*.rs src/*.c src/*.cpp src/*.py src/*.glsl *.sh *.json align/*')
  fromdir(app/'astro','*.mjs *.cjs *.js *.json *.md')
  fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md *.glsl src/* matches/*.json')
