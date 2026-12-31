@@ -18,6 +18,8 @@ def trim(b,tag,surface,rect):
  # Surface samples are in atlas order, right and down. Size each mark at
  # its visible bounds, ignoring the transparent border around the drawing.
  i=b.slot
+ if i==15:
+  return {'mBadge':(43.,24.,2.7,'Bright'),'script':(123.,24.,3.,'Bright'),'lettering':(158.,19.,2.7,'Bright'),'mark':(71.,13.,2.1,'Bright')}[tag]
  if tag=='crest':
   front=surface[...,0].mean()<b.axis
   if i==14:return (82.,82.,4.,'Bright') if front else (78.,78.,4.,'Bright')
@@ -131,6 +133,6 @@ def fit(b,tag,g,rect):
  assert b.part=='Shell',(b.slot,b.part)
  field=b.inlays[-1]
  field['carrier']='Lens' if tag=='lettering' and b.slot==9 else 'Gloss' if abs(V[:,2].mean())>731 and tag in ('lettering','script') else 'Paint'
+ if b.slot==15 and tag=='mBadge' and V[:,0].mean()<b.axis:field['carrier']='Gloss'
  change=[(m,j)for (k,m),lst in b.geo.items()if k==b.part for j in range(begin.get((k,m),0),len(lst))]
  b.mounts.append((field,change))
-

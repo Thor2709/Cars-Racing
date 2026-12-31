@@ -16,4 +16,8 @@ Keep the [original wagon road test](https://www.carsguide.com.au/car-reviews/201
 
 Seventeen other source images include the red front view from Exhaust Notes Australia and three Richmonds galleries. Use the 2016 engine, 2017 front wheel and brake, bumper corners and dashboard as checks for shared features. Neither a sedan rear nor a manual cover defines the wagon. More stock exterior, high rear, underside, true head-on, straight rear and original paint coverage is needed. The [source register](RoadReference06.json) records exact links and limits.
 
-The owner has a separate review image for each car with the source photos, older measurement diagrams and new views. The two estates have no playable mesh yet. Next work includes a held-view camera test, body, glass and hardware, moving wheels, drivetrain, collision fit and a full field lap.
+The owner has a separate review image for each car with the source photos, older measurement diagrams and new views. At the time of this first review neither estate had a playable mesh. Next work includes a held-view camera test, body, glass and hardware, moving wheels, drivetrain, collision fit and a full field lap.
+
+### Additional comparison · 23:41 UTC
+
+The extension now contains 64 files, including 55 feature-specific references. Twenty-three of the additional 26 Edinburgh photographs passed review. The [two-car comparison and first Volvo bodies](P2Body.md) retain the first camera test and each later outline revision. Use the two catalogs together. The Holden still needs a full stock wagon mesh.

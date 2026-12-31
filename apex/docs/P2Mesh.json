@@ -1,0 +1,98 @@
+{
+ "scope": "Sewn analytic outer boundaries checked at samples. Tessellation, internal gaps and occlusion require separate tests. Rounding reflects export precision, not accuracy against the real car.",
+ "surfaces": {
+  "analyticMaxSeamMm": 0.0,
+  "analyticMaxSymmetryMm": 0.0,
+  "canopyMinAdvanceMm": 2.82224
+ },
+ "15-race": {
+  "triangles": 572702,
+  "vertices": 365010,
+  "bytes": 17443088,
+  "shellMm": [
+   4709.0,
+   1803.0,
+   1452.0,
+   2756.0,
+   939.0,
+   1557.0,
+   1542.0
+  ],
+  "targetsMm": [
+   4709,
+   1803,
+   1452,
+   2756,
+   939,
+   1557,
+   1542
+  ],
+  "initialMm": [
+   0.535,
+   1.437,
+   -0.008,
+   -2.329,
+   2.329
+  ],
+  "widthWithMirrorsMm": 2036.33,
+  "heightWithRailsMm": 1476.24,
+  "rollingLowPointsMm": {
+   "FL": -0.0,
+   "FR": -0.0,
+   "RL": -0.0,
+   "RR": -0.0
+  },
+  "windows": 8,
+  "badges": 5,
+  "rig": {
+   "lamps": 2,
+   "stops": 2,
+   "jets": 2
+  }
+ },
+ "15-master": {
+  "triangles": 758550,
+  "vertices": 475681,
+  "bytes": 23599804,
+  "shellMm": [
+   4709.0,
+   1803.0,
+   1452.0,
+   2756.0,
+   939.0,
+   1557.0,
+   1542.0
+  ],
+  "targetsMm": [
+   4709,
+   1803,
+   1452,
+   2756,
+   939,
+   1557,
+   1542
+  ],
+  "initialMm": [
+   0.535,
+   1.437,
+   -0.004,
+   -2.318,
+   2.318
+  ],
+  "widthWithMirrorsMm": 2036.36,
+  "heightWithRailsMm": 1476.23,
+  "rollingLowPointsMm": {
+   "FL": -0.0,
+   "FR": -0.0,
+   "RL": -0.0,
+   "RR": -0.0
+  },
+  "windows": 8,
+  "badges": 5,
+  "rig": {
+   "lamps": 2,
+   "stops": 2,
+   "jets": 2
+  }
+ }
+}

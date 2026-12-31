@@ -8,6 +8,8 @@ from forms import *
 from scipy.sparse import csr_matrix
 from PIL import Image
 MATS={
+'Cobalt':('0c378b',.244,.42,.36),'Plate yellow':('ebac20',.38,.16,.24),
+'Red calliper':('bf2417',.313,.233,.413),
 'Gloss':('14171b',.204,.34,.48),
 'Rubber':('222328',.737,.02),
 'Tyre':('232327',.65,.045),
@@ -118,11 +120,18 @@ def export(b,path):
    # Solid Guards Red differs from the metallic silver, greys and deep green.
    # Store both layers in the exported master so other glTF viewers can use them.
    finish={8:(.303,.012,.921),9:(.315,.018,.907),10:(.34,.612,.816),
-           11:(.323,.573,.842),12:(.29,.634,.933),13:(.242,.697,.983),14:(.269,.669,.96)}
+           11:(.323,.573,.842),12:(.29,.634,.933),13:(.242,.697,.983),14:(.269,.669,.96),
+           15:(.282,.588,.964),16:(.287,.015,.951)}
    val=(b.spec['colour'],*finish[b.slot])
    name="Pearl base and lacquer"
   elif mat in ('Lamp','Full beam') and b.slot==13:val=('131528',.114,.58,.51)
   elif mat=='Glass' and b.slot in (10,11):val=('496469',.126,.19,.85,.445)
+  elif b.slot==15 and mat=='Clear':val=('b5c1ca',.093,.067,.86,.154)
+  elif b.slot==15 and mat=='Red glass':val=('a70610',.143,.194,.95,.37)
+  elif b.slot==15 and mat=='Position':val=('fbdea8',.193,.273,.55)
+  elif b.slot==15 and mat=='Lamp':val=('5e5d5f',.163,.77,.41)
+  elif b.slot==15 and mat=='Full beam':val=('c5b9a1',.173,.626,.18)
+  elif b.slot==15 and mat=='Fog lamp':val=('e7c695',.244,.58,.196)
   elif mat in ('Art','Letters','Gauges'):val=('ffffff',.307,.29,.41)
   else:val=MATS[mat]
   colour,r,metal,*extra=val
@@ -132,7 +141,7 @@ def export(b,path):
   ex={}
   if extra:
    coat=.093 if mat=='Glass' else .133
-   if mat=='Paint':coat=(.119,.117,.152,.145,.114,.097,.106)[b.slot-8]
+   if mat=='Paint':coat=(.119,.117,.152,.145,.114,.097,.106,.105,.111)[b.slot-8]
    ex['KHR_materials_clearcoat']=dict(clearcoatFactor=extra[0],clearcoatRoughnessFactor=coat)
   if alpha<1:m.update(alphaMode='BLEND')
   if mat in ('Art','Letters','Gauges'):
@@ -161,6 +170,7 @@ def export(b,path):
   if ex:m.update(extensions=ex)
   mats[mat]=add('materials',m);return mats[mat]
  parts=list(b.flatten())
+ if hasattr(b,'glass_mm'):d['asset']['extras']['windows']=b.glass_mm
  if hasattr(b,'rolling'):d['asset']['extras']['rollingAssembly']=b.rolling
  if hasattr(b,'rig'):
   from closures import zipper
@@ -227,4 +237,3 @@ def export(b,path):
  raw=struct.pack('<4sIII4s',b'glTF',2,28+len(js)+len(data),len(js),b'JSON')+js+struct.pack('<I4s',len(data),b'BIN\0')+data
  path=Path(path);path.parent.mkdir(exist_ok=True,parents=True);tmp=path.with_suffix('.glb.building');tmp.write_bytes(raw);tmp.replace(path)
  print(path,tri,'triangles',len(raw),'bytes',flush=True)
-

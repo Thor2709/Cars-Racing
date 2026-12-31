@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 23:12 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 23:41 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -11,7 +11,8 @@ Updated 31 December 2026 at 23:12 UTC. The milestones below can be checked indep
 - [x] Inspect and revise each of the eight film cars using the fixed photographic library. Retain the shape and lighting residuals with the before-and-after pairs.
 - [x] Reproduce the repeated AI contact issue, retest the new traffic rules and record the results under [Passing and braking](Traffic.md).
 - [ ] Integrate the revised meshes in both the race and inspection editions. Preserve the separate 05 and 06 comparisons. Repeat road, wheel, control, camera, visual, performance, compression and offline checks before updating the private site.
-- [ ] Continue the seven production-car studies, build the dark blue Volvo V70 R P2 and red Holden VF SS V Redline Sportwagon, verify engine and sound behaviour, and match more of the circuit to photographs. Track unresolved details in the individual study reports.
+- [x] Build and validate the first [dark blue Volvo V70 R P2](P2Body.md) workshop models. Preserve the exposed rear corner in the first comparison.
+- [ ] Continue the seven production-car studies, complete Volvo systems and integration, build the red Holden VF SS V Redline Sportwagon, verify engine and sound behaviour, and match more of the circuit to photographs. Track unresolved details in the individual study reports.
 - [ ] Deliver one compact comparison per subject every half hour during active work. Recheck Drive for instructions, update GitHub and put the full verified Three.js ZIP set in Drive at each numbered checkpoint.
 
 The dated entries below preserve the requests as they arrived. Later results supersede earlier targets.
@@ -309,3 +310,9 @@ Complete The King’s registered views, side graphics, front numbers, wheels and
 - [x] Compare race and detailed BMW against the same photos, inspect beams and powered rear lamps, test distances, and evaluate three lossless geometry approaches.
 - [ ] Follow the 23:03 UTC note. Extend the existing approved library first for the Volvo and Holden, then BMW, both Porsches and four Aston Martins. Check each front, lights, internal optics and the rear red Porsche lettering. Make independent camera and parts checks. Draw, build and drive both estates. Repeat for the track and its surroundings with full-lap coverage. Keep five road-car passes, handling, sound, engine compartments and performance active.
 - [ ] Validate the new storage modes in the actual browser and measure complete files. Keep checking Drive and produce compact half-hour comparisons for the cars and track when edited. Publish every playable checkpoint to the existing site with a complete, verified Three.js project ZIP, Drive link, reports and GitHub updates.
+
+#### 23:41 UTC · Volvo V70 R · first model and four revisions
+
+- [x] Inspect 26 more Edinburgh photographs, reserve 126 points after aiming ten cameras, build the first V70 R body, repair the mirror and rear return, fit the clear lamps and cargo glass and compare 31 outlines.
+- [ ] Check frame 059 and both rear lamp stacks, complete the cabin, bonnet and underfloor, add a tested automatic, verify steering, lights and running clearance, then compare the car in a full race.
+- [ ] Give the Holden wagon an independent body and optical study. Continue the other fronts, Porsche lettering, circuit references, driving, audio and checkpoint size work. Retain the complete ThreeJS ZIP at every release.

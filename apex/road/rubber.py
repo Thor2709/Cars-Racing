@@ -29,11 +29,11 @@ def tyre(q):
  i=q.slot;wall=r-R;outer=q.lip
  classic=i in (10,11)
  limit=.62 if not classic else .59
- shoulder=[.006,.009,.013,.007,.006,.006,.007][i-8]*r
+ shoulder=[.006,.009,.013,.007,.006,.006,.007,.007,.006][i-8]*r
  cuts=[-.435,0,.435]if i in (8,9,11) else [-.33,.33]if i==10 else [-.49,-.161,.161,.49]
  path=[(-w*limit,r)]
  for x in cuts:
-  e=[4,4.1,2.6,3.9,5.,5.3,5.][i-8]
+  e=[4,4.1,2.6,3.9,5.,5.3,5.,4.6,4.9][i-8]
   z=w*x
   path+=[(z-e-1,r),(z-e,r-.78),(z-e*.755,r-6.8),(z+e*.755,r-6.8),(z+e,r-.78),(z+e+1,r)]
  path.append((w*limit,r))

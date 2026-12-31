@@ -210,3 +210,7 @@ The [traffic audit](Traffic.md) uses the 06 candidate dimensions in [FilmLaps06.
 The [BMW study](BMWOptics.md) keeps the cameras, body marks and photos from [the earlier G11 registration](BMWStudy.md). The 20 lighting frames use two actual packed models. The [first three transport trials](Transfer06First.md) record the same 30 GLB inputs across every stage.
 
 The [estate extension](EstateReferences06.md) uses the second UK Volvo R gallery, Street Machine, Richmonds and Exhaust Notes Australia. Its [per-photo record](RoadReference06.json) separates shared mechanical details from body-specific evidence and rejected files. Read it alongside [the original library](ReferenceLibrary.json). The photographs stay out of the public build.
+
+### V70 R P2 model · 31 December 2026, 23:41 UTC
+
+See the [workshop study](P2Body.md) for geometry, inspection and limitations. The [2004 target](https://collectingcars.com/for-sale/2004-volvo-v70-r) supplies the colour, rail type, right-hand cabin and early exterior details. Twenty-six more inspections from the [2003 Edinburgh example](https://collectingcars.com/for-sale/2003-volvo-v70-r) are catalogued in the [extension](RoadReference06.json), including three subjects too distant to use. The [independent check](P2Cross.json) preserves the different early landmark conventions. The [edge series](P2Contours.json) uses whole optical boundaries. Paint colour, roof height, overhang, track and approximate 18-inch wheel geometry are design assumptions. The licence text is fictional.

@@ -77,8 +77,8 @@ def rotor(q):
 def calliper(q):
  b=q.b;Z=q.offset;s=q.width;d=q.disc;j=q.j;slot=q.slot;A=q.brakeangle
  b.part='Upright'+q.key;b.origins[b.part]=q.O
- coat={8:'Gloss',9:'Gloss',10:'Steel',11:'Steel',12:'Gunmetal',13:'Paint',14:'Alloy'}[slot]
- R=d-18.;span=[.553,.536,.47,.51,.543,.625,.503][slot-8]*(.862 if j else 1.)
+ coat={8:'Gloss',9:'Gloss',10:'Steel',11:'Steel',12:'Gunmetal',13:'Paint',14:'Alloy',15:'Satin',16:'Red calliper'}[slot]
+ R=d-18.;span=[.553,.536,.47,.51,.543,.625,.503,.531,.55][slot-8]*(.862 if j else 1.)
  H=min(d-50.,d*.705)
  H=max(H,q.bell+10)
  outside=Z+25.6
@@ -115,7 +115,7 @@ def calliper(q):
   for angle in np.linspace(-.52,.52,steps)*span:
    q.pin(coat,A+angle,R,outside-.7,3.55,33.5 if steps<3 else 28.2,12)
   oblong(coat,0.,span*.626,d-31.,d-7.,outside-.48,outside+4.59,1.9)
- if slot in (8,9,12,13):
+ if slot in (8,9,12,13,15):
   u,v=uvgrid(17,3)
   w=min(.676,span*1.16)
   b.art('calliper',q.face(outside+5.37,d-18.+(v-.5)*18.6,A+(u-.5)*w),q.axle)

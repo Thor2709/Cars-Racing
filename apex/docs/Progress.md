@@ -226,3 +226,7 @@ Reproduced 33,067 pairs of cars requiring corrections across ticks in the 16 ben
 Read the additional owner note at 23:03 UTC. Combine the earlier library with reviewed new photos for all nine road cars, examine the fronts, lamp construction and Porsche red panel, then use the same comparisons around the inside and outside of Zandvoort. Maintain 30-minute review sheets per changed car or track during active development.
 
 The latest BMW has eight glazing assemblies, 641,262 race triangles and 871,182 detailed triangles. All 81 width trials improved on both exports. Main lamp alignment, reflections, height and the two weaker glass poses remain open. Checked 1,372 road-car light states, inspected 20 WebGL frames and verified all 30 model transfers using three compression approaches. Added 15 Edinburgh Volvo and 23 Holden files to the original register with per-view limits. Preserve the current 05 play link until a verified build replaces it.
+
+### 23:41 UTC · Volvo V70 R · first model and four revisions
+
+The first Volvo body went through a corner repair, trim, new optics, a glass and wing fit and a tail refinement. The final race export has 572,702 triangles. The master has 758,550. Both have eight glazed openings, four rolling assemblies and five raised marks. Both glTF checks have zero errors and warnings. In nine matched views 30 of 31 measured contours improved. The private sheet covers both ends, profiles, corners and details. The [study](P2Body.md) records the remaining work. No change to the live roster.

@@ -1,10 +1,10 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 23:12 UTC
+## Development build 05 · 31 December, 23:41 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
-**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [Sally](SallyStudy.md) · [Doc Hudson](DocStudy.md) · [The King](KingStudy.md) · [BMW](BMWStudy.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
+**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [Sally](SallyStudy.md) · [Doc Hudson](DocStudy.md) · [The King](KingStudy.md) · [BMW](BMWStudy.md) · [Volvo model](P2Body.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
 
 ### 22:38 UTC · Passing, braking and stopped-car tests
 
@@ -294,6 +294,14 @@ All eight film cars are now in the **development** directory. The test build fin
 The [BMW race and master comparison](BMWOptics.md) includes 21 fixed angles and three successive lamp builds. Mean rear-light width error on the race car fell from 22.16 to 1.28 px at 800 px frame width. Both exports passed 34 checks for interior gaps. Seven BMW circuits passed 196 lighting states. Lower lamp position, rear lens height and two side views remain unresolved. [Comparison sheet](../media/updates/2026-12-31-2316-14.jpg)
 
 The [three transfer trials](Transfer06First.md) cut model transfers from 175.16 to 168.26 MB against the prior encoding on the same meshes. This is a 3.94% saving, far from the 10–20× target. The website and ZIP still need full-build comparisons. The 23:03 UTC owner note requested further road-car evidence, especially the estates, front shapes, lighting and Porsche rear lettering. The [expanded reference work](EstateReferences06.md) adds 38 inspected files. Of these, 32 support specific features. The estate sheets distinguish photographs from the earlier marked guides. Neither estate is drivable yet. Checkpoint 05 is live.
+
+### 23:41 UTC · Volvo V70 R · first model and four revisions
+
+[Open the study and both GLBs](P2Body.md) · [See 26 comparisons](../media/updates/2026-12-31-2346-15.jpg)
+
+The dark blue 2004 UK car now has race and inspection models. Both pass the glTF validator. They are outside the 05 selector. The first render exposed a left rear opening and a floating mirror. Both were corrected. Subsequent work covered raised lettering, the 4K material artwork, wheel hardware, head and tail lamps, glass positions, front wings and the rear bumper. Four body outlines, ten lamp contours and sixteen of seventeen glass outlines improved. Frame 059's right cargo pane got slightly worse, from 2.24 to 2.45 pixels. I retained the miss and the earlier photographs in the study.
+
+The private comparison contains 15 exterior views and 11 details with source photographs between matching perspectives. The public version contains only renders and measurements. Next steps include cockpit, engine, clearances, gearbox, tyre and AI calibration, then full field tests. The Holden needs its own stock-wagon geometry. Every numbered release still requires the complete ThreeJS archive, tests, site link and reports. This review is a development update.
 
 ## Checkpoint 01 · Historical record
 

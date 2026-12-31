@@ -155,8 +155,9 @@ def rim(q):
  if q.slot==12:vh(q)
  if q.slot==13:am6(q)
  if q.slot==14:m647(q)
+ if q.slot==15:pegasus(q)
  # Flanged rubber valve with a separate cap, seated in the barrel.
- a={8:.006,9:.48,10:.711,11:.425,12:.543,13:.324,14:.574}[q.slot]
+ a={8:.006,9:.48,10:.711,11:.425,12:.543,13:.324,14:.574,15:.656,16:.532}[q.slot]
  l=R-14.5
  if q.slot in (9,11):z=C+11.
  p=q.face(z-13,l+2.,a);cap=p+q.axle*13.+(q.face(0,1.,a)-q.O)*-8.
@@ -219,6 +220,16 @@ def am6(q):
   q.pin('Gunmetal',a+pi/5.,q.pcd,C-6.,5.7,19.,6)
  q.ring('Gloss',[(z-65.,R-13.),(z-56.,R-18.),(z-37.,R-19.),(z-16.,R-16.),(z-15.,R-7.)],inside=True)
  cup(q,C+7.,'Gloss',69.)
+def pegasus(q):
+ R=q.R;C=q.c;z=q.lip
+ casting(q,'Alloy',[0,38,52,65,79],[C-4,C-4.5,C-3,C+1.,C+.25],pi/5,lip=15.4)
+ for a in np.arange(5)*2*pi/5:
+  spoke(q,a,[51.,65.,78.,96.,138.,186.,205.,R-8.],
+   [29.,34.,35.,33.,31.,30.,31.,35.],
+   [C-.8,C+1.8,C+4.,C+7.,C+11.,z-.32,z-1.53,z-3.43],thick=27.,channel=-.25)
+  q.pin('Gloss',a+pi/5.,q.pcd,C-5.35,4.9,18.5,6)
+ q.ring('Alloy',[(z-38.,R-13.),(z-31.,R-18.),(z-14.,R-17.),(z-6.,R-12.),(z-4.7,R-7.)],inside=True)
+ cup(q,C-3.,'Gunmetal',63.)
 def m647(q):
  z=q.lip;R=q.R;C=q.c
  casting(q,'Satin',[0.,35.,52.,65.,73.],[C-.01,C+.16,C-1.3,C+.31,C-.32],pi/5.,lip=15.)

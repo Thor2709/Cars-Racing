@@ -10,9 +10,9 @@ from scipy.optimize import least_squares
 here=Path(__file__).resolve().parent
 root=here.parent
 cx,cy=388.5,258.5
-def load():
+def load(filename="p2-cameras.txt"):
  names=[];base=[];std=[];views={}
- for row in (here/'p2-cameras.txt').read_text().splitlines():
+ for row in (here/filename).read_text().splitlines():
   tokens=row.split('#')[0].split()
   if not tokens or tokens[0]=='point':continue
   if tokens[0]=='@':
