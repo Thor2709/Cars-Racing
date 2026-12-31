@@ -1,0 +1,503 @@
+{
+ "stage": "draft",
+ "overlap": 0.95433,
+ "meanPx": 3.99,
+ "p95Px": 10.14,
+ "id": 14,
+ "spec_mm": [
+  5098,
+  1902,
+  1478,
+  3070,
+  890,
+  1621,
+  1622
+ ],
+ "mesh_mm": [
+  5098.0,
+  1902.0,
+  1478.0,
+  3070.0,
+  890.0,
+  1621.0,
+  1622.0
+ ],
+ "error_mm": [
+  0.0,
+  -0.0,
+  0.0,
+  0.0,
+  -0.0,
+  0.0,
+  0.0
+ ],
+ "with_tyres_mm": 1902.0,
+ "with_mirrors_mm": 2154.729,
+ "ground_mm": -0.0,
+ "tyre_radius_mm": [
+  351.55,
+  351.55,
+  351.3,
+  351.3
+ ],
+ "triangles": 307468,
+ "vertices": 184685,
+ "camera": [
+  36.53189297140492,
+  4.652817097152715,
+  -0.7327501904687391,
+  12.610232257302872,
+  180.93675052028956,
+  371.1285237725225,
+  136.43682737249497
+ ],
+ "otherCamera": {
+  "stage": "draft",
+  "overlap": 0.9478,
+  "meanPx": 5.72,
+  "p95Px": 13.74,
+  "glassIoU": 0.90408,
+  "glassPx": 0.945,
+  "screenIoU": 0.81585,
+  "screenPx": 1.007
+ },
+ "initial": {
+  "overlap": 0.95305,
+  "meanPx": 4.1,
+  "otherCamera": {
+   "stage": "../dev/coach04/output",
+   "overlap": 0.95147,
+   "meanPx": 5.3,
+   "p95Px": 13.02,
+   "glassIoU": 0.67478,
+   "glassPx": 0.856,
+   "screenIoU": 0.59269,
+   "screenPx": 1.574
+  }
+ },
+ "inspection": {
+  "slot": 14,
+  "width": 1000,
+  "height": 600,
+  "views": 34,
+  "total": 1,
+  "worst": {
+   "camera": "Orbit-150",
+   "pixels": 1,
+   "largest": 1,
+   "materials": {
+    "Leather": 1,
+    "Suede": 0,
+    "Cognac": 0,
+    "Wood": 0
+   }
+  },
+  "counts": [
+   {
+    "camera": "Photo",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-000",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-015",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-030",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-045",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-060",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-075",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-090",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-105",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-120",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-135",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-150",
+    "pixels": 1,
+    "largest": 1,
+    "materials": {
+     "Leather": 1,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-165",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-180",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-195",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-210",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-225",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-240",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-255",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-270",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-285",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-300",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-315",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-330",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Orbit-345",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Roof",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Nose",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Tail",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Profile",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Reverse",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Front",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Rear",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Top",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   },
+   {
+    "camera": "Oblique",
+    "pixels": 0,
+    "largest": 0,
+    "materials": {
+     "Leather": 0,
+     "Suede": 0,
+     "Cognac": 0,
+     "Wood": 0
+    }
+   }
+  ]
+ },
+ "edgeTrace": {
+  "slot": 14,
+  "outerSeamDegrees": 0.0301,
+  "maximumDegreesPerMillimetre": 0.619,
+  "p99": 0.23,
+  "peakX": 4146,
+  "peakY": 1029,
+  "samples": 61686
+ },
+ "roofSeams": [
+  {
+   "segments": 381,
+   "open": 0,
+   "orientation": 0,
+   "preJoinGapMM": 1.247
+  },
+  {
+   "segments": 381,
+   "open": 0,
+   "orientation": 0,
+   "preJoinGapMM": 1.247
+  }
+ ],
+ "renders": [
+  "Front.jpg",
+  "Oblique.jpg",
+  "Photo.jpg",
+  "Profile.jpg",
+  "Rear.jpg",
+  "Top.jpg"
+ ]
+}

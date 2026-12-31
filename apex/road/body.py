@@ -2,7 +2,7 @@
 independent glazed upper body. All surface functions take millimetres.
 """
 from forms import *
-import forming
+import forming,upper
 from scipy.interpolate import PchipInterpolator,CubicSpline
 class Body(Forms):
  def __init__(self,slot,detail=1):
@@ -15,7 +15,9 @@ class Body(Forms):
   if self.slot==14:self.rail0+=22
   if self.slot==12:self.rail0+=19
   self.centres=np.array([self.nose,self.tail])
-  if detail:forming.sections(self)
+  if detail:
+   forming.sections(self)
+   upper.init(self)
  def hood(self,x,t):
   if self.detail:return forming.bonnet(self,x,t)
   # The inboard edge is a little lower than the side peaks. A gentle
@@ -198,6 +200,7 @@ class Body(Forms):
 
 
  def arc_shift(self,x):
+  if self.detail:return upper.sweep(self,x)
   # A raked screen advances toward its centre, and recedes toward the
   # corner post. Bound the shift so even a short upright screen is monotone.
   a,b,c,d=self.wind
@@ -208,18 +211,21 @@ class Body(Forms):
  def rail_floor(self,x):
   return np.minimum(self.hood(x,self.rail0/self.half(x))-18,self.sash(x)-16.)
  def pane_side(self,x,y,sg=1,out=0):
+  if self.detail:return upper.waist(self,x,y,sg,out)
   # A gentle barrel to the side glass, pulled in toward the roof.
   level=clamp((y-900)/(self.H-965.),-.35,1.22)
   width=self.rail0-(self.rail0-self.rail1)*(.852*level+.148*level*level)
   width-=.013*np.square((x-self.axis)/180.)*12.
   return P(x,y,sg*(width+out))
  def roof_skin(self,x,t,rise=0):
+  if self.detail:return upper.skin(self,x,t,rise)
   zz=x+self.arc_shift(x)*abs(t)**2.5
   y=np.minimum(self.H,self.roof(x))-self.crown_drop*(.51*t*t+.49*t**8)
   w=self.pane_side(zz,self.top_rail(x))[...,2]
   return P(zz,y+rise,t*w)
  def edge_top(self,x):return np.maximum(self.rail_floor(x)+2,self.top_rail(self.unroll(x)))
  def cabin(self):
+  if self.detail:return upper.cabin(self)
   xx=np.linspace(self.roofStart,self.roofEnd,280)
   self.unroll=PchipInterpolator(xx+self.arc_shift(xx),xx)
   a,b,c,d=self.wind

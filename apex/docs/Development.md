@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 09:54 UTC
+## Development build 05 · 31 December, 10:09 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -27,6 +27,12 @@ The original checkpoint 04 models and reference cameras are retained through fiv
 **Pass 1 of 5 is complete for all seven road vehicles.** The [first bodywork review](../media/road/05/01/README.md) pairs two photographic angles per car with the new geometry. Rebuilt the lower shells, sills, fenders, turned wheel lips, wheel tubs and interior returns. A native Rust scan caught leather piercing the doors and tail lights. With the glass made opaque, visible upholstery fell from 108,482 pixels on the first draft to 657 and then 103 over 238 images. The largest remaining patch contained eleven pixels. These are counts of projected pixels, not separate defects.
 
 Both views are held fixed. Overlap on the first angle ranges from 94.0 to 95.5%. Some second angles lost a fraction of a point. In particular, the 2005 Vantage still needs work on the rear and window pillars. A silhouette score does not measure fine detail, realism or fit in an unseen view. The dimensions agree with the target table to within 0.001 mm on the meshes, which checks export precision only.
+
+### 10:09 UTC · Cabin outlines and joined roofs
+
+**Pass 2 of 5 is complete on all seven road vehicles.** The [glass and pillar review](../media/road/05/02/README.md) shows the two reference views with the new roof sections, seals, screens and side windows. Mean overlap with hand-traced side glass increased from 66.5% to 92.6%. The front or rear screen seen in the second photograph rose from 62.1% to 83.7%. These are averages of the seven individual scores. The 2005 Vantage rear screen is still the least accurate at 68.3%, and the outer silhouette at that angle fell from 93.1% to 91.1%. The rear quarter and bumper need further work.
+
+A sharp reflection on that car revealed a crease where the pillar joins the rear wing. Smoothed the profile and joined all fourteen roof rails. Before joining, two different mesh spacings produced discrepancies of up to 5.02 mm along the corresponding samples. All 4,984 edges on these joins now have exactly two triangles in the exported GLBs, both oriented correctly. The same upholstery check as in pass 1 found sixteen isolated pixels in 238 images.
 
 ## Checkpoint 01 · Historical record
 

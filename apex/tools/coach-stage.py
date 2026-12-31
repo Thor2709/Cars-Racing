@@ -28,6 +28,13 @@ def collect(num):
   if num==1:
    d['firstUpholsteryTest']=read(work/'formA'/str(i)/'inspection.json')
    d['intermediateUpholsteryTest']=read(work/'formB'/str(i)/'inspection.json')
+  if num>=2:
+   d['edgeTrace']=next(u for u in read(base/'rail-slope.json')if u['slot']==i)
+   d['roofSeams']=read(path/'welded.json')
+   assert all(u['open']==u['orientation']==0 for u in d['roofSeams'])
+  if num>=3:
+   d['opticsBefore']=read(first/'lights.json')
+   d['optics']=read(path/'lights.json')
   d['renders']=[]
   target=out/f'{i:02}';target.mkdir(exist_ok=True)
   for f in sorted(path.glob('*.jpg')):
@@ -58,6 +65,25 @@ def collect(num):
  if num==1:
   totals=[sum(d[k]['total'] for d in diffs) for k in ('firstUpholsteryTest','intermediateUpholsteryTest','inspection')]
   lines+=['',f'Across 238 images, the three upholstery checks returned {totals[0]:,}, {totals[1]:,} and {totals[2]:,} pixels. The first check uses the initial trial of this revision. It is separate from the 04 silhouette baseline. The main issues were leather piercing the V8 Vantage’s rear lamps and door linings extending through the rear wheel tubs.']
+ if num>=2:
+  left=[rail for d in diffs for rail in d['roofSeams']]
+  avg=lambda x:sum(x)/len(x)
+  wins=[avg([d['initial']['otherCamera'][k] for d in diffs])for k in ['glassIoU','screenIoU']]
+  scores=[avg([d['otherCamera'][k] for d in diffs])for k in ['glassIoU','screenIoU']]
+  lines+=['','### Glazing','',
+    f'The seven equally weighted side-window projections changed from {show(wins[0])} to {show(scores[0])}. Front or rear screen overlap changed from {show(wins[1])} to {show(scores[1])}. The photographs and the fitted surface constrain the opening, but one angle cannot resolve every depth. The 2005 Vantage rear opening still differs at the near corner. The door opening score includes the fixed quarter glass and does not include the gasket.',
+    '',
+    'Each car has a new roof profile, a rolled corner at the roof rail, different windscreen and backlight apertures, recessed panes, two-layer seals, heater elements, revised pillars and panel joins. The 944 has a broad hatch, the 930 a tapered rear screen, the DB5 a short backlight, and the early Vantage a pair of front quarterlights. The two later Aston roof sections use different pillar slopes, sill rises and transverse crowns. The BMW has a distinct fixed pane and a separate rear door.',
+    '',
+    f'Before joining the tessellated surfaces, different sampling along each patch boundary could leave a separation of up to {max(r["preJoinGapMM"] for r in left):.2f} mm. Read back all {sum(r["segments"] for r in left):,} edges in the fourteen joined roof rails. Each has exactly two triangles and opposite index order. The largest measured tangent discontinuity in the authoring surfaces is {max(d["edgeTrace"]["outerSeamDegrees"] for d in diffs):.3f}°. This test covers the named seams only. It does not establish that the vehicle is watertight or within a given manufacturing tolerance.',
+    '',
+    'To check the exported index buffers use `python stitch.py draft verify` and run `python railcheck.py verify` to check the underlying panel slope.']
+ if num>=3:
+  lines+=['','### Light placement','',
+   'These are the optical centres used for headlights and brake-light spill. The camera and reference points in [lamps.json](../../../../road/lamps.json) remain fixed. The units are pixels at 800 pixels across. Targets can be uncertain, especially around hidden corners. The 1977 Vantage has two front views. The current Vantage has only one clearly measurable front array. Also inspect the renders for housing shape, alignment and reflections. Run `python lightcheck.py draft verify` to repeat the projection.',
+   '', '| Model | Mean offset before | This pass | Largest residual |','| --- | ---: | ---: | ---: |']
+  for car,d in zip(specs,diffs):
+   lines.append(f"| {car['name']} | {d['opticsBefore']['mean']:.2f} | {d['optics']['mean']:.2f} | {d['optics']['worst']:.2f} |")
  lines+=['','### Reproduce the measurements','',
   'Use the commit that first contains this folder. The hashes in [sources.json](sources.json) identify the modelling and review files. To produce the body, use Python with NumPy, SciPy, Shapely 2.1 or later, Pillow and the project’s native visibility tracer. The comparison scripts also use OpenCV, ModernGL with EGL and the native silhouette scanner. Run these checks from the road source folder after rebuilding the corresponding GLBs.','',
  'Use `python progression.py draft verify` and `python leaks.py draft verify` after compiling the local Rust helper as described in [leaks.py](../../../../road/leaks.py). Each path under `dev/road05/verify` is a fresh measurement. Published checkpoint masters are available separately in the [game releases](https://github.com/Thor2709/Cars-Racing/releases).']

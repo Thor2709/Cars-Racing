@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 09:54 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 10:09 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -116,5 +116,11 @@ The 19:59 owner note asks for smaller actual files. Do not postpone loading, low
 #### 09:54 UTC · Bodywork and wheel housings
 
 - [x] Measure original profiles from two angles per car. Rebuild lower shells, wheel arches and wheel housings. Check dimensions and upholstery at 34 angles per car.
-- [ ] Rebuild each roof, screen aperture, side window and seal. Check the openings against the photographs.
+- [x] Rebuild each roof, screen aperture, side window and seal. Check the openings against the photographs.
 - [ ] Complete the front and rear assemblies, running gear and trim, then finish the paint, glass and lighting on all seven models.
+
+#### 10:09 UTC · Cabin outlines and joined roofs
+
+- [x] Complete the glazing and roof stage on seven vehicles and check the exported joins. Fourteen of the 35 vehicle stages are complete.
+- [ ] Compare the actual emitting centres to 31 photographed locations. Rebuild the housings, rear surrounds, bumpers and running lights, then inspect with lights on and off. Revisit the 2005 Vantage rear profile.
+- [ ] Recheck all fourteen joins on the 4K masters and on the race build after all changes.

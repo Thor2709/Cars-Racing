@@ -119,6 +119,7 @@ def export(b,path):
   from envelope import calibrate
   calibrate(b,parts)
   d['asset']['extras']['originalDeviationsMm']=b.before_mm
+  if hasattr(b,'rails'):d['asset']['extras']['roofRailJoin']=b.rails
  shade=visibility(parts,b)
  tri=0
  for j,(node,mat,p,n,uv,indices) in enumerate(parts):

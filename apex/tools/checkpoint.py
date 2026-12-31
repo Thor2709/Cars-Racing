@@ -21,7 +21,12 @@ def install(src,dst=None):
  dest=out/(src.relative_to(root) if dst is None else dst)
  dest.parent.mkdir(exist_ok=True,parents=True)
  if dest.exists() and dest.stat().st_size==src.stat().st_size and dest.stat().st_mtime_ns==src.stat().st_mtime_ns:return
- shutil.copy2(src,dest)
+ # Immutable media may also be stored in the local render or review cache.
+ # Publish by replacement, never by writing into an existing shared inode.
+ tmp=dest.with_name(dest.name+'.pending-copy')
+ if tmp.exists() or tmp.is_symlink():raise FileExistsError(tmp)
+ shutil.copy2(src,tmp)
+ os.replace(tmp,dest)
 def fromdir(base,groups,skip=()):
  base=Path(base)
  for pattern in groups.split():

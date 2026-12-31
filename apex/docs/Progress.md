@@ -97,3 +97,8 @@ All times are UTC. Related entries appear in [the development report](Developmen
 
 - Matched seven additional photographic angles to the previous car meshes and locked those cameras. Traced body, wheel and window landmarks and built the silhouette and upholstery tests.
 - Completed the first of five passes on all seven vehicles. Published the shape data, modelling source, six comparison views and outline plots per car on GitHub. The King’s 4K portrait pair and viewer are also complete. Work on the windows is under way.
+
+### 10:09 UTC · Cabin outlines and joined roofs
+
+- Replaced the canopy and glass geometry of the seven road cars and used the frozen cameras for before-and-after measurements. Added a continuous tangent and joined the triangle edges at the two roof rails on each car, then checked the GLB triangle index buffers.
+- Finished the first 4K Sally portrait. The second is rendering. Began comparing 31 headlamp, brake and light-guide positions with the photographs in preparation for the front and rear work.
