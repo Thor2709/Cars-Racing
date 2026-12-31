@@ -58,7 +58,7 @@ function pack(id){
 }
 Promise.all([encode.ready,decode.ready]).then(()=>{
  fs.mkdirSync('packed',{recursive:true});
- for(let i=0;i<8;i++)pack(i);
- fs.writeFileSync('packed/chassis.rs', '// From the rendered GLBs. Metres. Wheelbase, front/rear track, FL FR RL RR radii, length, width.\nconst DIMS: [[f32; 9];8] = [\n'+rig.join('\n')+'\n];\n');
+ for(let i=0;i<8+require('./production.json').length;i++)pack(i);
+ fs.writeFileSync('packed/chassis.rs', '// From the rendered GLBs. Metres. Wheelbase, front/rear track, FL FR RL RR radii, length, width.\nconst DIMS: [[f32; 9];'+rig.length+'] = [\n'+rig.join('\n')+'\n];\n');
 });
 
