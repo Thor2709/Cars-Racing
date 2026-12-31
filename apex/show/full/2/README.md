@@ -1,5 +1,7 @@
 # Wingo
 
+Open [Compare.html](Compare.html) from a local checkout to use the 360° controls, outlines and wipe slider. The viewer pairs the two lit portraits with the original Disney/Pixar references for visual assessment. The rights and sources for those images are listed in [Readme.txt](Readme.txt).
+
 [Model author, changes and rights](Credits.txt) · [Camera settings](lens.json)
 
 Open any link to see a 3,840 × 2,304 studio image. The angles and framing are shared across versions. The film and publicity rows use neutral models from the fitted cameras. The separately posed portraits use different lighting and stance.
