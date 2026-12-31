@@ -1,9 +1,9 @@
 {
  "scope": "Reference search for 17 vehicles. Counts include unsuitable photos, related trims and repeated angles. File resolution includes the background. Refer to subject-specific notes before drawing conclusions. No redistribution rights are implied.",
  "counts": {
-  "files": 1189,
-  "distinctContent": 1188,
-  "largerThanHD": 526,
+  "files": 1370,
+  "distinctContent": 1368,
+  "largerThanHD": 680,
   "atLeastUHD": 181,
   "filesWithFilmNotes": 94,
   "filmObservations": 119,
@@ -11,10 +11,10 @@
    "excluded": 32,
    "appearance": 69,
    "detail": 113,
-   "review": 208,
-   "related": 483,
+   "review": 204,
+   "related": 666,
    "unassigned": 173,
-   "observed": 103,
+   "observed": 105,
    "supplementary": 8
   }
  },
@@ -8477,9 +8477,9 @@
    "slots": [
     16
    ],
-   "status": "review",
-   "view": "2016 wagon road test",
-   "restriction": "Check Series II trim. The original image is below Full HD."
+   "status": "observed",
+   "view": "Right front full wagon",
+   "restriction": "2016 wagon road test. Below Full HD. Do not infer paint colour from shadow."
   },
   {
    "photo": "reviewVF-003.jpg",
@@ -8494,9 +8494,9 @@
    "slots": [
     16
    ],
-   "status": "review",
-   "view": "2016 wagon road test",
-   "restriction": "Check Series II trim. The original image is below Full HD."
+   "status": "observed",
+   "view": "Right rear full wagon",
+   "restriction": "2016 wagon road test. Below Full HD. Do not infer paint colour from shadow."
   },
   {
    "photo": "reviewVF-005.jpg",
@@ -8511,9 +8511,9 @@
    "slots": [
     16
    ],
-   "status": "review",
-   "view": "2016 wagon road test",
-   "restriction": "Check Series II trim. The original image is below Full HD."
+   "status": "related",
+   "view": "V8, brake modulator, yellow dipstick",
+   "restriction": "Inset detail, trim shared across body styles. Photo subject may differ from the road test. Same photograph as vfAU253-004. Count once."
   },
   {
    "photo": "reviewVF-007.jpg",
@@ -8528,9 +8528,9 @@
    "slots": [
     16
    ],
-   "status": "review",
-   "view": "2016 wagon road test",
-   "restriction": "Check Series II trim. The original image is below Full HD."
+   "status": "related",
+   "view": "Brembo detail",
+   "restriction": "Inset detail, trim shared across body styles. Photo subject may differ from the road test."
   },
   {
    "photo": "g11uk-000.jpg",
@@ -20354,6 +20354,3084 @@
      "class": "detail"
     }
    ]
+  },
+  {
+   "photo": "ssvauto-000.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0253.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 787744,
+   "sha256": "834537dff46615d7571308d605c714ae5f688a6fd162c22aa3cc5012920d340e",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front three-quarter",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-001.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0236.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 1000805,
+   "sha256": "b02912c20b4a5b67cfc10eadab14b92c0d4d942907ceb0f0345ae37e741a4f53",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Head-on",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-002.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0254.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 807366,
+   "sha256": "872800d8035d315e37de9cc8223511e4218cd79904f8d43c21a77582ebf0cfee",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front three-quarter",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-003.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0141.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 979607,
+   "sha256": "fd2aac15ae35cccd316cf2a60153a721c5cd4082bd7009f623902a662fcdfcd3",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Side left",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-004.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0175.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 826916,
+   "sha256": "091cb63ea4ff819d81cfb69dd2c74a3c83a5f0fc669bc73895b8114506ef6474",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear three-quarter",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-005.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0178.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 981360,
+   "sha256": "e7cf2410b44345156f43d196ab3b1bd99ebfae23e74db417c1f6e0e55678a16c",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-006.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0193.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 857965,
+   "sha256": "d7183ee3f018bcb5f1e36bbe773e4a7f121b74435bb7f4430ac75ec05a5513c2",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Opposite rear",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-007.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0199.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 932007,
+   "sha256": "212cd5f3a1d211249338d1c8f953ec728abc544fe0b4da4b125886cbbffdb96c",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Side right",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-014.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0243.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 743206,
+   "sha256": "da10332b4fdbc5e6a4c1c74845ac5bfcd3716a0c2f7fb846290564bfe7e59e99",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Centre grille and emblem",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-021.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0250.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 718666,
+   "sha256": "59cc06ea16468b3869ded77a63e2c1916b80f04857f0504cb47bd0419fd20924",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Vent detail",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-028.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0177.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 948218,
+   "sha256": "93524d669474c9b16316a5e6537f6f0ad7c33f1da4b6a565f18070c408336ebc",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear fascia",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-035.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0188.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 943492,
+   "sha256": "b104affabb3568ec4fa5b929a1f214a3f577bad1e375fc54acd6e21c68a40c2d",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Sedan rear lamp",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-042.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0197.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 764746,
+   "sha256": "d4bd2bd59dc4763d818cdc237a70ead7d7793754dcdb1568b14c85a50c0d7a3d",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear window",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-049.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0209.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 996841,
+   "sha256": "5140ad4e1bfafe44557c0ef02e675753b6fdb2684efa308ec32c75c241261fa0",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear corner and wheel",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-056.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0148.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 785622,
+   "sha256": "29b840f4c29c1dc302821ad168ecb2ac5e6526cb9989e57a7a75e32fb7ec9afb",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Door and badge",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-063.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0201.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 666292,
+   "sha256": "f10e3b21e9d97a0bdaf40a1f0031bd71d3735ee833a01f1d315d90b37ccc2c07",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Door pillars and mirror",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-070.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0147.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 903451,
+   "sha256": "f33e5e5a997f57076e3b497219138f2d226b78cfd2b1ced6f66abcd84bcb8a21",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Wheel and vent",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-077.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0161.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 794387,
+   "sha256": "2aea93881dc65d15e40c748f766fbed424f6fc92fbaaff27e71614bb353c6d10",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Five-spoke wheel and Brembo script",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-084.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0168.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 920204,
+   "sha256": "cf086cf6fa3fdd7acc91a9eaad23738a2275aed68d4d627fc6e43317ba515f85",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear wheel",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-091.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0216.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 998095,
+   "sha256": "e98400ddb7c838350b1a9c49bd0dc606db5c3d3060a6be6c2ecccbcddf2d0a6d",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front wheel",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-098.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0223.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 732574,
+   "sha256": "130578f073b1625276b889feab250bf991bf0d73579dc94219771ca2fedaac30",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Brake detail",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-105.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0230.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 785890,
+   "sha256": "94a28f7580343b50dadb1c65e105c3d476bef906ab7408a8fca665f87a985df9",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Tyre detail",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-112.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0041.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 973146,
+   "sha256": "03c9a2397559f7761414e02593e1d09bfc2ee2a219b49f27ed054283142a695f",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Dash and seat",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-119.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0093.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 981778,
+   "sha256": "dc4fccfd9a07be73f6007b9be21cf4e1277c2bd83a29ea83aeef2c6aaf9501d7",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Glovebox and trim",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-126.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0135.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 817169,
+   "sha256": "f4e6639e0cb25502ff0045cfa65022cf0450defaf63eb8e79793b5ce95a09ec4",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Gauges",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-133.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0073.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 802994,
+   "sha256": "b28fbe41b4569930c0e4a1a0b6efe2b73d6cbe76c09f1700f0e5ad8464480601",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Pedals",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-140.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0129.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 968188,
+   "sha256": "896a08543d7d15f3099245db9781cb48fd3dc5ac9c13f4763e9621c3aa21a6d4",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Selector",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-147.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0043.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 798843,
+   "sha256": "e80c864ca0b267e0c7632a1d37bc928ed97b37c286211664efa421fc6422be6d",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear cabin",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-154.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0076.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 765720,
+   "sha256": "b7f258a31bce326946880e7074a9539e256f5289255e049c9f281f964790d78a",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear bench",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-161.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0095.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 744804,
+   "sha256": "d01d9a2fb36eb69447f8b8110344ca7e431edb18120b0d8051a6ca3fff4f9a28",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear bench, headrests",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-168.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0121.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 829590,
+   "sha256": "81439b3c034c84d24034cf1481f3d6ad0b386ba5eb0d9b45abd94ec61f953cdc",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Driver seat",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-175.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0064.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 909972,
+   "sha256": "76040a70ca7fb787ebdad49deef7b94001f6dd9266c3a0b732c9364d554ca919",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Sill",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-182.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0082.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 950222,
+   "sha256": "f5a4f7f2a638274b9e45c1d5a2cf12f8915f1c96c248728b67b3950a761bec3b",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Door handle",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-189.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0099.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 1001967,
+   "sha256": "23cd3cdd875819830fe1570072b90288702e185ff4e761e747bf014e979370e2",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear door",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-196.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0114.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 795182,
+   "sha256": "c83a5c1e66a48bbe2a0f641ddbe1d416f014e9eeb3d7bf003dbac97a6b21271f",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Window switch",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-203.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0002.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 814070,
+   "sha256": "c0ada99b7d301feb0b0c3aa0f7ccc268efae02315b6733b7853c306c424a46bf",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "LS3 through open hood, nose latch",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-210.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0009.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 912375,
+   "sha256": "8113714c7282b474fcc44b9b2948296294de59442ac21ebcabc99220a41e4d64",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Radiator cap and latch",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-224.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0023.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 848806,
+   "sha256": "673d470f659271680a097149da148e87d997080b7fc2085e94b286c37ae4a766",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Underside and sill",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-231.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0030.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 903161,
+   "sha256": "3de83a163b4e4da416cbbde6cf2fcd1572e8c13360602129c73e25337acd69c0",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Exhaust tips and rear silencer",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-000.jpg",
+   "url": "https://images.collectingcars.com/065162/main.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 938048,
+   "sha256": "ca637c1f8bb7bfbe3fa5d1b21bb07611a3c5c17cd76274d3c51795a025dc4348",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front three-quarter right",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-001.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2157.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 666684,
+   "sha256": "13dbde3033eb6f424e8d9f5582226c22a46d2ca4bc0a7b8b58d7d7f858b2f7bd",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Head-on",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-002.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2022.jpg",
+   "width": 1884,
+   "height": 1273,
+   "format": "JPEG",
+   "bytes": 692473,
+   "sha256": "1decdbe15999735203ee19a72bd543e99d9a1dcb05c18f542341e145315869bb",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front three-quarter left",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-003.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2001.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 971676,
+   "sha256": "d3c58d5403c7aa0b36d5a27fd9300c72ebe2d70d7ea25ea81bf772dd4e0676e8",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Side, facing right",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-004.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2000.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 1027792,
+   "sha256": "d93563afde9725e00c0dfd706aa7ce4221700efbdfef6782f3b1ca09148e7a62",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear three-quarter",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-005.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2036.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 911848,
+   "sha256": "74032e28e0366e1466bbc9fcaddd18a93b3accb3632820c8863e202abc4fec14",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-006.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2023.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 1113716,
+   "sha256": "530d10a114b85ad9a085fea3aa3a3dc2a4e854dc3741be992907ff3cb493253f",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear three-quarter",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-007.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2159.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 1041123,
+   "sha256": "6c3904125b1a9e6940a21c81ee96eaf6f82b431dded019b9e7012ad67a7cdb5e",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Side facing left",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-008.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2040.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 938048,
+   "sha256": "ca637c1f8bb7bfbe3fa5d1b21bb07611a3c5c17cd76274d3c51795a025dc4348",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front and bonnet",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence.",
+   "sameBytesAs": "ssvman-000.jpg"
+  },
+  {
+   "photo": "ssvman-009.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2165.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 544515,
+   "sha256": "bc9b8000148a84143b13d92efe3e613101727416d020517042ccea35904e9e0c",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Grille and lamp housings",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-010.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2008.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 683547,
+   "sha256": "15b434cb3a1c2f7c75e45d026313b21c2803ebb3942c3a4549a8f3a1de3e5bdd",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Projector and inner lens",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-011.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2009.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 558333,
+   "sha256": "ca9395133e6a83c8df395c2716c6c9d86db30612fd7204fe1386cb53c374b4f2",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Opposite headlamp",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-022.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2010.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 443455,
+   "sha256": "5b75b946defa230214b6951b451e9bf133f4d1a268a9bfaf346f308c17c85722",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Mirror cap",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-033.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2034.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 238065,
+   "sha256": "78d0cf9aa5fb506dcc8757fff0d1ff3c553051832878f21f1aa55479b6ac5b1b",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Door handle",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-044.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2141.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 246338,
+   "sha256": "8eda20fd2c0f18271d9c36ade09837b098223517a6c9077dbbd146248d55ded6",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Gear lever",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-055.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2129.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 343610,
+   "sha256": "0dbf1806ea3e30f876378c7507b913bc8375c41ce3d9d50096be5cdb7ff53040",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Air conditioning",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-066.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2115.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 438480,
+   "sha256": "a8a49dd5ce1c9176e40bc63c634b592b2a00100989b28ce0ce2520aafc5c76e9",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear seats",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-077.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2138.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 753515,
+   "sha256": "f7f565ee6ff7d8c768bc1221c40ffb22a566f904dd414d9f8e350793c066c03d",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Speaker",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-088.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2090.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 253036,
+   "sha256": "2d786433314f7591ff6af856e3ae5067cab491605a8bef5e61fe14f972497066",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Door latch",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-099.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2101.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 799018,
+   "sha256": "3808473174b91417c0052903ccee70706e5c26d0eedd6f7161180e3934659d05",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front door",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-110.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2050.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 570259,
+   "sha256": "d814a82a28ce52e73b848321a7624060cad79bfaf1fdc3dd6f9db45fb24d27c0",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Boot interior",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-121.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2064.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 341360,
+   "sha256": "bf0a57731975a625db6fe83215f21bca5762050b9cb6d6cd6933c41f80d58aab",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Yellow cap and fuse box",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-132.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2075.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 346420,
+   "sha256": "ebf7f3238cb818ea03e95c05e221c9076882e9fa9a840b0bb97c803e33a7633b",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Bonnet hinge, upper",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-143.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2185.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 615191,
+   "sha256": "704e141aaf5c503e9dc63484e5b81d16c2304c55fa6d9940fd9438ae98b64651",
+   "group": 55,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Underside",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-008.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0233.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 826797,
+   "sha256": "e66c8138927810aa4198b9e80097c7cece0dc96a0f32ee05d7aa859d5d69ef9e",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Low front quarter",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-009.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0238.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 768001,
+   "sha256": "c7f4e23a7133766a8fba4393b1bf343fdcdc3a8f8d862c499cad9cb929b3a72b",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Grille and bumper",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-010.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0239.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 838269,
+   "sha256": "a58604432e10fec4084e0a07cae87d3b58a92754acc318f7f0bac4c50b27734f",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Headlight, top grille",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-011.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0240.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 751258,
+   "sha256": "099acebd71126163995f09ea15769092edac080d067a634cae7cd31d268d425d",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Opposite grille side, LS3 script",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-012.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0241.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 900989,
+   "sha256": "ab78122b151f62b77b261c42473a5ffc6aa47dff7e630bb1e6bd9940734ba7df",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Lower lamp strip and aperture",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-013.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0242.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 790816,
+   "sha256": "53ad163c5c1c8236ae04faa565f3620af18c025448d1d63cba108ee50f710905",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Headlight, right",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-015.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0244.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 719797,
+   "sha256": "6a13123fc93a49fdcc94b614f85681f90f094a1d937066e1e1da98d9d19d0f38",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Headlight and LS3 script",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-016.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0245.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 737581,
+   "sha256": "badeafc2b817ac0b3ec430a0af4d4ed0abcc58bc939f2abb92e01b80eb7727aa",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Headlight, left",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-017.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0246.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 781241,
+   "sha256": "fd3b095678609d2ca470d1d2e1f0ce0338e5f7e4cd88a294e511ae7d68a1952f",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Lower lamp strip, chrome return",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-018.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0247.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 944162,
+   "sha256": "255a62a9c086f90c9baf60f9ff3fd2af8e974dabdae855354f5e181f50e08445",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Lower aperture, nose",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-019.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0248.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 821961,
+   "sha256": "52b52d05d408c89005ccad0fe92ce49ee34bdd1bf3c9d32af27a65fbd24d52bf",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Bonnet vents, both",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-020.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0249.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 871477,
+   "sha256": "99fab4d004eb7072a21c4fe9178049793b7f18829855c6499fa6258b4c22e519",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Bonnet and shoulder",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-022.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0251.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 990521,
+   "sha256": "3fd2ba3fc92a63432ac10d306ed9859ff6af9f960bebf8e9e1fec7b3a30211c6",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Windscreen lower corner",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-024.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0256.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 1002610,
+   "sha256": "02177d23d795c465e1365f59104e7787b7f06f3e97327220874f2c4140f76445",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front three-quarter",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-025.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0257.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 980013,
+   "sha256": "3d847d14a19e743cd0b8044fc1cac2379bf9077f26525af7ded4866be49b2f45",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front wheel, arch and vents",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-026.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0155.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 926624,
+   "sha256": "bc04253edd46c91db65c5f246c58df95ed67c187ead4c4ee70255c2eea1d9dee",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Sedan tail lamp and flank",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-027.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0176.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 761427,
+   "sha256": "86d1c3e85a6862457ef580c3887dcb818d636ceb32b17fc29df256793bcfaaa0",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Sedan exhaust and boot spoiler",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-064.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0202.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 841431,
+   "sha256": "4973a9896965cfed9556aa27b0052761f48cdb3af67ab0b8f5c0839bbda422e8",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear rim",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-065.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0203.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 928303,
+   "sha256": "83c049b659cf80baa23b4be41275a8019177210447628fca87781a306da9b684",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front rim, side vent",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-066.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0143.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 809547,
+   "sha256": "0cbf311ff54c4417baa9ec7d479a6f09d2801cd30c9bf3593b5c60207d925bab",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Opposite front corner",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-067.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0144.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 944911,
+   "sha256": "c4d70b8eab3e756120c71f9ca7ffb068f1bf56eea1ab703e7db94e24a59d6599",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front door and mirror",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-068.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0145.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 786293,
+   "sha256": "ccd7239b47a0a57c17e4a2cd99205370059d98e2894c15070548e091029cf42c",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear door, wheel and brake",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-069.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0146.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 816971,
+   "sha256": "2dc1a65816860bfad50f3b59cad712de977f37efbef20d28278adccbd0e1eb75",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front vent, mirror, corner",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-197.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0115.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 798111,
+   "sha256": "e98343dcc8cd814ba9ca9acceed0849fc4082f68d8bb62a7aed84b34fb3c9bdb",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Door controls",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-198.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0116.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 779494,
+   "sha256": "be7fd42005311117be1e22f76b875888531b13b33782675d783766a7da20f077",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Speaker grille",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-199.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0117.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 686283,
+   "sha256": "d51c8ee143f8c01c1822c02910eb5a3cc8a0ecb33a43132988daf542fe3042b8",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Door jamb",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-200.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0118.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 946763,
+   "sha256": "95269b2c052f3fc9ce6084f43f1a4faaa42329b7d8bbc82a6d6404e0157d676a",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Door sill",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-202.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0001.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 755891,
+   "sha256": "c86b3766294ab600bf930bfb5b8fc984107ac95e08bb24b5434d67a25387e1ae",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "LS3 full bay, elevated",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-204.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0003.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 846827,
+   "sha256": "b18b6b108fadd7b8c57945a8e0616f8187e05b4f98e7b4aa64e59b34505a4c6f",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Engine cover ribs, V8 relief",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-205.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0004.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 927599,
+   "sha256": "f0affc2cfdc3c4a8a2a07d0cbfb5921ace5db00d80915293daa60e61521ccbf1",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Engine cover in perspective",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-206.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0005.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 1000489,
+   "sha256": "550c014b4e6264201e6ef84b891ec9adaf7c2d4ba06fd15e9232afa0576a3e2a",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Suspension tower and brake reservoir",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-207.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0006.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 801536,
+   "sha256": "83dd569265d004aec3a2a5b90ef55a1c17ecbb5c17b79b2ae0b398ea6845ec14",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Opposite angle on brake lines",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-208.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0007.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 997613,
+   "sha256": "c561f5296438ff0e1032f55ba1e131378435545fc0e820ac1e2831cd193ee29a",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Electrical box and cap",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-209.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0008.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 745208,
+   "sha256": "37d3e35c0f0864b76eb014ae0ae5f664bf224a5a911a2dc0c7a9b03e459b2f13",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Front housing and yellow cap",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-211.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0010.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 840922,
+   "sha256": "a835b842ff5546b90ebe261e27d307d449a3d9b3f9a863e220f34458a94f139c",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Accessory pulley, front",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-212.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0011.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 841596,
+   "sha256": "5d1ebaaf37217600337e911f6450d04ddf459f21541b4ed896ba16cbb642fcc6",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Belt and idler behind intake",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-213.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0012.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 895359,
+   "sha256": "476cc7871e06e5186bfc1f002e4d5840e4775f5c2d8a76b16c5c215627ce4bc4",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Resonator, ribbed duct",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-214.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0013.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 764190,
+   "sha256": "d1d44d8ea521b6e2ddf508c86da4c2670a3c520aab755a6fbae7e55a338d5fc2",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Filter box and cold air inlet",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-215.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0014.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 782888,
+   "sha256": "729f7f8931c9b018fd829ee7fa01fb44aa37123da8bdf122f23ae61a5bfa7fe3",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Blue cap and radiator",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvauto-216.jpg",
+   "url": "https://images.collectingcars.com/062509/0A6A0015.jpg",
+   "width": 3072,
+   "height": 2048,
+   "format": "JPEG",
+   "bytes": 847446,
+   "sha256": "cab6ff086a69c6f7ea7a61ca81955dd5cddfb9f60d9afb0da097d4c544952428",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Radiator and left support",
+   "restriction": "2017 automatic, black. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-012.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2024.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 699482,
+   "sha256": "5fee63065dbd97bd45801850acc61f35b7f7d10c402cad8c2cebea1ab925d729",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Wheel arch and blade",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-013.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2025.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 693504,
+   "sha256": "057d7607f9b0dae096c8de8150cda026fa369e2db0ef017157f52a0af45d6697",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Grille mesh and chin",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-014.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2027.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 414002,
+   "sha256": "9641b90f3a463a55f5a6326219120a7049c1b821ecd138fd6ad3268416abc151",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "LS3 script",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-015.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2028.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 446894,
+   "sha256": "d0789ab1f7df104460b8e8c16fcbb4be1baa249f60cdaba0cce7ae8877c23456",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Bonnet vent",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-016.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2029.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 385422,
+   "sha256": "b12f97266f29a7dba25930360846a0fd2d9db6d487ca26ba0e21eba081d9793e",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Other bonnet vent",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-017.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2016.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 517698,
+   "sha256": "4cf35428a57d26fe8c5e3ed0d9931503bb651d45234ead57198c360e91ea346a",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear lens",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-018.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2017.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 384874,
+   "sha256": "a52e86353d31b197f7d831ff03e584e5186482ed62d3aa0439f3666b3a9f9062",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear lens",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-019.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2018.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 601136,
+   "sha256": "5a120f4acd280dd8348ad460f0717f7085b4c9c321e8ca3219ffde3ea62cdded",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Rear spoiler",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-020.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2168.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 415671,
+   "sha256": "77b5a6bf1d336760683412c063eb2a1c0f8375e5c8d93673368bfb1ddf19ce04",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Dual pipe termination",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-021.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2169.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 371811,
+   "sha256": "7bee95b79f88e876ef6a228f8eb9e708a6d8033a51f4100c2345205cbe15abb3",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Other exhaust tips",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-023.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2011.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 314652,
+   "sha256": "62ae5ab333d2de4cbae7a6f18b0ecea8d6d1a3187e32fc223ebeaa87478a1265",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Mirror glass",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-024.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2012.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 310987,
+   "sha256": "2bf2b391b7b5722186e315a546a54a1db7eca34b413f86eec0ffe4c561a45281",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Mirror base",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-112.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2052.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 559465,
+   "sha256": "cb08cf0d81fbb78bce7cfdc5873b628ecd394f0e03fef83a79cc54af83f7596c",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Boot sill",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-113.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2053.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 499011,
+   "sha256": "225e45229d113eb193a4fd382342e27174a7a2e4d1b60fd7b9267b052801587e",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Boot hinge",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-114.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2054.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 443119,
+   "sha256": "63b8137aa8e813934ae8ec7ba9e5518174a4693764380311ca8879f46b8f4a58",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Opposite boot hinge",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-115.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2058.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 627599,
+   "sha256": "8f8e7def86856018c9faa9a39fe2e8da9bc46b87ec514f3ca7ad6d059898051c",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Wide LS3 engine compartment",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-116.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2059.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 382448,
+   "sha256": "fcc66a09050bc85c130a1dd346a4b43d1be9ffadc1e80b262bba53811e9a15f7",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "V8 relief",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-117.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2060.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 354462,
+   "sha256": "ba11886c0942e625f53da47528e7636798a999df0a47b2f85d559d68b52a556f",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Filler cap",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-118.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2061.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 405593,
+   "sha256": "6251b4f109dd6fca3c026e4512278dee8d4fdec0be2bb39012a903e11809cdac",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Hydraulics",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-119.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2062.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 386027,
+   "sha256": "5105063f1c9d20b797bebc763500dac04ca272018a8450e28283fe0eee1fd0a2",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Brake reservoir and tower",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-120.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2063.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 489802,
+   "sha256": "97c48b1dcb7a18cee8013141c0a9b8b2e620af044d5b567a088492d90e44bb97",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Jump post",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-122.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2065.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 395066,
+   "sha256": "b3ed862ecf82fa95adb4bc2232198c79c21c9d5ad77a0b2195d7efb39c21b631",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Electrical box",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-123.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2066.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 326005,
+   "sha256": "e161dd307543389a3040a0dc453aaa11f9893524146e8092be7597851b8136b6",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Radiator and washer",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-124.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2067.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 538503,
+   "sha256": "26e022b879c7378eb91e8df4628c70bc8e8e2d0b90ad67b1d2602c80a3813fd8",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Support label",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-125.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2068.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 260711,
+   "sha256": "30b7fa2fce5755babca32b87c10e551f0fee13f7cec490d377dd95157aa932c8",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Bonnet striker",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-126.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2069.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 457042,
+   "sha256": "3fe6a65ff50392c8963e7e67d6a9932e58d5da185cee75097347651015fd1b0d",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Latch",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-128.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2071.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 611252,
+   "sha256": "2954eaa70d9da13a07c9eb647af14938373aeb74e991ffd3cd25822b0eb33612",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Bonnet raised, gas spring and tower",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-129.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2072.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 510768,
+   "sha256": "ab80abcfc4910936187c29f3ea97c559fad969ba1d97d7cd2df3819102e75e1e",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Spring on opposite side",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-130.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2073.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 305425,
+   "sha256": "e1ce964f59ca2e229e283da2d7f644753f0173de130e314f4acb8476a6523ca5",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Bonnet hinge",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "ssvman-131.jpg",
+   "url": "https://images.collectingcars.com/065162/MMP-2074.jpg",
+   "width": 2048,
+   "height": 1365,
+   "format": "JPEG",
+   "bytes": 277986,
+   "sha256": "bfef84e5371962b3adb08cfadae1503b351b59405d519b79d7eeed8e8600a760",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Pivot and spring",
+   "restriction": "2016 manual, blue. VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence."
+  },
+  {
+   "photo": "vf16cat-004.jpg",
+   "url": "https://carsales.pxcrush.net/car/cil/holdaded.jpg",
+   "width": 750,
+   "height": 500,
+   "format": "JPEG",
+   "bytes": 39706,
+   "sha256": "4e0cfa7cba00b0e618a1ecf098d98a69b5ed142a102a817030f5665a2c06ef79",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Small catalogue frontal view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vf16cat-005.jpg",
+   "url": "https://carsales.pxcrush.net/car/cil/hold9yil.jpg",
+   "width": 750,
+   "height": 500,
+   "format": "JPEG",
+   "bytes": 39384,
+   "sha256": "4a2d4248fd791fb97f6699485c3bd156a22703305151d52de3253cba2121224e",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Small catalogue frontal view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vf16cat-007.jpg",
+   "url": "https://carsales.pxcrush.net/car/cil/hold9ylm.jpg",
+   "width": 750,
+   "height": 500,
+   "format": "JPEG",
+   "bytes": 42350,
+   "sha256": "35f6f61597eacb4002c542ae6b2efdf23ecaac22a0c824f4eabbb78e13e44d82",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Small catalogue frontal view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vf16cat-009.jpg",
+   "url": "https://carsales.pxcrush.net/car/cil/holda50n.jpg",
+   "width": 750,
+   "height": 500,
+   "format": "JPEG",
+   "bytes": 42096,
+   "sha256": "df7c9fc7be9926f9e3468812b3e4829e4ec6400ae180c55890f411a6411eef7b",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Small catalogue frontal view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vf16cat-010.jpg",
+   "url": "https://carsales.pxcrush.net/car/cil/holdadc4.jpg",
+   "width": 750,
+   "height": 500,
+   "format": "JPEG",
+   "bytes": 38841,
+   "sha256": "2f6aa216d328460b5d8fe9869368388a2e89d5f248b6e1c457c70154d3ef6b7c",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Small catalogue frontal view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vf16cat-013.jpg",
+   "url": "https://carsales.pxcrush.net/car/cil/holda4o9.jpg",
+   "width": 750,
+   "height": 500,
+   "format": "JPEG",
+   "bytes": 42391,
+   "sha256": "0975fd67e1ff2a2ec29a7218ac87524bceb77a70c9c7248d352744f77f3a7deb",
+   "group": 57,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Small catalogue frontal view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ465-000.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/60154/holden-commodore-vfii3.jpg",
+   "width": 2000,
+   "height": 1334,
+   "format": "JPEG",
+   "bytes": 506475,
+   "sha256": "0250c85bb064bc437207657d01018bdfaa152910549c2b4a903c2866511322af",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Red sedan, moving",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ465-004.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/60156/holden-commodore-vfii6.jpg",
+   "width": 2000,
+   "height": 3105,
+   "format": "JPEG",
+   "bytes": 1385006,
+   "sha256": "00ec33f1e85e5dadc1ca30f22fb6839ef7ad2d40eba1bb4d35ffd0bdc6ca5cd3",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Hood at sunset",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ465-005.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/60151/holden-commodore-vfii5.jpg",
+   "width": 2000,
+   "height": 1334,
+   "format": "JPEG",
+   "bytes": 515375,
+   "sha256": "43a64096a8dec4a00b9db63709e972b4caba7b9fe233eda042f2149277bf3be0",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Sedan rear",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ465-006.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/60153/holden-commodore-vfii.jpg",
+   "width": 2000,
+   "height": 1125,
+   "format": "JPEG",
+   "bytes": 767631,
+   "sha256": "cdbd7690f382a64dbf02c93039eb7eb7f8d0be82952860f744ec0cb1020d5f74",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Sedan on road",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ465-007.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/60152/holden-commodore-vfii2.jpg",
+   "width": 2000,
+   "height": 3000,
+   "format": "JPEG",
+   "bytes": 980480,
+   "sha256": "0f0155790b977a4b31e399380812b7fada70f5c8af0db3331d2ab20a36b8c411",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Wheel",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ465-011.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/60155/holden-commodore-vfii4.jpg",
+   "width": 2000,
+   "height": 3001,
+   "format": "JPEG",
+   "bytes": 1386546,
+   "sha256": "8e9be250cf5e79b36295d43c648ef6762e35954fb922a4cc35d1d9cdc90231d0",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Red front lamp and lower chrome",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ465-013.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/60150/holden-commodore-vfii1.jpg",
+   "width": 2000,
+   "height": 1334,
+   "format": "JPEG",
+   "bytes": 578141,
+   "sha256": "58d2ed8bc2323f93e56cdd4a8a11af40807fb9731403eac5b96c682f8afb944d",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Tail and exhaust",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-000.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132654/170517nzhtbdriven06.jpg",
+   "width": 2000,
+   "height": 1388,
+   "format": "JPEG",
+   "bytes": 608781,
+   "sha256": "1e5d63b0dc89764cfb68cb537ede18da37eceed4884c9c74871bcd8cb67a4901",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, whole exterior",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-003.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132653/170517nzhtbdriven01.jpg",
+   "width": 2000,
+   "height": 1318,
+   "format": "JPEG",
+   "bytes": 559861,
+   "sha256": "167e70621a2ea9747012538a6b12b6141579da1264a401feabe268fe1ea5fb57",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, whole exterior",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-004.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132656/170517nzhtbdriven08.jpg",
+   "width": 2000,
+   "height": 1372,
+   "format": "JPEG",
+   "bytes": 448964,
+   "sha256": "69f022eee58c9d38ea52048c3866d4eb28341b9f1b7553d0935c0949f3761020",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, whole exterior",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-005.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132666/170517nzhtbdriven19.jpg",
+   "width": 2000,
+   "height": 1328,
+   "format": "JPEG",
+   "bytes": 513496,
+   "sha256": "b4320f3f689857ad0e61829edb20fa6a1863f50cb7f00fbf190d80cf6bb47867",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, dash and wheel",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-006.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132667/170517nzhtbdriven21.jpg",
+   "width": 2000,
+   "height": 1345,
+   "format": "JPEG",
+   "bytes": 291745,
+   "sha256": "d3ceae08639a66c2c5cc9d9b7b4fc6af7363b0522411a069fd583b079a7e79a6",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, tachometer",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-007.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132662/170517nzhtbdriven15.jpg",
+   "width": 2000,
+   "height": 1353,
+   "format": "JPEG",
+   "bytes": 397582,
+   "sha256": "a9044c6491f8fa8e2f03468ca5041ae225fc5ad564a0e9da4556730f1e166a8d",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, seat",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-008.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132652/170517nzhtbdriven04.jpg",
+   "width": 2000,
+   "height": 1342,
+   "format": "JPEG",
+   "bytes": 440900,
+   "sha256": "83aeae8477cf22743e8d2d57e1e48dc44f1a482686a45a7bb0f01b8029eaa486",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, whole exterior",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-010.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132669/170517nzhtbdriven23.jpg",
+   "width": 1048,
+   "height": 1179,
+   "format": "JPEG",
+   "bytes": 270478,
+   "sha256": "fd2c39b22a2b0e728cb2de8e37866d643c4bef9cd1243e2cd17485f21d1c6c22",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, whole exterior",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-012.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132668/170517nzhtbdriven22.jpg",
+   "width": 2000,
+   "height": 1282,
+   "format": "JPEG",
+   "bytes": 336824,
+   "sha256": "aa61b5f1003682939f49637007502ed24517541db97f663b73b68d19db536065",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, auto selector",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-013.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132664/170517nzhtbdriven20.jpg",
+   "width": 2000,
+   "height": 1290,
+   "format": "JPEG",
+   "bytes": 239438,
+   "sha256": "fbd6fa3e38e09ba15719ffab3e615d60bc86170c62e6883e84a0fa51e8e939f5",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, tachometer and trim",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-014.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132665/170517nzhtbdriven18.jpg",
+   "width": 2000,
+   "height": 1157,
+   "format": "JPEG",
+   "bytes": 423435,
+   "sha256": "7291af4c36ee714c98a6e519a51db47c6eae9d66b7b3c71722dad97efe3cfa03",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, display",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-016.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132663/170517nzhtbdriven17.jpg",
+   "width": 2000,
+   "height": 1324,
+   "format": "JPEG",
+   "bytes": 315191,
+   "sha256": "70e3f275f7cde154b833affdff0f7f67ab9baba9a2ee13e7e28c33e3302ee0c8",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, comfort switches",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-017.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132660/170517nzhtbdriven14.jpg",
+   "width": 1048,
+   "height": 1354,
+   "format": "JPEG",
+   "bytes": 235034,
+   "sha256": "db715cd5732641048723d426f46931c546b517c25e033fde15ac0d259804a26f",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, gearchange paddle",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-018.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132659/170517nzhtbdriven13.jpg",
+   "width": 1048,
+   "height": 1510,
+   "format": "JPEG",
+   "bytes": 323061,
+   "sha256": "73ec6e01fb3415ff4c332ee48b88e1805d9366aa94f7d63164b6d71c30404b68",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, brake calliper and rim",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-019.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132661/170517nzhtbdriven16.jpg",
+   "width": 2000,
+   "height": 1301,
+   "format": "JPEG",
+   "bytes": 268915,
+   "sha256": "6d382f729cead68ce470e77a5e46b9df02d3e66e8387bc729b65d970f40aab5d",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, trim stitching",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-020.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132658/170517nzhtbdriven11.jpg",
+   "width": 2000,
+   "height": 1299,
+   "format": "JPEG",
+   "bytes": 278798,
+   "sha256": "9d01a310419dd9cb3dabc6bb4d03cf517b2f5207c08093365062927dbf495a1c",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, SS script",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-021.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132657/170517nzhtbdriven12.jpg",
+   "width": 1048,
+   "height": 1531,
+   "format": "JPEG",
+   "bytes": 210559,
+   "sha256": "46b3df70060b520a7ad995902a42da3a56c38ab8ff51af1e9e33687cac49363a",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, side vent",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-024.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132655/170517nzhtbdriven10.jpg",
+   "width": 1048,
+   "height": 1518,
+   "format": "JPEG",
+   "bytes": 247141,
+   "sha256": "161727456bc9ece85048972d3541640c99e29e9ea2514fa1d951de6946954ce3",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, boot badge",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-026.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132651/170517nzhtbdriven03.jpg",
+   "width": 2000,
+   "height": 1343,
+   "format": "JPEG",
+   "bytes": 419058,
+   "sha256": "f3edaf0762b62b942e29152e820f918cc2a83de9815ea070f80bf57741e58050",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, whole exterior",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-027.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132650/170517nzhtbdriven02.jpg",
+   "width": 2000,
+   "height": 1263,
+   "format": "JPEG",
+   "bytes": 339613,
+   "sha256": "03bc42326e96c69a713a2adf080b59b60653d449030d0ad0e7823ecc03bfbcd5",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, wheel and tyre",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfNZ744-028.jpg",
+   "url": "https://www.drivencarguide.co.nz/media/132649/170517nzhtbdriven05.jpg",
+   "width": 1048,
+   "height": 1432,
+   "format": "JPEG",
+   "bytes": 333372,
+   "sha256": "545f10563f0803a9531210053842ef6cef3614184db90b06a1e48874b7bedfcc",
+   "group": 62,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "Green sedan, whole exterior",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU402-000.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/9edff6fe-Holden-VF-II-Commodore-Main.jpg",
+   "width": 1422,
+   "height": 948,
+   "format": "JPEG",
+   "bytes": 148882,
+   "sha256": "0b9c166fc5a502c94aa3363d6e44143ff786516aa4887f88aa77a62fe4a4ff93",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU402-005.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2021/02/cf941707-holden-vf-ii-commodore-rear.jpg",
+   "width": 1422,
+   "height": 948,
+   "format": "JPEG",
+   "bytes": 135701,
+   "sha256": "0954622c7c7628de815323a40914b271bbc8d43a49b907a271adb4e27c249b82",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU158-000.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/e2b35644-Holden-VF-II-Commodore-main.jpg",
+   "width": 1422,
+   "height": 948,
+   "format": "JPEG",
+   "bytes": 258086,
+   "sha256": "827bf9ac7c08fbdafad3bb32522b4b7aad6c88862991cabade192ae4c1aeeeea",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU158-004.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/59ed9d30-holden-vf-ii-commodore-2.jpg",
+   "width": 658,
+   "height": 439,
+   "format": "JPEG",
+   "bytes": 49644,
+   "sha256": "4fdb48a71afd8f9c6a5ad2967b08836faed5332e31c3f3ebe66a75fc5ef015a2",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU158-005.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/329b3fa0-holden-vf-ii-commodore-1.jpg",
+   "width": 658,
+   "height": 439,
+   "format": "JPEG",
+   "bytes": 50071,
+   "sha256": "dcf528e6b0edec833cca0977d5010bc0f17a35d72f210bc9dd4ada476689f972",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU158-006.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/ad9a2b32-holden-vf-ii-commodore-4.jpg",
+   "width": 658,
+   "height": 439,
+   "format": "JPEG",
+   "bytes": 62838,
+   "sha256": "16676bbc43b18d00b771f8e61898e64ffc4a35c7879a84cf417a5b14a6e64f4e",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU158-007.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/18185846-holden-vf-ii-commodore-5.jpg",
+   "width": 658,
+   "height": 439,
+   "format": "JPEG",
+   "bytes": 52191,
+   "sha256": "b00969342672f02770682b74c4cb2e4e188df5af4b62186765dfadcdb428f502",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU234-000.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/dc772e6a-Holden-VF-II-SS-main.jpg",
+   "width": 1422,
+   "height": 948,
+   "format": "JPEG",
+   "bytes": 219374,
+   "sha256": "97877fe912da3eaa2c08b2045ad898499939df7414acbae13446871111358282",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU234-008.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/6fe24de5-holden-vf-ii-ss-engine.jpg",
+   "width": 658,
+   "height": 439,
+   "format": "JPEG",
+   "bytes": 80139,
+   "sha256": "e63152a9a63be95575e319c37a926dacd859028f435b6eab29b842c3a189cef5",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "LS3 bay, angled",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU253-000.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/7628b560-Holden-VF-II-Commodore-main.jpg",
+   "width": 1422,
+   "height": 948,
+   "format": "JPEG",
+   "bytes": 252153,
+   "sha256": "b5f8840921256da112a2227b34664fab5a108f14fac14282ad4b6acb1753b871",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU253-004.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/906eb3d5-holden-vf-ii-commodore-engine.jpg",
+   "width": 1422,
+   "height": 948,
+   "format": "JPEG",
+   "bytes": 165252,
+   "sha256": "9873d43ba5d8d8ddbc933261b76cea9d8b9c1df61f2220567700a36dc05d51ab",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "LS3 cover and dipstick",
+   "restriction": "Same photo as reviewVF-005. Wider frame, a shared detail only."
+  },
+  {
+   "photo": "vfAU253-007.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2021/02/d9bd6a7d-holden-vf-ii-commodore-front.jpg",
+   "width": 1422,
+   "height": 948,
+   "format": "JPEG",
+   "bytes": 227837,
+   "sha256": "f3abbc7e29fa9ea53a893b4c0fdfd2c020eea877744e72a8cbf589b685013003",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU253-013.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/7d8eabc1-holden-vf-ii-commodore-rear.jpg",
+   "width": 1422,
+   "height": 948,
+   "format": "JPEG",
+   "bytes": 209335,
+   "sha256": "080db6e2ab9d98b0a307100fda0439aa7a15df4aa7923746570f39ae004436d5",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
+  },
+  {
+   "photo": "vfAU253-016.jpg",
+   "url": "https://media.whichcar.com.au/uploads/2025/02/c5aedd46-holden-vf-ii-commodore-old-and-new.jpg",
+   "width": 1422,
+   "height": 948,
+   "format": "JPEG",
+   "bytes": 276497,
+   "sha256": "10f4b6f3be550cd5e3a2fb2eb9fb4ef7806bdc9ef3a4907d7917ccb687cd2e27",
+   "group": 64,
+   "subject": "Commodore VF SS V Redline Sportwagon",
+   "slots": [
+    16
+   ],
+   "status": "related",
+   "view": "VF II sedan, trim or press view",
+   "restriction": "Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon."
   }
  ]
 }

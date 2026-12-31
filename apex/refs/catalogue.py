@@ -8,8 +8,8 @@ from pathlib import Path
 import collections,csv,json,re
 from qualify import initial,here,dest
 subjects=['Boost','DJ','Wingo','Snot Rod','Lightning McQueen','Sally','Doc Hudson','The King','944 Turbo S','911 Turbo S 930','DB5','V8 Vantage 1977','V8 Vantage 2005','Vantage 2025','730d xDrive M Sport','V70 R P2','Commodore VF SS V Redline Sportwagon']
-group_names={32:'press and secondary photography',35:'manufacturer and independent collections',36:'exterior, press and auction samples',37:'auction galleries and road test',39:'auction, UK press and German show collections',42:'publicity stills',43:'film frames',44:'film detail frames',47:'French publicity gallery',48:'character illustrations',51:'UK auction vehicle, illustration and press',52:'UK auction vehicle details',53:'additional film frames'}
-which={8:'p1988b early944',9:'p1989 pr1989 p1987b',10:'launch5',11:'maker77 bolt aft77',12:'a66pc a66pe press43 aston43',14:'mSport g11uk g11iaa g11launch',15:'p2press p2vc v70auto',16:'vfr ssv1 ssv2 ssvfS ssvfS2 reviewVF'}
+group_names={32:'press and secondary photography',35:'manufacturer and independent collections',36:'exterior, press and auction samples',37:'auction galleries and road test',39:'auction, UK press and German show collections',42:'publicity stills',43:'film frames',44:'film detail frames',47:'French publicity gallery',48:'character illustrations',51:'UK auction vehicle, illustration and press',52:'UK auction vehicle details',53:'additional film frames',55:'Holden Redline sedans, shared equipment',57:'Redline lights, bay, hinges and trim',62:'NZ Holden test vehicles',64:'Australian VF II launch photography'}
+which={8:'p1988b early944',9:'p1989 pr1989 p1987b',10:'launch5',11:'maker77 bolt aft77',12:'a66pc a66pe press43 aston43',14:'mSport g11uk g11iaa g11launch',15:'p2press p2vc v70auto',16:'vfr ssv1 ssv2 ssvfS ssvfS2 reviewVF ssvauto ssvman vf16cat vfNZ465 vfNZ744 vfAU402 vfAU234 vfAU158 vfAU253'}
 owner={v:k for k,V in which.items()for v in V.split()}
 p2views={
  1:'high front three-quarter',2:'front three-quarter',3:'front three-quarter',4:'side facing left',5:'rear three-quarter',6:'high rear',7:'rear',
@@ -26,6 +26,26 @@ def filmposes():
    assert q['slot'] in range(8)
    shots[k].append(q)
  return shots
+ssvauto={
+ 0:'Front three-quarter',1:'Head-on',2:'Front three-quarter',3:'Side left',4:'Rear three-quarter',5:'Rear',6:'Opposite rear',7:'Side right',8:'Low front quarter',
+ 9:'Grille and bumper',10:'Headlight, top grille',11:'Opposite grille side, LS3 script',12:'Lower lamp strip and aperture',
+ 13:'Headlight, right',14:'Centre grille and emblem',15:'Headlight and LS3 script',16:'Headlight, left',17:'Lower lamp strip, chrome return',18:'Lower aperture, nose',19:'Bonnet vents, both',
+ 20:'Bonnet and shoulder',21:'Vent detail',22:'Windscreen lower corner',24:'Front three-quarter',25:'Front wheel, arch and vents',26:'Sedan tail lamp and flank',
+ 27:'Sedan exhaust and boot spoiler',28:'Rear fascia',35:'Sedan rear lamp',42:'Rear window',49:'Rear corner and wheel',56:'Door and badge',63:'Door pillars and mirror',
+ 64:'Rear rim',65:'Front rim, side vent',66:'Opposite front corner',67:'Front door and mirror',68:'Rear door, wheel and brake',69:'Front vent, mirror, corner',70:'Wheel and vent',
+ 77:'Five-spoke wheel and Brembo script',84:'Rear wheel',91:'Front wheel',98:'Brake detail',105:'Tyre detail',112:'Dash and seat',119:'Glovebox and trim',
+ 126:'Gauges',133:'Pedals',140:'Selector',147:'Rear cabin',154:'Rear bench',161:'Rear bench, headrests',168:'Driver seat',175:'Sill',182:'Door handle',189:'Rear door',196:'Window switch',197:'Door controls',198:'Speaker grille',199:'Door jamb',200:'Door sill',
+ 202:'LS3 full bay, elevated',203:'LS3 through open hood, nose latch',204:'Engine cover ribs, V8 relief',
+ 205:'Engine cover in perspective',206:'Suspension tower and brake reservoir',207:'Opposite angle on brake lines',
+ 208:'Electrical box and cap',209:'Front housing and yellow cap',210:'Radiator cap and latch',211:'Accessory pulley, front',
+ 212:'Belt and idler behind intake',213:'Resonator, ribbed duct',214:'Filter box and cold air inlet',215:'Blue cap and radiator',216:'Radiator and left support',224:'Underside and sill',231:'Exhaust tips and rear silencer'}
+ssvman={
+ 0:'Front three-quarter right',1:'Head-on',2:'Front three-quarter left',3:'Side, facing right',4:'Rear three-quarter',5:'Rear',6:'Rear three-quarter',7:'Side facing left',8:'Front and bonnet',
+ 9:'Grille and lamp housings',10:'Projector and inner lens',11:'Opposite headlamp',12:'Wheel arch and blade',13:'Grille mesh and chin',14:'LS3 script',
+ 15:'Bonnet vent',16:'Other bonnet vent',17:'Rear lens',18:'Rear lens',19:'Rear spoiler',20:'Dual pipe termination',21:'Other exhaust tips',22:'Mirror cap',23:'Mirror glass',24:'Mirror base',
+ 33:'Door handle',44:'Gear lever',55:'Air conditioning',66:'Rear seats',77:'Speaker',88:'Door latch',99:'Front door',110:'Boot interior',112:'Boot sill',113:'Boot hinge',114:'Opposite boot hinge',
+ 115:'Wide LS3 engine compartment',116:'V8 relief',117:'Filler cap',118:'Hydraulics',119:'Brake reservoir and tower',120:'Jump post',121:'Yellow cap and fuse box',122:'Electrical box',
+ 123:'Radiator and washer',124:'Support label',125:'Bonnet striker',126:'Latch',128:'Bonnet raised, gas spring and tower',129:'Spring on opposite side',130:'Bonnet hinge',131:'Pivot and spring',132:'Bonnet hinge, upper',143:'Underside'}
 def select(n,row,poses):
  p=row['photo'];z=p.split('-')[0];num=int(p.rsplit('-',1)[1].split('.')[0])
  grouping='review';slots=[];view='awaiting visual review';limit='Confirm year, trim, ride height and visible part before use.'
@@ -45,8 +65,25 @@ def select(n,row,poses):
    view=p2views.get(num,'exterior mirror'if 26<=num<=29 else 'cabin detail')
    limit='Single dark-blue 2004 UK right-hand-drive automatic car. Confirm standard suspension, wheels and market equipment. Do not reproduce its registration.'
   if z=='reviewVF':
-   view='2016 wagon road test'
-   limit='Check Series II trim. The original image is below Full HD.'
+   view={1:'Right front full wagon',3:'Right rear full wagon',5:'V8, brake modulator, yellow dipstick',7:'Brembo detail'}[num]
+   grouping='observed' if num<5 else 'related'
+   limit='2016 wagon road test. Below Full HD. Do not infer paint colour from shadow.' if num<5 else 'Inset detail, trim shared across body styles. Photo subject may differ from the road test.'
+   if num==5:limit+=' Same photograph as vfAU253-004. Count once.'
+  if z in ('ssvauto','ssvman'):
+   view=(ssvauto if z=='ssvauto'else ssvman)[num]
+   grouping='related'
+   limit=('2017 automatic, black.' if z=='ssvauto'else '2016 manual, blue.')+' VF II Redline sedan. Use only shared equipment after cross-check. No wagon roof, doors aft of B pillar, hatch, rear suspension or taillamp evidence.'
+  if z=='vf16cat' or z.startswith(('vfNZ','vfAU')):
+   grouping='related'
+   limit='Confirm body style and detail in a separate view. Do not use a sedan roof, tail, tray or boot to define the wagon.'
+   view='VF II sedan, trim or press view'
+   if z=='vf16cat':view='Small catalogue frontal view'
+   if z=='vfNZ465':view={0:'Red sedan, moving',4:'Hood at sunset',5:'Sedan rear',6:'Sedan on road',7:'Wheel',11:'Red front lamp and lower chrome',13:'Tail and exhaust'}[num]
+   if z=='vfNZ744':view='Green sedan, '+({5:'dash and wheel',6:'tachometer',7:'seat',12:'auto selector',13:'tachometer and trim',14:'display',16:'comfort switches',17:'gearchange paddle',18:'brake calliper and rim',19:'trim stitching',20:'SS script',21:'side vent',24:'boot badge',27:'wheel and tyre'}.get(num,'whole exterior'))
+   if z=='vfAU253' and num==4:
+    view='LS3 cover and dipstick'
+    limit='Same photo as reviewVF-005. Wider frame, a shared detail only.'
+   if z=='vfAU234' and num==8:view='LS3 bay, angled'
   if z=='v70auto':
    view=['front moving','rear moving','tilted front','side profile','nose detail','dashboard','cutaway'][num]
    limit='Early press vehicle. Confirm details against stationary 2004 shots.'

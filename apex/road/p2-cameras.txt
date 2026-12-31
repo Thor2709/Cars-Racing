@@ -1,0 +1,236 @@
+# 777 x 517. Front axle x=0, positive rearward. y toward car left; z above the ground. Millimetres.
+# Coordinates after '*' are opposite across the car. Door handles are the centre of recess.
+# width_of_prior is the one-sigma residual scale for the numerical fit, NOT a physical uncertainty.
+# Components marked zero are held fixed at nominal scale for this provisional solution.
+point     x     y      z     sx sy sz
+fh        0     827   315     0 18 8
+rh        2756  820   315     0 18 8
+frontLip -933     0   143    52  0 24
+frontTag -936   260   357    51  0 40
+frontBadge -885    0   523    51  0 39
+headIn   -827   414   620    58 58 42
+headOut  -670   802   613    60 45 42
+fog      -858   638   232    60 58 40
+mirror    650   972   940    62 54 58
+windLow   469   832   901    88 64 51
+windHigh 1381   636  1345    85 70 67
+backA    1694   672  1335    62 46 56
+frontB   1548   789   957    62 46 56
+backB    2410   669  1350    68 46 56
+frontC   2519   779   981    89 46 54
+backC    3485   644  1369    84 54 56
+lastC    3501   735  1022    80 54 63
+fHandle  1420   872   857    82 35 56
+rHandle  2334   867   885    82 35 56
+fTrim     436   894   517    60 22 64
+rTrim    2330   875   560    66 32 62
+rearPillar 3560 642  1402    72 50 43
+backLamp 3605   800  1007    67 52 53
+lampFoot 3651   815   731    66 43 58
+rearTag  3666   260   713    64  0 60
+rearLip  3776     0   213    54  0 58
+# '@' id angle scale px/m, origin_i,j (origin is the axle midpoint, 720 mm up), distance mm
+@ 4 0 128 375 300 10900
+fh 188.8 352
+rh 564 351.5
+headOut 115 303 3
+mirror 295 264 3
+windLow 249 271 3
+windHigh 362 221 5
+backA 412 218
+frontB 399 266
+backB 510 215
+frontC 531 261
+backC 641 215
+lastC 653 257
+fHandle 382 284
+rHandle 505 279
+fTrim 249 324
+rTrim 501 314
+rearPillar 646 208
+backLamp 670 257
+lampFoot 674 300
+@ 9 180 128 403 318 10900
+fh 594.3 369.3
+rh 219.1 369.1
+headOut 676 319 3
+mirror 482 281 3
+windLow 534 287 3
+windHigh 423 239 5
+backA 369 237
+frontB 380 283
+backB 272 236
+frontC 247 281
+backC 151 238
+lastC 139 279
+fHandle 393 301
+rHandle 270 297
+fTrim 530 339
+rTrim 276 332
+rearPillar 148 233
+backLamp 121 284
+lampFoot 119 319
+@ 13 -90 213 386 262 6600
+frontLip 386 460
+frontTag 480 384
+*frontTag 293 384
+frontBadge 387 325
+headIn 548 284
+*headIn 226 283
+headOut 636 284 3
+*headOut 137 284 3
+fog 601 427
+*fog 172 426
+mirror 612 210
+*mirror 157 209
+windLow 589 223 3
+*windLow 184 223 3
+windHigh 517 137 4
+*windHigh 250 137 4
+@ 7 90 171 382 289 8300
+rearTag 319 293
+*rearTag 445 293
+rearLip 382 412 3
+rearPillar 255 146
+*rearPillar 511 146
+backLamp 205 239
+*backLamp 560 236
+lampFoot 201 314
+*lampFoot 563 312
+@ 3 -58 99 456 328 9700
+fh 481 393
+rh 608 365
+frontLip 312 417 3
+frontTag 342 385
+*frontTag 284 382
+frontBadge 316 361
+headIn 382 346
+*headIn 274 342 3
+headOut 440 347 3
+fog 398 406
+*fog 260 396
+mirror 530 301
+windLow 488 311 3
+*windLow 337 307 4
+windHigh 511 262 4
+*windHigh 414 262 4
+backA 538 263 3
+frontB 550 306 3
+backB 569 263 3
+frontC 591 301 3
+backC 596 264 3
+lastC 618 298 3
+fHandle 554 319 3
+rHandle 592 313 3
+fTrim 508 361 3
+rTrim 593 340 3
+rearPillar 601 259 3
+backLamp 625 300 3
+lampFoot 630 328 3
+@ 10 -137 142 414 281 7300
+fh 374.5 376.5
+rh 128 330
+frontLip 617 409 3
+frontTag 595 366
+*frontTag 671 360
+frontBadge 634 328
+headIn 533 311
+*headIn 682 299 3
+headOut 448 311 3
+fog 518 400
+*fog 685 377 3
+mirror 280 239
+windLow 342 252
+*windLow 544 234 4
+windHigh 286 174 4
+*windHigh 446 176 4
+backA 241 173
+frontB 222 236
+backB 183 174
+frontC 149 228
+backC 123 175 3
+lastC 99 224 3
+fHandle 224 260
+rHandle 151 251
+fTrim 320 328
+rTrim 155 291
+rearPillar 120 169 3
+backLamp 91 225 3
+lampFoot 84 266 3
+@ 5 41 128 359 311 7900
+fh 135.5 369
+rh 420 374
+mirror 208 276
+windLow 197 285 4
+windHigh 287 228 5
+backA 316 223
+frontB 292 275
+backB 398 215
+frontC 408 269
+backC 522 208
+lastC 519 263
+fHandle 270 296
+rHandle 369 290
+fTrim 176 340
+rTrim 367 327
+rearPillar 541 198
+*rearPillar 650 205 3
+backLamp 536 260 3
+*backLamp 671 252 3
+lampFoot 541 313
+*lampFoot 677 310 4
+rearTag 594 297
+*rearTag 641 295
+rearLip 631 380 3
+# Check photos. '+' points aim a new camera. Others are scored, never included in the optimisation.
+@ 1 -133 78 276 355 12200 hold
++fh 279 400
++rh 146 385
++frontTag 388 392
++*frontTag 423 389
++windLow 263 341
++rearPillar 145 301
+frontLip 400 413
+frontBadge 405 373
+headIn 359 365
+headOut 316 365
+fog 350 409
+mirror 232 332
+windHigh 234 303
+backA 211 302
+frontB 205 334
+backB 181 302
+frontC 165 332
+backC 146 304
+lastC 131 330
+fHandle 203 346
+rHandle 165 342
+fTrim 252 377
+rTrim 163 363
+backLamp 126 330
+lampFoot 120 354
+@ 8 130 135 422 312 7120 hold
++fh 670 334
++rh 528 383
++rearTag 320 287
++*rearTag 216 283
++rearPillar 400 145
++*rearPillar 173 152
+rearLip 253 401
+backLamp 430 239
+*backLamp 138 232
+lampFoot 432 312
+*lampFoot 130 298
+mirror 649 236
+windLow 633 245
+windHigh 565 169
+backA 552 171
+frontB 584 240
+backB 505 166
+frontC 524 238
+backC 424 157
+lastC 443 239
+fHandle 610 267
+rHandle 558 265
+fTrim 658 307
+rTrim 564 314

@@ -45,7 +45,7 @@ if 'app' in parts:
  fromdir(app/'refs','round[0-9]* motor[0-9]* motorsky* dawns* *.py *.psv')
  fromdir(app/'cars','src/*.rs src/*.c src/*.cpp src/*.py src/*.glsl *.sh *.json align/*')
  fromdir(app/'astro','*.mjs *.cjs *.js *.json *.md')
- fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md *.glsl src/* matches/*.json')
+ fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md p2-cameras.txt *.glsl src/* matches/*.json')
  fromdir(root/'Zandvoort','*.txt')
 if 'updates' in parts:
  fromdir(app/'docs','*.md')

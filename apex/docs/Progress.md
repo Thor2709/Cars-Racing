@@ -160,3 +160,7 @@ Verified all 2,234 files in the GitHub download and the five Drive ZIPs. The pub
 ### 15:40 UTC · New reference measurements for 06
 
 Checked 30 held-back detail marks against eight existing film meshes, compared the early V8 Vantage through four additional cameras and measured both sides and ends of the dark-blue P2. The 15:46 set contains ten individual review sheets. These are cumulative model comparisons and new reference tests. No track or game mesh changes were made during this interval. All five glass reference angles and four P2 drawings passed the data checks.
+
+### 16:12 UTC · Two estates, 3D reference points and engine timing
+
+The nine-camera P2 study reduced the error in both test views. In the worst sensitivity test the upper corner of one window shifted 77.5 mm. The latest [two-estate review](EstateEngineering.md) records this issue along with the 2004 service values, VF II shared-part studies, photographic repeat checks and five passing timing tests. The public 05 source, its complete Drive ZIP set and the private release remain unchanged. Two private photo sheets cover the current interval.

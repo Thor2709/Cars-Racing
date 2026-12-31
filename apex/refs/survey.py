@@ -9,6 +9,8 @@ import sys,json,re,html,os
 root=Path(__file__).parent
 cache=Path(os.environ.get("PHOTO_REVIEW",root))
 def scan(path,url):
+ with path.open('rb') as handle:
+  if handle.read(4)==b'%PDF':return dict(title='PDF document',source=url,photos=[],links=[])
  data=path.read_text(errors="ignore")
  page=BeautifulSoup(data,'html.parser')
  title=page.title.get_text(" ",strip=True)if page.title else ""
@@ -37,7 +39,7 @@ def survey(n):
  for row in (root/('motor'+n)).read_text().splitlines():
   key,url=row.split(' ',1)
   p=cache/key
-  if not p.exists()or p.stat().st_size<10000:continue
+  if not p.exists()or p.stat().st_size<360:continue
   result=scan(p,url)
   found[p.name]=result
   print(p.name,len(result['photos']),len(result['links']),result['title'][:72],flush=True)

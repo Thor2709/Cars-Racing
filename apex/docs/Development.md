@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 15:40 UTC
+## Development build 05 · 31 December, 16:12 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -178,6 +178,14 @@ The film-camera review flagged further work on engineering and appearance. The 0
 **Early V8 Vantage.** Four new photographs, each 4,800 pixels wide, independently show a better outer silhouette and worse side glazing in 05 than 04. The 2006 model-year vehicle is a related early 4.3. The 2005 target retains its own specification. [An isolated pane test](Glass06.json) fitted two views and tested two others plus a different press shot. In the three checks, overlap moved from 45.9%, 66.8% and 53.3% to 73.8%, 78.2% and 80.9%. The independent press result is still below 04’s 83.1%. Rebuild the openings, roof, trim and door panels before committing any correction.
 
 **V70 R P2.** The [four-view drawing](../media/road/06/p2-guides.jpg) and [registered side profiles](P2Projections.json) use a dark-blue 2004 British five-speed automatic. The raw images are 1,733 × 1,153. We measured 375.2 and 375.0 pixels between the hubs in 777-pixel working views. The body lengths in the two photographs are around 1.6 times this distance. Perspective makes those ratios unsuitable as physical dimensions. The early six-speed manual specification of 220 kW and 400 Nm must stay separate from the photographed automatic. The estate models and operating engines have yet to be built.
+
+### 16:12 UTC · Two estates, 3D reference points and engine timing
+
+The [new engineering report](EstateEngineering.md) covers the 2004 P2 Magic Blue automatic and the MY16 VF II SS V Redline Sportwagon in Red Hot. These are studies for 06. The game stays at 05 with 15 selectable vehicles. No site update or release archive is due for a photo study.
+
+The [Volvo estimates](P2Bundle.json) use 145 observations across seven photos. Another 37 observations in two views improved from 6.36 to 3.64 px median error. The rear glass and far lamp remain uncertain. The [Holden diagrams](../media/road/06/vf-guides.jpg) distinguish the wagon body from two sedans used only for part study. The [library](ReferenceLibrary.json) has 1,370 candidates. Comparing 35,785 pairs of Volvo and Holden photos identified 107 potential overlaps. Those counts do not certify viewing coverage.
+
+The 2004 Volvo service table resolves the automatic's 350 Nm and 220 kW at 6,000 rpm. For the wagon LS3 use 570 Nm and 304 kW. Five Rust tests passed for crank timing, uneven collector pulses and slider-crank motion. There is no engine audio or running engine model for these two vehicles in 05. Exact masses, axle loads, bonnet motion and acoustic transfer still need verification.
 
 ## Checkpoint 01 · Historical record
 

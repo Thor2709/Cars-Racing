@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 15:40 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 16:12 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -209,3 +209,10 @@ Verify camera assumptions with stationary views, especially for the 944, 930 and
 - [x] Test the early Vantage glass regression under four additional cameras. Measure a glass-only alternative on held-back photos.
 - [x] Trace front, rear, left and right P2 views and locate inlet, bonnet and light details. Confirm automatic versus manual specifications before setting the powertrain.
 - [ ] Continue finding independent source angles and close-ups. Rebuild affected parts in the order supported by the evidence. Repeat daylight, lamp and night tests as the geometry changes. Keep 05 playable until the next full release is validated.
+
+#### 16:12 UTC · Two estates, 3D reference points and engine timing
+
+- [x] Check the early automatic Volvo torque and firing order, LS3 dimensions and firing order. Keep total toe separate from per-wheel settings and tare separate from kerb weight.
+- [x] Add a 3D fit with reserved views, a camera isolation test, common-equipment diagrams, a photographic repeat survey for both estates and a Rust engine timing experiment.
+- [ ] Find independent, left-side and top-down Sportwagon coverage. Validate the P2 glass corner, hinge movement, ride height, fuel, trim and suspension against additional sources. Keep gathering the strongest film and physical-car material before model changes.
+- [ ] Test phase and sound on real load sweeps before connecting either car to a race. Continue the half-hour owner review at each interval. At every release upload and verify the entire Three.js ZIP set, update the source, reports and latest authorized site. Check Drive for stop or further owner instructions.
