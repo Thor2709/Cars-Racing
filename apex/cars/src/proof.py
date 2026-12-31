@@ -14,6 +14,26 @@ ctx=gl.create_standalone_context(backend='egl')
 W=int(os.getenv('PX','1000'));H=round(W*.6)
 fb=ctx.simple_framebuffer((W,H),components=4,samples=4)
 dest=ctx.simple_framebuffer((W,H),components=4)
+def studio_shader():
+ src=Path("src/studio.glsl").read_text()
+ folder=os.environ.get('OPTICS_STUDIO')
+ if not folder:return src
+ # Resolve the game's cameraPosition and viewMatrix in studio space. The
+ # uniform transforms flip x and z from the inspection frame to glTF.
+ inputs="""
+ uniform mat3 mat;
+ uniform vec4 screen;
+ uniform int newOptics;
+ #define cameraPosition (vec3(0.,.85,0.)+vec3(0.,0.,screen.w)*mat)
+ #define viewMatrix mat
+ """
+ inputs+='\n'.join((Path(folder)/(version+'.glsl')).read_text()for version in ('before','after'))
+ src=src.replace('void main(){',inputs+'\nvoid main(){')
+ sample="""
+ lit*=.234;
+ lit+=newOptics==1?lampReturn(Eye,N,a,m,rough):reflectedLamps(Eye,N,a,m,rough);
+ """
+ return src.replace('lit+=emiss*',sample+'lit+=emiss*')
 prog=ctx.program(vertex_shader="""#version 330
 in vec3 p,n;
 in vec2 uv;
@@ -30,7 +50,7 @@ void main(){
  gl_Position=vec4(v.xy*screen.z*vec2(.004, .00666666667)+screen.xy*d,d*.95-5.0,d);
  tex=uv;norm=mat*n;visibility=occ;Eye=vec3(-v.xy,d);altitude=p.y;
 }
-""",fragment_shader=Path("src/studio.glsl").read_text())
+""",fragment_shader=studio_shader())
 prog['base']=0;prog['orm']=1;prog['emit']=2
 white=ctx.texture((1,1),4,b'\xff'*4)
 def load(i,after,switches=None,comparison_indices=None):

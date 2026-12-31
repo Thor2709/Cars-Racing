@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 13:43 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 14:12 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -173,3 +173,15 @@ For each interval use one comparison image where practical. For every car touche
 - [x] Review the distance meshes, switches, time controls and telescope return. Compare 126 frames across four skies and make focused night checks.
 - [ ] Check brake spill on the grey Vantage, compare the far lamp and wing with independent views, and follow up on the remaining side-view discrepancy.
 - [ ] Retest the full seven-car set in both mesh resolutions. Repeat transport and offline checks on those files, then publish, link and verify the complete 05 checkpoint and its project ZIP.
+
+#### 14:12 UTC · One car per comparison and a new reference collection
+
+- [x] Adopt the 00:43 and 01:00 instructions. Prepare one comparison file for each changed car, with several full views, magnified details and a short report. Use a separate file for work on the circuit. Continue half-hour reviews during active work and retain complete checkpoint ZIPs.
+- [x] Refit the seven road cars’ reflected lighting to the physical lens panels and check the emitter transforms, vehicle switches and 944 pod interlock. Record where a full independent photographic check remains necessary.
+- [ ] Assemble a new high-quality reference library. Check source, variant, camera, resolution and which surfaces are visible. Keep the originals separate from game distribution. Exclude toys, early concept designs and unrelated trim. Use only approved members of the new collection for future visual fit decisions.
+- [ ] Collect both profiles, front, rear, four corners, roof, underbody, cabin and opening panels for each vehicle. Record each lamp, seal, badge, graphic, vent, wheel, tyre, speaker, pipe, reflector, fastener and engine detail where visible. Fit cameras and measure landmarks, outline errors and visible parts. Audit every model before another body revision. Repeat with held-out views. A missing view is an open question.
+- [ ] Add Volvo V70 R P2 in very dark blue. Verify year, market, factory colour, AWD system, gearbox, suspension and running mass. Resolve early versus facelift differences.
+- [ ] Add Holden Commodore VF SS V Redline Sportwagon in Red Hot. Confirm series, motor, rear equipment and brakes using an actual Redline wagon. Distinguish the 6.0-litre VF and 6.2-litre VF II before fixing the specification.
+- [ ] Research engine layouts and reference audio for all seventeen vehicles. Tie ignition events to crank angle, firing order, throttle and engine load. Resolve induction, catalysts, manifolds, exhaust and pipe delay where supported. Verify RPM, spectral character, engine braking, gear shifts, tyre speed, scrub, slip, surface and load against usable samples. Restrict redistribution to recordings with appropriate rights. Document inferred parts and sound where no real engine exists.
+- [ ] Model engine bays with openable front or rear covers, pivots, latches, internals visible from outside, moving auxiliaries and inspection cameras. Check collisions and synchronize motion with the simulation. Do not claim exact audio or geometry without a comparison.
+- [ ] Retain the existing driving, track, storage, site expiry, stop-file, checkpoint, archive and compression requirements. Continue the full-resolution check and final 05 release tests.

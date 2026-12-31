@@ -138,3 +138,9 @@ The seven revised cars now have separate light circuits and individual paint set
 ### 13:43 UTC · Lamp fit, body outlines and distance checks
 
 Compared the closer range and distance geometry for seven road cars. The [13:46 sheet](../media/updates/2026-12-31-1346.jpg) shows the same three angles of all seven, plus the four changed lamp assemblies, farther-view examples and two pairs of night screenshots. The [Geneva overlay](../media/road/05/lamps/fit/geneva/geometry.svg) keeps both the gains and the far-lamp regression visible. Building the final race meshes is underway.
+
+### 14:12 UTC · One car per comparison and a new reference collection
+
+- The two latest project notes refine the reference policy, split Drive reviews by car and add a Volvo V70 R P2, a Holden VF SS V Redline Sportwagon, detailed engine bays and physics-linked audio for all cars. See the plan for unresolved variant choices.
+- Rebuilt the light returns of all seven road models from their emitted geometry. Verified 58 sections, 126 nearby and distant states and 266 active section assignments. Checked 84 paired studio files. Four cars have additional on-circuit pairs in this review. Separate files are under [half-hour comparisons](../media/updates).
+- Started the new photo index with 195 distinct originals or source renditions. Use the qualified subset only for future body fits. Recheck the 2005 Vantage handle, current Vantage handle and BMW filler flap. No change to the published version or track this interval.

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {roadSpill} from './spill';
 // The small, coloured sources share the body pivot with their actual lenses.
 // Evaluate in body space so rolling wheels, steering and suspension all agree.
 // Each term represents an extended source with a short, smooth cutoff.
@@ -41,6 +42,7 @@ const illumination=/*glsl*/`
 `;
 const vec=()=>({value:Array.from({length:14},()=>new T.Vector4())});
 export function illuminate(body,id){
+  if(id>=8)return roadSpill(body,id);
   const rig=body.userData.rig;
   if(!rig.lamps.length&&!rig.neon.length&&!rig.stops.length&&!rig.jets.length)return null;
   const props={fixturePower:{value:new T.Vector4()},fixturePos:vec(),fixtureTint:vec(),fixtureCount:{value:0},shellSpace:{value:new T.Matrix4()}};

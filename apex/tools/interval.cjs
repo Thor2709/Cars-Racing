@@ -8,7 +8,7 @@ function data(file,mime='image/jpeg'){
  if(!p.startsWith(app+path.sep))throw Error(file);
  return 'data:'+mime+';base64,'+fs.readFileSync(p).toString('base64');
 }
-const d=JSON.parse(fs.readFileSync(process.argv[2]));
+function layout(d){
 const E=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 if(!/^[0-9-]+$/.test(d.id))throw Error(d.id);
 // A compact comparison can show two independent details per side.
@@ -87,11 +87,15 @@ ${whole(d.whole)}
 ${d.rows.map(([x,y,name,txt])=>'<section class="row"><article>'+[x,y].map(side).join('')+'</article><div class=caption><span>'+E(name)+'</span>'+E(txt)+'</div></section>').join('')}
 ${table(d.chart)}
 <aside>${d.notes.map(([x,y])=>'<div><strong>'+E(x)+'</strong>'+E(y)+'</div>').join('')}</aside><footer>${E(d.footer)}</footer>`;
+return body;
+}
 (async()=>{
  fs.mkdirSync('media/updates',{recursive:true});
  const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   const p=await b.newPage({viewport:{width:1960,height:700}});
+  for(const file of process.argv.slice(2)){
+  const d=JSON.parse(fs.readFileSync(file)),body=layout(d);
   await p.setContent(body,{timeout:120000});
   await p.evaluate(async()=>{
    await document.fonts.ready;
@@ -102,5 +106,7 @@ ${table(d.chart)}
    }
   });
   await p.screenshot({path:'media/updates/'+d.id+'.jpg',quality:93,fullPage:true,timeout:60000});
+   console.log(d.id);
+  }
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)});

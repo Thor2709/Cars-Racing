@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 13:43 UTC
+## Development build 05 · 31 December, 14:12 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -106,6 +106,28 @@ At 800 pixels across, the average gap to the near lamp fell from 20.28 to 8.66 p
 **The front lights now show through their housings more clearly.** I corrected the 1977 spotlights, the 2005 dipped and full beams, the current Vantage's three running lights and two separate projectors, and the BMW's reversing lamps and front projectors. Verified 1,372 settings combinations and 90 additional pop-up frames. The 126 game frames span two revisions, seven cars and four time settings. I checked the further housing changes separately.
 
 All seven models retain their 45 switched parts at both viewing distances. Dropping 84 replacement lists saved 49,572 bytes of index data on the new geometry. It increases the triangle count on distant cars. These figures only refer to that file. The final race and gallery models still need tests and complete package measurements. Checkpoint 04 remains the playable release.
+
+### 14:12 UTC · One car per comparison and a new reference collection
+
+**The playable version remains checkpoint 04.** This is a development review. Use Settings → Race → Time of day, or press T, to choose Day, Sunset, Night or Dawn. N opens the night telescope on the grid. The earlier build includes a high-resolution NASA star panorama, ESA catalogue data, lunar imagery and separate deep-sky photographs. The latest road-car work is still being tested.
+
+**What changed in the last half hour.** On each road car two local light positions gave way to a set measured from the emitting triangles of the exported lamp assemblies. Colour and power now follow the actual material and switch. Red light still reaches nearby cars and asphalt. A shader check prevents the road light from creating an extra bright spot on the boot of the car that generated it. The 2005 Vantage was the clearest example. These are short-range reflection estimates. Lamp intensities have no calibrated photometric units.
+
+| Vehicle | Local light sections per side including central sections | Earlier outline overlap, two angles | Largest fitting error at 800 px width |
+|---|---:|---|---|
+| [944 Turbo S](../media/updates/2026-12-31-1416-08.jpg) | 6 | 95.2%, 92.6% | Mirror 6.7 px |
+| [911 Turbo S](../media/updates/2026-12-31-1416-09.jpg) | 5 | 94.1%, 92.1% | Mirror 6.7 px |
+| [DB5](../media/updates/2026-12-31-1416-10.jpg) | 5 | 95.2%, 94.5% | Vent 6.5 px |
+| [1977 Vantage](../media/updates/2026-12-31-1416-11.jpg) | 8 | 95.8%, 94.4% | Mirror 5.3 px |
+| [2005 Vantage](../media/updates/2026-12-31-1416-12.jpg) | 13 | 94.3%, 91.7% | Handle 10.6 px |
+| [Current Vantage](../media/updates/2026-12-31-1416-13.jpg) | 11 | 94.1%, 94.8% | Handle 8.6 px |
+| [730d xDrive](../media/updates/2026-12-31-1416-14.jpg) | 10 | 95.4%, 94.8% | Fuel cap 11.8 px |
+
+The table records older camera fits for context. None of these overlaps establishes millimetre accuracy. No body was traced from a rejected photograph. The lighting test exercised 126 combinations of distance and switch state, including 266 active light sections. The separate electrical test covered 1,372 states and 90 pop-up frames. The controlled bench rendered both versions of the local reflection calculation with the same cameras, paint, lamp power and exposure. All 84 files decoded at 850 × 510 with distinct before and after hashes. The rendering process returned a nonzero status at the end without a diagnostic. Completed game-camera pairs are identified separately in the sheets. The comparison interval made no circuit changes.
+
+**Reference research.** The first intake of the [new library](ReferenceLibrary.json) indexes 195 different files. Of these, 104 exceed 1,920 × 1,080 in both directions and 50 reach 3,840 × 2,160. This includes unsuitable views. First inspection placed 26 outside the modelling set, 34 in related-model research, 69 in visual context, 13 in detail review and 53 in whole-car or camera review. The 1,500 px Pixar finals are useful for lighting, with a shortage of higher-resolution front, rear, roof and underside views. Concept sheets and toys are excluded. The 2025 Vantage has 4,500 px engine and trim images. A 15,362 px Volvo still shows the front corner. Current Holden candidates mix SS wagons and Redline sedans. An exact Redline Sportwagon is still required.
+
+**New instructions, 00:43 and 01:00 local time on 1 January.** Give each changed car its own half-hour image including multiple whole views, details and checks. Give a changed circuit its own image. Prioritise a new reference collection with direct, high-resolution close-ups, resolve equipment and study the current meshes before further body edits. Use the new approved set exclusively for subsequent visual fitting. Older fits stay in historical reports. Add a very dark blue P2 Volvo V70 R and Red Hot Holden VF SS V Redline Sportwagon. Research each engine, moving engine bay, working opening panel, load and RPM sound, exhaust path and tyre noise. These are outstanding tasks. A faithful match requires independent images and recorded measurements. The active roster still has fifteen cars. Keep the complete Three.js archive with each numbered checkpoint.
 
 ## Checkpoint 01 · Historical record
 

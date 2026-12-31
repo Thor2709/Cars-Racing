@@ -3,6 +3,7 @@ import {headlight,roadLights} from "./lamps";
 import {deposit} from "./scrub";
 import {flame} from "./afterfire";
 import {illuminate} from "./emitters";
+import {brakeProxy} from './spill';
 const clamp=T.MathUtils.clamp;
 const color=(hex)=>new T.Color(hex);
 const Vec=T.Vector3;
@@ -212,7 +213,7 @@ export function lightBank(scene){
            p.intensity=amp.w*(side?2.83:.719)*(1+.15*Math.sin(49*t));
         }else if(type===2){
            p.color.setHex(0xff1703);
-           local(p,car,0,rig.stops[0][1]-.141,rig.stops[0][2]+.851);
+           brakeProxy(rig,p.position).applyMatrix4(car.body.matrixWorld);
            p.intensity=amp.z*.476;
         }else{
            p.color.copy(trim);
