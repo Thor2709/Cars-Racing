@@ -90,3 +90,6 @@ The winter view is based on the paddock at 52.38885° N and 4.5408° E on 18 Dec
 
 Chromium tests covered the time cycle, the eight telescope targets, returning to the previous selection and phone layouts. A full race test and the remaining vehicle assignments are separate checks in [the plan](Plan.md). This revision includes the client-side web access cutoff. A hosted page can still display a closure message after 30 January. Only the hosting provider can determine the URL's continued availability.
 
+### Restoring checkpoint 02
+
+Use [one complete download](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-02) or fetch all three ordinary ZIPs under checkpoint 02 in the Drive archives. A contains the offline game (78,387,027 bytes compressed). B holds the project (93,004,336 bytes) and C holds the meshes and website (102,978,058 bytes). Extract all three into the same parent to restore 2,127 files. The release download was fetched again and compared against every file. The hosted time limit does not apply to this copy.

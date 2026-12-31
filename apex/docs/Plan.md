@@ -59,3 +59,4 @@ An image set must open, have the claimed dimensions and show the claimed model. 
 
 Checkpoint 01 was archived and independently verified. The Drive connector accepts files up to 100 MiB. Where needed, A, B and C are normal ZIPs with disjoint contents and shared directory paths. Extract them into one directory. Retain a single-download archive of the same tree on GitHub.
 
+Checkpoint 02 is live. The Drive set and the single [GitHub ZIP](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-02) were both verified. Repeat that check for every checkpoint. Next, align circuitside structures to individual photos and capture each change with a fixed camera.
