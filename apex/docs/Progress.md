@@ -220,3 +220,9 @@ Seven of the eight supplied character GLBs now have 06 candidates. Doc has a new
 ### 22:38 UTC · Passing, braking and stopped-car tests
 
 Reproduced 33,067 pairs of cars requiring corrections across ticks in the 16 benchmark races. Added measured following and passing rules without changing the contact solver. Retested the identical field, all four pace settings, road-edge clearance, body envelopes, a blocked player, manual steering and the chase camera. The revised 16 races and 120 longer races recorded zero contact solver calls requiring corrections. The stationary tests cover 1,580 scenarios. The complete audit and reproduction commands are in [Passing and braking](Traffic.md). A separate 72-lap mixed race at Expert pace finished with all eight cars, 19 changes of order, no contact corrections and no measured track excursions.
+
+### 23:12 UTC · BMW glass and lights, first compression results and additional wagon photographs
+
+Read the additional owner note at 23:03 UTC. Combine the earlier library with reviewed new photos for all nine road cars, examine the fronts, lamp construction and Porsche red panel, then use the same comparisons around the inside and outside of Zandvoort. Maintain 30-minute review sheets per changed car or track during active development.
+
+The latest BMW has eight glazing assemblies, 641,262 race triangles and 871,182 detailed triangles. All 81 width trials improved on both exports. Main lamp alignment, reflections, height and the two weaker glass poses remain open. Checked 1,372 road-car light states, inspected 20 WebGL frames and verified all 30 model transfers using three compression approaches. Added 15 Edinburgh Volvo and 23 Holden files to the original register with per-view limits. Preserve the current 05 play link until a verified build replaces it.

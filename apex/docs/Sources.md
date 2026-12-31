@@ -204,3 +204,9 @@ The source is the supplied slot 7 model with its original GLB credit. [KingStudy
 ### Driving and traffic · 31 December 2026
 
 The [traffic audit](Traffic.md) uses the 06 candidate dimensions in [FilmLaps06.json](FilmLaps06.json), the existing fitted Zandvoort road and the original [contact measurements](FilmContacts06.json). The earlier Rust source is preserved at [8819b08](https://github.com/Thor2709/Cars-Racing/tree/8819b089ba9d7fd1d0a32cac5cfb174466a8a93a/apex/build). The [comparison frames](../media/race/06/README.md) come from the two local WebAssembly builds in the same Three.js scene. The scaled plots use the measured simulation states and body extents. The following reserves and passing rules are engineering decisions for this game. No new external imagery or vehicle specifications entered this test.
+
+### G11 and new wagon evidence · 31 December 2026, 23:12 UTC
+
+The [BMW study](BMWOptics.md) keeps the cameras, body marks and photos from [the earlier G11 registration](BMWStudy.md). The 20 lighting frames use two actual packed models. The [first three transport trials](Transfer06First.md) record the same 30 GLB inputs across every stage.
+
+The [estate extension](EstateReferences06.md) uses the second UK Volvo R gallery, Street Machine, Richmonds and Exhaust Notes Australia. Its [per-photo record](RoadReference06.json) separates shared mechanical details from body-specific evidence and rejected files. Read it alongside [the original library](ReferenceLibrary.json). The photographs stay out of the public build.

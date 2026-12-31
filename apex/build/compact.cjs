@@ -68,7 +68,8 @@ function archive(length,flags,list){
  return Buffer.concat([header,...list.map(item=>item[3])]);
 }
 function encodeCar(bytes,hi,stage=3){
- if(hi)stage=2;
+ const choose=stage===8,predict=stage===6||choose;
+ if(hi&&!predict)stage=2;
  const hash=digest(bytes),key=cacheUnit(hash+"-"+(hi?"hd":"std")+"-"+stage+".ar");
  if(fs.existsSync(key))return fs.readFileSync(key);
  const src=Buffer.from(bytes),n=src.readUInt32LE(12);
@@ -85,18 +86,20 @@ function encodeCar(bytes,hi,stage=3){
    parts.push([2,at,sub.length,lep]);
    sub.fill(0);
  }
- if(hi)meshStreams(src);
- let mode=hi?1:0,body=src;
+ if(hi)meshStreams(src,false,predict);
+ let mode=hi?(predict?6:1):0,body=src;
  if(!hi&&stage>=3){
-   const all=stage>=4;
-   body=Buffer.from(expose(src,MeshoptDecoder,all));
+   const all=stage===4;
+   body=Buffer.from(expose(src,MeshoptDecoder,all,predict));
    // Fail at build time on unexpected encoder versions or vertex layouts.
-   if(!src.equals(rebuild(Buffer.from(body),src.length,MeshoptEncoder,all)))throw Error("Geometry round-trip failed");
-   mode=all?4:3;
+   if(!src.equals(rebuild(Buffer.from(body),src.length,MeshoptEncoder,all,predict)))throw Error("Geometry round-trip failed");
+   mode=predict?7:all?4:3;
  }
+ if(choose){body=require("./select.cjs").choose(body,bytes.length,hi);mode=hi?8:9;}
  const packed=compress(body);
  const data=archive(bytes.length,mode,[[3,0,body.length,packed],...parts]);
- atomic(key,data);return data;
+ if(!process.env.APEX_BENCH_ONLY)atomic(key,data);
+ return data;
 }
 module.exports={ready,archive,encodeCar,compress,leptonPhoto,digest,cacheUnit,atomic};
 

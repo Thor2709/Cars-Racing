@@ -27,26 +27,28 @@ function decoder(module){
    if(input.length<32)throw Error("Empty model");
    const header=new DataView(input.buffer,input.byteOffset,input.byteLength);
    const read=i=>header.getUint32(i,true);
-   if(read(0)!==0x35305241||read(4)!==expected||read(8)>5)throw Error("Invalid model header");
+   if(read(0)!==0x35305241||read(4)!==expected||read(8)>9)throw Error("Invalid model header");
    const count=read(12),fields=[],format=read(8);
    let start=16+count*16;
    if(!count||format===5&&count!==1||count>1024||start>=input.length)throw Error("Invalid section count");
    for(let i=0;i<count;i++){
       const k=16+i*16;
       const opcode=read(k),offset=read(k+4),size=read(k+8),n=read(k+12);
-      const planed=i===0&&format>=3;
+      const planed=i===0&&format>=3&&format!==6;
       if(n===0||size===0||start+n>input.length||!planed&&offset+size>expected||
          !i&&(offset!==0||(planed?size<expected||size>64*1024*1024:size!==expected))||
          i&&fields.some(([a,b])=>a<offset+size&&offset<b))throw Error("Invalid section layout");
       if(i)fields.push([offset,offset+size]);
-      const target=planed?new Uint8Array(size):out.subarray(offset,offset+size);
+      let target=planed?new Uint8Array(size):out.subarray(offset,offset+size);
       decodeInto(opcode,input.subarray(start,start+n),target);
-      if(format===5)retile(target,out,encoder);
-      else if(planed)out.set(rebuild(target,expected,encoder,format===4));
+      if(planed&&format>=8)target=require("./adaptive.cjs").revert(target,expected,format===8);
+      if(planed&&format===8)out.set(target);
+      else if(format===5)retile(target,out,encoder);
+      else if(planed)out.set(rebuild(target,expected,encoder,format===4,format===7||format===9));
       start+=n;
    }
    if(start!==input.length)throw Error("Unexpected trailing bytes");
-   if(read(8)===1)meshStreams(out,true);
+   if(format===1||format===6||format===8)meshStreams(out,true,format!==1);
    if(format!==2&&format!==5&&new DataView(out.buffer).getUint32(0,true)!==0x46546c67)throw Error("Invalid GLB");
    return out;
  }

@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 22:38 UTC
+## Development build 05 · 31 December, 23:12 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -288,6 +288,12 @@ The original wheel envelope reached 45.88 mm into the assembly. Both current fro
 Reworked the owner-supplied eighth model over seven trials. The new 43, pressed wheel dishes, nine-rivet door covers, filler, outlets, fender ducts, nose slit, moving expression, reflector and sponsor strips use 14 camera fits from the 19 selected references. Forty of 45 markings moved closer. Both front marks moved farther away in the elevated finish view. The plate and the old cut-off Piston Cup letters are visible in the progression. Both export levels passed validation. Checked 64,026 front wheel positions in motion, including 34 direct retests. The static minimum changed from −47.91 mm to +16.44 mm.
 
 All eight film cars are now in the **development** directory. The test build finished all 128 car-laps in 16 single-class and mixed races inside the measured edges. A new counter found 33,067 car-pair correction steps, including repeated contact between the same two cars, and zero barrier corrections. Correct following and passing behaviour before the next release. The published game remains checkpoint 05. The owner comparison is a half-hour work report. The complete verified Three.js ZIP set, latest play link, source and reports remain required on each release.
+
+### 23:12 UTC · BMW glass and lights, first compression results and additional wagon photographs
+
+The [BMW race and master comparison](BMWOptics.md) includes 21 fixed angles and three successive lamp builds. Mean rear-light width error on the race car fell from 22.16 to 1.28 px at 800 px frame width. Both exports passed 34 checks for interior gaps. Seven BMW circuits passed 196 lighting states. Lower lamp position, rear lens height and two side views remain unresolved. [Comparison sheet](../media/updates/2026-12-31-2316-14.jpg)
+
+The [three transfer trials](Transfer06First.md) cut model transfers from 175.16 to 168.26 MB against the prior encoding on the same meshes. This is a 3.94% saving, far from the 10–20× target. The website and ZIP still need full-build comparisons. The 23:03 UTC owner note requested further road-car evidence, especially the estates, front shapes, lighting and Porsche rear lettering. The [expanded reference work](EstateReferences06.md) adds 38 inspected files. Of these, 32 support specific features. The estate sheets distinguish photographs from the earlier marked guides. Neither estate is drivable yet. Checkpoint 05 is live.
 
 ## Checkpoint 01 · Historical record
 

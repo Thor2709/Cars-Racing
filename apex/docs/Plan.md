@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 22:38 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 23:12 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -303,3 +303,9 @@ Complete The King’s registered views, side graphics, front numbers, wheels and
 
 - [x] Compare the original and revised 16 races, four laps at all four difficulty levels, sideways and stopped obstacles, manual steering and the camera. Preserve measurements and matched images.
 - [ ] A 72-lap Expert mixed race passed on the simulation bench. Check manual-to-AUTO transitions and prolonged browser sessions. Validate the integrated 06 cars, all four light settings, road geometry, lighting cost and input latency. Repeat three lossless size checks on the new content, prepare the site, verify the full Three.js ZIP, place its parts and site link in Drive and update GitHub. Continue the production models, estate vehicles, cabin, engine, audio and circuit work. Keep reading Drive during development, respect a stop instruction and deliver the compact half-hour comparisons.
+
+#### 23:12 UTC · BMW glass and lights, first compression results and additional wagon photographs
+
+- [x] Compare race and detailed BMW against the same photos, inspect beams and powered rear lamps, test distances, and evaluate three lossless geometry approaches.
+- [ ] Follow the 23:03 UTC note. Extend the existing approved library first for the Volvo and Holden, then BMW, both Porsches and four Aston Martins. Check each front, lights, internal optics and the rear red Porsche lettering. Make independent camera and parts checks. Draw, build and drive both estates. Repeat for the track and its surroundings with full-lap coverage. Keep five road-car passes, handling, sound, engine compartments and performance active.
+- [ ] Validate the new storage modes in the actual browser and measure complete files. Keep checking Drive and produce compact half-hour comparisons for the cars and track when edited. Publish every playable checkpoint to the existing site with a complete, verified Three.js project ZIP, Drive link, reports and GitHub updates.

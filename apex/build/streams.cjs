@@ -1,11 +1,17 @@
 // Lossless byte-stream split and integer prediction. The GLB header and
 // embedded images do not change. Decode in place in the browser, or in Node.
-function meshStreams(bytes,decode=false){
+const {floatResiduals}=require('./normals.cjs');
+function meshStreams(bytes,decode=false,predict=false){
  const head=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
  if(head.getUint32(0,true)!==0x46546c67)throw Error("Expected GLB");
  const length=head.getUint32(12,true);
  const json=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+length)));
  const start=28+length;
+ const normals=new Set();
+ if(predict)for(const mesh of json.meshes)for(const p of mesh.primitives){
+  const i=p.attributes.NORMAL;
+  if(i!=null)normals.add(json.accessors[i].bufferView);
+ }
  const done=new Set();
  const counts={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
  for(const a of json.accessors){
@@ -18,6 +24,8 @@ function meshStreams(bytes,decode=false){
    done.add(index);
    const base=start+v.byteOffset;
    const array=bytes.subarray(base,base+len);
+   const plane=normals.has(index)&&m===3&&a.componentType===5126;
+   if(plane&&!decode)floatResiduals(array,false);
    const data=Uint8Array.from(array);
    // Process one attribute component at a time to keep the differences in
    // the low bits and runs of zeroes in the high bits adjacent in the file.
@@ -44,6 +52,7 @@ function meshStreams(bytes,decode=false){
         }
      }
    }
+   if(plane&&decode)floatResiduals(array,true);
  }
  return bytes;
 }

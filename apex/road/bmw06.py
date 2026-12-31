@@ -49,11 +49,12 @@ def finisher(b,side,windows,casting):
  b.tube('Rubber',g[:,1],2.2,6,axis=[0,0,side])
  b.tube('Rubber',g[:,-2],2.2,6,axis=[0,0,side])
 
-def build(target,detail=2):
+def build(target,detail=2,optics=False):
  from body import Body
  from finish import dress
  from glb import export
  b=Body(14,detail,revision=6)
+ b.g11_optics=optics
  b.panels();b.cabin();dress(b)
  assert len(b.windowJoints)==8
  export(b,root.parent/'dev/bmw06'/target/'14.glb')

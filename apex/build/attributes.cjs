@@ -1,6 +1,7 @@
 // Restructure the already-packed race model without changing the GLB. Each
 // fixed-point component uses its exact, previously published unit. A sentinel
 // preserves the sign of negative floating-point zero. No extra quantisation.
+const {gridResiduals}=require('./normals.cjs');
 function layout(src,all){
  const header=new DataView(src.buffer,src.byteOffset,src.byteLength);
  const n=header.getUint32(12,true);
@@ -25,10 +26,12 @@ function layout(src,all){
  }
  return views.sort((a,b)=>a.sem<b.sem?-1:a.sem>b.sem?1:0);
 }
-function components(plain,delta,v,reverse=false){
+function components(plain,delta,v,reverse=false,predict=false){
  const {count,step,stride,factor}=v;
  let arrays=step===4?(factor?Float32Array:Uint32Array):step===2?Uint16Array:Uint8Array;
  const elements=new arrays(plain.buffer,plain.byteOffset,plain.byteLength/step),m=stride/step;
+ const plane=predict&&v.sem==="NORMAL"&&factor&&m===3;
+ if(plane&&!reverse)gridResiduals(elements,factor,m,false);
  if(step===1){
    for(let c=0;c<m;c++){
      for(let i=0;i<count;i++){
@@ -57,8 +60,9 @@ function components(plain,delta,v,reverse=false){
      }
    }
  }
+ if(plane&&reverse)gridResiduals(elements,factor,m,true);
 }
-function expose(input,decoder,all){
+function expose(input,decoder,all,predict=false){
  const views=layout(input,all);
  const total=input.length+views.reduce((s,v)=>s+v.count*v.stride,0);
  const output=new Uint8Array(total);output.set(input);
@@ -67,13 +71,13 @@ function expose(input,decoder,all){
    const part=input.subarray(v.source,v.source+v.bytes);
    const length=v.count*v.stride,temp=new Uint8Array(length);
    decoder.decodeGltfBuffer(temp,v.count,v.stride,part,v.mode);
-   components(temp,output.subarray(offset,offset+length),v);
+   components(temp,output.subarray(offset,offset+length),v,false,predict);
    output.fill(0,v.source,v.source+v.bytes);
    offset+=length;
  }
  return output;
 }
-function rebuild(data,original,encoder,all){
+function rebuild(data,original,encoder,all,predict=false){
  const out=data.subarray(0,original);
  const views=layout(out,all);
  let offset=original;
@@ -81,7 +85,7 @@ function rebuild(data,original,encoder,all){
    const length=v.count*v.stride;
    if(offset+length>data.length||v.source+v.bytes>out.length)throw Error("Attribute overlap");
    const raw=new Uint8Array(length);
-   components(raw,data.subarray(offset,offset+length),v,true);
+   components(raw,data.subarray(offset,offset+length),v,true,predict);
    const coded=encoder.encodeGltfBuffer(raw,v.count,v.stride,v.mode);
    if(coded.length!==v.bytes)throw Error("Buffer packing changed");
    out.set(coded,v.source);
@@ -90,4 +94,4 @@ function rebuild(data,original,encoder,all){
  if(offset!==data.length)throw Error("Packing length");
  return out;
 }
-module.exports={expose,rebuild};
+module.exports={expose,rebuild,layout};

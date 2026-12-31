@@ -1,9 +1,17 @@
 // Lossless index order and sub-0.03 mm position error for the embedded fleet.
-// Masters in cars/output/ remain full precision without any required extensions.
+// Detailed masters remain full precision without any required extensions.
 const fs = require("node:fs");
 const {MeshoptEncoder: encode,MeshoptDecoder: decode}=require('meshoptimizer');
 const ext="EXT_meshopt_compression";
 const rig=[];
+// Old checkpoints and test builds may share the same stored bytes. A
+// rebuild replaces its own directory entry, never an existing inode.
+function publish(name,bytes){
+ if(fs.existsSync(name)&&fs.readFileSync(name).equals(Buffer.from(bytes)))return;
+ const tmp=name+"."+process.pid+".tmp";
+ fs.writeFileSync(tmp,bytes,{flag:"wx"});
+ fs.renameSync(tmp,name);
+}
 function pack(id){
  const src=fs.readFileSync("models/"+id+".glb"), len=src.readUInt32LE(12);
  const doc=JSON.parse(src.subarray(20,20+len)), bin=src.subarray(len+28);
@@ -53,12 +61,11 @@ function pack(id){
  j=Buffer.concat([j,Buffer.alloc(-j.length&3,32)]);
  const header=Buffer.from(src.subarray(0,20)), footer=Buffer.from(src.subarray(len+20,len+28));
  header.writeUInt32LE(28+j.length+size,8);header.writeUInt32LE(j.length,12);footer.writeUInt32LE(size,0);
- fs.writeFileSync("packed/"+id+".glb",Buffer.concat([header,j,footer,...chunks]));
+ publish("packed/"+id+".glb",Buffer.concat([header,j,footer,...chunks]));
  console.log(id,Math.round(src.length/1024),"KiB ->",Math.round(size/1024),"KiB");
 }
 Promise.all([encode.ready,decode.ready]).then(()=>{
  fs.mkdirSync('packed',{recursive:true});
  for(let i=0;i<8+require('./production.json').length;i++)pack(i);
- fs.writeFileSync('packed/chassis.rs', '// From the rendered GLBs. Metres. Wheelbase, front/rear track, FL FR RL RR radii, length, width.\nconst DIMS: [[f32; 9];'+rig.length+'] = [\n'+rig.join('\n')+'\n];\n');
+ publish('packed/chassis.rs', '// From the rendered GLBs. Metres. Wheelbase, front/rear track, FL FR RL RR radii, length, width.\nconst DIMS: [[f32; 9];'+rig.length+'] = [\n'+rig.join('\n')+'\n];\n');
 });
-

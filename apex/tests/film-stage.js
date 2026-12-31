@@ -2,6 +2,7 @@
 // exposure and lights from Apex Run in a repeatable environment.
 import * as T from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import {optics,broadcast} from './optics';
 import {install,lightBank,connectHeaders} from './rig';
 import tables from './env/ephemeris.json';
@@ -34,7 +35,7 @@ contact.rotation.set(-Math.PI/2,0,Math.PI/2);contact.position.y=-.008;scene.add(
 const camera=new T.PerspectiveCamera(28,5/3,.031,100);
 const bank=lightBank(scene),paint=optics(renderer,broadcast());
 let car;
-const loader=new GLTFLoader();
+const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 function dispose(root){
  const links=new Set();root.traverse(o=>{
   if(!o.isMesh)return;
@@ -110,8 +111,8 @@ window.take=({shot,mode,seconds,fx,swatches})=>{
  if(car.tune)car.tune(swatches);
  const preview=mode!=='lift'&&mode!=='part';
  const dayModes=['day','focus','smile','blink','half','open'];
- const night=dayModes.includes(mode)?0:1,demo=mode==='jet'?1:mode==='brake'?2:0;
- const lights=mode==='off'||!night?0:2;
+ const night=dayModes.includes(mode)?0:1,demo=mode==='jet'?1:mode==='brake'?2:mode==='reverse'?3:0;
+ const lights=mode==='off'||!night?0:['fog','dipped'].includes(mode)?1:2;
  renderer.toneMappingExposure=night?1.198:1.027;
  sky.intensity=night?.614:.956;
  sky.color.setHex(night?0x7487b8:0xd8eeff);
@@ -132,7 +133,8 @@ window.take=({shot,mode,seconds,fx,swatches})=>{
  }
  const face=({focus:2,smile:3,blink:4})[mode]||0;
  const raised=mode==='open'?1:mode==='half'?.5:0;
- d.update(camera,seconds,night,vehicle,engine,preview,demo,true,lights,face,raised,[0,0,0,0],false);
+ d.update(camera,seconds,night,vehicle,engine,preview,demo,true,lights,face,raised,[0,0,0,0],mode==='fog');
+ if((mode==='fog')!==d.fog||(mode==='reverse')!==d.reverse)throw Error("Unexpected lamp state");
  root.updateMatrixWorld(true);
  bank([car],origin,seconds,night);
  if(fx&&!renderer.extensions.has('EXT_color_buffer_float'))throw Error('HDR unavailable');

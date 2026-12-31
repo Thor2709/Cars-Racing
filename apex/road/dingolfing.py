@@ -76,6 +76,9 @@ def lightbar(b,p,sg):
  for k in range(11):
   t=k/10.;x=896.+135.*t;y=725.+.668*(x-895.)
   m.seam('Bright',[(x-4.,y),(x,y+19.),(x+5.,y+26.)],1.5,-6.,9.,4)
+ if getattr(b,'g11_optics',False):
+  from g11_lighting import inner_guides
+  inner_guides(m)
  m.fill('Clear',ring,4.65,18.,12,0.,12.)
 def honeycomb(p,sg,trim,y0,y1,w=46.,h=24.):
  # The two rounds of tooling work from opposite faces. Offset every
@@ -99,6 +102,7 @@ def honeycomb(p,sg,trim,y0,y1,w=46.,h=24.):
     if s<lo or s+5.>hi:continue
     m.seam('Rubber',[(s,y+.5),(s+3.,y+h)],1.91,-18.,14.,4)
 def seven(b):
+ modern=getattr(b,'g11_optics',False)
  p=b.press[0];f=p.field
  centre=cv([(-493.,409.),(-444.,313.),(-414.,281.),(-295.,268.),(0.,258.),(295.,268.),(414.,281.),(444.,313.),(493.,409.),(283.,414.),(-283.,414.)],27.)
  p.pocket(centre,99.,wall='Gloss',base='Well',taper=.912,label='central lower intake')
@@ -120,13 +124,17 @@ def seven(b):
   r=open_cv([(274.,417.),(395.,462.),(515.,485.),(863.,487.),(922.,474.),(952.,445.),(971.,401.)],31)
   m.seam('Gloss',r-[0,6],11.,6.7,13.)
   m.seam('Gunmetal',r,7.2,9.7,12.)
-  m.fill('Gloss',rect(731.,415.,222.,48.,12.),-4.,2.,6,4.,9.)
-  m.seam('Rubber',rect(731.,415.,222.,48.,12.),3.,-2.,9.)
-  for i in range(3):
-   q=651.+67.*i
-   m.fill('Bright',rect(q,415.,46.,22.,7.),-.7,1.,6)
-   m.fill('Fog lamp',rect(q+3.,415.,27.,15.,4.),1.8,3.,4)
-  m.fill('Clear',rect(731.,415.,204.,38.,10.),2.8,6.,7)
+  if modern:
+   from g11_lighting import lower_lamp
+   lower_lamp(m)
+  else:
+   m.fill('Gloss',rect(731.,415.,222.,48.,12.),-4.,2.,6,4.,9.)
+   m.seam('Rubber',rect(731.,415.,222.,48.,12.),3.,-2.,9.)
+   for i in range(3):
+    q=651.+67.*i
+    m.fill('Bright',rect(q,415.,46.,22.,7.),-.7,1.,6)
+    m.fill('Fog lamp',rect(q+3.,415.,27.,15.,4.),1.8,3.,4)
+   m.fill('Clear',rect(731.,415.,204.,38.,10.),2.8,6.,7)
   # Parking sensors and washer cover, not a painted image.
   for s,h in [(363.,480.),(907.,527.)]:
    m.seam('Rubber',squircle(s,h,24.,23.,19),1.21,1.7,8.)
@@ -137,9 +145,11 @@ def seven(b):
   m.seam('Shadow',open_cv([(0.,799.),(293.,804.),(457.,778.),(655.,775.),(793.,804.),(966.,867.)],33.),1.64,1.3,11.)
  g11_rear(b)
 def g11_rear(b):
+ modern=getattr(b,'g11_optics',False)
  p=b.press[1];f=p.field
  # Separate plate recess with sloped ends below the latch and camera.
  plate=cv([(-394.,906.),(-358.,768.),(-321.,746.),(321.,746.),(358.,768.),(394.,906.)],26.)
+ if modern:plate=cv([(-303.,906.),(-306.,766.),(-281.,746.),(281.,746.),(306.,766.),(303.,906.)],18.)
  p.pocket(plate,33.,wall='Paint',base='Paint',axis=[1,0,0],taper=.837,label='rear licence panel')
  numberplate(p,0.,831.,508.,114.,-17.,False,'Gloss')
  f.art('crest',0.,997.,146.,94.,4.5,20)
@@ -161,42 +171,50 @@ def g11_rear(b):
  skirt=shapely.Polygon(bottom)
  for sg in (-1.,1.):
   m=p.side(sg)
-  outline=cv([(442.,919.),(465.,961.),(551.,989.),(617.,1000.),(754.,997.),(923.,991.),(1034.,988.),(1097.,971.),(1118.,948.),
-              (1093.,911.),(1016.,850.),(956.,830.),(851.,823.),(651.,824.),(523.,843.),(484.,862.)],25.)
-  p.pocket(outline,52.,sg,'Shadow','Lens',.871,[1,0,.17*sg],label='L-shaped rear lamp')
-  m.fill('Lens',outline,-2.,1.3,9,0.,15.)
-  m.seam('Gloss',outline,3.43,.9,13.)
-  under=open_cv([(493.,899.),(569.,890.),(660.,885.),(821.,881.),(919.,884.),(973.,907.),(1023.,958.)],36.)
-  lower=open_cv([(526.,860.),(626.,850.),(802.,845.),(904.,845.),(980.,858.),(1068.,925.),(1091.,963.)],33.)
-  m.seam('Shadow',under-[0,12.],13.,1.9,13.,7)
-  m.seam('Rear guides',under,11.,7.4,11.,9)
-  m.seam('Red glass',under,9.4,12.,12.,8)
-  m.seam('Rear guides',lower,7.9,5.,9.)
-  m.seam('Red glass',lower,7.1,8.1,9.)
-  m.fill('Red glass',outline,6.,5.9,11,0.,11.)
-  # The brushed bar tapers into the red surround around the corner.
-  inlay=open_cv([(621.,938.),(722.,937.),(884.,944.),(929.,955.)],19.)
-  m.seam('Gloss',inlay,18.6,7.,11.,9)
-  m.seam('Steel',inlay,9.76,19.,11.,7)
-  m.seam('Bright',inlay+[0.,4.],4.1,27.,11.,6)
-  # The L-shaped fibres are position lamps. The separate row of cells
-  # between them and the reverse bank are powered independently.
-  for x in np.linspace(642.,922.,18):
-   y=np.interp(x,under[:,0],under[:,1])-20.
-   m.seam('Brake',[(x,y-6.5),(x,y+6.5)],4.7,10.8,6.,6)
-  m.seam('Reverse',open_cv([(504.,923.),(550.,918.),(612.,913.)],9.),5.77,17.6,9.,7)
-  for x in np.linspace(637.,885.,14):
-   m.seam('Red glass',[(x,855.),(x,866.)],1.64,11.,12.)
+  if modern:
+   from g11_lighting import rear_lamp
+   rear_lamp(b,p,m,sg)
+  else:
+   outline=cv([(442.,919.),(465.,961.),(551.,989.),(617.,1000.),(754.,997.),(923.,991.),(1034.,988.),(1097.,971.),(1118.,948.),
+               (1093.,911.),(1016.,850.),(956.,830.),(851.,823.),(651.,824.),(523.,843.),(484.,862.)],25.)
+   p.pocket(outline,52.,sg,'Shadow','Lens',.871,[1,0,.17*sg],label='L-shaped rear lamp')
+   m.fill('Lens',outline,-2.,1.3,9,0.,15.)
+   m.seam('Gloss',outline,3.43,.9,13.)
+   under=open_cv([(493.,899.),(569.,890.),(660.,885.),(821.,881.),(919.,884.),(973.,907.),(1023.,958.)],36.)
+   lower=open_cv([(526.,860.),(626.,850.),(802.,845.),(904.,845.),(980.,858.),(1068.,925.),(1091.,963.)],33.)
+   m.seam('Shadow',under-[0,12.],13.,1.9,13.,7)
+   m.seam('Rear guides',under,11.,7.4,11.,9)
+   m.seam('Red glass',under,9.4,12.,12.,8)
+   m.seam('Rear guides',lower,7.9,5.,9.)
+   m.seam('Red glass',lower,7.1,8.1,9.)
+   m.fill('Red glass',outline,6.,5.9,11,0.,11.)
+   # The brushed bar tapers into the red surround around the corner.
+   inlay=open_cv([(621.,938.),(722.,937.),(884.,944.),(929.,955.)],19.)
+   m.seam('Gloss',inlay,18.6,7.,11.,9)
+   m.seam('Steel',inlay,9.76,19.,11.,7)
+   m.seam('Bright',inlay+[0.,4.],4.1,27.,11.,6)
+   # The L-shaped fibres are position lamps. The separate row of cells
+   # between them and the reverse bank are powered independently.
+   for x in np.linspace(642.,922.,18):
+    y=np.interp(x,under[:,0],under[:,1])-20.
+    m.seam('Brake',[(x,y-6.5),(x,y+6.5)],4.7,10.8,6.,6)
+   m.seam('Reverse',open_cv([(504.,923.),(550.,918.),(612.,913.)],9.),5.77,17.6,9.,7)
+   for x in np.linspace(637.,885.,14):
+    m.seam('Red glass',[(x,855.),(x,866.)],1.64,11.,12.)
   wire(b,False,m.pts(P(613.,888.),18.),.117*sg)
   edge=open_cv([(485.,705.),(526.,714.),(547.,765.),(589.,948.),(596.,1058.),(594.,1124.),(605.,1327.),(619.,1477.)],37.)
+  if modern:edge=open_cv([(485.,705.),(544.,714.),(577.,765.),(625.,938.),(643.,1058.),(641.,1124.),(633.,1327.),(629.,1477.)],37.)
   m.seam('Shadow',edge,2.21,2.78,12.)
-  m.seam('Gloss',[(561.,831.),(583.,920.),(594.,991.)],2.42,22.,13.)
-  m.seam('Shadow',open_cv([(1046.,869.),(1150.,818.),(1205.,807.),(1420.,807.)],42.),1.58,1.44,12.)
-  # Red rear reflector and discrete bumper sensors.
-  part=cv([(551.,692.),(566.,723.),(803.,716.),(815.,708.),(797.,684.)],7.)
-  m.fill('Reflector',part,3.,2.,7,3.,13.)
-  m.fill('Red glass',part,5.1,4.,8,0.,12.)
-  m.seam('Gloss',part,1.12,3.,12.)
+  if not modern:
+   m.seam('Gloss',[(561.,831.),(583.,920.),(594.,991.)],2.42,22.,13.)
+  if modern:m.seam('Shadow',open_cv([(904.,874.),(1012.,835.),(1150.,818.),(1205.,807.),(1420.,807.)],22.),1.59,1.54,12.)
+  if not modern:m.seam('Shadow',open_cv([(1046.,869.),(1150.,818.),(1205.,807.),(1420.,807.)],42.),1.58,1.44,12.)
+  if not modern:
+   # Red rear reflector and discrete bumper sensors.
+   part=cv([(551.,692.),(566.,723.),(803.,716.),(815.,708.),(797.,684.)],7.)
+   m.fill('Reflector',part,3.,2.,7,3.,13.)
+   m.fill('Red glass',part,5.1,4.,8,0.,12.)
+   m.seam('Gloss',part,1.12,3.,12.)
   for x,y in [(328.,560.),(842.,542.)]:
    m.seam('Steel',squircle(x,y,27.,26.,22),1.51,1.83,10.)
   eye=cv([(488.,319.),(534.,365.),(781.,368.),(834.,349.),(847.,314.),(830.,277.),(751.,262.),(579.,266.),(518.,282.)],19.)
@@ -221,4 +239,3 @@ def g11_rear(b):
  b.ball('Gloss',[f,h-7,0],[191,52,78],16,8,rot(2,-.126),.76)
  b.ball('Paint',[f+12,h+12,0],[142,57,51],16,8,rot(2,-.224),.83)
  b.part='Shell'
-
