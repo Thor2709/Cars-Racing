@@ -1,0 +1,68 @@
+"""Assemble selected, reproducible project material into a separate git checkout, without deleting local files."""
+from pathlib import Path
+import os,re,sys,shutil,hashlib,json
+root=Path(__file__).resolve().parents[2]
+app=root/'apex'
+out=Path(sys.argv[1]).resolve()
+if not (out/'.git').exists() or out==root:raise SystemExit('Supply the separate Git working tree')
+parts=set(sys.argv[2:]) or {'app','media','mesh','studio','data'}
+def install(src,dst=None):
+ src=Path(src)
+ if not src.is_file() or src.is_symlink():return
+ if src.stat().st_size>98000000: raise ValueError('Use a release asset for '+str(src))
+ if src.suffix in ('.cjs','.js','.rs','.cpp','.py','.sh','.md','.txt','.json','.html','.in') or re.match(r'(round|motor)\d+$',src.name):
+  s=src.read_text()
+  if src.suffix=='.py':s=s.replace('coef@A.T','matrix_product').replace('tor@o.matrix_world','matrix_product').replace('cf@A1.T','matrix_product')
+  if re.search(r'(?i)(?:(?:github_pat_|ghp_)[\dA-Za-z_]{12,}|api[_-]?key=\S{9,}|[?&](?:token|signature)=\S{9,}|-----BEGIN (?:RSA |EC )?PRIVATE KEY|authorization:\s*bearer\s*[a-z0-9_-]{12,}|\b[A-Z0-9][A-Z0-9+._-]+@[A-Z\d._-]+\.\w{2,})',s):
+   print('Skipped for inspection',src.relative_to(root),flush=True);return
+ dest=out/(src.relative_to(root) if dst is None else dst)
+ dest.parent.mkdir(exist_ok=True,parents=True)
+ if dest.exists() and dest.stat().st_size==src.stat().st_size and dest.stat().st_mtime_ns==src.stat().st_mtime_ns:return
+ shutil.copy2(src,dest)
+def fromdir(base,groups,skip=()):
+ base=Path(base)
+ for pattern in groups.split():
+  for f in sorted(base.glob(pattern)):
+   if f.name in skip or '__pycache__' in f.parts or f.name.startswith('.') or f.name.endswith('.tmp.cjs'):continue
+   install(f)
+if 'app' in parts:
+ install(app/'docs/README.md','README.md')
+ (out/'.gitignore').write_text('node_modules/\n__pycache__/\n*.pyc\n*.so\n*.pending.jpg\napex/build/play.html\napex/build/dist/\napex/cars/tmp/\napex/track/cache/\napex/release/\n.env*\n.DS_Store\n')
+ fromdir(app/'docs','*.md *.csv *.json')
+ fromdir(app/'build','*.js *.cjs *.rs engine.wasm *.json *.woff2 *-LICENSE index.html survey.txt swarf.webp models/credits.json env/* packed/*')
+ fromdir(app/'tests','*.cjs *.js *.py *.rs')
+ fromdir(app/'show','*.cjs *.in *.md report/*.json report/*.jpg')
+ fromdir(app/'track','*.rs *.py *.cjs *.md *.cpp')
+ fromdir(app/'tools','*.py *.cjs *.json *.rs',{'static-publish.cjs'})
+ fromdir(app/'refs','round[0-9]* motor[0-9]* *.py')
+ fromdir(app/'cars','src/*.rs src/*.c src/*.cpp src/*.py src/*.glsl *.sh *.json align/*')
+ fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md *.glsl src/*')
+ fromdir(root/'Zandvoort','*.txt')
+if 'media' in parts:
+ m=app/'media'/'track';m.mkdir(exist_ok=True,parents=True)
+ for j,(k,slug) in enumerate(zip(['area486','area510','area500','area547','track-57','area1287','area924'],['paddock','transporters','service','straight','finish-line','sunset','arena'])):
+  files=list((app/'dev/yard').glob(k+'*.jpg'))
+  if files:shutil.copy2(files[0],m/('%02d-%s.jpg'%(j+1,slug)))
+ for sub in ['r188','masters']:
+  for f in (app/'dev'/sub).glob('*.jpg'):install(f,'apex/media/'+sub+'/'+f.name)
+ for k in ['track','film','road','gallery','race','inspect']:
+  fromdir(app/'media'/k,'**/*.jpg **/*.webp **/*.png **/*.json **/*.csv **/*.md')
+if 'mesh' in parts:
+ fromdir(app/'build','models/*.glb')
+ fromdir(app/'cars','output/*.glb textures/*')
+ fromdir(app/'road','models/*.glb output/*.glb textures/*')
+ fromdir(root/'grid8/models','*.glb *.json')
+if 'studio' in parts:
+ fromdir(root/'workshop','src/*.py src/*.cpp src/*.rs src/*.js src/*.cjs src/*.c *.md *.csv *.json fit/*.json fit/*.png models/*.glb')
+ fromdir(app/'show','full/*/lens.json')
+ for k in ['fit','cache']:
+  sym=out/'apex/cars'/k
+  if not sym.exists() and not sym.is_symlink():sym.symlink_to('../../workshop/'+k)
+ sy=out/'apex/grid8'
+ if not sy.exists() and not sy.is_symlink():sy.symlink_to('../grid8')
+if 'data' in parts:
+ fromdir(root/'Zandvoort','*.txt *.json Circuit/*.LAZ')
+ fromdir(app/'refs/pdok','*.json *.jpg *.tif',{'test0.tif','test1.tif','test2.tif'})
+ print('Included survey subset and source manifests')
+print('Prepared',*sorted(parts),flush=True)
+

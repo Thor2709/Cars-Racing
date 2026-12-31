@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111514">
+<title>Apex Run · Model review</title>
+<style>
+@font-face{font-family:B;src:url(data:font/woff2;base64,__FONT__)}
+@font-face{font-family:T;src:url(data:font/woff2;base64,__TITLE__)}
+:root{color-scheme:dark;--base:#101313;--in:#171b1b;--rule:#363b3b;--type:#f2f4f0;--soft:#aab1b1;--punch:#d4f46c;--hot:#48dff2;--r:7px}
+*{box-sizing:border-box}html{background:var(--base);color:var(--type);font:16px B,Arial,sans-serif}body{margin:0}main{max-width:2040px;margin:auto;padding:0 clamp(18px,3.2vw,78px) 36px}
+button,a,select,summary,input{cursor:pointer}button,select,a{font:inherit;color:inherit;touch-action:manipulation}button,select,.chip{background:var(--in);border:1px solid var(--rule);padding:8px 13px;border-radius:var(--r);letter-spacing:.01em;min-height:38px}a{color:var(--punch);text-underline-offset:.22em}a:hover{color:white}button[aria-pressed=true]{color:#0a1108;background:var(--punch);border-color:var(--punch)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:3px}button:disabled{opacity:.41;cursor:default}
+@media(hover:hover){button:hover:not(:disabled),select:hover{border-color:var(--punch)}}
+svg{vertical-align:middle}img{display:block;-webkit-user-drag:none;user-select:none}header,.bar,.spread,.flick,.navs,.extras,.readout,.brand,.pill,.tools,nav,footer,.switch{display:flex;align-items:center;gap:9px}.bar,.spread,header,footer{justify-content:space-between}.bar,.extras,.tools,.switch,.spread,footer{flex-wrap:wrap}header{height:55px;border-bottom:1px solid var(--rule)}.brand{font:21px T;letter-spacing:.032em}.brand svg{width:35px;height:22px}.brand b{font:14px B;color:var(--soft);margin-left:8px;padding-left:18px;border-left:1px solid var(--rule);letter-spacing:.05em;text-transform:uppercase}
+.code{font:12px ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:.072em;color:var(--soft)}.counter{margin-left:auto}.small{font-size:14px}
+#fleet{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:14px 0 8px;padding:0 0 3px;overflow:auto;scrollbar-width:thin}
+#fleet button{border:1px solid transparent;border-bottom:3px solid transparent;background:var(--in);border-radius:5px;padding:5px 5px 8px;min-width:96px;position:relative;color:#d4d9d7;display:flex;align-items:center;justify-content:center;gap:7px}
+#fleet button:hover{color:white;background:#212626}
+#fleet img{width:48px;aspect-ratio:5/3;object-fit:contain;border-radius:3px;background:#eff1ed}
+#fleet [aria-pressed=true]{border-bottom-color:var(--punch);background:#252b23;color:var(--punch)}
+h1,h2,p{margin:0}h1{font:clamp(34px,3.68vw,72px)/1 T;letter-spacing:-.006em;text-transform:uppercase}h2{font:24px T;text-transform:uppercase}.heading{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.sub{font-size:16px;color:var(--soft)}.intro{padding:13px 0 16px}.intro nav{padding:4px;border-radius:9px;background:#070a0a;gap:1px;overflow:auto}.intro nav button{background:none;color:#bac0c0;white-space:nowrap;border-color:transparent}.intro nav button[aria-pressed=true]{background:#303735;color:white}.intro nav button:hover{border-color:var(--soft)}
+.pair{display:grid;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;isolation:isolate;user-select:none;--split:50%}
+figure{margin:0;position:relative;min-width:0}.label{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:9px}.label strong{font-size:17px;letter-spacing:.005em;font-weight:normal}.label a{font-size:14px;padding:8px 0 8px 8px;text-decoration:none;white-space:nowrap}
+.frame{position:relative;aspect-ratio:5/3;overflow:hidden;border-radius:6px;background:#f8f8f7;touch-action:pan-y}
+.holder{position:absolute;inset:0;transform-origin:50% 50%}.holder img,.holder svg{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.holder svg{filter:drop-shadow(0 0 1.2px #0009)}.holder path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-width:1.8}.pair[data-zoom=true] .frame{cursor:grab;touch-action:none}.pair[data-zoom=true] .frame:active{cursor:grabbing}.pair.wipe{margin:auto;width:min(100%,max(50vw,106vh));display:block;touch-action:none}.pair.wipe .frame{border-radius:0}.pair.wipe .label{pointer-events:none;background:#0a0d0dde;color:white;display:block;position:absolute;top:9px;left:9px;z-index:2;border-radius:4px;padding:6px 8px;max-width:46%}.pair.wipe .label strong{font-size:13px}.pair.wipe .label a{display:none}.pair.wipe figure:nth-child(2){position:absolute;inset:0}.pair.wipe figure:nth-child(2) .label{right:9px;left:auto}.pair.wipe figure:nth-child(2) .frame{clip-path:inset(0 0 0 var(--split));pointer-events:none}
+#handle{display:none;position:absolute;top:0;bottom:0;width:2px;left:var(--split);background:var(--punch);box-shadow:0 0 3px #0006;z-index:4;cursor:ew-resize;touch-action:none}
+#handle::after{content:"‹  ›";display:grid;place-items:center;color:#0d1210;background:var(--punch);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:34px;height:34px;font:24px T;box-shadow:0 0 14px #0005}
+#handle::before{content:"";position:absolute;top:0;bottom:0;width:48px;left:-23px}.wipe #handle{display:block}
+.tools{justify-content:space-between;align-items:center;margin-top:12px;gap:12px}.switch{gap:6px}.tools select{max-width:100%}.tools button,.tools select,.flick button{font-size:15px;min-height:40px}.icon{font-size:21px!important;line-height:1;padding:7px 13px}.tools output{text-align:center;width:43px}.tools label{color:var(--soft);font-size:14px}#left,#right{padding-right:22px}.stamp{color:var(--punch)}[hidden]{display:none!important}
+.flick{margin-top:16px;gap:9px}.flick button{flex:0 0 auto}.flick input{width:100%;accent-color:var(--punch);min-width:64px}.flick .where{min-width:103px;text-align:center;color:#ecefeb}.flick select{min-width:142px;max-width:258px}
+#strip{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:5px;scrollbar-width:thin;white-space:nowrap;scroll-snap-type:x proximity}
+#strip button{min-width:79px;color:#c1c8c6;background:none;font:13px B;display:grid;gap:5px;place-items:center;flex:1 0 79px;scroll-snap-align:center;padding:3px 3px 6px}
+#strip [aria-pressed=true]{border-color:var(--punch);color:var(--punch);background:#23291f}
+#strip img{width:100%;max-width:112px;border-radius:3px;aspect-ratio:5/3}
+#extras{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#extras button{font-size:14px;min-height:36px}
+.panel{margin:19px 0 0;border-block:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:0}.panel section{padding:21px 20px 20px 0;line-height:1.48}.panel section+section{padding-left:27px;border-left:1px solid var(--rule);padding-right:0}.panel h2{margin-bottom:6px;letter-spacing:.015em}.panel p{color:#c3c9c6;max-width:90ch}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}.readout{align-items:baseline;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin:3px 0 9px}.readout b{font:28px/1 T;letter-spacing:.01em;color:#eaecea;margin-left:4px}.readout span:last-child b{color:var(--punch)}.cut{border-top:1px solid var(--rule);padding-top:14px;margin-top:19px}
+.legend{color:var(--soft);font-size:14px;display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:10px}.legend b{width:1.03em;height:.19em;display:inline-block;margin:0 .39em .18em 0}
+summary{padding:18px 0 10px;font-size:16px;color:#dfe3df}details p{line-height:1.55;margin:6px 0;color:#c0c5c1;max-width:108ch}footer{margin-top:15px;padding-top:18px;border-top:1px solid var(--rule)}button.link{min-height:0;padding:6px 0;color:var(--punch);background:none;border:none}
+@media(max-width:1170px){#fleet button{flex-direction:column}#fleet img{width:68px}.intro{padding-top:6px}#fleet{margin-top:9px}.heading{gap:7px}.sub{display:none}}@media(max-width:860px){main{padding-inline:13px}.code{font-size:11px}.brand b{display:none}.intro{gap:8px}#fleet button{min-width:80px;font-size:14px;padding:4px}#fleet img{width:56px}.panel{grid-template-columns:1fr}.panel section+section{border:none;border-top:1px solid var(--rule);padding-left:0}.panel section{padding:14px 0}.tools{gap:8px}.tools button,.tools select{padding:7px 9px}.intro nav{font-size:15px;max-width:100%}.intro nav button{padding:7px 10px;flex:1 0 auto}.bar{gap:6px}.tools label{display:none}.flick{flex-wrap:wrap}.flick input{flex:1}.heading{width:100%}h1{font-size:39px}.sub{display:inline}.intro nav{width:100%}.tools .extras{gap:6px}}
+@media(max-width:650px){.pair:not(.wipe){grid-template-columns:1fr;gap:5px}.pair:not(.wipe) .label{margin-bottom:4px}.label strong{font-size:15px}.label a{padding:4px}.tools{margin-top:8px}.tools .extras{flex:1 1 100%}#left,#right{flex:1;padding-right:0;min-width:0;max-width:46%;width:46%}#way{margin-left:1px}.switch{max-width:100%}.two{grid-template-columns:1fr}.heading{gap:4px}.sub{font-size:14px}#split{flex:1}.flick .where{min-width:72px}.flick select{max-width:62vw}.brand{font-size:18px}.brand svg{width:28px}.counter{display:none}header{height:46px}h1{font-size:34px}.intro{padding:5px 0 8px}#fleet{margin-top:6px;gap:5px}.panel{margin-top:12px}.intro nav button{padding:6px 9px}.intro nav{font-size:14px}.extras{max-width:100%}.tools .switch:last-of-type{margin-left:auto}}
+@media(max-width:380px){.intro nav{font-size:13px;padding:2px}.intro nav button{padding:6px 5px}.sub{font-size:13px}.tools .switch{gap:4px}.tools button{padding:6px 7px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style></head>
+<body><main>
+<header>
+ <div class="brand"><svg viewBox="0 0 42 24" aria-hidden="true"><path fill="#d4f46c" d="M0 22 15 2h8L8 22zm12 0L27 2h7L19 22zm11 0L35 6l6 16h-8l-1-4-3 4Z"/></svg> APEX RUN <b>Model review</b></div>
+ <span class="code counter" id="counter"></span>
+ <button class="link small" id="full">Full screen&nbsp; ↗</button>
+</header>
+<nav id="fleet" aria-label="Choose a car"></nav>
+<div class="bar intro">
+ <div class="heading"><h1 id="who"></h1><span class="sub" id="what"></span></div>
+ <nav id="kinds" aria-label="View"><button>Film</button><button>Artwork</button><button>360°</button><button>Close-ups</button><button>Features</button></nav>
+</div>
+<div id="pair" class="pair">
+ <figure>
+  <div class="label"><strong id="before"></strong><a id="saveA" download>Save image ↓</a></div>
+  <div class="frame"><div class="holder"><img id="a"><svg viewBox="0 0 500 300" aria-hidden="true"></svg></div></div>
+ </figure>
+ <figure>
+  <div class="label"><strong id="after"></strong><a id="saveB" download>Save image ↓</a></div>
+  <div class="frame"><div class="holder"><img id="b"><svg viewBox="0 0 500 300" aria-hidden="true"></svg></div></div>
+ </figure>
+ <div id="handle" role="slider" tabindex="0" aria-label="Split position" aria-valuemin="0" aria-valuemax="100"></div>
+</div>
+<div class="tools">
+ <div class="extras">
+   <select id="left" aria-label="First image"></select><span id="way"> → </span><select id="right" aria-label="Second image"></select>
+ </div>
+ <div class="switch">
+   <button id="split" aria-pressed="false">Wipe</button>
+   <button id="outline" aria-pressed="false">Outlines</button>
+ </div>
+ <div class="switch">
+  <button class="icon" id="less" aria-label="Zoom out">−</button><output class="small" id="scale"></output><button class="icon" id="plus" aria-label="Zoom in">+</button><button id="reset">Fit</button>
+ </div>
+</div>
+<div class="legend" id="legend" hidden></div>
+<div id="navigate" hidden>
+ <div class="flick"><button id="prev" class="icon" aria-label="Previous angle">‹</button><span class="where" id="where"></span><input aria-label="Camera angle" type="range" id="range" min="0" value="0"><button id="next" class="icon" aria-label="Next angle">›</button><button id="spin">Play 360°</button></div>
+ <div id="strip"></div>
+</div>
+<div id="extras" hidden></div>
+<div class="panel">
+ <section><h2 id="caption"></h2><p id="observe"></p></section>
+ <section id="fit"><h2>Silhouette overlap</h2><div class="readout" id="numbers"></div><p id="explain" class="small"></p></section>
+</div>
+<details id="method"><summary>Comparison method, limitations and credits</summary>
+ <p id="instructions"></p>
+ <p>Each neutral view uses the same 3D camera across all three versions. The input models share a metric coordinate system. The earlier remodel and this revision have their own geometry. Studio materials help make the shapes comparable. Screen effects, lamp spill and animated parts are available in the game.</p>
+ <p>Each car has one film still and one promotional illustration. The remaining angles are renders. The posed images use path tracing and adjust the lens, suspension, eyes and expression to resemble each reference. They are separate from the neutral comparisons.</p>
+ <p>Overlap is the intersection area divided by the union area in the same camera. Film outlines are traced by hand and include the large exterior only. The illustration uses its transparency mask. Camera registration and shape fitting used these same views. The scores cannot establish millimetre accuracy or confirm the unseen surfaces.</p>
+ <p id="credit"></p>
+ <p>Film and character artwork © Disney/Pixar. Character and trademark rights remain with their owners. The reference images are included for visual review. The model license is separate from the rights to the depicted designs.</p>
+ <p id="links"></p>
+ <p>Barlow by Jeremy Tribby · <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License</a>.</p>
+</details>
+<footer><span class="code" id="format"></span><span class="small" style="color:var(--soft)">← → Change angle &nbsp; · &nbsp; O Outlines &nbsp; · &nbsp; W Wipe &nbsp; · &nbsp; F Fit</span></footer>
+</main>
+<script>
+const {pages,external}=/*PAGES*/;
+
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s)),press=(el,state)=>el.setAttribute('aria-pressed',String(state)),clamp=(a,l,h)=>Math.min(h,Math.max(l,a));
+const labels={Current:'Current model',Original:'Original GLB',Workshop:'Prior remodel',Reference:'Reference',Portrait:'Posed render'};
+const colours={Current:'#d4f46c',Original:'#ff8173',Workshop:'#ffbb68',Reference:'#42dff9'};
+let index=0,tab=0,loc=[0,0,2,0,0],car=pages[0],angles,primary='Reference',secondary='Portrait',baseline="Original",wipe=false,lines=false,zoom=1,x=0,y=0,drag=null,mid=50,autoplay=null;
+const file=()=>angles[loc[tab]],fitKey=()=>tab===0?'film':'art',ref=()=>tab?'Promotional art':'Film still',label=key=>key==='Reference'?ref():labels[key];
+const turn=i=>'0'+(i+1);
+const name=k=>k.replaceAll('-',' ');
+function pick(){
+ const id=car.i;
+ return [ ['Film'],['Print'],car.shots.filter(s=>s.startsWith('Orbit-')),car.shots.filter(s=>s.startsWith('Detail-')),car.shots.filter(s=>!/^((Detail|Orbit)-|Film|Print)/.test(s)) ][tab];
+}
+function populateFleet(){
+ $('fleet').hidden=pages.length===1;
+ pages.forEach((page,i)=>{
+   const btn=document.createElement('button'),img=document.createElement('img');
+   img.src=page.files.Current['Orbit-030'];img.alt='';btn.title=page.name;
+   btn.append(img,page.name==="Lightning McQueen"?"McQueen":page.name);
+   btn.onclick=()=>select(i);$('fleet').appendChild(btn);
+ });
+}
+function select(i){
+ stop();
+ index=(i+pages.length)%pages.length;car=pages[index];
+ document.title=car.name+" · Apex Run";
+ $('counter').textContent=turn(car.i)+' / 08    ·    '+(external?'4K set':'Comparison set');
+ $('who').textContent=car.name;$('what').textContent=car.sub;
+ all('#fleet button').forEach((b,k)=>press(b,k===index));
+ const selected=$('fleet').children[index];
+ if(selected&&!$('fleet').hidden)$('fleet').scrollLeft=Math.max(0,selected.offsetLeft-$('fleet').offsetLeft-($('fleet').clientWidth-selected.offsetWidth)/2);
+ let author=car.source.author.split(' (')[0];
+ $('credit').textContent=car.source.title+' by '+author+'. Original model licensed under CC BY 4.0. This adaptation changes the body, materials, rigging, wheels and attachments. The licence covers the supplied model under its stated terms.';
+ $('links').replaceChildren();
+ for(const [name,url] of [['Original model',car.source.source],['CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'],['Film still '+car.code,car.filmURL],['Artwork source',car.artURL]]){
+   if($('links').childNodes.length)$('links').append('  ·  ');
+   let a=document.createElement('a');a.href=url;a.textContent=name;a.target='_blank';a.rel='noopener';$('links').append(a);
+ }
+ mode(tab,true);
+}
+function stop(){if(autoplay){clearInterval(autoplay);autoplay=null;}$('spin').textContent='Play 360°';press($('spin'),false);}
+function options(){
+ let list=(tab<2?['Reference']:[]).concat(['Original','Workshop','Current'],tab<2?['Portrait']:[]);
+ for(const el of [$('left'),$('right')]){
+   el.replaceChildren(...list.map(item=>new Option(label(item),item)));
+   el.value=el===$('left')?primary:secondary;
+ }
+}
+function mode(which,retain=false){
+ stop();let was=tab;tab=which;angles=pick();
+ if(!retain&&(was<2)!==(which<2)){
+  primary=tab<2?'Reference':baseline;
+  secondary=tab<2&&!lines?'Portrait':'Current';
+ }
+ loc[tab]=loc[tab]%angles.length;options();
+ all('#kinds button').forEach((el,i)=>press(el,i===tab));
+ $('navigate').hidden=tab<2||tab===4;
+ $('extras').hidden=tab!==4;
+ $('strip').replaceChildren();$('extras').replaceChildren();
+ if(tab>1){
+  $('range').max=angles.length-1;
+  angles.forEach((k,i)=>{
+    const btn=document.createElement('button');
+    if(tab===4){
+      btn.textContent=name(k);
+      $('extras').append(btn);
+    }else{
+      const img=document.createElement('img');img.src=car.files.Current[k];img.alt='';img.loading='lazy';
+      btn.append(img,Number(k.split('-')[1])+'°');$('strip').append(btn);
+    }
+    btn.onclick=()=>{stop();frame(i);};
+  });
+ }
+ $('outline').hidden=tab>1;fit();frame(loc[tab]);
+}
+function spin(){if(autoplay){stop();return;}
+ $('spin').textContent='Pause';press($('spin'),true);
+ autoplay=setInterval(()=>frame(loc[tab]+1),tab===2?295:670);
+}
+function imageFor(t){return (t==='Reference'?car.refs:t==='Portrait'?car.portrait:car.files[t])[file()]}
+function frame(n){
+ loc[tab]=(angles.length+n%angles.length)%angles.length;
+ const key=file(),j=loc[tab],angle=Number(key.split('-')[1]);
+ $('range').value=j;$('where').textContent=angle+'°  /  360°';
+ all('#strip button,#extras button').forEach((el,k)=>{press(el,k===j);if(k===j&&tab!==4){
+    const w=$('strip');
+    if(el.offsetLeft-w.offsetLeft-w.scrollLeft<0||el.offsetLeft-w.offsetLeft-w.scrollLeft+el.clientWidth>w.clientWidth)
+      w.scrollLeft=el.offsetLeft-w.offsetLeft-(w.clientWidth-el.clientWidth)/2;
+ }});
+ for(const [img,dl,cap,t]of [[$('a'),$('saveA'),$('before'),primary],[$('b'),$('saveB'),$('after'),secondary]]){
+   img.src=imageFor(t);img.alt=car.name+' / '+label(t)+' / '+name(key);
+   dl.href=img.getAttribute('src');dl.download=car.name.replaceAll(' ','-')+'-'+key+'-'+t+(t==='Reference'&&tab===1?'.png':'.jpg');
+   cap.textContent=label(t)+(t==='Reference'&&tab===0?'  ·  Cars (2006)':t==='Portrait'?'  ·  Cycles':tab<2&&t!=='Reference'?'  ·  Neutral':'');
+ }
+ const lens=car.lens[key];
+ $('caption').textContent=tab===0?car.scene:tab===1?'Promotional angle':tab===2?'Orbit  /  '+angle+'°':tab===3?'Close-up  /  '+angle+'°':name(key);
+ $('observe').textContent=tab===0?car.check:car.notes;
+ $('fit').querySelector('h2').textContent=tab<2?'Neutral silhouette overlap':'Shared camera';
+ if(tab<2){
+   const obj=car.report[fitKey()];
+   $('numbers').innerHTML=['Original','Workshop','Current'].map(v=>'<span>'+({Original:'Original',Workshop:'Prior',Current:'Current'})[v]+' <b>'+(100*obj[v].iou).toFixed(1)+'%</b></span>').join('');
+   $('explain').textContent='Overlap with the outline used to fit this view. It measures the exterior shape only. Posed renders have their own lens and stance. Turn on Outlines to compare the neutral versions.';
+ }else{
+   const deg=u=>Math.round(u*10)/10+'°';
+   $('numbers').innerHTML='<span>Azimuth <b>'+deg(lens[0])+'</b></span><span>Elevation <b>'+deg(lens[1])+'</b></span><span>View <b>'+(j+1)+' / '+angles.length+'</b></span>';
+   $('explain').textContent=tab===2?'The 24 views are spaced 15° apart. Choose Close-ups for a tighter circuit at 30° intervals.':tab===3?'The 12 close-ups follow the nose, both flanks, wheels and tail. Choose Features for individual parts.':'These targeted views include the roof, face, rear and seven specific features. Choose Wipe to slide between versions.';
+ }
+ outlines();transform();
+}
+
+function outlines(){
+ const active=tab<2&&lines, shown=[primary,secondary];
+ const keys=[...new Set(['Reference',...shown.filter(key=>key!=='Portrait')])];
+ press($('outline'),active);
+ $('legend').hidden=!active;
+ if(active)$('legend').innerHTML=keys.map(t=>'<span><b style="background:'+colours[t]+'"></b>'+label(t)+'</span>').join('')+'<span>Same outlines on both views</span>';
+ for(const svg of all('.holder svg')){
+   svg.replaceChildren();
+   if(!active)continue;
+   for(const key of keys) {
+    let d=car.report[fitKey()][key==='Reference'?'reference':key].paths;
+    let p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d.join(''));p.setAttribute('stroke',colours[key]);svg.append(p);
+   }
+ }
+}
+function outline(){
+ if(tab>1)return;
+ lines=!lines;
+ if(lines){
+  if(primary==='Portrait')primary=secondary==='Reference'?'Original':'Reference';
+  if(secondary==='Portrait')secondary=primary==='Current'?'Original':'Current';
+  options();
+ }
+ frame(loc[tab]);
+}
+function change(which){
+ let a=$('left').value,b=$('right').value;
+ if(a===b) {if(which==='left')b=primary;else a=secondary;}
+ primary=a;secondary=b;
+ if(a==='Original'||a==='Workshop')baseline=a;
+ if(a==='Portrait'||b==='Portrait')lines=false;
+ options();frame(loc[tab]);
+}
+$('left').onchange=()=>change('left');$('right').onchange=()=>change('right');
+function transform(){
+ const m=(zoom-1)*50;x=clamp(x,-m,m);y=clamp(y,-m,m);
+ all('.holder').forEach(o=>o.style.transform='translate('+x+'%,'+y+'%) scale('+zoom+')');
+ $('pair').dataset.zoom=String(zoom>1);
+ $('scale').textContent=Math.round(zoom*100)+'%';
+ $('less').disabled=zoom===1;$('plus').disabled=zoom===6;
+}
+function fit(){x=y=0;zoom=1;transform();}
+function magnify(r,anchor=[0,0]){
+ const z=clamp(zoom*r,1,6);
+ for(let i=0;i<2;i++)anchor[i]*=1-z/zoom;
+ x=x*z/zoom+anchor[0];y=y*z/zoom+anchor[1];zoom=z;transform();
+}
+function placeSplit(v){
+ mid=clamp(v,0,100);
+ $('pair').style.setProperty('--split',mid+'%');$('handle').setAttribute('aria-valuenow',Math.round(mid));
+}
+function layout(){
+ wipe=!wipe;press($('split'),wipe);
+ $('pair').classList.toggle('wipe',wipe);placeSplit(mid);
+}
+$('handle').onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ placeSplit(mid+(e.key==='ArrowLeft'?-2:2));e.stopPropagation();e.preventDefault();
+};
+const tray=$('pair');
+tray.onpointerdown=e=>{
+ if(drag||e.button>0||e.target.closest('a'))return;
+ const m=wipe&&(e.target===$('handle')||zoom===1);
+ const t=m?tray:e.target.closest('.frame');
+ if(!t||(!m&&zoom===1&&tab!==2&&tab!==3))return;
+ const r=t.getBoundingClientRect();
+ drag={id:e.pointerId,m,bx:e.clientX,by:e.clientY,x,y,r,idx:loc[tab]};tray.setPointerCapture(e.pointerId);
+ if(m)placeSplit((e.clientX-r.left)/r.width*100);
+};
+tray.onpointermove=e=>{
+ if(!drag||e.pointerId!==drag.id)return;
+ if(drag.m){placeSplit((e.clientX-drag.r.left)*100/drag.r.width);return;}
+ if(zoom===1){
+   const steps=Math.round((drag.bx-e.clientX)/40);
+   if((drag.idx+steps+angles.length*20)%angles.length!==loc[tab]){stop();frame(drag.idx+steps);}
+   return;
+ }
+ x=drag.x+(e.clientX-drag.bx)*100/drag.r.width;
+ y=drag.y+(e.clientY-drag.by)*100/drag.r.height;
+ transform();
+};
+tray.onlostpointercapture=tray.onpointercancel=tray.onpointerup=e=>{if(drag&&drag.id===e.pointerId)drag=null;};
+tray.ondblclick=e=>{
+ if(e.target.closest("a,#handle"))return;
+ const el=e.target.closest('.frame');if(!el)return;
+ const r=el.getBoundingClientRect();
+ zoom>1?fit():magnify(2.4,[(e.clientX-r.left)/r.width*100-50,(e.clientY-r.top)/r.height*100-50]);
+};
+$('less').onclick=()=>magnify(1/1.5);$('plus').onclick=()=>magnify(1.5);
+$('reset').onclick=fit;$('split').onclick=layout;$('outline').onclick=outline;
+$('spin').onclick=spin;
+$('range').oninput=()=>{stop();frame(+$('range').value);};
+$('next').onclick=()=>{stop();frame(loc[tab]+1);};$('prev').onclick=()=>{stop();frame(loc[tab]-1);};
+all('#kinds button').forEach((node,i)=>node.onclick=()=>mode(i));
+$('full').hidden=!document.fullscreenEnabled;
+$('full').onclick=async()=>{
+ try{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+ }catch(e){$('full').hidden=true;}
+};
+document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen ↗';});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select,summary'))return;
+ const k=e.key.toLowerCase();
+ if(k==='arrowleft'||k==='arrowright'){
+  stop();e.preventDefault();
+  const change=k==='arrowleft'?-1:1;
+  if(e.shiftKey||tab<2){
+    if(pages.length>1)select(index+change);else if(tab<2)mode(1-tab);
+  }else frame(loc[tab]+change);
+ }
+ if(k==='o')outline();
+ if(k==='f')fit();
+ if(k==='w')layout();
+ if(k==='-'||k==='+')magnify(k==='-'?1/1.5:1.5);
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+$('format').textContent=external?'4K originals   /   3840 × 2304   /   144 model views':'Offline previews   /   48 views × 3 versions per car';
+$('instructions').textContent='Drag over a 360° view to rotate, or use the arrow keys. Use Shift with an arrow to change cars. Double-click to zoom and drag to pan both images. Wipe superimposes the views. '+(external?'The model images are 3840 × 2304 JPEGs. Keep the folders alongside this file.':'The three neutral versions are lightweight previews. Use the per-car archive for full resolution. The film and artwork are at their available resolutions.');
+populateFleet();placeSplit(50);
+const start=pages.findIndex(q=>q.i===Number(location.hash.slice(1)));
+select(Math.max(start,0));
+</script></body></html>

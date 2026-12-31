@@ -1,0 +1,4 @@
+pdok/dtm-coverage https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=DescribeCoverage&coverageID=dtm_05m
+pdok/test0.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&FORMAT=GEOTIFF_FLOAT32&CRS=EPSG:28992&BBOX=94600,486200,97800,489400&WIDTH=1600&HEIGHT=1600
+pdok/test1.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&FORMAT=image/tiff&CRS=EPSG:28992&BBOX=94600,486200,97800,489400&WIDTH=1600&HEIGHT=1600
+pdok/test2.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=2.0.1&REQUEST=GetCoverage&COVERAGEID=dtm_05m&FORMAT=image/tiff&SUBSET=x(94600,97800)&SUBSET=y(486200,489400)&SCALESIZE=x(1600),y(1600)

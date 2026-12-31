@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+*.so
+*.pending.jpg
+apex/build/play.html
+apex/build/dist/
+apex/cars/tmp/
+apex/track/cache/
+apex/release/
+.env*
+.DS_Store

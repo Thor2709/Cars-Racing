@@ -1,0 +1,181 @@
+import * as T from "three";
+import {L,control} from "./coords";
+import {add,texture} from "./tiles";
+import main from "./env/track.webp";
+import pit from "./env/access.webp";
+// Longitudinal and lateral distances in metres. The paint and rubber are part of the surface,
+// so all of them see the same shadows, headlamps, underglow and filtering as the base material.
+const vary=`
+ varying vec2 lane;
+ varying vec4 course;
+ varying vec3 border;
+`;
+const source=/*glsl*/`
+ uniform sampler2D chips, binder;
+ uniform vec2 lap;
+ float secHash(vec2 x){
+   vec3 q=fract(vec3(x.xyx)*vec3(.1031,.1030,.0973));
+   q+=dot(q,q.yzx+33.33);
+   return fract((q.x+q.y)*q.z);
+ }
+ float stripe(float x,float w,float aa){
+   return 1.-smoothstep(max(w-aa,0.),w+aa,abs(x));
+ }
+ float stain(float x){return exp(-x*x);}
+ float boxPaint(vec2 p,vec2 edge,vec2 aa){
+   return stripe(p.x,edge.x,aa.x)*stripe(p.y,edge.y,aa.y);
+ }
+ vec3 markings(vec2 p,vec2 aa,float wear){
+   // p.y is centred at the start stripe. Control line is upstream by the measured offset.
+   float white=stripe(p.y,.103,aa.y);
+   float checker=0.;
+   float gold=0.;
+   if(p.y<1. && p.y>-340.){
+     vec2 t=vec2(p.x,p.y-lap.y);
+     float box=stripe(t.y,.417,aa.y);
+     vec2 cell=floor(t/.209);
+     float check=mix(mod(cell.x+cell.y,2.),.42,smoothstep(.056,.31,max(aa.x,aa.y)));
+     white=max(white,box*(1.-check));
+     checker=box*check;
+     float i=clamp(floor((-p.y+1.47)/8.),0.,39.);
+     float side=mod(i,2.)*2.-1.;
+     vec2 q=vec2(p.x+.325-side*2.915,p.y+2.53+8.*i);
+     float front=boxPaint(q,vec2(1.46,.077),aa);
+     float tab=boxPaint(vec2(abs(q.x)-1.397,q.y+1.674),vec2(.064,1.68),aa);
+     white=max(white,max(front,tab*.89));
+     gold=boxPaint(vec2(q.x+side*1.953,q.y+.363),vec2(1.78,.062),aa);
+   }
+   // DRS and light panel crossing lines.
+   float loopmark=max(stripe(p.y-166.6,.043,aa.y),stripe(p.y-1425.3,.041,aa.y));
+   loopmark=max(loopmark,stripe(p.y+lap.x-2877.3,.041,aa.y));
+   float drs=max(stripe(p.y+lap.x-2570.,.109,aa.y),stripe(p.y+lap.x-3560.8,.109,aa.y));
+   white=max(white,drs*.982);
+   return vec3(max(white,loopmark*.55),checker,gold)*wear;
+ }
+`;
+const street=/*glsl*/`
+ vec2 p=lane;
+ float x=p.x,s=p.y;
+ if(s>lap.x*.5)p.y-=lap.x;
+ vec2 aa=max(fwidth(lane)*.578,vec2(.0015));
+ float range=length(vViewPosition);
+ float close=1.-smoothstep(32.,119.,range);
+ // 2.55 m scanned tile plus a second, larger aggregate scale running across the first.
+ vec2 tex=vec2(x*.39,s*(1663./lap.x));
+ vec3 top=texture2D(chips,tex).rgb;
+ vec3 stone=texture2D(binder,vec2(s*(711./lap.x),-x*.164)).rgb;
+ float tide=texture2D(binder,vec2(x*.22,s*(47./lap.x))).g-.5;
+ float speck=top.g-.5,grit=stone.g-.5;
+ vec2 grain=(top.rb-top.gg)*1.16+(stone.rb-stone.gg).yx*vec2(.44,-.44);
+ float chipsV=clamp(.983+speck*.92+grit*.48+tide*.35,.46,1.58);
+ float worn=clamp(.941+speck*.27+grit*.14+tide*.22,0.,1.);
+ float edge=course.x-abs(x);
+ vec3 pigment=vec3(.101,.105,.112);
+ float finish=.774;
+ if(isCurb){
+   float t=border.x;
+   float cm=(t-.5)*border.y;
+   float phase=fract((s+1.685)/4.72);
+   float da=clamp(aa.y/4.72+.0007,.0001,.22);
+   float orange=stripe(phase-.5,.246,da);
+   orange=mix(orange,.5,smoothstep(.42,2.38,aa.y));
+   float saw=abs(fract(phase*2.+.5)-.5)*2.36;
+   float joint=stripe(saw,.011,aa.y);
+   float ridges=stripe(fract(s*2.54)-.5,.077,aa.y*2.54)*(1.-smoothstep(.04,.334,aa.y));
+   float used=smoothstep(.31,.87,1.-t)*(.15+.27*abs(sin(s*.362+6.*cm))+grit*.5);
+   float defect=smoothstep(.22,.43,speck+grit*.52);
+   pigment=mix(vec3(.73,.738,.69),vec3(.93,.221,.009),orange);
+   pigment=mix(pigment,vec3(.15,.147,.143),clamp(.08+used+defect,.0,1.));
+   pigment*=1.-.34*joint-.077*ridges;
+   pigment*=.91+.17*worn;
+   finish=.657;
+ }else{
+   float laneError=x-course.y;
+   float flex=sin(.0471*s+.97)+.37*sin(.1217*s);
+   float brake=course.z;
+   float corner=clamp(68.*abs(course.w),0.,1.);
+   // Polished line, individual tyre paths and the occasional lock-up.
+   float line=stain((laneError+.18*flex)*.43);
+   float twins=stain((abs(laneError+.19*flex)-.91)*2.39);
+   float heat=line*(.076+.139*brake+.132*corner)+twins*(.047+.095*brake+.049*corner);
+   float skids=0.;
+   for(int k=0;k<4;k++){
+     float j=float(k);
+     float cycle=(s+9.6*j)/(45.71-3.1*j);
+     float random=secHash(vec2(floor(cycle),j+4.671));
+     float fade=smoothstep(.02,.35,fract(cycle))*(1.-smoothstep(.61,.99,fract(cycle)));
+     float delta=laneError+3.95*(random-.49)+.39*sin(s*.055+j*2.)+(.83-1.66*random)*fract(cycle);
+     float skid=stripe(abs(delta)-.851,.089+random*.044,aa.x+.039);
+     float centre=stripe(abs(delta)-.851,.019,aa.x+.014);
+     skids+=skid*(1.-.39*centre)*fade*(.05+.29*brake+.139*corner)*(.38+random);
+   }
+   float rubber=min(.66,heat+skids*(.88+speck*.72));
+   // Slightly different ages of asphalt, transverse patches, cold joints, and loose rubber near the margins.
+   float batch=floor((s+57.)/109.);
+   float batchTint=secHash(vec2(batch,10.))*.085+.929;
+   float seam=stripe(fract((s+57.)/109.+.5)-.5,.00027,aa.y/109.);
+   float belt=stripe(fract((x+tide*.01+1.78)/3.41)-.5,.0035,(aa.x+.016)/3.41);
+   float scatter=(1.-smoothstep(.22,2.71,edge))*smoothstep(1.55,3.66,abs(laneError))*(.29+.71*corner);
+   float ball=step(.942,secHash(floor(lane*68.4)))*(1.-smoothstep(.003,.023,max(aa.x,aa.y)));
+   float marbles=(ball*.54+max(0.,-speck)*.73)*scatter;
+   pigment=(pigment+.018*grit+.018*tide)*batchTint*(1.-.186*seam-.067*belt-rubber-marbles);
+   finish-=.167*heat+.081*corner*line;
+   float edgePaint=stripe(edge,.076,aa.x+.002);
+   if(x>0. && p.y>-275. && p.y<449.){
+     // Dashed convergence line on the straight and the tapered return lane past Tarzanbocht.
+     float join=smoothstep(-275.,-264.,p.y)*(1.-smoothstep(-211.,-202.,p.y));
+     float split=smoothstep(369.,377.,p.y)*(1.-smoothstep(427.,439.,p.y));
+     float t=(p.y+270.)/3.33;
+     float broken=1.-smoothstep(.229,.279,abs(fract(t)-.5));
+     float returnDash=stripe(x-6.34+.031*(p.y-367.),.078,aa.x+.002)*split*broken;
+     float guide=stripe(x-1.34-.0942*(p.y+272.3),.085,aa.x+.002)*join*broken;
+     edgePaint=max(edgePaint,max(guide,returnDash));
+   }
+   vec3 paint=markings(p,aa,worn);
+   float fade=1.-.58*smoothstep(.32,.41,abs(speck)+grit*.41);
+   float ink=max(paint.r,edgePaint*.994*worn)*fade;
+   pigment=mix(pigment,vec3(.787,.805,.773),ink);
+   pigment=mix(pigment,vec3(.017,.018,.021),paint.g);
+   pigment=mix(pigment,vec3(.841,.611,.103),paint.b*.89);
+   finish=mix(finish,.591,ink);
+   grain*=1.-.46*ink;
+ }
+ diffuseColor.rgb=pigment*mix(1.,chipsV,.62+.38*close);
+`;
+function material(chips,binder,kerb){
+ const m=new T.MeshStandardMaterial({color:0xffffff});
+ m.name=kerb?"Profiled orange and white kerbs":"Rubber, aggregate and paint";
+ m.userData.road=true;
+ m.customProgramCacheKey=()=>kerb?"curb":"circuit";
+ m.onBeforeCompile=shader=>{
+   Object.assign(shader.uniforms,{chips:{value:chips},binder:{value:binder},lap:{value:new T.Vector2(L,control)}});
+   shader.vertexShader=vary+"attribute vec4 visit; attribute vec3 kerb;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nlane=uv;course=visit;border=kerb;");
+   shader.fragmentShader=vary+source+"const bool isCurb="+kerb+";\n"+shader.fragmentShader
+      .replace("#include <map_fragment>",street)
+      .replace("#include <roughnessmap_fragment>","float roughnessFactor=clamp(finish+.094*speck,.365,.947);")
+      .replace("#include <normal_fragment_maps>",`
+         vec2 dx=dFdx(lane),dy=dFdy(lane);
+         vec3 across=normalize((dFdy(vViewPosition)*dx.y-dFdx(vViewPosition)*dy.y)*sign(dx.x*dy.y-dx.y*dy.x));
+         vec3 along=normalize(cross(normal,across));
+         normal=normalize(normal+(across*grain.x+along*grain.y)*(.26+.42*close));`);
+ };
+ return m;
+}
+export async function roadMesh(scene,w){
+ const [fine,chips]=await Promise.all([texture(main,true,8),texture(pit,true,6)]);
+ const track=material(fine,chips,false),curb=material(fine,chips,true);
+ for(let sector=0;sector<32;sector++){
+   for(let sign of [0,1,-1]){
+     const n=w.build_sector(sector,sign);
+     if(!n)continue;
+     const rows=129*(sign?7:21),g=new T.BufferGeometry();
+     const v=new T.InterleavedBuffer(new Float32Array(w.memory.buffer,w.vertices(),rows*15).slice(),15);
+     for(let [name,size,offset] of [["position",3,0],["normal",3,3],["uv",2,6],["visit",4,8],["kerb",3,12]])
+        g.setAttribute(name,new T.InterleavedBufferAttribute(v,size,offset));
+     g.setIndex(new T.BufferAttribute(new Uint16Array(w.memory.buffer,w.indices(),n).slice(),1));
+     add(scene,g,sign?curb:track,false,true,(sign?"Kerbs ":"Asphalt ")+sector);
+   }
+ }
+ return chips;
+}
+

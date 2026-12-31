@@ -1,0 +1,8 @@
+pdok/coastdtm0.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&FORMAT=image/tiff&CRS=EPSG:28992&BBOX=94600,486200,97800,489400&WIDTH=1600&HEIGHT=1600
+pdok/coastdsm0.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&FORMAT=image/tiff&CRS=EPSG:28992&BBOX=94600,486200,97800,489400&WIDTH=1600&HEIGHT=1600
+pdok/coastdtm1.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&FORMAT=image/tiff&CRS=EPSG:28992&BBOX=97800,486200,101000,489400&WIDTH=1600&HEIGHT=1600
+pdok/coastdsm1.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&FORMAT=image/tiff&CRS=EPSG:28992&BBOX=97800,486200,101000,489400&WIDTH=1600&HEIGHT=1600
+pdok/coastdtm2.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&FORMAT=image/tiff&CRS=EPSG:28992&BBOX=94600,489400,97800,492600&WIDTH=1600&HEIGHT=1600
+pdok/coastdsm2.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&FORMAT=image/tiff&CRS=EPSG:28992&BBOX=94600,489400,97800,492600&WIDTH=1600&HEIGHT=1600
+pdok/coastdtm3.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dtm_05m&FORMAT=image/tiff&CRS=EPSG:28992&BBOX=97800,489400,101000,492600&WIDTH=1600&HEIGHT=1600
+pdok/coastdsm3.tif https://service.pdok.nl/rws/ahn/wcs/v1_0?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=dsm_05m&FORMAT=image/tiff&CRS=EPSG:28992&BBOX=97800,489400,101000,492600&WIDTH=1600&HEIGHT=1600

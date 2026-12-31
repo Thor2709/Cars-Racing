@@ -1,0 +1,11 @@
+pdok/public-wcs https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&request=GetCapabilities
+pdok/public-wms https://service.pdok.nl/rws/ahn/wms/v1_0?service=WMS&request=GetCapabilities
+pdok/height-wcs https://service.pdok.nl/hwh/ahn/wcs/v1_0?service=WCS&request=GetCapabilities
+pdok/height-wms https://service.pdok.nl/hwh/ahn/wms/v1_0?service=WMS&request=GetCapabilities
+pdok/ahn-pages https://www.ahn.nl/ahn-downloads
+pdok/ahn-sites https://basisdata.nl/hwh-ahn/AHN5/
+pdok/ahn-master https://www.ahn.nl/ahn-viewer
+pdok/coast0.jpg https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=2025_ortho25&STYLES=&CRS=EPSG:28992&BBOX=94600,486200,97800,489400&WIDTH=1600&HEIGHT=1600&FORMAT=image/jpeg
+pdok/coast1.jpg https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=2025_ortho25&STYLES=&CRS=EPSG:28992&BBOX=97800,486200,101000,489400&WIDTH=1600&HEIGHT=1600&FORMAT=image/jpeg
+pdok/coast2.jpg https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=2025_ortho25&STYLES=&CRS=EPSG:28992&BBOX=94600,489400,97800,492600&WIDTH=1600&HEIGHT=1600&FORMAT=image/jpeg
+pdok/coast3.jpg https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=2025_ortho25&STYLES=&CRS=EPSG:28992&BBOX=97800,489400,101000,492600&WIDTH=1600&HEIGHT=1600&FORMAT=image/jpeg

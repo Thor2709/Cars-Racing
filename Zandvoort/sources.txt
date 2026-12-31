@@ -1,0 +1,5 @@
+AHN5_2023_C_24FZ2.LAZ 2217678244 https://basisdata.nl/hwh-ahn/AHN5/01_LAZ/2023_C_24FZ2.LAZ
+AHN4_C_24FZ2.LAZ 5630338615 https://basisdata.nl/hwh-ahn/ahn4/01_LAZ/C_24FZ2.LAZ
+AHN3_C_24FZ2.LAZ 2471140801 https://basisdata.nl/hwh-ahn/AHN3/LAZ/C_24FZ2.LAZ
+AHN2_g24fz2.laz 318621791 https://basisdata.nl/hwh-ahn/AHN2/ahn2_laz_units_gefilterd/g24fz2.laz
+AHN2_u24fz2.laz 190228644 https://basisdata.nl/hwh-ahn/AHN2/ahn2_laz_units_uitgefilterd/u24fz2.laz
