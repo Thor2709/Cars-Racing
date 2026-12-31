@@ -41,9 +41,9 @@
     "p95Px": 11.67
   },
   "current": {
-    "stage": "draft",
-    "overlap": 0.95101,
-    "meanPx": 4.42,
-    "p95Px": 9.02
+    "stage": "output",
+    "overlap": 0.95274,
+    "meanPx": 4.08,
+    "p95Px": 8.33
   }
 }

@@ -30,9 +30,9 @@ def fromdir(base,groups,skip=()):
    install(f)
 if 'app' in parts:
  install(app/'docs/README.md','README.md')
- (out/'.gitignore').write_text('node_modules/\n__pycache__/\n*.pyc\n*.so\n*.pending.jpg\napex/build/play.html\napex/build/dist/\napex/cars/tmp/\napex/track/cache/\napex/release/\n.env*\n.DS_Store\n')
+ (out/'.gitignore').write_text('node_modules/\n__pycache__/\n*.pyc\n*.so\n*.pending.jpg\napex/build/play.html\napex/build/vehicles.js\napex/build/dist/\napex/cars/tmp/\napex/track/cache/\napex/release/\n.env*\n.DS_Store\n')
  fromdir(app/'docs','*.md *.csv *.json')
- fromdir(app/'build','*.js *.cjs *.sh *.rs engine.wasm *.json *.woff2 *-LICENSE index.html survey.txt swarf.webp models/credits.json env/* packed/*')
+ fromdir(app/'build','*.js *.cjs *.sh *.rs engine.wasm *.json *.woff2 *-LICENSE index.html survey.txt swarf.webp models/credits.json env/* packed/*',{'vehicles.js'})
  fromdir(app/'tests','*.cjs *.js *.py *.rs')
  fromdir(app/'show','*.cjs *.in *.md report/*.json report/*.jpg')
  fromdir(app/'track','*.rs *.py *.cjs *.md *.cpp')

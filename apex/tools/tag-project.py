@@ -17,6 +17,10 @@ with zipfile.ZipFile(archive) as z,tempfile.TemporaryDirectory() as tmp:
  os.environ.update(GIT_DIR=repo,GIT_INDEX_FILE=str(idx),GIT_WORK_TREE=tmp)
  git('read-tree','--empty')
  files={}
+ # Send new blobs directly to Git. Only one archive member is held in
+ # memory, even when a full release is hundreds of megabytes.
+ entries=[]
+ known=set(git('rev-list','--objects','--all','--no-object-names').splitlines())
  for item in z.infolist():
   src=Path(item.filename)
   assert not src.is_absolute() and '..' not in src.parts and '.git' not in src.parts
@@ -24,13 +28,18 @@ with zipfile.ZipFile(archive) as z,tempfile.TemporaryDirectory() as tmp:
   raw=z.read(item)
   if len(src.parts)>1:assert hashlib.sha256(raw).hexdigest()==meta['sha256'][item.filename]
   assert len(raw)<100*1024**2
-  dest=Path(tmp)/src
-  dest.parent.mkdir(exist_ok=True,parents=True)
-  dest.write_bytes(raw)
-  if (item.external_attr>>16)&0o111:dest.chmod(0o755)
-  files[item.filename]=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+  name=item.filename
+  assert not set('\r\n\t\0').intersection(name) and name not in files
+  blob=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+  if blob not in known:
+   written=git('hash-object','-w','--stdin',data=raw)
+   assert written==blob
+   known.add(blob)
+  mode='100755' if (item.external_attr>>16)&0o111 else '100644'
+  entries.append(f'{mode} {blob}\t{name}\n')
+  files[name]=blob
  os.chdir(tmp)
- git('add','-f','--',*sorted({k.split('/')[0] for k in files}))
+ git('update-index','--index-info',data=''.join(entries).encode('utf8'))
  tree=git('write-tree')
  tracked={v.split('\t')[1]:v.split('\t')[0].split()[-1] for v in git('ls-tree','-r',tree).splitlines()}
  assert tracked==files and len(files)==meta['files']+2

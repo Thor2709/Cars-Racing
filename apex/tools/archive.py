@@ -14,6 +14,7 @@ if archive.exists():raise FileExistsError('Keep prior checkpoint archives')
 assert re.fullmatch('[a-zA-Z0-9_-]+',tag)
 version=json.loads((game/'node_modules/three/package.json').read_bytes())['version']
 assert (game/'play.html').stat().st_size>5000000
+assert (game/'vehicles.js').stat().st_size>5000000
 assert (web/'index.html').exists()
 def hashfile(f):
  with f.open('rb') as h:return hashlib.file_digest(h,'sha256').hexdigest()
@@ -40,7 +41,7 @@ with zipfile.ZipFile(staging,'w',allowZip64=True) as z:
  z.writestr('START-HERE.txt',f"""Apex Run    /    Zandvoort    /    Checkpoint {tag}
 
 Extract the entire archive and open ThreeJS/play.html in a WebGL 2 browser.
-The offline game needs no network service. The separately hosted version lives
+Keep ThreeJS/vehicles.js beside the HTML. The two need no server. The web app lives
 in Hosted/. Serve that directory over HTTP for the web build.
 
 ThreeJS/ holds the complete runtime project and Three.js {version}.
@@ -51,7 +52,7 @@ a Rust toolchain for wasm32-unknown-unknown to rebuild the simulation.
 
 The hashes in CHECKPOINT.json cover every copied file in the three named
 directories. The original report records the scope and source credits.
-The separate full-resolution models are optional inspection downloads.
+The optional full-precision 4K masters are compressed in Hosted/masters/.\nTo extract ordinary GLBs offline run node ThreeJS/extract.cjs from this folder.
 """)
 print('Verifying bytes, checksums and ZIP CRCs',flush=True)
 with zipfile.ZipFile(staging) as z:

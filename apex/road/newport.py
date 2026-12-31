@@ -17,7 +17,7 @@ def grille_from_template(front,points,depth,edge,bars,vertical,colour='Bright',f
    if j:q=q[:,::-1]
    front.seam(colour,q,weight*(.72 if j else 1.),depth+(4.3 if j else 8.),36.,6)
 def bumper(b,front,width,y,overriders=0):
- wrap=277 if b.slot==10 else 176
+ wrap=(389 if front else 444) if b.slot==10 else 176
  z=np.linspace(-1.,1.,91)
  x=wrap*(.117*z*z+.253*z**6+.631*z**18)
  sign=-1 if front else 1
@@ -67,7 +67,7 @@ def classic(b):
   b.sheet('Paint',np.stack([rim[:11],.5*(rim[:11]+inside[:11])+[0,0,sg*16],inside[:11]]),[0,0,sg])
   # The long covered headlamp blends up into the fender crown. The inset
   # reflector faces the road, while the glass is angled with the wing.
-  centre=P(159.,675.,sg*602.)
+  centre=P(163.,688.,sg*637.)
   angle=.493
   direction=P(-np.cos(angle),np.sin(angle),.078*sg)
   up=P(np.sin(angle),np.cos(angle),0.)
@@ -75,20 +75,20 @@ def classic(b):
   ring=centre+up*154*np.sin(t[:,None])+P(0,0,1)*125*np.cos(t[:,None])
   u=np.linspace(0.,1.,19)[:,None]
   xx=lerp(ring[:,0],1027,u)
-  zz=lerp(ring[:,2],sg*614.+162.*np.cos(t),u)
+  zz=lerp(ring[:,2],sg*653.+155.*np.cos(t),u)
   fender=b.hood(xx,zz/b.half(xx))
   y=lerp(ring[:,1],fender-21.,u)+np.sin(pi*u)*(19.+21.*np.sin(t))
   mesh=P(xx,y,zz)
   b.sheet('Paint',mesh,mesh-P(xx,665,sg*598),loop=[1])
-  b.ball('Paint',P(318,560,sg*604),[360,229,242],24,11)
+  b.ball('Paint',P(318,560,sg*640),[360,229,242],24,11)
   b.tube('Paint',ring,14.,8,True,direction)
-  b.tube('Bright',ring+10*direction,7.,10,True,direction)
+  b.tube('Bright',ring+10*direction,10.2,10,True,direction)
   b.tube('Shadow',centre+(ring-centre)*.92+direction*12,5.,7,True,direction)
   u=np.linspace(.05,1,11)[:,None,None]
   b.sheet('Steel',centre+(ring-centre)*u+direction*(7.-67*(1-u*u)),direction,loop=(1,))
-  roundlamp(b,centre+direction*28,direction,104.,True,'Bright',False)
+  roundlamp(b,centre+direction*24,direction,111.,True,'Bright',False)
   b.sheet('Clear',centre+(ring-centre)*u+direction*(18.+65*(1-u*u)),direction,loop=(1,))
-  p=front.pts(P(613*sg,465),32)
+  p=front.pts(P(631*sg,506),32)
   b.rod('Bright',p+P(71,0,0),p,47,28)
   b.ball('Light',p+[0,0,0],[53,77,77],14,8)
   b.ball('Clear',p+[-6,0,0],[57,83,83],14,8)
@@ -99,10 +99,10 @@ def classic(b):
  front.fill('Flag',squircle(0,564,60,59,22),62.,7.)
  lower=rect(0,277,448,78,26)
  front.plaque('Well',lower,26.,0.,4.,'Bright')
- bumper(b,True,1540,371,451)
+ bumper(b,True,1601,393,468)
  mount=Field(b,lambda z,y,d:P(6+.000042*z*z-d,y,z),[-1,0,0])
- mount.plaque('Gloss',rect(0,374,456,108,8),2.,0,4,'Bright')
- mount.art('front',0,374,452,94,5.6)
+ mount.plaque('Gloss',rect(0,394,491,108,8),2.,0,4,'Bright')
+ mount.art('front',0,394,485,101,5.6)
  u,v=uvgrid(15,11)
  z=(.5-u)*267
  x0=(.5-v)*172+262
@@ -110,33 +110,33 @@ def classic(b):
  b.art('crest',P(x0,bh+6,z),[0,1,0])
  # Bonnet scoop with rolled top and a continuous centre bulge.
  q=np.linspace(-1,1,38)
- xx=np.linspace(596.,1188.,13)[:,None]
- zz=(228.-36.*(xx-596.)/592.)*q
+ xx=np.linspace(524.,1275.,18)[:,None]
+ zz=(193.-19.*(xx-524.)/751.)*q
  base=b.top(xx,zz/b.half(xx),4.)
  hoodtop=base.copy()
- hoodtop[:,:,1]+=np.maximum(0,1.-q**4)*(53-(xx-596.)*53/592.)
+ hoodtop[:,:,1]+=np.maximum(0,1.-q**4)*(42-(xx-524.)*42/751.)
  b.sheet('Paint',hoodtop,[0,1,0])
  b.sheet('Shadow',np.stack([base[0],hoodtop[0]]),[-1,0,0])
  b.tube('Paint',hoodtop[0],5,7)
- # Curved fin and triple rear lens detail. Amber, clear and ruby in
- # that order on the early arrangement used in the close-up.
+ # Amber above red, with a clear reversing lens below the stop light.
  for sg in (-1,1):
   C=P(b.L-139,607,sg*666)
   b.ball('Paint',C-[199,-39,0],[592,427,218],24,11,pow=.79)
   b.ball('Bright',C+P(62,0,0),[79,301,119],18,10,pow=.85)
-  for k,m in enumerate(['Amber','Light','Lens']):
+  for k,m in enumerate(['Amber','Lens','Light']):
    centre=C+P(99,94*(1-k),0)
    b.rod('Steel',centre-P(28,0,0),centre+P(4,0,0),46,27)
    b.ball(m,centre,[64,87,87],20,9)
    b.lathe('Bright',centre,[1,0,0],[(3,46),(9,46),(13,43),(11,41)],24)
-   if k==2:wire(b,False,centre+P(23,0,0))
+   if k==1:wire(b,False,centre+P(23,0,0))
    for d in [-1,1]:b.ball('Steel',centre+P(19,0,35*d),[6,6,6],6,4)
   cut=[(b.L-673,739),(b.L-389,825),(b.L-226,811),(b.L-116,729)]
   flank(b,sg).seam('Shadow',open_cv(cut,38),2.1,.81)
- bumper(b,False,1572,337)
+ bumper(b,False,1613,365,467)
  rear.seam("Shadow",open_cv([(-556,733),(-534,437),(498,437),(537,733)],37),2.2,2.7)
  plate(b,False,554,26,492)
- rear.art('script',383,565,227,103,30)
+ rear.art('script',407,582,160,76,39)
+ rear.art('crest',0,724,284,147,41)
  b.ball('Bright',[b.L-87,653,0],[96,37,286],19,8)
  b.ball('Steel',[b.L-73,635,0],[54,24,18],9,7)
  silencer(b,[-492,492],248,30,b.L-6)
@@ -184,10 +184,11 @@ def v540(b):
   lensband(b,F,309,474,137,39,8,'Amber','Gunmetal',8,6,3)
   r=rect(sg*428,295,184,89,17)
   f.plaque('Well',r,49.,0.,5.,'Gloss')
-  lensband(b,f,sg*668,297,154,78,44,'Amber','Gloss',9,7,7)
+  lensband(b,f,sg*668,297,154,78,51,'Amber','Gloss',9,7,7)
+  lensband(b,f,sg*428,295,148,68,62,'Light','Bright',11,7,6)
   f.plaque('Light',rect(sg*627,297,59,58,6),50.,4.,2.5,'Gloss',3)
  f.plaque('Well',rect(0,286,580,129,13),47.,2.,4.1,'Gloss')
- plate(b,True,289,58.,456)
+ plate(b,True,307,66.,546)
  # Sealed scoop and individual button-head fasteners.
  u,v=uvgrid(29,14)
  x=533.+603.*v;z=(2*u-1)*(277.-8.*v)

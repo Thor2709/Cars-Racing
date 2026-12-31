@@ -16,6 +16,7 @@ def interior(b):
  def seat(px,pz,ht,back=False):
   # Bucket side bolsters are stitched to the insert. DB5 front seats
   # have an uninterrupted rounded back without a separate head restraint.
+  ht-=[45,48,0,34,76,69,65][a]+(27 if back else 0)
   r=rot(2,-.202)
   b.ball(leather,P(px-94,547,pz),[444,121,sw*2],14,7,pow=.48)
   b.ball(leather,P(px,ht-172,pz),[133,360,sw*1.74],18,9,r,.49)
@@ -96,14 +97,14 @@ def mirrors(b):
  for sg in (-1,1):
   # A single chrome side mirror on the right-hand-drive DB5.
   if idx==10 and sg<0:continue
-  offset=[196,161,206,119,125,205,217][a]
+  offset=[315,187,196,140,294,233,248][a]
   u=b.wind[0]+offset
-  y=b.sash(u)+[14,26,79,31,31,38,45][a]
+  y=b.sash(u)+[-19,-9,28,-7,18,19,9][a]
   half=b.half(u)
   o=b.pane_side(u,y,sg)
   p=P(u-24,y-16,sg*(half-53))
-  edge=P(u+19,y+61,sg*(b.W*.5+[-5,7,-7,-5,-22,-27,4][a]))
-  c=edge+P(23,20,sg*28)
+  edge=P(u+19,y+61,sg*(b.W*.5+[10,-34,-3,-39,11,-49,7][a]))
+  c=edge+P(23,20,sg*36)
   if idx==10:
    b.rod('Bright',p-[0,72,0],edge,12,10)
    b.ball('Bright',c,[88,109,111],18,9)
@@ -114,7 +115,7 @@ def mirrors(b):
    b.tube('Gloss',[p,lerp(p,c,.51)+[0,-21,0],c],24,10)
    if idx in (8,9):
     b.tube("Paint",[p+[2,0,0],lerp(p,c,.44)+[0,-26,0],c],27,10)
-   size=np.float64([[125,106,187],[119,110,179],[93,120,120],[112,118,188],[159,116,207],[156,111,210],[163,121,202]][a])
+   size=np.float64([[125,106,187],[96,95,150],[93,120,120],[96,97,165],[152,103,201],[156,111,210],[163,121,202]][a])
    R=rot(1,-.2*sg)
    b.ball('Gloss',c,size,18,9,R,.64 if idx<12 else .867)
    b.ball('Bright' if idx==11 else 'Paint',c+[-9,10,0],size*[.968,.935,1.012],20,10,R,.65 if idx<12 else .89)

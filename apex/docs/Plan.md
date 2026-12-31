@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 07:08 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 08:21 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -9,7 +9,7 @@ Updated 31 December 2026 at 07:08 UTC. The milestones below can be checked indep
 - [x] Integrate all eight as playable cars with separate wheel and body motion, suitable lighting, material response, exhausts, braking, suspension motion and an inspection mode.
 - [x] Build aligned front and rear before-and-after review sheets for each vehicle. Keep the same camera and lighting in each pair.
 - [x] Render all eight cars at 48 matching angles per stage, including a 24-stop orbit and close-up views. Verify the 1,152 4K studio images and deliver them on the main branch.
-- [ ] Finish the sixteen posed portraits. Deliver three-stage, per-car comparison sets to Drive and review each against separately labelled reference material. Iterate where a reference clearly disproves the shape.
+- [ ] Finish the sixteen posed portraits. Review the three-stage, per-car comparison sets in the repository against separately labelled reference material. Iterate where a reference clearly disproves the shape.
 - [ ] Check the remaining movie discrepancies by feature. Priorities include Boost's low body and wing, DJ's audio hardware and lighting, Wingo's wing sections, Snot Rod's pitch, McQueen's printed details and expression, Sally's trim, Doc's alternate equipment and The King's decals. Verify light response and the individual outlet positions.
 - [x] Process Zandvoort lidar, terrain, RGB imagery and building geometry. Reconstruct the circuit and the race-weekend surroundings in Three.js. Integrate a 120 Hz Rust simulation with tyre, surface, suspension, aerodynamic, driver and powertrain calculations.
 - [ ] Maintain measurable checks on driving behaviour, lighting and geometric fit. Keep the distinction between survey resolution and actual reconstruction accuracy.
@@ -22,7 +22,7 @@ Updated 31 December 2026 at 07:08 UTC. The milestones below can be checked indep
 - [x] Publish the runtime, core assets, current images, credits, reports and authoring scripts to the requested Cars-Racing repository.
 - [x] Add full-resolution source assets, supporting measurements and the latest comparison sets to the repository or its release assets. Keep sensitive data, credentials and local caches outside the public tree. For raw surveys above repository limits, provide retrievable source manifests and processed data.
 - [ ] Build each of the seven real cars below. Use traceable reference photographs, wheel centres and dimensions. Capture a before-and-after pair for each. The starting point for an original model is its first geometry pass. Do not imply a downloaded original where none was used.
-- [ ] Record horsepower units, torque and rpm, mass definition, drivetrain, wheelbase, tyre sizes, front/rear distribution and sources or uncertainties. Test the actual simulated outputs.
+- [x] Record horsepower units, torque and rpm, mass definition, drivetrain, wheelbase, tyre sizes, front/rear distribution and sources or uncertainties. Test the actual simulated outputs.
 
 | Vehicle | Requested finish | Scope of the reference |
 |---|---|---|
@@ -48,7 +48,7 @@ An image set must open, have the claimed dimensions and show the claimed model. 
 
 ## Archive requirement added at 04:54 UTC
 
-- [ ] Archive every playable checkpoint as a complete, versioned Three.js project ZIP in Drive, beginning with the first hosted revision. Capture the entire build folder, including dependencies, the Rust and JavaScript sources, model and texture data, offline HTML and the matching static site output.
+- [x] Verified checkpoints 01–04. Keep archiving every playable checkpoint as a complete, versioned Three.js project ZIP in Drive, beginning with the first hosted revision. Capture the entire build folder, including dependencies, the Rust and JavaScript sources, model and texture data, offline HTML and the matching static site output.
 - [ ] Verify each file's digest against the original, test ZIP integrity and confirm the remote file name and size. Retain earlier ZIPs and append the results to the log. A documentation-only commit does not supersede a playable build.
 
 ## Sky and time of day requested at 05:04 UTC
@@ -73,6 +73,36 @@ Checkpoint 02 added the night sky. The Drive set and the single [GitHub ZIP](htt
 ## Studio and road-car work after checkpoint 03
 
 - [x] Supply all 384 Current 4K renders separately in Drive. Keep the three model generations aligned, with a downloadable comparison viewer for all eight characters.
-- [ ] Finish the higher-sample lit portraits at the film and publicity angles. For each pair, test the offline viewer on desktop and mobile and verify each full-resolution archive on Drive.
+- [ ] Finish the higher-sample portraits in the repository. The 07:44 delivery change supersedes the earlier per-car upload plan.
 - [x] Trace the seven side elevations, preserve the first geometry, construct the detailed bodies and compare their silhouettes against a second photographed angle. Record axle, rim, tyre and body-envelope checks from exported files.
-- [ ] Correct the additional details that these views reveal. Review the results against other views, including the back, then issue 360° and close-up sets and the playable build. The normal checkpoint ZIP, image, report, repository and site procedures still apply.
+- [ ] Correct the additional details that these views reveal. Review the results against other views, including the back, then put 360° and close-up sets in the repository and issue the playable build. The normal checkpoint ZIP, image, report, repository and site procedures still apply.
+
+## Driving priority and delivery change at 07:44 UTC
+
+- [x] Rework driving first. Auto off must leave steering entirely to the player. Test full throttle with zero steering, partial turns and return to centre, keyboard, analog and touch control. Address speed response, slow steering, tyre force limits, braking, load transfer, shifting, uneven surfaces and side contact. Tune by repeatable driving tests.
+- [x] Rework camera tracking and transitions. Smooth body response, adapt field of view to speed, maintain a stable horizon and keep the vehicle, the road ahead and nearby barriers in view.
+- [x] Keep the current player-versus-AI race as the only game type. Retain spectating. Add selectable distance, correct timing for each lap, traffic across the line, restart and standings. Offer useful driving, camera, graphics and sound settings.
+- [x] Improve the menu and make the new controls easy to find on both wide and narrow displays. Check all 15 selection states and 4K asset loading in the actual browser game.
+- [ ] Continue the seven road-car comparisons with multiple high-resolution sources per car. Seek front, rear, lateral, high-angle and detail views from press galleries, reviews and photo shoots. Prefer originals above 1080p. Identify related variants and material discrepancies. Continue the circuit photo checks and improve detail and realism.
+- [x] Narrow Google Drive deliveries immediately. Keep the launch document, the necessary reports, the complete Three.js ZIP for every playable checkpoint and a concise before/after comparison for each changed car or circuit view. Send no further per-angle or per-car studio archives to Drive. Preserve existing files. Keep the larger source, test and gallery collections in the repository.
+
+### Follow-up after the 04 driving tests
+
+- [x] Confirm that driving with zero steering on a flat curve does not follow the median, including the transition from Auto. Check the keyboard, drag control, buttons and emulated standard controller. Exercise reverse, recovery, handbrake, steering return, brake modulation, unassisted lockup and traction control.
+- [x] Test a full 72-lap event as well as shorter class and mixed fields. Test six views, direct body heading and a full camera circuit. Exercise the same build with an optional 4K texture on every car.
+- [ ] Validate behaviour on physical controllers and phones, then compare tyre transients, yaw, steering response, lateral grip and brakes with independent data. Continue to reduce render work and loading stalls. Replace remaining simplified parameters and measure the effect on lap results.
+- [ ] Check the remaining production-car photos and close-ups. Correct panel curvature, roof and pillar shapes, wheel detail and bumper surfaces. Recheck each physical envelope after geometry changes. Keep the picture and feature discrepancies visible in the report.
+- [ ] Extend the track study beyond the first corner and pit complex. Match elevation, position, barriers, curbs, ground cover, horizon and event-day details to actual sources. The current build still has conspicuous repeated crowd patterns and simplified materials.
+- [ ] Continue checking for active instructions and a stop signal while working. Apply the delivery and full-archive rules above for every subsequent playable version.
+
+## 08:47 UTC · Second driving review, written at 19:44 in the owner's time zone
+
+Checkpoint 04 was already live at the existing address when the new instruction was read. Finish the 04 archive verification and continue the existing checklist. Before the next site release complete the following work.
+
+- [ ] For each Porsche, Aston Martin and the BMW complete five substantial correction passes matched to independent photographs. Keep each stage testable. Cover profile and footprint, compound body and glass surfaces, front and rear fascia details, wheel and trim detail, material and lighting response. Revisit the order or emphasis to suit each model. Include the residual differences from real photographs.
+- [ ] Make three measured reductions to build size and download requirements. Track the initial menu, first race, additional lighting, optional high-resolution data and complete offline project separately. Aim for 10–20× smaller downloads where possible. Keep the same visual content. Verify output against originals. Do not claim that deferring a download has reduced the complete data set.
+- [ ] After those checks publish the latest smaller build at the existing private site, repeat its link in the Drive report and in chat, archive the entire Three.js project and matching runtime on Drive, and update GitHub. Retain the limited Drive delivery rules from 07:44 UTC.
+
+## 09:00 UTC · Size priority clarified
+
+The 19:59 owner note asks for smaller actual files. Do not postpone loading, lower texture resolution, omit the stars or change what the player receives to meet a size target. The earlier pilots for loading skies or the scene later are withdrawn. Use the 04 network profile at the same settings as the baseline. Keep the original on-demand 4K option. Complete at least three actual file-compression passes before publishing checkpoint 05, while retaining the five corrections per real car. Compare unchanged asset streams by byte count and decode hashes, and list any model revisions separately. Repeat the game link in the private Drive report and in chat after the verified deployment.

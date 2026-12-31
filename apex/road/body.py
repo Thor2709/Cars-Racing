@@ -10,6 +10,9 @@ class Body(Forms):
   self.spinewidth=[.817,.729,.789,.828,.77,.776,.824][self.a]
   self.shoulder_drop=np.array([69.,76.,91.,53.,84.,89.,59.])[self.a]
   self.rail0,self.rail1,self.crown_drop=self.ref['glass']
+  if self.slot in (8,9,11):self.rail1-=[0,34,0,15][self.slot-8]
+  if self.slot==14:self.rail0+=22
+  if self.slot==12:self.rail0+=19
   self.centres=np.array([self.nose,self.tail])
  def hood(self,x,t):
   # The inboard edge is a little lower than the side peaks. A gentle
@@ -58,7 +61,7 @@ class Body(Forms):
    crease=11*soften((t-.26)*19)+9*np.exp(-((t-.48)/.037)**2)+11*soften((t-.861)/.096)
   if self.slot==9:
    inset*=.835;crease=8*soften((t-.11)*3.)
-  if self.slot==10:inset=108*t**2.3
+  if self.slot==10:inset=84*t**2.3
   if self.slot==11:crease=9*soften((t-.161)*19)-7*soften((t-.804)*22)
   if self.slot==12:
    crease=12*soften((t-.204)*7)-13*soften((t-.68)*4)
@@ -84,7 +87,7 @@ class Body(Forms):
   x=x+front**2*tangent(a,frac)-back**2*tangent(b,frac)
   if self.slot==14:x=x+front**2*93.
   if self.slot==13:x=x+front**2*62.
-  if self.slot==12:x=x+front**2*66*(1.-.18*frac**4)
+  if self.slot==12:x=x+front**2*66*(1.-.18*frac**4)-back**2*(38.+69.*frac**2)
   return P(x,y,z)
  def top(self,x,t,rise=0):
   x=clamp(x,self.nose,self.tail)
@@ -136,6 +139,10 @@ class Body(Forms):
    dx=self.wall(x+1,y,side)-self.wall(x-1,y,side)
    dh=self.wall(x,y+1,side)-self.wall(x,y-1,side)
    self.sheet('Paint',g,[0,0,side],norm=np.cross(dx,-dh))
+   # Carry the undertray outward to the returns at both sills.
+   mid=xi[(xi>self.fa+self.arch[0]+8)&(xi<self.ra-self.arch[1]-8)]
+   s=self.wall(mid,self.rock(mid)+3,side)
+   self.sheet('Well',np.stack([s,s*P(1.,1.,.603)+P(0,22,0)]),[0,-1,0])
    pts=self.wall(xi,self.underside(xi),side)
    off=pts.copy();off[:,2]-=side*42
    self.sheet("Rubber",np.stack([pts,off]),[0,-1,0])
@@ -206,12 +213,15 @@ class Body(Forms):
   hi=self.detail>1
   self.front_lt=left=max(a+21.,self.roofStart+48)
   self.back_lt=right=min(d-14.,self.roofEnd-54.)
-  rail='Bright' if self.slot in [10,11,14] else 'Gloss'
+  rail='Bright' if self.slot in [10,11,12] else 'Gloss'
   # Seam profiles in the front and rear glass, rubber channels and brightwork.
   for x0,x1,m in [(self.roofStart,left,'Paint'),(left,b,'Glass'),(b,c,'Paint'),(c,right,'Glass'),(right,self.roofEnd,'Paint')]:
    if x1<=x0:continue
    T,X=np.meshgrid(np.linspace(-1,1,47 if hi else 31),np.linspace(x0,x1,max(4,round((x1-x0)/(22 if hi else 35)))))
-   self.sheet(m,self.roof_skin(X,T),[0,1,0])
+   pane='Privacy' if x0==c and self.slot in (8,12,13,14) else m
+   self.sheet(pane,self.roof_skin(X,T),[0,1,0])
+   if x0==b:
+    self.sheet('Suede',self.roof_skin(X,T,-18.),[0,-1,0])
    if m=='Glass':
     for i in [x0,x1]:
      p=self.roof_skin(i,T[0],1)
@@ -253,7 +263,7 @@ class Body(Forms):
     floor,ceiling=np.clip(np.asarray(yy).T,press,peak)
     blade(s,bottom,floor,steps=3)
     blade(s,ceiling,top,steps=3)
-    glass=blade(s,floor,ceiling,'Glass',7)
+    glass=blade(s,floor,ceiling,'Privacy' if j and self.slot in (8,12,13,14) else 'Glass',7)
     q=np.vstack([glass[0],glass[-1,::-1]])
     q=q[np.r_[True,mag(np.diff(q,axis=0))>.3]]
     if side==1:self.window_curves.append(q)

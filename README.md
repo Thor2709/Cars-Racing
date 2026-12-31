@@ -6,6 +6,10 @@ Drive a surveyed reconstruction of Circuit Zandvoort in a browser. Three.js draw
 
 ## Play
 
+**[Get the complete fourth checkpoint](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-04)**. Choose **Source code (zip)** and open `ThreeJS/play.html` after extraction. Keep `vehicles.js` in the same folder. Use the repository's [main branch](https://github.com/Thor2709/Cars-Racing/tree/main) to review the working files, tests and car studies.
+
+![BMW 730d xDrive at dawn during an eight-car race](apex/media/race/04/bmw-dawn.jpg)
+
 Use a current browser with WebGL 2 and hardware acceleration. From `apex/build`, run these commands with a current Node.js LTS release.
 
 ```sh
@@ -13,7 +17,7 @@ npm ci
 node bundle.cjs
 ```
 
-Open the generated `play.html` in a local browser. The build includes the textures, eight race models, track and WebAssembly module. No runtime CDN, account or server is required for this edition. Select a car, open **Inspect car** or start a race. Open **?** in the game for controls. For a sharper inspection use **Load 4K** with the files from `apex/cars/output`.
+Keep the generated `play.html` and `vehicles.js` together and open `play.html` in a local browser. The pair includes textures, 15 race models, track and WebAssembly module. No runtime CDN, account or server is required for this edition. Select a car, open **Inspect car** or start a race. Open **?** in the game for controls. For a sharper inspection use **Load 4K** with the files from `apex/cars/output` or `apex/road/output`. On the hosted version **Load 4K** downloads just the full model for the selected car.
 
 To generate a static web directory, run `node site.cjs dist` from the same folder and serve `dist` over HTTP. To recompile the simulator, install Rust stable and run the following in `apex/build`.
 
@@ -22,11 +26,30 @@ rustup target add wasm32-unknown-unknown
 sh build.sh
 ```
 
+## Driving and race setup
+
+Pick from Tuners, Racers, Classics or Modern. **Specs** shows the selected car, including estimated fields and an interactive torque curve for the seven production cars. Choose a class or mixed field, one to 72 laps and the opponent pace. Select **Start race** or **Spectate**. The race has one player slot and seven AI opponents. Taking manual control never changes the race format.
+
+| Action | Keyboard | Standard controller |
+| --- | --- | --- |
+| Drive and steer | W, A, S, D or arrows | Right trigger, left stick, left trigger to brake |
+| Reverse / handbrake | Hold Q / E | Hold LB / B |
+| Nitrous, equipped tuners | Shift | A |
+| Change view / look back | C / hold V | Y / hold RB, right stick to look |
+| Automatic driver / recover | Space / F | View or Back / X |
+| Pause, settings, restart | Esc or P, O, R | Start to pause |
+| Time, lamps, sound | T, L, M | Also available on screen |
+
+On touchscreens drag the steering slider or enable arrows in **Settings → Driving**. Tap the sliders icon on the grid or choose Settings while paused for steering response, brake balance, stability aids, camera position, motion, graphics, sound, units and telemetry. Settings persist on the device where browser storage is available. Sound starts muted. Use **Fast** for a lighter render, **Fine** for the higher detail or **Adaptive** to let race speed govern resolution and effects.
+
 ## Review
 
 - [Development report and open work](apex/docs/Development.md)
 - [Data, model credits and reproduction notes](apex/docs/Sources.md)
 - [Matched-camera comparisons](apex/media/film)
+- [Road-car comparisons](apex/media/road/Review) and [original 4K frames](apex/show/real)
+- [Race images and setup screens from 04](apex/media/race/04)
+- [Driving tests](apex/tests) and [calibration data](apex/docs/Bench.json)
 - [In-game circuit images](apex/media/track)
 - [Silhouette measurements and outline overlays](apex/show/report)
 - [Car construction and material scripts](apex/cars/src)
@@ -41,7 +64,7 @@ This is a fan prototype. The original model files, characters, trademarks and th
 
 Use **T** or the time button to switch between Day, Sunset, Night and Dawn. On the grid, press **N** or select **Sky** to look through the virtual telescope. Select a target, drag to pan or scroll to zoom. Use **H** for a clean view and **Esc** to return to your car. See [observation credits](apex/build/Sky-LICENSE).
 
-[Download a ready-to-play checkpoint](https://github.com/Thor2709/Cars-Racing/releases). Choose **Source code (zip)** under the desired release. Extract it, then open **ThreeJS/play.html**. The repository's main branch contains the authoring work and source data. The individual release tags contain the runnable project snapshots.
+[Download a ready-to-play checkpoint](https://github.com/Thor2709/Cars-Racing/releases). Choose **Source code (zip)** under the desired release. Extract it, then open **ThreeJS/play.html**. Starting with checkpoint 04, keep **ThreeJS/vehicles.js** alongside it. For optional 4K models, run `node ThreeJS/extract.cjs` from the extracted folder. The repository's main branch contains the authoring work and source data. The individual release tags contain the runnable project snapshots.
 
 
 ## Visual review
@@ -52,3 +75,23 @@ Compare the [view above the garages](apex/media/track/03/02-Gerlach-comparison.j
 
 
 [Download the eight-car comparison viewer](https://raw.githubusercontent.com/Thor2709/Cars-Racing/main/apex/show/Geometry.html) and open the saved HTML in your browser. Switch between the supplied mesh, the earlier revision and the current shape. The viewer uses smaller copies of the 4K renders for comparison on phones and desktops.
+
+### Road-car studio
+
+![Aston Martin DB5 in evening light](apex/media/race/04/db5-sunset.jpg)
+
+The [road-car studio](apex/show/real) uses matched cameras for each early loft and its first playable model. The 672 stills include a full rotation in 15° steps, 12 close-ups at 30° intervals, front and rear, left and right sides, overhead views and the fitted photographic angle. The study includes 48 stills per model version, each 3,840 × 2,304.
+
+| Car | Compare in 4K | In a race |
+| --- | --- | --- |
+| 1988 Porsche 944 Turbo S | [Studio](apex/show/real/8) | [Midday](apex/media/race/04/944-midday.jpg) |
+| Porsche 911 Turbo S, 930 | [Studio](apex/show/real/9) | [Midday](apex/media/race/04/930-midday.jpg) |
+| Aston Martin DB5 | [Studio](apex/show/real/10) | [Sunset](apex/media/race/04/db5-sunset.jpg) |
+| 1977 Aston Martin V8 Vantage | [Studio](apex/show/real/11) | [Sunset](apex/media/race/04/v8-1977-sunset.jpg) |
+| 2005 Aston Martin V8 Vantage | [Studio](apex/show/real/12) | [Dawn](apex/media/race/04/v8-2005-dawn.jpg) |
+| Aston Martin Vantage | [Studio](apex/show/real/13) | [Night](apex/media/race/04/vantage-night.jpg) |
+| BMW 730d xDrive M Sport | [Studio](apex/show/real/14) | [Dawn](apex/media/race/04/bmw-dawn.jpg) |
+
+For an interactive, smaller comparison, [download Road-cars.html](https://raw.githubusercontent.com/Thor2709/Cars-Racing/main/apex/show/Road-cars.html) and open it locally. The portable viewer uses smaller previews. The original high-resolution JPEGs are in each studio folder.
+
+![Night start with the tuners](apex/media/race/04/tuners-night.jpg)

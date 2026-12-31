@@ -147,6 +147,7 @@ def draw(model,c,floor):
  tilt=1.-np.clip(np.sin(A)**2,.0,.99)*.52
  rake=[1.66,.463,1.45,.646,.904,1.16,.668,.857][i] if i<8 else 0
  bias=.003 if not os.getenv('EYES') else float(os.getenv('EYES'))
+ prog['roadCar'].value=int(i>=8)
  prog['eyeShift'].value=(bias,sa*tilt*rake*.445,1.+rake*sb*.86)
  for mode,vao,d,mr,em,settings,portrait in batches:
   prog['gaze'].value=int(portrait)

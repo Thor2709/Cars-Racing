@@ -8,10 +8,17 @@ const detail=[
  [-.892,.734,.645,-1.16,.078,4.36],
  [.6,.684,-1.86,.391,.121,2.76],
  [0,.719,-2.42,.193,.069,3.46],
- [.91,.817,-.096,1.32,.045,5.11]
+ [.91,.817,-.096,1.32,.045,5.11],
+ [.533,.627,-1.83,.491,.243,2.63],
+ [.261,.864,1.797,2.54,.252,3.48],
+ [.79,.382,-1.203,1.136,.111,2.41],
+ [.15,.692,-1.97,.367,.268,3.63],
+ [.796,.534,-.83,1.337,.124,3.28],
+ [.713,.691,1.395,2.157,.279,3.87],
+ [.643,.673,-2.21,.546,.171,3.57]
 ];
-const heights=[.712,1.03,1.26,.844,.772,.705,.803,.918];
-const orbit=[8.57,8.28,9.58,9.01,8.47,8.16,8.6,8.97];
+const heights=[.712,1.03,1.26,.844,.772,.705,.803,.918,.663,.681,.733,.73,.684,.681,.743];
+const orbit=[8.57,8.28,9.58,9.01,8.47,8.16,8.6,8.97,8.32,8.01,8.52,9.08,8.18,8.65,9.33];
 export function inspection(refresh,switchTo){
  const s={wear:0,open:false,hidden:false,drag:false,lid:0,travel:0,wardrobe:0,expression:0,demo:0,lights:-1,preset:0,angle:.73,elevation:.116,zoom:1,target:new T.Vector3(),id:0};
  const pointers=new Map();
@@ -24,6 +31,8 @@ export function inspection(refresh,switchTo){
    $("finish").setAttribute("aria-pressed",s.wear?"true":"false");
    $("engine").textContent=s.demo===1?"Revving":s.demo===2?"Braking":"Idle";
    $("engine").setAttribute("aria-pressed",String(s.demo!==0));
+   $("expression").hidden=s.id>=8;
+   document.querySelector('[data-view="3"]').textContent=s.id>=8?'Nose':'Face';
    $("expression").textContent=['Auto face','Neutral','Focus','Smile','Blink'][s.expression];
    $("deck").hidden=s.id!==5;
    $("deck").textContent=s.lid?"Spoiler up":"Spoiler down";
@@ -42,9 +51,9 @@ export function inspection(refresh,switchTo){
    s.target.set(0,heights[id],0);s.angle=.703;s.elevation=.123;s.zoom=1;s.base=orbit[id];
    if(preset===1){ s.angle=id===3?2.13:2.61;s.elevation=.143;s.base*=id<=3?1.26:1.04;s.target.z=id<3?.76:0; }
    if(preset===2){ s.target.set(x,y,z);s.angle=angle;s.elevation=elev;s.base=dist; }
-   if(preset===3){ s.target.y=[.702,.944,.91,.951,.812,.783,.912,.841][id];s.target.z=-1.14;s.angle=id===3?.342:.061;s.base=[4.59,4.54,4.71,5.01,4.88,4.55,5.09,5.04][id];s.elevation=.088; }
+   if(preset===3){ s.target.y=[.702,.944,.91,.951,.812,.783,.912,.841,.624,.64,.646,.609,.63,.632,.665][id];s.target.z=-1.14;s.angle=id===3?.342:.061;s.base=[4.59,4.54,4.71,5.01,4.88,4.55,5.09,5.04,4.67,4.64,4.76,5.27,4.87,5.23,5.36][id];s.elevation=.088; }
    if(preset===4){s.angle=1.57;s.elevation=1.569;s.base=9.71;}
-   if(preset===5){s.angle=1.57;s.elevation=.04;s.base=[8.21,7.67,8.46,8.85,8.43,7.67,9.36,9.43][id];}
+   if(preset===5){s.angle=1.57;s.elevation=.04;s.base=[8.21,7.67,8.46,8.85,8.43,7.67,9.36,9.43,8.42,8.39,8.92,9.21,8.33,8.68,9.86][id];}
    document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute("aria-pressed",String(+el.dataset.view===s.preset)));
    show();
  }

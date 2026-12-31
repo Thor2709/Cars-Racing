@@ -14,6 +14,7 @@ fs.mkdirSync(folder,{recursive:true});
      if(req.method==='HEAD'){res.end();return}
      fs.createReadStream(file).pipe(res);return;
    }
+   if(req.url==="/vehicles.js"){res.setHeader("Content-Type","text/javascript");fs.createReadStream(path.resolve(__dirname,"../build/vehicles.js")).pipe(res);return;}
    if(!req.url.startsWith("/play.html")){res.writeHead(204);res.end();return;}
    res.setHeader('Content-Type','text/html;charset=utf-8');
    fs.createReadStream(path.resolve(__dirname,'../build/play.html')).pipe(res);
@@ -28,7 +29,7 @@ fs.mkdirSync(folder,{recursive:true});
    p.on('pageerror',e=>{log('Error:',e.message,e.stack);process.exitCode=1;});
    p.on('console',c=>{if(c.type()!=="warning"||!c.text().includes("ReadPixels"))log(c.text().slice(0,2000));if(c.type()==="error"||/GL_INVALID|INVALID_VALUE|CONTEXT_LOST/.test(c.text()))process.exitCode=1;});
    await p.addInitScript(()=>{window.requestAnimationFrame=fn=>{window.doFrame=fn}});
-   await p.goto('http://127.0.0.1:'+host.address().port+(web?'/':'/play.html')+'?review&lite');
+   await p.goto('http://127.0.0.1:'+host.address().port+(web?'/':'/play.html')+(process.env.FLAGS||'?review&lite'));
    await p.waitForSelector('#load[hidden]',{state:'attached'});
    log("loaded",await p.evaluate(()=>[review.fleet.map(c=>c.body.userData.rig.jets.length),review.renderer.info.programs.length]));
    async function snap(name){
@@ -93,7 +94,7 @@ fs.mkdirSync(folder,{recursive:true});
          await p.evaluate(id=>review.select(id),id);
          if(!global.loaded){
            let root=path.resolve(__dirname,'../cars/output');
-           await p.setInputFiles('#masters',fs.readdirSync(root).filter(q=>q.endsWith('.glb')).map(q=>path.join(root,q)));
+           await p.setInputFiles('#masters',[root,path.resolve(__dirname,'../road/output')].flatMap(r=>fs.readdirSync(r).filter(q=>q.endsWith('.glb')).map(q=>path.join(r,q))));
            global.loaded=true;
          }
          await p.waitForFunction(()=>document.getElementById('quality').textContent==="4K on",null,{polling:200,timeout:180000});
@@ -109,6 +110,41 @@ fs.mkdirSync(folder,{recursive:true});
       if(spec=="start"){await snap("start");continue;}
       if(spec.startsWith("eval=")){log(await p.evaluate(spec.slice(5)));continue;}
       if(spec.startsWith("shot=")){await snap(spec.slice(5));continue;}
+      if(spec.startsWith("race=")){
+        const vals=spec.slice(5).split('/').map(Number);
+        const summary=await p.evaluate(async([id,light=0,seconds=4,view=0,auto=1,telemetry=0,mixed=0,laps=3])=>{
+          const a=review,w=a.w;
+          if(a.mode==='race')a.home();
+          if(a.inspect.open)a.inspect.leave();
+          if(a.lens.open)a.lens.leave();
+          a.select(id);a.hour=light;
+          if(+document.getElementById('mixed').getAttribute('aria-pressed').includes('true')!==mixed)document.getElementById('mixed').click();
+          a.prefs.laps=laps;a.prefs.fps=false;a.prefs.telemetry=!!telemetry;
+          a.prefs.quality=1;a.prefs.angle=view;a.settings.update();
+          await a.race(!!auto);
+          const r=a.renderer,original=r.render;
+          // Advance the actual countdown and skip the intervening GL passes.
+          // Keep the UI, steering, contact state and dynamic simulation active.
+          const t0=performance.now();
+          try{
+             r.render=()=>{};a.high=false;
+             if(!auto)window.dispatchEvent(new KeyboardEvent('keydown',{code:"KeyW"}));
+             for(let i=1;i<=14&&a.count>0;i++)a.step(t0+250*i);
+          }finally{r.render=original;}
+          if(a.count>0)throw Error('Countdown did not end');
+          const s=a.state[0],c=a.camera;
+          const steps=Math.max(0,Math.round((seconds-a.time)*120));
+          let elapsed=a.time;
+          for(let i=0;i<steps;i++){
+            elapsed=w.tick(1,0,0,auto,id,0);
+            if(i%2===0&&i>=steps-266)c.pose(a.cam,s,a.frame(s[0],s[1]),id,view,1/60,a.prefs);
+          }
+          a.speed=elapsed;a.high=true;a.hud();a.position();
+          a.renderer.info.autoReset=false;a.renderer.info.reset();a.render();
+          return {id,grid:a.grid,seconds:elapsed,station:s[0],speed:s[2],position:w.rank(),triangles:a.renderer.info.render.triangles,heading:s[4],turn:s[6],fov:a.cam.fov};
+        },vals);
+        log("race render",summary);await snap("race-"+spec.slice(5).replaceAll("/","_"));continue;
+      }
       if(spec.startsWith("area=")){
         let params=spec.slice(5).split('/').map(Number);
         const info=await p.evaluate(([x,y,z,gx,gy,gz,fov=56,station=0,light=0,roll=0])=>{

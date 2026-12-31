@@ -52,7 +52,7 @@ function car(id){
  return Buffer.concat(out);
 }
 Promise.all([encoder.ready,decoder.ready,reduce.ready]).then(()=>{
- let data=Buffer.concat(Array.from({length:8},(_,j)=>car(j)));
+ let data=Buffer.concat(Array.from({length:8+require('./production.json').length},(_,j)=>car(j)));
  console.log('Bytes of index data',data.length);
  fs.writeFileSync('packed/distance.bin',data);
 }).catch(e=>{console.error(e);process.exitCode=1;});

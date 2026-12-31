@@ -26,18 +26,20 @@ def barlamp(b,side):
   X=62.+109*n**2+102*n**8+41*((y-506.)/285.)**2-.018*(y-704)
   return P(X-d,y,z*side)
  L=Field(b,position,[-1,0.,.719*side])
- p=cv([(349,626),(378,731),(544,744),(691,808),(819,857),(829,799),(755,675),(679,645),(476,635)],27)
+ p=cv([(341,613),(371,747),(544,761),(691,812),(833,846),(843,799),(755,675),(679,645),(476,635)],27)
  L.plaque('Gloss',p,16.,2.,5,'Steel',8)
  # Projectors and paired angular daytime light guides.
  for i in range(2):
-  x=491+147*i;y=687+18*i
+  x=491+156*i;y=688+17*i
   L.fill('Steel',squircle(x,y,114,83,25,.66,.14),36.,5.)
   L.fill('Shadow',squircle(x,y,108,72,25,.76,.14),41.,3.)
-  L.fill('Lamp',squircle(x,y,63,62,21),44.,13.)
+  L.fill('Lamp',squircle(x,y,54,50,21),44.,13.)
+  L.fill('Gloss',squircle(x-6,y+7,33,29,19),59.,6.)
+  L.seam('Light',[(x-49,y+31),(x+47,y+35)],6.6,54.)
   arc=open_cv([(x-56,y+18),(x-39,y-27),(x+18,y-33),(x+57,y+31)],11)
-  L.seam('Lamp',arc,6.,57.,12.,6)
+  L.seam('Lamp',arc,9.1,59.,12.,6)
   if i==0:wire(b,True,L.pts(P(x,y),58),side*.06)
- L.seam('Light',open_cv([(371,711),(541,733),(698,786),(814,835)],28),6.,44.,14)
+ L.seam('Light',open_cv([(371,726),(541,747),(698,792),(814,821)],28),9.,44.,14)
  L.seam('Light',[(710,715),(802,813)],4.3,39.)
  L.fill('Clear',p,31.,33.,8)
 def seven(b):
@@ -116,10 +118,10 @@ def seven(b):
  tail.seam('Gloss',[(-540,827),(540,827)],22.,23.)
  tail.seam('Steel',[(-553,842),(553,842)],8.,42.)
  tail.art('crest',0,924,164,106,28)
- tail.art('script',443,921,315,98,28)
- tail.art('lettering',-424,911,368,78,28.)
+ tail.art('script',402,922,270,62,28)
+ tail.art('lettering',-413,915,284,51,28.)
  plate(b,False,701,32,505)
- blade(b,False,'Gloss',[(192,185,.87),(71,229),(43,269),(52,376),(157,409)],1644,137,13)
+ blade(b,False,'Gloss',[(192,185,.87),(71,229),(43,269),(52,364),(157,376)],1644,137,13)
  blade(b,False,'Paint',[(207,997,.92),(86,1019),(73,1023),(59,1009),(101,982)],1483,97,-27)
  # The short black antenna is moulded into the aft edge of the roof.
  b.part='Aerial';b.origins[b.part]=b.origins['Shell']

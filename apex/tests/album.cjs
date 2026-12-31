@@ -27,7 +27,8 @@ const assert=require("node:assert/strict");
     p.on("requestfailed",r=>errors.push(r.url().slice(-150)));
     await p.route('**/*',r=>r.request().url().startsWith(address)?r.continue():r.abort());
     await p.goto(address+file);
-    let tag=path.basename(target);
+    const road=target.includes('real/')||target.includes('Road-cars');
+    let tag=target.startsWith('show/real/')?'road-'+target.split('/')[2]:path.basename(target);
     await p.evaluate(()=>document.fonts.ready.then(()=>true));
     const inspect=async()=>await p.evaluate(async()=>{
        let imgs=Array.from(document.querySelectorAll('#a,#b'));
@@ -37,9 +38,10 @@ const assert=require("node:assert/strict");
     });
     let start=await inspect();
     assert(start[0].length&&start[4]>0);
-    if(/^[0-7]$/.test(target))assert.equal(start[4],3840);
+    if(/^[0-7]$/.test(target)||target.startsWith('show/real/'))assert.equal(start[4],3840);
     await p.screenshot({path:dir+'/'+tag+'-film.jpg',quality:91});
-    for(const i of [1,2,3,4]){
+    if(road){await p.locator('#outline').click();assert.equal(await p.locator('.holder svg path').count(),4);await p.locator('#outline').click();}
+    for(const i of (road?[2,3,4]:[1,2,3,4])){
        await p.locator('#kinds button').nth(i).click();
        let before=await inspect();
        if(i>1){
@@ -59,7 +61,7 @@ const assert=require("node:assert/strict");
     }
     const n=await p.locator('#fleet button').count();
     if(n>1){
-     assert.equal(n,8);
+     assert.equal(n,road?7:8);
      const names=new Set();
      for(let i=0;i<n;i++){
        await p.keyboard.press('Shift+ArrowRight');
@@ -67,7 +69,7 @@ const assert=require("node:assert/strict");
        assert(cur[3]>0&&cur[3]===cur[4]);
        await p.locator('#kinds button').nth(0).click();
        assert((await inspect())[3]>0);
-       await p.locator('#kinds button').nth(1).click();
+       if(!road)await p.locator('#kinds button').nth(1).click();
        assert((await inspect())[4]>0);
        await p.locator('#kinds button').nth(3).click();
      }

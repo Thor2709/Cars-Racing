@@ -59,22 +59,22 @@ def transaxle(b):
  b.tube('Gloss',g[0],4.8,7)
  bottom=g[0]+[244,20,0]
  b.sheet('Well',np.stack([g[0],bottom]),[0,-1,0])
- area.plaque('Well',rect(0,389,594,170,31),7.7,1.4,4.7,'Steel')
+ area.plaque('Well',rect(0,392,564,171,31),7.7,1.4,4.7,'Steel')
  for yy in (235,277):
   ring=rect(0,yy,1196,31,14)
   area.fill('Well',ring,5.1,1.,4,1)
   area.seam('Gunmetal',ring,2.5,7.4,20)
   for pos in [-406,-188,188,406]:area.bar('Steel',pos,yy,5,33,2,9)
  for sg in [-1,1]:
-  pos=sg*522.
-  lensband(b,area,pos,448,319,47,13,'Amber','Gunmetal',11,13,6)
-  lensband(b,area,pos,365,331,95,14,'Light','Gunmetal',17,12,8)
+  pos=sg*492.
+  lensband(b,area,pos,454,327,45,13,'Amber','Gunmetal',11,13,6)
+  lensband(b,area,pos,362,344,96,14,'Light','Gunmetal',17,12,8)
   area.fill('Lamp',rect(pos-sg*55,366,172,71,9),23.,2.)
   area.seam('Steel',[(pos+sg*41,322),(pos+sg*41,409)],3.,28)
   for i in np.linspace(-.445,.445,18):
    area.seam('Bright',[(pos+i*328,333),(pos+i*328,398)],1.22,26.,22,5)
   for h in [343,361,378,395]:area.seam('Bead',[(pos-147,h),(pos+147,h)],1.,26.4,23,4)
-  p=skin(sg*534,512,3);b.ball('Gloss',p,[23,18,38],12,6)
+  p=skin(sg*507,508,3);b.ball('Gloss',p,[23,18,38],12,6)
  # A nameplate similar to the studio reference.
  area.plaque('Ink',rect(0,391,455,104,8),17.,0.,2.4,'Gunmetal')
  area.art('front',0,392,450,94,19.6)
@@ -96,7 +96,7 @@ def transaxle(b):
   b.sheet('Gloss',np.stack([p,p+[0,-26,14*sg]]),[0,0,sg])
  # Ducktail of the 1988 car. Only the very last edge is visible end-on.
  W=np.linspace(-1,1,53)
- cross=[(b.L-315,941,611),(b.L-242,929,651),(b.L-176,959,686),(b.L-19,970,697),(b.L-3,959,704),(b.L-24,911,697),(b.L-151,886,670),(b.L-254,875,651),(b.L-315,941,611)]
+ cross=[(b.L-315,941,611),(b.L-242,929,651),(b.L-176,959,686),(b.L-19,947,682),(b.L-3,940,686),(b.L-24,906,676),(b.L-151,886,670),(b.L-254,875,651),(b.L-315,941,611)]
  blade0=np.stack([P(x-104*W**6,y-W**2*22,W*w) for x,y,w in cross])
  b.sheet('Gloss',blade0,[0,1,0],loop=[0])
  for k,sg in [(0,-1),(-1,1)]:
@@ -135,23 +135,23 @@ def flat_six(b):
  for sg in (-1,1):
   # Upright bucket fades into the swollen front wing.
   t=np.linspace(0,2*pi,54);s=np.linspace(0,1,23)[:,None]
-  ctr=P(267,659,sg*591)
+  ctr=P(283,681,sg*604)
   ang=.341
   inn=P(0,0,1)
   h=P(np.sin(ang),np.cos(ang),0.)
   w=P(-np.cos(ang),np.sin(ang),0)
-  arc=ctr+(np.sin(t)[:,None]*h+np.cos(t)[:,None]*inn)*142.
+  arc=ctr+(np.sin(t)[:,None]*h+np.cos(t)[:,None]*inn)*135.
   x=lerp(arc[:,0],921.,s)
-  zz=sg*(606.+31.*s)+(1.+.115*s)*np.cos(t)*143.
+  zz=sg*(606.+31.*s)+(1.+.08*s)*np.cos(t)*143.
   z=lerp(arc[:,2],zz,soften(s*2.))
   y0=b.hood(x,clamp(z/b.half(x),-.991,.991))
   raw=lerp(arc[:,1],y0,s)
-  y=raw+np.sin(t)*46.*np.sin(pi*s)-soften((s-.486)/.514)*13.
+  y=raw+np.sin(t)*35.*np.sin(pi*s)-soften((s-.486)/.514)*13.
   p=P(x,y,z)
   b.sheet('Paint',p,p-P(x,652,sg*605),loop=[1])
   inner=ctr+(arc-ctr)*.812-w*7.
   b.sheet('Paint',np.stack([arc,inner]),[-1,0,0])
-  b.tube('Paint',arc,5.,8,True,w)
+  b.tube('Paint',arc,8.,8,True,w)
   roundlamp(b,ctr+w*6,w,121.,True,'Bright')
  crest(b,427,85.)
  # The narrow black smile over the aluminium impact bar.
@@ -176,7 +176,14 @@ def flat_six(b):
  for sg in (-1,1):
   f.plaque('Amber',rect(576*sg,402,164,45,7),132,4,3,'Gloss')
   f.plaque('Gloss',rect(472*sg,263,184,87,6),38.,1,3.4,'Gloss')
-  lensband(b,f,472*sg,263,144,67,47.,'Light','Steel',12)
+  # Optional hidden oil cooler. Leave the standard valance in place
+  # and turn both fog lamp positions into air intakes.
+  f.plaque('Well',rect(472*sg,263,160,71,5),44.,1.,3.,'Shadow')
+  for k in range(5):
+   f.seam('Gunmetal',[(389*sg,236+13.5*k),(551*sg,236+13.5*k)],2.1,49.,11,5)
+  for k in range(7):
+   f.seam('Steel',[((411+20*k)*sg,234),((411+20*k)*sg,289)],1.1,47.,18,4)
+  b.box('Steel',P(353.,264.,sg*473.),[81,104,219],7)
   # Flexible bumper bellows and end caps.
   for isfront in [True,False]:
    X=171 if isfront else b.L-178
@@ -184,9 +191,9 @@ def flat_six(b):
     x=X+(1 if isfront else -1)*i*19.
     z=(722+i*7 if isfront else 756+i*6)*sg
     b.box('Gloss',P(x,408 if isfront else 476,z),[25,161,48],7,rot(1,-sg*(.27 if isfront else -.31)))
- platebody=rect(0,275,496,118,7)
+ platebody=rect(0,269,522,119,7)
  f.plaque('Gloss',platebody,62.,1,4.1,'Gloss')
- f.art('front',0,275,481,100,65.)
+ f.art('front',0,269,515,107,65.)
  impact(b,False,1636.,442.,[
  ('Paint',[(284,-99,.932),(88,-94,.97),(44,-75),(40,73),(80,91),(257,85,.937)]),
  ('Gloss',[(109,-27),(34,-27),(19,-15),(19,25),(26,32),(63,32)]),
@@ -206,7 +213,11 @@ def flat_six(b):
   b.box('Light',P(b.L-51,482,z-sg*63),[66,63,9],2)
  plate(b,False,452,112.,498)
  b.box('Shadow',[b.L-207,303,0],[291,125,1110],34)
- silencer(b,[-553],267,41,b.L-43)
+ # 330 PS WLS equipment routes two staggered metal tips to each side.
+ for sg in (-1.,1.):
+  b.box('Well',P(b.L-148,283,sg*589.),[128,119,206],36,cuts=2)
+  for x,z in [(35.,535.),(52.,627.)]:
+   silencer(b,[sg*z],263.,39.1,b.L-x,-.043,'Bright')
  tea_tray(b)
 
 def tea_tray(b):

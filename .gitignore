@@ -4,6 +4,7 @@ __pycache__/
 *.so
 *.pending.jpg
 apex/build/play.html
+apex/build/vehicles.js
 apex/build/dist/
 apex/cars/tmp/
 apex/track/cache/

@@ -3,7 +3,7 @@ uniform sampler2D base,orm,emit;
 uniform vec4 factor,surf;
 uniform vec3 emiss;
 uniform vec3 eyeShift;
-uniform int gaze;
+uniform int gaze,roadCar;
 in vec2 tex;
 in vec3 norm,Eye;
 in float altitude,visibility;
@@ -64,6 +64,23 @@ void main(){
  diff+=vec3(.63,.615,.586)*key;
  diff+=vec3(.284,.325,.38)*fill;
  diff+=vec3(.169,.166,.159)*max(N.z,0.);
+ if(roadCar==1){
+   // Large wrap and bounce cards, with narrower grazing highlights on
+   // chrome and a darker strip at the horizon. Keep lens glass readable.
+   float horizon=exp(-pow(abs(R.y+.079)*11.,2.));
+   reflection*=1.-.62*horizon;
+   reflection+=vec3(.05,.061,.073)*smoothstep(-.07,.07,R.y);
+   float keyStrip=panel(R,vec3(.04,.69,-.759),vec3(.88,.055,.17),.48*soft);
+   float seam=panel(R,vec3(-.739,.592,.041),vec3(.127,.032,.846),.31*soft);
+   float longCard=panel(R,vec3(.599,.357,.51),vec3(.51,.031,.482),.52*soft);
+   sky=sky*mix(.67,1.47,m)+vec3(1.,.952,.901)*(.704*keyStrip+1.45*seam+.859*longCard);
+   // Glass has the large ceiling source reflected over the cabin.
+   if(surf.a==2.&&alpha>.41){
+     sky=sky*.367+vec3(.151,.169,.202)*smoothstep(.13,.71,R.y);
+     alpha=min(.883,alpha+fres*.22);
+   }
+   diff+=vec3(.06,.054,.05)*max(0.,N.x-.21);
+ }
  float foot=mix(.673,1.,smoothstep(.03,.54,altitude));
  float litOcc=smoothstep(.021,.995,air);
  vec3 lit=max(diff,.08)*a*(1.-.826*m)*air*foot;
@@ -73,6 +90,13 @@ void main(){
  if(gaze==1){
    vec3 white=vec3(1.023,1.007,.986)*a*min(1.,.692+.276*air+.087*key);
    lit=mix(white,lit,.122)+.007*sky;
+ }
+ if(roadCar==1){
+   // Attenuate broad reflection on matte rubber. Give polished wheels a
+   // separate card angled in from each end of the studio.
+   float edge=panel(R,vec3(-.087,.36,.89),vec3(.89,.283,.333),soft);
+   lit+=spec*(.264+.641*edge)*glossOcc*max(0.,m-.33);
+   lit*=1.-.25*smoothstep(.52,.78,rough);
  }
  lit+=emiss*pow(texture(emit,tex).rgb,vec3(2.2));
  color=vec4(display(lit),surf.a==2.?alpha:1.);

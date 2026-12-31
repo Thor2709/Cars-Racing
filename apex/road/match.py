@@ -110,7 +110,8 @@ def one(i,stage):
  W,H=Image.open(p).size;hw=round(H*800/W),800
  mask=np.array(obs['perimeter'],float)
  shape=Shape(i,stage)
- c=fit(shape,obs,hw,mask)
+ saved=root/'matches'/f'{i}.json'
+ c=np.array(json.loads(saved.read_text())['sampleCamera']) if '--lock' in sys.argv else fit(shape,obs,hw,mask)
  bbox=np.array([mask.min(0),mask.max(0)])
  # Place the view in a 5:3 panel, preserving the same pitch, roll,
  # yaw, scale and field across all versions including the photo.
@@ -125,5 +126,5 @@ def one(i,stage):
  out=root/'matches';out.mkdir(exist_ok=True)
  (out/f'{i}.json').write_text(json.dumps(result,indent=2)+'\n')
 if __name__=='__main__':
- for i in sys.argv[2:] or range(8,15):one(int(i),sys.argv[1])
+ for i in [a for a in sys.argv[2:] if a!='--lock'] or range(8,15):one(int(i),sys.argv[1])
 

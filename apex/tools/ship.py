@@ -11,7 +11,7 @@ limit=100*1024**2
 def sha(f):
  with f.open('rb') as inp:return hashlib.file_digest(inp,'sha256').hexdigest()
 def group(path):
- if path=='ThreeJS/play.html' or path.startswith('Reports/') or path=='START-HERE.txt':return 'A-Offline'
+ if path in ('ThreeJS/play.html','ThreeJS/vehicles.js') or path.startswith('Reports/') or path=='START-HERE.txt':return 'A-Offline'
  if path in {'ThreeJS/aerial.jpg','ThreeJS/terrain.bin','ThreeJS/road.jpg','ThreeJS/sky.jpg'}:return 'A-Offline'
  if path.startswith('Hosted/') or path.startswith('ThreeJS/models/') and path.endswith('.glb'):return 'C-Meshes-and-website'
  return 'B-Project'
@@ -31,6 +31,13 @@ with zipfile.ZipFile(archive) as full:
    batch.append(e);total+=length
   if batch:out.append(batch)
   return out
+ # Keep the offline pair together. If the last project batch would
+ # create a nearly empty archive, place it in the spare space in A.
+ a,b='A-Offline','B-Project'
+ groups=ranges(parts[b])
+ if len(groups)>1 and len(ranges(parts[a]+groups[-1]))==1:
+  parts[a]+=groups[-1]
+  parts[b]=[e for part in groups[:-1] for e in part]
  manifest={};seen=set()
  for key,items in sorted(parts.items()):
   div=ranges(items)
@@ -52,12 +59,12 @@ with zipfile.ZipFile(archive) as full:
 info=root/(name+'-READ-ME.txt')
 info.write_text(f"""APEX RUN     /     ZANDVOORT     /     CHECKPOINT {tag}
 
-To play offline, download just A and open ThreeJS/play.html after extraction.
+To play offline, extract all A archives together and open ThreeJS/play.html.\nKeep vehicles.js next to play.html. These two files work without a server.
 To restore the complete project, download every ZIP below and extract them
 into the SAME empty directory, keeping their internal paths. All are regular
-ZIP files. No special tool or command is required. B contains the project,
-dependencies, simulation, runtime models and CHECKPOINT.json. C contains
-the editable meshes and web build. Together they restore every byte of
+ZIP files. No special tool or command is required. A and B contain the project,
+dependencies, simulation, runtime models and CHECKPOINT.json. The C archives
+add the editable meshes and web build. Together they restore every byte of
 the {len(original):,} files in the full archive. The file list and SHA-256
 values were checked after reading every ZIP back.
 

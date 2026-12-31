@@ -128,3 +128,64 @@ The combined [Geometry viewer](https://raw.githubusercontent.com/Thor2709/Cars-R
 The seven production-car models start with original surface geometry. The initial bodies are saved separately. Side photographs or elevations establish the roof, glass, wheel openings, window frames and cut lines. Each side view has a separate pixel-to-millimetre map. The second view uses a pinhole camera with a fitted pose, focal scale and centre. The same camera is used for the initial and detailed model. Some references show related variants with the same base sheet metal. The 740d M Sport photograph is a guide to the G11 body, for example. It provides no diesel performance figures.
 
 The body audit separates the wheel centres, tyres, aerial and mirrors. The authoring system anchors length, width, roof height and wheelbase to the chosen specification. Agreement at those anchors shows that the exporter and model scale are consistent. It cannot establish millimetre fidelity elsewhere. In the first matched set several cars had slightly worse outline overlap after detailing. Protruding mirrors, lamps, spoilers, tyre sidewalls, variant differences and remaining contour errors all matter. These are fits to annotated pictures, with no independent laser scans of the cars. The new roster is in development outside the live checkpoint 03.
+
+## Test build after checkpoint 03
+
+A new selector brings together the eight supplied cars and seven road cars. The road-car simulation uses the same engine data as the specification panel. Power in metric PS, mechanical hp and kW is labelled separately. First tests run the compiled WebAssembly on a flat strip and on two configurations of the circuit grid. Full-load curves between published points and some front axle fractions are estimates. They are not measurements of individual cars.
+
+The initial audit of player steering confirmed a road-curvature term was still included with Auto disabled. The next development priority is independent manual steering with a responsive chassis, followed by the chase camera, adjustable race length and useful settings. Detailed per-angle uploads to Drive have ended. Further Drive updates are restricted to necessary reports, each complete playable checkpoint and short before/after reviews. Existing images remain available. The repository retains the full technical material.
+
+## Checkpoint 04 engineering review
+
+### Driving
+
+The original manual path mixed control input with the curvature of the road. There was also a camera target on the future centreline. Both could make the car seem to steer with the track. The new rack reads the driver’s steering, speed, wheelbase, grip and sensitivity settings. The road frame rotates under the car using the measured change of tangent. The direction of travel stays independent. Stability control can brake an individual tyre in a slide. Banking, impacts and unequal grip can still change the car’s path. Nothing centres the steering on the racing line in manual mode.
+
+The Rust engine uses a fixed interval of 1/120 s. Each contact patch carries wheel speed, suspension movement, load, longitudinal and lateral slip and tyre temperature. The brush model shares available grip between acceleration, braking and cornering. Dampers, anti-roll stiffness, surface type, aerodynamic loading, drafting and individual brake or traction interventions feed back into motion. The front wheels use different angles during a turn. Individual suspension contact heights move the wheels and the sprung plane sets roll, pitch and heave. A separate contact impulse handles the human driver. The AI cars still use simpler pair separation with one another.
+
+The player can select one to 72 laps and four levels of AI pace. The grid always contains eight entrants. Class and mixed grids are available, and Spectate hands the same car to the automatic driver. Timing interpolates across the beams and wraps lapped traffic across the circuit boundary. The pause screen lists the running order. The live display shows lap, splits and best time. Optional telemetry shows four wheel loads, temperatures, pedal inputs and intervention lamps.
+
+### Vehicle data
+
+| Road car | Rated power | Peak torque | Mass basis | Front / rear | Simulated 0–100 km/h | Simulated maximum |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 944 Turbo S | 250 PS | 350 Nm | 1,360 kg kerb | 50.7 / 49.3 est. | 5.98 s | 260.7 km/h |
+| 911 Turbo S (930) | 330 PS | 432 Nm | 1,335 kg kerb | 40 / 60 est. | 5.12 s | 269.6 km/h |
+| DB5 | 282 bhp | 380 Nm | 1,468 kg kerb | 52.5 / 47.5 est. | 6.64 s | 238.6 km/h |
+| 1977 V8 Vantage | 375 bhp est. | 515 Nm est. | 1,727 kg kerb est. | 54 / 46 est. | 5.38 s | 273.1 km/h |
+| 2005 V8 Vantage | 380 bhp | 409 Nm | 1,570 kg kerb | 49 / 51 | 5.04 s | 281.9 km/h |
+| Current Vantage | 680 PS | 800 Nm | 1,745 kg EU | 50 / 50 | 3.56 s | 325.0 km/h |
+| 2016 730d xDrive M Sport | 265 PS | 620 Nm | 1,825 kg DIN | 52 / 48 est. | 5.76 s | 249.9 km/h |
+
+These are calibration results on a virtual level strip with the compiled game engine. They are not independent evidence that cornering, brake balance or road feel match each vehicle. See [sources and variant conflicts](Sources.md) and [the numerical record](Bench.json). The original eight retain fictional performance parameters. The current generated bodies are dimensioned reconstructions. They still need further body and material refinement from more angles.
+
+### Tests before publication
+
+- In the regression test a driver accelerated onto a perfectly level 100 m radius arc with no steering. All 15 cars held a zero rack angle, with under 6 mm of horizontal drift in the original world frame over approximately 13 m. Their position relative to the curved median changed by about 0.86 m, as expected. The test isolates the steering fault.
+- Each of the 15 entries completed steering onset, reverse, handbrake, traction and braking checks. At 90 km/h the full digital command reached 0.02 rad of road wheel angle in about 0.10–0.13 seconds. That includes deliberate smoothing. It does not measure keyboard-to-screen latency. Compare [wheel tests](Handling.json).
+- The test field completed 30 one-lap starts across the [class](Class-laps.json) and [mixed](Mixed-laps.json) grids. Ten [longer races](LongRuns.json) added 376 completed car-laps. The [72-lap test](GrandPrix.json) added 576, with eight finishers. The harness checks order and sector consistency. It exercises AI and timing without rendering.
+- Six camera views follow the vehicle. The chase rig sampled 8,192 circuit positions, 360 vehicle/heading/view combinations and the same motion at 30 and 120 Hz. The test measured a 0.56 mm camera position difference at one-third of a second for the rate comparison. The test does not judge comfort.
+- Browser checks exercised manual driving, automatic takeover, controller mapping, vehicle selection, settings, time-of-day switching and a 4,096-pixel map on every high-detail car. Only the opening car was fetched at launch. The local build started a BMW grid using just the two offline files. Controller tests used simulated inputs. Test screenshots made with a controlled clock are unsuitable for measuring real frame rate.
+- The four-stroke pulse generator and filtered surface noise respond to RPM, load, slip, gear changes and neighbouring cars. An offline audio test covered all 15 profiles and checked finite stereo samples, levels and mute. These are synthesized effects.
+
+### Restoring the 04 build
+
+The offline A archive contains `ThreeJS/play.html` and `ThreeJS/vehicles.js`. Extract them together and open the HTML in a current WebGL 2 browser. The standard choices are the eight supplied cars plus both Porsches, all four Aston Martins and the BMW. The hosted version loads just one standard model at first. A 4K master is optional and takes extra memory.
+
+For all source and dependency files, extract the complete series A, B and C into one empty folder, including every numbered part. The full release at [checkpoint 04](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-04) has the same tree under a wrapper folder. From its root, run `node ThreeJS/extract.cjs` to recover the unmodified high-resolution GLBs in Masters. In the offline build, choose **Load 4K** and select the matching GLB. `CHECKPOINT.json` indexes the file hashes and exact static source revision. Earlier archives are retained.
+
+The original four lighting states and the astronomy viewer are available with T and N. For settings use O or the sliders button. Press Q for reverse, E for the handbrake, C to switch view, V to look behind, F to recover, Space for the automatic driver, Esc to pause or R to restart. On a touchscreen use the steering slider or switch to arrows. The layout and button interactions were checked in a browser with touch emulation at five sizes.
+
+### Size and transport checks
+
+The original uncompressed distribution directory occupied 283 MiB and exceeded the host's expanded 256 MiB limit. The revised static site is 226,524,851 bytes, approximately 216 MiB excluding archive framing. For the masters the encoder rearranges bytes of the numerical mesh fields and uses integer differences before gzip. Every decoded GLB matched both its original file and its stored SHA-256. Standard geometry, track buffers and the WebAssembly module also pass lossless download checks. Chromium loaded all 15 compressed high-detail cars with the expected textures. No texture was reduced for this transport change.
+
+The first static transfer exceeded the source host’s per-push limit. Smaller asset commits retain the original launcher until the complete tree is ready. This only affects delivery. The project ZIP preserves the standard and high-detail editions and the code to recombine the latter.
+
+### Verified distribution of checkpoint 04
+
+The private deployment succeeded on 31 December. The offline edition remains playable after the hosted preview closes. The single [checkpoint 04 ZIP on GitHub](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-04) was downloaded again. It contains 2,207 files totalling 492,335,311 bytes in the GitHub archive. Every extracted file matched its local counterpart by path and SHA-256. The local source ZIP has 498,934,931 bytes. Its SHA-256 is `73ef14e1aa2c6406349ea486d1d4817c07ff730aea447fb6e7c303a92520cae8`. GitHub uses its own compression and enclosing directory.
+
+The Drive transfer limit required five ordinary ZIPs. The hashes and sizes for all five were checked against the server. Extract the complete set into the same directory to recover the whole project. A alone is enough for offline driving. B contains the project. The three numbered C files contain models and web data. A readme accompanies the set.
+
+The next build has two review requirements before release. Review the shapes and detailing of the seven real cars in five passes on each car. Compare three rounds of download and compression changes to 04, separating the data used to open the game, the race payload, the night sky, the optional 4K data and the full project. The aim is a tenfold to twentyfold reduction wherever possible with visual fidelity preserved. A compressed, demand-loaded file can become smaller on the network even if it still expands to the same original number of bytes in memory. Results will distinguish on-demand loading from compression.

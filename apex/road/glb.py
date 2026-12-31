@@ -16,8 +16,9 @@ MATS={
 'Cognac':('52291c',.57,.0),'Wood':('69331e',.25,.0,.42),
 'Leather':('262328',.608,.03),
 'Suede':('3b3a3e',.735,.02),
-'Glass':('4a606a',.105,.26,.91,.31),
-'Bright':('ebeff0',.155,.973,.071),
+'Glass':('334b50',.119,.21,.94,.565),
+'Privacy':('1b2b32',.128,.235,.96,.765),
+'Bright':('f5f5f4',.142,.943,.121),
 'Alloy':('c3c5c8',.216,.811,.206),
 'Gunmetal':('66676b',.25,.781,.152),
 'Steel':('69696b',.32,.75),
@@ -31,7 +32,7 @@ MATS={
 'Lens':('9c1c18',.16,.28,.84),
 'Amber':('f57a11',.163,.43,.77),
 'Lamp':('c7d4df',.17,.39,.74),
-'Clear':('c9d1dc',.079,.21,.86,.28),
+'Clear':('c9d1dc',.084,.16,.86,.36),
 'Red glass':('dc1016',.149,.22,.84,.55),
 }
 def diffuse(hex):
@@ -39,7 +40,7 @@ def diffuse(hex):
 def visibility(parts,b):
  groups={};offset=0;triangles=[]
  for j,(name,m,v,n,uv,f) in enumerate(parts):
-  if m not in ('Glass','Clear','Red glass','Art','Letters'):triangles.append(f+offset)
+  if m not in ('Glass','Privacy','Clear','Red glass','Art','Letters'):triangles.append(f+offset)
   groups[j]=slice(offset,offset+len(v));offset+=len(v)
  P=np.vstack([a[2] for a in parts])*.001;N=np.vstack([a[3] for a in parts])
  p=np.ascontiguousarray(P,'f');n=np.ascontiguousarray(N,'f')
@@ -94,6 +95,7 @@ def export(b,path):
   if mat=='Paint':
    val=(b.spec['colour'],.258 if b.slot in [8,9] else .273,.14 if b.slot in (8,9) else .545,.935)
    name="Pearl base and lacquer"
+  elif mat=='Glass' and b.slot in (10,11):val=('496469',.126,.19,.85,.445)
   elif mat in ('Art','Letters'):val=('ffffff',.307,.29,.41)
   else:val=MATS[mat]
   colour,r,metal,*extra=val

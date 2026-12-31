@@ -32,6 +32,20 @@ impl Aero {
         // error relative to the path. Nominal air density is 1.225 kg/m^3.
         let cross = (s.side.abs() / (3.0 + s.v.abs())).min(0.664);
         let q = 0.6125 * (s.v * s.v + s.side * s.side);
+        if let Some(car) = factory(model) {
+            // Signed lift areas. Positive is downward. Pitch redistributes
+            // the load without changing the total force.
+            let pressure = q * (1. - tow * 0.62) * (1. - (cross * 0.69).min(0.5));
+            let trim = (s.pitch * 0.44).clamp(-0.045, 0.045);
+            let lift_f = pressure * (car.aero_f - trim);
+            let lift_r = pressure * (car.aero_r + trim);
+            return [
+                0.,
+                q * (car.cd_area + 0.53 * cross * cross) * (1. - tow),
+                lift_f,
+                lift_r,
+            ];
+        }
         let area = [0.68, 0.92, 0.81, 0.89, 0.71, 0.594, 0.95, 0.70][model] + 0.042 * wing;
         let smooth = [1.05, 0.65, 1.23, 0.43, 1.65, 0.382, 0.36, 1.55][model];
         // A moving tail transfers its incremental downforce to the rear pair.

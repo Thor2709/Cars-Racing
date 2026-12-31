@@ -98,7 +98,7 @@ export function reflectionsOnCircuit(renderer,scene,grounds){
    if(first)renderer.shadowMap.needsUpdate=true;
    const n=(first||instant)?6:1;
    for(const o of skip)if(o.visible){o.visible=false;hide.push(o);}
-   for(const car of fleet)if(car.root.visible){car.root.visible=false;hide.push(car.root);}
+   for(const car of fleet)if(car?.root.visible){car.root.visible=false;hide.push(car.root);}
    try{
      for(let i=0;i<n&&stage<6;i++){
        let face=order[stage++];

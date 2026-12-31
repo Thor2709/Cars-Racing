@@ -86,11 +86,12 @@ summary{padding:18px 0 10px;font-size:16px;color:#dfe3df}details p{line-height:1
 </div>
 <details id="method"><summary>Comparison method, limitations and credits</summary>
  <p id="instructions"></p>
- <p>Each neutral view uses the same 3D camera across all three versions. The input models share a metric coordinate system. The earlier remodel and this revision have their own geometry. Studio materials help make the shapes comparable. Screen effects, lamp spill and animated parts are available in the game.</p>
- <p>Each car has one film still and one promotional illustration. The remaining angles are renders. The posed images use path tracing and adjust the lens, suspension, eyes and expression to resemble each reference. They are separate from the neutral comparisons.</p>
- <p>Overlap is the intersection area divided by the union area in the same camera. Film outlines are traced by hand and include the large exterior only. The illustration uses its transparency mask. Camera registration and shape fitting used these same views. The scores cannot establish millimetre accuracy or confirm the unseen surfaces.</p>
+ <div id="methodNotes">
+ <p>Every stage uses the same camera at each studio angle. The original, earlier remodel and current master have independent geometry. The separate posed images adjust lighting, stance and expression to match the two source views.</p>
+ <p>Overlap measures the intersection of silhouettes divided by their union. A film outline is traced by hand. For artwork the exterior is taken from the transparency mask. A matching silhouette cannot confirm hidden surfaces or dimensions.</p>
+ </div>
  <p id="credit"></p>
- <p>Film and character artwork © Disney/Pixar. Character and trademark rights remain with their owners. The reference images are included for visual review. The model license is separate from the rights to the depicted designs.</p>
+ <p id="rights">Film and character artwork © Disney/Pixar. Character and trademark rights remain with their owners. The reference images are included for visual review. The model license is separate from the rights to the depicted designs.</p>
  <p id="links"></p>
  <p>Barlow by Jeremy Tribby · <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License</a>.</p>
 </details>
@@ -100,16 +101,20 @@ summary{padding:18px 0 10px;font-size:16px;color:#dfe3df}details p{line-height:1
 const {pages,external}=/*PAGES*/;
 
 const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s)),press=(el,state)=>el.setAttribute('aria-pressed',String(state)),clamp=(a,l,h)=>Math.min(h,Math.max(l,a));
+const road=!!pages[0].road;
 const labels={Current:'Current model',Original:'Original GLB',Workshop:'Prior remodel',Reference:'Reference',Portrait:'Posed render'};
+if(road){labels.Original='First loft';labels.Current='4K master';}
+const stages=road?['Original','Current']:['Original','Workshop','Current'];
 const colours={Current:'#d4f46c',Original:'#ff8173',Workshop:'#ffbb68',Reference:'#42dff9'};
-const posed=pages.every(p=>p.portrait.Film&&p.portrait.Print);
+const posed=!road&&pages.every(p=>p.portrait.Film&&p.portrait.Print);
 let index=0,tab=0,loc=[0,0,2,0,0],car=pages[0],angles,primary='Reference',secondary=posed?'Portrait':'Current',baseline="Original",wipe=false,lines=false,zoom=1,x=0,y=0,drag=null,mid=50,autoplay=null;
-const file=()=>angles[loc[tab]],fitKey=()=>tab===0?'film':'art',ref=()=>tab?'Promotional art':'Film still',label=key=>key==='Reference'?ref():labels[key];
-const turn=i=>'0'+(i+1);
+const file=()=>angles[loc[tab]],fitKey=()=>tab===0?'film':'art',ref=()=>road?'Photograph':tab?'Promotional art':'Film still',label=key=>key==='Reference'?ref():labels[key];
+const turn=i=>String(road?i-7:i+1).padStart(2,'0');
 const name=k=>k.replaceAll('-',' ');
 function pick(){
  const id=car.i;
- return [ ['Film'],['Print'],car.shots.filter(s=>s.startsWith('Orbit-')),car.shots.filter(s=>s.startsWith('Detail-')),car.shots.filter(s=>!/^((Detail|Orbit)-|Film|Print)/.test(s)) ][tab];
+ if(road&&tab===0)return ['Photo'];
+ return [ ['Film'],['Print'],car.shots.filter(s=>s.startsWith('Orbit-')),car.shots.filter(s=>s.startsWith('Detail-')),car.shots.filter(s=>!/^((Detail|Orbit)-|Film|Print|Photo)/.test(s)) ][tab];
 }
 function populateFleet(){
  $('fleet').hidden=pages.length===1;
@@ -124,11 +129,17 @@ function select(i){
  stop();
  index=(i+pages.length)%pages.length;car=pages[index];
  document.title=car.name+" · Apex Run";
- $('counter').textContent=turn(car.i)+' / 08    ·    '+(external?'4K set':'Comparison set');
+ $('counter').textContent=turn(car.i)+(road?' / 07    ·    ':' / 08    ·    ')+ (external?'4K set':'Comparison set');
  $('who').textContent=car.name;$('what').textContent=car.sub;
  all('#fleet button').forEach((b,k)=>press(b,k===index));
  const selected=$('fleet').children[index];
  if(selected&&!$('fleet').hidden)$('fleet').scrollLeft=Math.max(0,selected.offsetLeft-$('fleet').offsetLeft-($('fleet').clientWidth-selected.offsetWidth)/2);
+ if(road){
+   $('credit').textContent=car.sourceNote;
+   $('links').replaceChildren();
+   const link=document.createElement("a");link.href=car.photoURL;link.textContent="Source photograph";link.target="_blank";link.rel="noopener";
+   $('links').append(link);
+ }else{
  let author=car.source.author.split(' (')[0];
  $('credit').textContent=car.source.title+' by '+author+'. Original model licensed under CC BY 4.0. This adaptation changes the body, materials, rigging, wheels and attachments. The licence covers the supplied model under its stated terms.';
  $('links').replaceChildren();
@@ -136,18 +147,19 @@ function select(i){
    if($('links').childNodes.length)$('links').append('  ·  ');
    let a=document.createElement('a');a.href=url;a.textContent=name;a.target='_blank';a.rel='noopener';$('links').append(a);
  }
+ }
  mode(tab,true);
 }
 function stop(){if(autoplay){clearInterval(autoplay);autoplay=null;}$('spin').textContent='Play 360°';press($('spin'),false);}
 function options(){
- let list=(tab<2?['Reference']:[]).concat(['Original','Workshop','Current'],tab<2&&posed?['Portrait']:[]);
+ let list=(tab<2?['Reference']:[]).concat(stages,tab<2&&posed?['Portrait']:[]);
  for(const el of [$('left'),$('right')]){
    el.replaceChildren(...list.map(item=>new Option(label(item),item)));
    el.value=el===$('left')?primary:secondary;
  }
 }
 function mode(which,retain=false){
- stop();let was=tab;tab=which;angles=pick();
+ stop();let was=tab;tab=road&&which===1?0:which;angles=pick();
  if(!retain&&(was<2)!==(which<2)){
   primary=tab<2?'Reference':baseline;
   secondary=tab<2&&!lines&&posed?'Portrait':'Current';
@@ -190,7 +202,7 @@ function frame(n){
  for(const [img,dl,cap,t]of [[$('a'),$('saveA'),$('before'),primary],[$('b'),$('saveB'),$('after'),secondary]]){
    img.src=imageFor(t);img.alt=car.name+' / '+label(t)+' / '+name(key);
    dl.href=img.getAttribute('src');dl.download=car.name.replaceAll(' ','-')+'-'+key+'-'+t+(t==='Reference'&&tab===1?'.png':'.jpg');
-   cap.textContent=label(t)+(t==='Reference'&&tab===0?'  ·  Cars (2006)':t==='Portrait'?'  ·  Cycles':tab<2&&t!=='Reference'?'  ·  Neutral':'');
+   cap.textContent=label(t)+(t==='Reference'&&tab===0&&!road?'  ·  Cars (2006)':t==='Portrait'?'  ·  Cycles':tab<2&&t!=='Reference'?'  ·  Neutral':'');
  }
  const lens=car.lens[key];
  $('caption').textContent=tab===0?car.scene:tab===1?'Promotional angle':tab===2?'Orbit  /  '+angle+'°':tab===3?'Close-up  /  '+angle+'°':name(key);
@@ -198,12 +210,12 @@ function frame(n){
  $('fit').querySelector('h2').textContent=tab<2?'Neutral silhouette overlap':'Shared camera';
  if(tab<2){
    const obj=car.report[fitKey()];
-   $('numbers').innerHTML=['Original','Workshop','Current'].map(v=>'<span>'+({Original:'Original',Workshop:'Prior',Current:'Current'})[v]+' <b>'+(100*obj[v].iou).toFixed(1)+'%</b></span>').join('');
-   $('explain').textContent='Overlap with the outline used to fit this view. It measures the exterior shape only. Posed renders have their own lens and stance. Turn on Outlines to compare the neutral versions.';
+   $('numbers').innerHTML=stages.map(v=>'<span>'+({Original:'Original',Workshop:'Prior',Current:'Current'})[v]+' <b>'+(100*obj[v].iou).toFixed(1)+'%</b></span>').join('');
+   $('explain').textContent=road?'The source outline and both rendered profiles share one camera. The percentages describe this view alone. Select Outlines to see the difference.':'Overlap with the outline used to fit this view. It measures the exterior shape only. Posed renders have their own lens and stance. Turn on Outlines to compare the neutral versions.';
  }else{
    const deg=u=>Math.round(u*10)/10+'°';
    $('numbers').innerHTML='<span>Azimuth <b>'+deg(lens[0])+'</b></span><span>Elevation <b>'+deg(lens[1])+'</b></span><span>View <b>'+(j+1)+' / '+angles.length+'</b></span>';
-   $('explain').textContent=tab===2?'The 24 views are spaced 15° apart. Choose Close-ups for a tighter circuit at 30° intervals.':tab===3?'The 12 close-ups follow the nose, both flanks, wheels and tail. Choose Features for individual parts.':'These targeted views include the roof, face, rear and seven specific features. Choose Wipe to slide between versions.';
+   $('explain').textContent=tab===2?'The 24 views are spaced 15° apart. Choose Close-ups for a tighter circuit at 30° intervals.':tab===3?'The 12 close-ups follow the nose, both flanks, wheels and tail. Choose Features for individual parts.':'These views include the roof, front, rear and other body details. Choose Wipe to slide between versions.';
  }
  outlines();transform();
 }
@@ -328,6 +340,13 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 $('format').textContent=external?'4K originals   /   3840 × 2304   /   144 model views':'Offline previews   /   48 views × 3 versions per car';
 $('instructions').textContent='Drag over a 360° view to rotate, or use the arrow keys. Use Shift with an arrow to change cars. Double-click to zoom and drag to pan both images. Wipe superimposes the views. '+(external?'The model images are 3840 × 2304 JPEGs. Keep the folders alongside this file.':'The three neutral versions are lightweight previews. Use the per-car archive for full resolution. The film and artwork are at their available resolutions.');
+if(road){
+ all('#kinds button')[0].textContent='Photo';all('#kinds button')[1].hidden=true;
+ $('methodNotes').textContent='Two independently exported stages of the same car share the 48 studio cameras. Photo shows the available source aligned by the wheels, roof and wheelbase. The comparison is approximate. Different trim, lenses, lighting and paint can change the result.';
+ $('rights').textContent="The photographs and marques belong to their respective owners. Use the photographs here as references for evaluation. The road cars were built for this project.";
+ $('format').textContent=external?'4K originals  /  3840 × 2304  /  96 model views':'Offline previews  /  48 views × 2 versions per car';
+ $('instructions').textContent="Drag to rotate, or use the arrow keys. Choose a view from Features for the profile, nose, rear, roof and details. Select Wipe and move the divider to compare models. Double-click to zoom. "+(external?"Keep Compare.html and both model folders together.":"Use the car’s two ZIPs for native 4K.");
+}
 populateFleet();placeSplit(50);
 const start=pages.findIndex(q=>q.i===Number(location.hash.slice(1)));
 select(Math.max(start,0));

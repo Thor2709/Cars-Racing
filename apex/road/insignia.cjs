@@ -103,5 +103,5 @@ async function one(i){
  let buf=Buffer.from('<svg width="4096" height="4096" xmlns="http://www.w3.org/2000/svg">'+a+'</svg>');
  await sharp(buf).png().toFile('textures/'+car.id+'.png');
 }
-(async()=>{fs.mkdirSync('textures',{recursive:true});fs.writeFileSync('uv.json',JSON.stringify(slots,null,1)+'\n');for(let i=0;i<7;i++)await one(i)})().catch(e=>{console.error(e);process.exitCode=1})
+(async()=>{fs.mkdirSync('textures',{recursive:true});fs.writeFileSync('uv.json',JSON.stringify(slots,null,1)+'\n');for(let i=0;i<7;i++)if(process.argv.length<3||process.argv.slice(2).includes(String(i+8)))await one(i)})().catch(e=>{console.error(e);process.exitCode=1})
 

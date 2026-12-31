@@ -6,6 +6,7 @@ const dist=path.resolve(process.argv[2]||'dist');
 process.chdir(__dirname);
 const hash=b=>createHash('sha256').update(b).digest('hex').slice(0,14);
 const files=new Map();
+const z=require("node:zlib");
 function put(key,data){
  if(key.startsWith('.')||key.includes('..')||path.isAbsolute(key))throw Error(key);
  const name=path.join(dist,key);
@@ -18,9 +19,16 @@ const assets={name:"site-assets",setup(build){
  build.onLoad({filter:/\.(bin|wasm|glb|webp|jpg)$/},async args=>{
    const base=path.relative(__dirname,args.path).replaceAll('\\','/');
    const bytes=await fs.promises.readFile(args.path);
-   const url=put('assets/'+base,bytes);
-   if(/\.(bin|wasm|glb)$/.test(base)){
-     files.set(base,{url,len:bytes.length});
+   const compressed=/\.(glb|bin|wasm)$/.test(base)?z.gzipSync(bytes,{level:5}):null;
+   const small=compressed&&compressed.length<bytes.length*.97;
+   const wire=small?compressed:bytes;
+   const url=put('assets/'+base+(small?".gz.bin":""),wire);
+   if(/\.glb$/.test(base)){
+     // Keep the 15 cars out of the critical path for the circuit.
+     return {loader:"js",contents:"export default ()=>globalThis.__apexBuffer("+JSON.stringify(url)+","+wire.length+",null,"+bytes.length+");"};
+   }
+   if(/\.(bin|wasm)$/.test(base)){
+     files.set(base,{url,len:wire.length,size:bytes.length});
      return {loader:"js",contents:"export default globalThis.__buffers.get("+JSON.stringify(base)+");"};
    }
    return {loader:"js",contents:"export default "+JSON.stringify(url)+";"};
@@ -30,11 +38,27 @@ const assets={name:"site-assets",setup(build){
  const packed=await require('esbuild').build({absWorkingDir:__dirname,entryPoints:["main.js"],target:"es2022",bundle:true,format:"esm",write:false,minify:true,plugins:[assets]});
  const url=put("game.js",packed.outputFiles[0].contents);
  const data=JSON.stringify([...files].sort((a,b)=>b[1].len-a[1].len));
+ const hd=require('./master.cjs')(put,dist);
  const start=fs.readFileSync('window.js','utf8')+`
  if(await siteClock()){
  globalThis.__apexWindow=inWindow;
  document.addEventListener('visibilitychange',inWindow);
  window.addEventListener('pageshow',inWindow);
+ globalThis.__apexHD=`+JSON.stringify(hd)+`;
+ globalThis.__apexBuffer=async (url,length,signal,size=length)=>{
+   for(let i=0;i<3;i++){
+     try{
+       const res=await fetch(url,{cache:i?"reload":"default",signal});
+       if(!res.ok)throw Error(url.split('?')[0]+" • HTTP "+res.status);
+       const bytes=new Uint8Array(await res.arrayBuffer());
+       if(bytes.length!==length)throw Error("Incomplete download");
+       if(size===length)return bytes;
+       const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+       if(raw.byteLength!==size)throw Error("Incorrect size for "+url);
+       return new Uint8Array(raw);
+     }catch(e){if(i===2||signal?.aborted)throw e;}
+   }
+ };
  const todo=`+data+`;
  const wrap=document.getElementById("load");
  const line=document.getElementById("loadline");
@@ -49,18 +73,9 @@ const assets={name:"site-assets",setup(build){
  async function next(){
    while(todo.length){
      const [k,f]=todo.shift();
-     let bytes;
-     for(let i=0;i<3;i++){
-       try{
-         const res=await fetch(f.url,{cache:i?"reload":"default"});
-         if(!res.ok)throw Error(k+" • HTTP "+res.status);
-         bytes=new Uint8Array(await res.arrayBuffer());
-         if(bytes.length!==f.len)throw Error(k+" • Incomplete download");
-         break;
-       }catch(e){if(i===2)throw e}
-     }
+     const bytes=await globalThis.__apexBuffer(f.url,f.len,null,f.size);
      store.set(k,bytes);
-     now+=bytes.length;update();
+     now+=f.len;update();
    }
  }
  try{

@@ -558,6 +558,316 @@
       #smallSky{opacity:.28;font-size:12px;min-height:24px}
     }
     @media(max-width:395px){#menu .logo{display:none} #menu header{justify-content:center}}
+    #groups,#selectors,.sheetNav,.subhead,.spread{display:flex;align-items:center}
+    #selectors,.spread,.sheetNav{justify-content:space-between}
+    #groups{gap:clamp(9px,1.55vw,26px)}
+    #groups button,#mixed{padding:5px 0;color:#d8e0ec;font-weight:600;font-size:clamp(14px,1.2vw,18px);text-shadow:0 1px 5px #000}
+    #groups button[aria-pressed=true]{color:#fff;box-shadow:0 2px var(--o)}
+    #groups #switch{display:grid;place-items:center;background:#131924ac;border-radius:50%;border:1px solid #fff5;width:28px;height:28px;padding:0}
+    #switch svg{width:15px}
+    #mixed{border-radius:6px;background:#0d1727d9;border:1px solid #ffffff5e;padding:6px 12px;font-size:14px;display:flex;align-items:center;gap:7px}
+    #mixed:after{content:"⇄";color:#ff9a69;font:15px sans-serif}
+    #mixed[aria-pressed=true]{background:#8d3115}
+    #choice{width:calc(min(13.7vw,202px)*4 + 27px)}
+    #cars .card{flex:1}
+    .subhead{gap:9px;margin-top:16px}
+    .subhead #inspect{margin:0}
+    #dataButton,#retry,#abortRace,.sheetNav button{border:1px solid #ffffff60;background:#101928ce;border-radius:5px;font:600 15px B;padding:9px 15px;min-height:36px}
+    #dataButton:hover,#retry:hover,#abortRace:hover,.sheetNav button:hover{background:#293b57}
+    #progress{position:fixed;top:50%;left:67%;transform:translate(-50%,-50%);padding:13px 20px;background:#091423df;border:1px solid #fff3;border-radius:7px;box-shadow:0 2px 12px #080f176b;font-weight:600;text-align:center}
+    #retry{margin-left:8px}
+    #gridLoad{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:23px;background:#080e1ac9;backdrop-filter:blur(8px);z-index:3}
+    #gridProgress{font:clamp(21px,4vw,40px) Race;text-transform:uppercase}
+    #shaft,#split{display:block;margin-top:6px;font:600 15px B;font-variant-numeric:tabular-nums;white-space:pre}
+    #dataSheet{width:min(670px,94vw);background:#111a26;color:#f8fbff;border:1px solid #ffffff35;border-radius:13px;box-shadow:0 18px 45px #03061066;padding:22px 26px 24px;max-height:94dvh;touch-action:pan-y;overscroll-behavior:contain}
+    #dataSheet::backdrop{background:#040915a9;backdrop-filter:blur(9px)}
+    #dataSheet .small{letter-spacing:1.2px;font:600 13px B;color:#bdc9d9}
+    .sheetNav{gap:8px}
+    .sheetNav #series{flex:1}
+    .sheetNav button{padding:7px 12px;color:#fff;line-height:1}
+    .sheetNav button:not(:last-child){font:17px/1 sans-serif}
+    .dossier{display:grid;grid-template-columns:1fr 1.42fr;gap:19px;margin:18px 0;align-items:center}
+    #dataTitle{font-size:clamp(27px,3.1vw,38px);border-left:3px solid var(--accent);padding-left:12px}
+    #dataImage{width:100%;display:block;max-height:146px;object-fit:contain;filter:drop-shadow(0 8px 9px #0007)}
+    #dataValues{display:grid;grid-template-columns:auto 1fr;font:15px B;gap:7px;margin:0}
+    #dataValues dt{color:#adbbcf}
+    #dataValues dd{text-align:right;margin:0;font-weight:600}
+    #balance{font-weight:600;font-size:14px;margin:5px 0 18px}
+    #balance .beam{display:block;width:100%;height:6px;border-radius:2px;background:#58708f;overflow:hidden;margin:7px auto}
+    #frontLoad{display:block;background:var(--accent);height:100%;border-right:2px solid #111a26}
+    #history,#basis{font-size:15px;margin:14px 0 0;line-height:1.4}
+    #basis{color:#a7b7c9;font-size:13px;margin-top:8px}
+    #dyno{border-top:1px solid #fff3;padding-top:15px}
+    #dyno output{font:600 16px B;font-variant-numeric:tabular-nums}
+    #power{color:#ffa275} #newtons{color:#75dcca}
+    #curve{width:100%;height:auto;display:block;cursor:crosshair;touch-action:none}
+    #revs{width:87%;margin:6px 6.5% 0;accent-color:var(--o);cursor:pointer}
+    #viewer .bar.top>div{flex-wrap:wrap}
+    #viewer .bar.top>div:last-child{justify-content:end}
+    @media(max-height:740px){.hero{top:19%}#spec{margin-top:3.2vh}.subhead{margin-top:10px}}
+    @media(max-width:965px),(max-height:550px){
+      #choice{width:61vw}
+      #groups{gap:11px}#groups button,#mixed{font-size:14px}
+      #mixed{padding:5px 8px}
+      .card span{font-size:13px}
+      #cars{margin-top:9px}
+      .subhead{gap:7px}
+      #dataButton,#inspect{padding:6px 12px;font-size:14px;min-height:33px}
+      #menu .hero h1{font-size:min(8.5vw,12.4vh)}
+      #viewer .bar.top>div:last-child{justify-content:center}
+      #spec div{font-size:13px}
+    }
+    @media(max-aspect-ratio:1/1){
+      #choice{width:100%}
+      #menu .hero h1{font-size:min(14vw,10vh)}
+      #menu .hero{top:12%}
+      .subhead{margin-top:10px}
+      #progress{left:50%}
+      #groups{gap:clamp(8px,2.6vw,18px)}
+      #mixed{font-size:13px;white-space:nowrap}
+      .card img{height:69%}
+      .card span{font-size:clamp(10px,2.8vw,15px);left:0;right:0}
+      #viewer .bar.top{justify-content:center}
+      #viewer .bar.top>div{justify-content:center}
+    }
+    @media(max-width:600px){
+      #dataSheet{padding:16px}
+      #dataValues{font-size:13px;gap:5px}
+      #history{font-size:14px}
+      .dossier{display:block;margin:10px 0}
+      .dossier>div{display:flex;align-items:center;justify-content:space-between;gap:3px}
+      #dataImage{width:45%;max-height:96px}
+      #dataTitle{font-size:26px}
+      #dataSheet .small,#dataSheet #basis{font-size:11px;letter-spacing:.5px}
+      .sheetNav button,.sheetNav button:not(:last-child){padding:6px 9px}
+      #dyno output{font-size:14px}
+      #shaft,#split{font-size:12px}
+      #viewer .bar.top>div{gap:4px}
+      #groups button{font-size:13px}
+      #groups #switch{display:none}
+    }
+    @media(max-width:360px){
+      #groups{gap:6px}#groups button,#mixed{font-size:12px}
+      #mixed{padding:4px 6px}
+      #mixed:after{display:none}
+      #cars{gap:5px}
+    }
+    @media(max-height:485px) and (min-aspect-ratio:1/1){
+      .facts,#spec,.hero .small{display:none}
+      .hero{top:18%}
+      #menu .hero h1{font-size:10.8vh}
+      .subhead{margin-top:5px}
+      #groups{gap:10px}
+      #groups #switch{display:none}
+      #choice{width:64vw}
+      #cars{gap:5px;margin-top:6px}
+      #menu .start{font-size:19px;padding:0 10px;height:46px}
+      #menu .key{display:none}
+      #groups button,#mixed{font-size:13px}
+      .card span{font-size:11px}
+      #viewer .bar.top>div{gap:4px}
+      #viewer button{min-height:28px;font-size:13px;padding:5px 8px}
+    }
+    @media(max-height:680px) and (max-aspect-ratio:1/1){
+      footer{bottom:2.5%}#cars{margin-top:6px}
+      .card{height:9.4vh;min-height:54px}
+      #menu .start{margin-top:7px;height:42px}
+      .hero .facts{display:none}
+    }
+    /* Race setup and driving HUD */
+    #settings{width:min(620px,95vw);max-height:93dvh;overflow:hidden;padding:0;background:#131d2beF;color:#fff;border-radius:14px;border:1px solid #ffffff38;box-shadow:0 18px 65px #02102155;touch-action:pan-y}
+    #settings[open]{display:flex;flex-direction:column}
+    #settings::backdrop{background:#0209159f;backdrop-filter:blur(10px)}
+    .settingsHead{padding:24px 27px 20px;flex:none}
+    .settingsHead h2{font:39px Race;line-height:1;margin-top:7px}
+    .settingsHead .small{font-size:11px;color:#aebed1;letter-spacing:1.6px}
+    #closePrefs{padding:10px 16px;font-size:16px;border-radius:7px;background:#ff601a;font-weight:600}
+    #closePrefs span{margin-left:8px}
+    #prefTabs{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff22;padding:0 27px;gap:15px;flex:none}
+    #prefTabs button{padding:11px 0 12px;color:#b6c2d2;font:600 16px B;white-space:nowrap}
+    #prefTabs button[aria-pressed=true]{box-shadow:0 2px var(--o);color:#fff}
+    #prefBody{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#63758c transparent;overscroll-behavior:contain;padding:8px 27px 0;touch-action:pan-y}
+    .setting{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+    .setting+.setting{border-top:1px solid #fff1}
+    .setting label{font:600 16px B;cursor:pointer;flex:1 1 48%;min-width:0}
+    .setting small{display:block;margin-top:4px;font:14px/1.27 B;color:#b5c1d1}
+    .setting .slider{display:flex;align-items:center;justify-content:flex-end;flex:0 0 43%;gap:8px}
+    .setting input[type=range]{width:calc(100% - 68px);min-width:70px;accent-color:var(--o);height:24px;cursor:pointer;margin:0;padding:0;touch-action:none}
+    .setting output{text-align:right;flex:none;min-width:54px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+    .setting input[type=checkbox]{cursor:pointer;appearance:none;width:41px;height:23px;background:#48586d;border-radius:15px;transition:.12s;margin:0}
+    .setting input[type=checkbox]:checked{background:var(--o)}
+    .setting input[type=checkbox]:before{content:"";display:block;margin:3px;background:white;border-radius:50%;width:17px;height:17px;transition:transform .13s}
+    .setting input[type=checkbox]:checked:before{transform:translateX(18px)}
+    .setting.locked{opacity:.61}
+    .setting select{flex:none;background:#202e40;color:white;color-scheme:dark;border-radius:6px;border:1px solid #fff3;min-width:150px;font:600 15px B;padding:9px 8px;cursor:pointer}
+    .settingsFoot{border-top:1px solid #fff2;padding:16px 27px;color:#a6b5c7;font-size:14px}
+    #resetPage{font-weight:600;color:#ffac83}
+    #fps{position:fixed;bottom:1.6%;left:1.5%;pointer-events:none;padding:4px 7px;background:#0007;color:#ebffe4;font-size:13px;font-variant-numeric:tabular-nums}
+    #enter{width:clamp(210px,23vw,347px)}
+    #enter .start{min-width:0;width:100%;margin-top:10px;display:flex;align-items:center;justify-content:space-between;font-size:clamp(26px,2.4vw,38px);line-height:1;height:clamp(55px,8.6vh,86px);padding:0 clamp(15px,2vw,34px)}
+    #watch{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;font-size:15px;color:#f4f6fb;font-weight:600;letter-spacing:.25px;height:34px;margin-top:5px;text-shadow:0 2px 4px #000}
+    #watch:hover{color:#ffab84}
+    #watch svg{width:18px}
+    #watch kbd{font-size:12px;padding:2px 6px}
+    .event,.lapRow{display:flex;justify-content:space-between;align-items:center;gap:7px}
+    .lapRow,#level{background:#0c1626da;border-radius:6px;border:1px solid #ffffff59;color:white;font:600 14px B;padding:0 9px;height:32px;backdrop-filter:blur(6px)}
+    #level{flex:auto;text-align:center}
+    #level:after{content:"⌄";font:16px/1 sans-serif;margin-left:8px;color:#ffa575}
+    .lapRow{flex:1 1 54%;gap:4px}
+    .lapRow span{color:#c4cedd}
+    .lapRow button{min-width:24px;height:28px}
+    #lapMinus,#lapPlus{font:19px/1 B;color:#fff}
+    #lapMinus:disabled,#lapPlus:disabled{opacity:.37}
+    #laps{color:#ffb18b;font:700 16px B;font-variant-numeric:tabular-nums}
+    .overlayActions{display:flex;align-items:center;gap:8px;margin-top:17px}
+    .overlayActions button{padding:9px 10px;flex:1;background:#233143;border:1px solid #ffffff40;border-radius:5px;font-weight:600}
+    #overlay .panel{width:min(486px,93vw);touch-action:pan-y}
+    #overlay #heading{font-size:36px}
+    .resultRow{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:8px;min-height:33px;font-variant-numeric:tabular-nums;border-bottom:1px solid #fff2;font-weight:600;font-size:15px}
+    .resultRow span:last-child{font-weight:400;color:#ccdaeb}
+    .resultRow.current,.resultRow.current span:last-child{color:#ff935e}
+    #splits{position:absolute;left:4.5%;top:calc(5% + clamp(62px,5vw,94px));text-shadow:0 1px 6px #000;font-size:15px;font-variant-numeric:tabular-nums;font-weight:600}
+    #splits span{display:block;margin-top:4px;white-space:pre}
+    #sectorTime{color:#d1fd8b}
+    #cameraName{font:600 15px B;position:absolute;left:50%;top:14%;transform:translateX(-50%);pointer-events:none;background:#0d142497;backdrop-filter:blur(6px);padding:7px 13px;border-radius:6px;transition:opacity .3s}
+    #cameraName:empty{display:none}
+    #carTelemetry{position:absolute;right:3.8%;bottom:calc(6% + 187px);width:187px;background:#0a101d9f;backdrop-filter:blur(9px);border:1px solid #fff3;padding:12px 12px 8px;border-radius:9px;font-size:13px;font-weight:600;pointer-events:none}
+    #tyres{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+    #tyres div{border-left:3px solid var(--c);padding:1px 0 1px 7px;white-space:pre;font-variant-numeric:tabular-nums;text-shadow:0 2px 3px #000}
+    .bargraph,#aid{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:2px 0}
+    .bargraph label{min-width:34px}
+    .bargraph i{flex:auto;background:#ffffff30;border-radius:2px;overflow:hidden}
+    .bargraph b{height:5px;display:block;background:#92ed64}
+    #brakeBar{background:#ff6947}
+    #aid{margin-top:6px}
+    #aid span{font:600 11px B;letter-spacing:1px;color:#9aa8bc}
+    #aid .on{color:#ffd662}
+    #aid .off{text-decoration:line-through;color:#ff9870}
+    #hint{white-space:nowrap}
+    #hint kbd{margin:0 3px}
+    #drive[aria-pressed=true]{border-color:#ff9e72}
+    #touch .aux{width:44px;font-size:12px}
+    @media(min-aspect-ratio:1/1) and (min-width:1200px){
+      #choice{width:calc(min(14.1vw,219px)*4 + 27px)}
+      #cars .card{height:clamp(91px,13.4vh,149px)}
+    }
+    @media(max-height:690px){
+      #enter .start{height:53px}
+      #watch{height:28px}
+      #carTelemetry{font-size:12px;width:166px;padding:7px;bottom:calc(7% + 141px)}
+      .settingsHead{padding:13px 22px 10px}.settingsHead h2{font-size:30px}
+      .setting{padding:10px 0}
+    }
+    @media(max-width:1050px){
+      #menu .logo{font-size:19px;gap:10px}
+      #menu .line{gap:6px}
+      #menu .tool{min-height:36px;height:36px}
+      #menu .tool:not(.pill):not(#quality){width:36px}
+      #hint{display:none}
+    }
+    @media(max-width:850px){
+      #menu .logo{font-size:16px}
+      #menu .logo i{width:20px;height:14px}
+      #menu .tool.pill{padding:5px 11px;font-size:14px}
+      .card[aria-pressed=true]:after{display:none}
+      .lapRow{padding:0 6px}
+    }
+    @media(max-aspect-ratio:1/1){
+      #enter{width:100%;display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin-top:12px}
+      #enter .start{grid-row:2;grid-column:1/3;height:52px;margin:0;justify-content:center;gap:19px}
+      #watch{width:auto;grid-row:1;grid-column:2;margin:0;align-self:center}
+      #watch kbd{display:none}
+      #carTelemetry{bottom:auto;top:24%;right:3.5%;width:145px;font-size:11px;padding:7px}
+      #menu footer{bottom:3.2%}
+      .card span{font-weight:600;font-style:normal}
+    }
+    @media(max-width:670px){
+      #menu header{justify-content:center;left:2%;right:2%;top:2.5%}
+      #menu .logo{display:none}
+      #menu .tool{height:34px;min-height:32px;font-size:13px}
+      #menu .line{gap:5px}
+      #menu .tool:not(.pill):not(#quality),#hud .tool:not(.pill){width:33px;height:33px}
+      #prefTabs,.settingsHead,#prefBody,.settingsFoot{padding-left:16px;padding-right:16px}
+      .settingsHead{padding-top:17px;padding-bottom:8px}
+      #prefTabs{gap:8px}
+      #prefTabs button{font-size:14px}
+      .setting{gap:9px}
+      .setting label{font-size:15px}
+      .setting small{font-size:13px}
+      .setting select{min-width:116px;font-size:14px}
+      .setting .slider{gap:2px;flex-basis:41%}
+      .setting output{font-size:13px;min-width:49px}
+      #splits{font-size:12px;top:calc(4% + 54px)}
+      #hud header{top:3%}
+      #hud .line{gap:4px}
+      #hud header .line>div+div{margin-left:8px!important}
+      #hud .small{font-size:9px;letter-spacing:1px}
+      #hud h3{font-size:22px}
+      #hud .tool.pill{font-size:12px;padding:4px 8px;height:33px}
+      #touch button{width:49px;height:58px;font-size:14px;border-radius:8px}
+      #touch .aux{width:36px}
+      .settingsFoot{padding-top:13px;padding-bottom:13px}
+    }
+    @media(max-width:369px){
+      #menu .line{gap:3px}
+      #nightView span,#menu .logo{display:none}
+      #menu #quality{padding:0 7px!important}
+      #menu .tool.pill{padding:4px 8px}
+      #prefTabs button{font-size:12px}
+      #touch button{width:41px}
+      #touch .aux{width:32px}
+      #enter .event{gap:5px}
+      #level{font-size:13px}
+      #menu .hero{top:11%}
+    }
+    @media(max-height:520px) and (min-aspect-ratio:1/1){
+      #menu footer{bottom:3%}
+      .event{display:none}
+      #enter{width:28vw}
+      #watch{height:23px;font-size:13px}
+      #watch kbd{display:none}
+      #enter .start{font-size:19px;height:44px;padding:0 13px;margin:0}
+      #menu .hero{top:17%}
+      #carTelemetry{top:24%;bottom:auto;transform:scale(.75);transform-origin:top right}
+      #touch button{height:45px;width:55px}
+      #map{width:17vw}
+      #dash{bottom:20%}
+      #tyre{display:none}
+      #speed{font-size:42px}
+      #gear{font-size:25px}
+      #shaft,#split{font-size:12px}
+      .settingsHead .small{display:none}
+      #settingsHead{margin:0}
+    }
+    #steerPad{display:flex;align-items:center;justify-content:space-between;font:600 25px B;padding:0 10px;touch-action:none}
+    #touch #steerPad{position:relative;width:clamp(95px,27vw,180px);border-color:#ffffff71}
+    #steerPad i{position:absolute;height:60%;width:29px;left:var(--thumb,50%);background:var(--o);box-shadow:0 1px 7px #0006;border:2px solid #ffbd91;border-radius:8px;transform:translateX(-50%)}
+    #touch #steerPad:active{background:#080e1ee0}
+    #touch>div{display:flex;align-items:center;gap:6px;flex:none}
+    #touch [data-k="ArrowUp"]{color:#d9ffdf;border-color:#93eeac}
+    #touch [data-k="ArrowDown"]{color:#fff3e2;border-color:#ffbd98}
+    @media(pointer:coarse){
+      #hud #fps{top:2px;bottom:auto;font-size:10px}
+      #hud #carTelemetry{top:calc(5% + 70px);bottom:auto}
+      #map{max-width:min(26vw,28vh)}
+      #hud #dash,#hud #map{bottom:max(15%,84px)}
+      #touch{left:2%;right:2%;bottom:max(env(safe-area-inset-bottom),3%);user-select:none;touch-action:none}
+    }
+    @media(pointer:coarse) and (max-width:680px){
+      #touch>div{gap:3px}
+      #touch #steerPad{width:clamp(85px,25vw,140px);padding:0 5px}
+      #touch button{width:clamp(41px,12vw,61px);height:52px}
+      #touch .aux{width:clamp(33px,9vw,44px)}
+      #hud #dash,#hud #map{bottom:max(11%,75px)}
+      #hud #carTelemetry{max-width:135px}
+    }
+    @media(pointer:coarse) and (max-height:520px){
+      #hud #dash,#hud #map{bottom:max(16%,66px)}
+      #hud #dash{line-height:1}
+      #hud #carTelemetry{top:calc(3% + 48px);transform:scale(.61);transform-origin:top right}
+      #hud #shaft,#hud #split{display:none}
+      #hud #splits{font-size:12px}
+    }
   </style>
   <canvas id="scene"></canvas>
   <section id="lookout" aria-label="Night sky at Circuit Zandvoort" hidden>
@@ -589,6 +899,9 @@
         <button class="tool pill" id="graphics" title="Switch detail level · G">Fine</button>
         <button class="tool" id="quality" style="width:auto;padding:0 12px;font:600 14px B" title="Load the selected car’s 4K GLB">Load 4K</button>
         <input type="file" id="masters" accept=".glb" multiple hidden/>
+        <button class="tool" id="prefs" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24"><path d="M4 7h6m4 0h6M4 17h2m4 0h10"/><circle cx="12" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>
+        </button>
         <button class="tool" id="help" aria-label="Driving controls">?</button
         ><button
           id="sound"
@@ -603,31 +916,73 @@
       </div>
     </header>
     <section class="hero">
-      <div class="line small"><i class="flag"></i>Netherlands</div>
+      <div class="line small"><i class="flag"></i>Dutch coast &nbsp; / &nbsp; Netherlands</div>
       <h1>ZANDVOORT</h1>
       <div class="facts">
-        <span>4.259 km</span><span>14 turns</span><span>1 lap</span>
+        <span id="km">4.259 km</span><span>14 turns</span><span id="lapText">1 lap</span>
       </div>
       <div id="spec">
         <h2 id="name"></h2>
         <div id="details"></div>
       </div>
-      <button id="inspect">Inspect car <b>360°</b></button>
+      <div class="subhead"><button id="inspect">Inspect car <b>360°</b></button><button id="dataButton">Specs</button></div>
     </section>
     <footer>
-      <div>
-        <div class="row" style="justify-content:space-between"><div class="small">Select your car</div><button id="switch" style="font-size:16px;background:#121925ad;padding:5px 14px;border:1px solid #fff7;border-radius:5px">More cars ›</button></div>
-        <div id="cars"></div>
+      <div id="choice">
+        <div id="selectors">
+          <div id="groups" role="group" aria-label="Car groups"><button id="switch" aria-label="Next group"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></svg></button></div>
+          <button id="mixed" title="Change starting grid · X">Film grid</button>
+        </div>
+        <div id="cars" role="group" aria-label="Cars"></div>
       </div>
-      <div>
+      <div id="enter">
+        <div class="event">
+          <div class="lapRow">
+            <span>Laps</span>
+            <button aria-label="One fewer lap" id="lapMinus">−</button>
+            <button id="laps" title="Choose race distance">01</button>
+            <button aria-label="One more lap" id="lapPlus">+</button>
+          </div>
+          <button id="level" title="Opponent pace">Club</button>
+        </div>
         <button class="start" id="start">
           START RACE
           <svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7" /></svg>
         </button>
-        <div class="key"><kbd>Enter</kbd> Race <kbd>Space</kbd> Spectate</div>
+        <button id="watch" title="Let the AI drive · Space"><svg viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg> Spectate <kbd>Space</kbd></button>
       </div>
     </footer>
   </div>
+  <dialog id="settings" aria-labelledby="settingsHead">
+    <div class="spread settingsHead"><div><div class="small">Apex Run  /  Zandvoort</div><h2 id="settingsHead">SETTINGS</h2></div>
+    <button id="closePrefs">Done <span>✓</span></button></div>
+    <div id="prefTabs" role="group" aria-label="Settings category"></div>
+    <div id="prefBody"></div>
+    <div class="spread settingsFoot"><button id="resetPage">Reset this tab</button><span id="settingsSaved">On this device</span></div>
+  </dialog>
+  <div id="progress" role="status" hidden><span id="wait"></span><button hidden id="retry">Retry</button></div>
+  <div id="gridLoad" hidden><div id="gridProgress" role="status"></div><button id="abortRace">Cancel</button></div>
+  <dialog id="dataSheet" aria-labelledby="dataTitle">
+    <div class="sheetNav">
+      <span class="small" id="series"></span>
+      <button id="dataPrev" aria-label="Previous car">←</button><button id="dataNext" aria-label="Next car">→</button>
+      <button id="closeData">Done</button>
+    </div>
+    <div class="dossier">
+      <div><h2 id="dataTitle"></h2><img id="dataImage" alt=""></div>
+      <dl id="dataValues"></dl>
+    </div>
+    <div id="balance">
+      <div class="spread"><span id="frontAxle"></span><span class="small" id="loadNote"></span><span id="rearAxle"></span></div>
+      <span class="beam"><span id="frontLoad"></span></span>
+    </div>
+    <div id="dyno">
+      <div class="spread"><output id="power" for="revs"></output><output id="tacho" for="revs"></output><output id="newtons" for="revs"></output></div>
+      <canvas id="curve" aria-label="Power in kW and torque in Nm by engine speed" width="1114" height="255"></canvas>
+      <input type="range" min="0" max="7000" id="revs" aria-label="Engine speed in revolutions per minute">
+    </div>
+    <p id="history"></p><p id="basis"></p>
+  </dialog>
   <div id="viewer" hidden>
     <div class="bar top">
       <div><button id="back">‹ Grid</button><button id="prev" aria-label="Previous car">←</button><strong id="panelName"></strong><button id="next" aria-label="Next car">→</button></div>
@@ -648,12 +1003,12 @@
           <h3 id="pos"></h3>
         </div>
         <div style="margin-left: 24px">
-          <div class="small">Lap 01 / 01</div>
+          <div class="small" id="lapNow">Lap 01 / 01</div>
           <h3 id="time"></h3>
         </div>
       </div>
       <div class="line">
-        <button class="tool pill clock" title="Time of day · T">Day</button><button class="tool" id="drive">AI</button
+        <button class="tool pill clock" title="Time of day · T">Day</button><button class="tool" id="drive" aria-label="Toggle automatic driver">AI</button
         ><button class="tool" id="camera" aria-label="Switch camera">
           <svg viewBox="0 0 24 24">
             <path d="M2 7h5l2-3h6l2 3h5v13H2z" />
@@ -662,12 +1017,20 @@
         ><button class="tool" id="pause" aria-label="Pause">❚❚</button>
       </div>
     </header>
-    <div id="center"></div>
+    <div id="splits" hidden><span id="lastTime"></span><span id="bestTime"></span><span id="sectorTime"></span></div>
+    <div id="carTelemetry" hidden>
+      <div id="tyres"></div>
+      <div class="bargraph"><label>Gas</label><i><b id="gasBar"></b></i></div>
+      <div class="bargraph"><label>Brake</label><i><b id="brakeBar"></b></i></div>
+      <div id="aid"><span id="absLamp">ABS</span><span id="tcLamp">TC</span><span id="scLamp">ESC</span></div>
+    </div>
+    <div id="center"></div><div id="cameraName" aria-live="polite"></div>
     <canvas id="map" width="530" height="455"></canvas>
     <div id="dash">
       <div class="small" id="mode"></div>
-      <div><span id="gear"></span><span id="speed"></span> km/h</div>
+      <div><span id="gear"></span><span id="speed"></span> <span id="speedUnit">km/h</span></div>
       <div class="meter"><div id="rpm"></div></div>
+      <span id="shaft" hidden></span><span id="split" hidden></span>
       <span class="small" id="tyre"></span><div class="small" id="nitrous"><span>Shift · Boost</span><i><b id="tank"></b></i></div>
     </div>
     <div
@@ -680,24 +1043,32 @@
       "
       class="key"
     >
-      <kbd>WASD</kbd> Drive <kbd>C</kbd> Camera <kbd>Space</kbd> Auto
-      <kbd>Esc</kbd> Pause
+      <kbd>WASD</kbd> Drive <kbd>C</kbd> Camera <kbd>F</kbd> Recover <kbd>Space</kbd> Auto
     </div>
     <div id="touch">
       <div>
-        <button data-k="ArrowLeft">◀</button>
-        <button data-k="ArrowRight">▶</button>
+        <button data-k="KeyQ" class="aux" aria-label="Reverse" title="Reverse">R</button>
+        <button id="steerPad" role="slider" aria-label="Slide to steer" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span>‹</span><i></i><span>›</span></button>
+        <button data-k="ArrowLeft" aria-label="Turn left">◀</button>
+        <button data-k="ArrowRight" aria-label="Turn right">▶</button>
       </div>
       <div>
-        <button data-k="ShiftLeft">Boost</button><button data-k="ArrowDown">Brake</button>
+        <button data-k="KeyE" class="aux" aria-label="Handbrake">HB</button><button data-k="ShiftLeft" class="aux">Boost</button><button data-k="ArrowDown">Brake</button>
         <button data-k="ArrowUp">Gas</button>
       </div>
     </div>
   </div>
+  <div id="fps" hidden></div>
   <div id="overlay" hidden>
     <div class="panel">
       <h2 id="heading"></h2>
       <p id="desc"></p>
+      <div id="standings" hidden></div>
+      <div class="overlayActions">
+        <button id="pausePrefs">Settings</button>
+        <button id="rescue">Recover</button>
+        <button id="restartBtn">Restart</button>
+      </div>
       <button id="resume" class="start"></button
       ><button id="return" style="margin-top: 18px">Back to grid</button>
       <details style="margin-top: 14px; font-size: 13px; color: #c2ceda">

@@ -1,5 +1,7 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import production from './production.json';
+export {production};
 export const specs = [
   ["Boost", "#97959f", "#c056ff", "Street coupe", "328 kW", "1,260 kg"],
   ["DJ", "#145ac9", "#47efff", "Sound van", "296 kW", "1,450 kg"],
@@ -9,6 +11,7 @@ export const specs = [
   ["Sally", "#76acdc", "#60d7ff", "Sports coupe", "268 kW", "1,340 kg"],
   ["Doc Hudson", "#184480", "#9ebee0", "Classic racer", "310 kW", "1,650 kg"],
   ["The King", "#22bef7", "#29cafa", "Winged stock car", "445 kW", "1,500 kg"],
+  ...production.map(c=>[c.name,c.hex,["#ff3924","#ff3924","#dfe4f0","#afc4da","#d9e5ec","#2aebae","#a1b0c2"][c.id-8],c.make,c.power+" "+c.unit,c.weight.toLocaleString("en-US")+" kg"]),
 ];
 export function combine(g) {
   const groups = new Map();
@@ -41,7 +44,14 @@ import pic4 from './packed/4.webp';
 import pic5 from './packed/5.webp';
 import pic6 from './packed/6.webp';
 import pic7 from './packed/7.webp';
-export const cards=[pic0,pic1,pic2,pic3,pic4,pic5,pic6,pic7];
+import pic8 from './packed/8.webp';
+import pic9 from './packed/9.webp';
+import pic10 from './packed/10.webp';
+import pic11 from './packed/11.webp';
+import pic12 from './packed/12.webp';
+import pic13 from './packed/13.webp';
+import pic14 from './packed/14.webp';
+export const cards=[pic0,pic1,pic2,pic3,pic4,pic5,pic6,pic7,pic8,pic9,pic10,pic11,pic12,pic13,pic14];
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import credits from "./models/credits.json";
 import a0 from "./packed/0.glb";
@@ -52,16 +62,29 @@ import a4 from "./packed/4.glb";
 import a5 from "./packed/5.glb";
 import a6 from "./packed/6.glb";
 import a7 from "./packed/7.glb";
+import a8 from "./packed/8.glb";
+import a9 from "./packed/9.glb";
+import a10 from "./packed/10.glb";
+import a11 from "./packed/11.glb";
+import a12 from "./packed/12.glb";
+import a13 from "./packed/13.glb";
+import a14 from "./packed/14.glb";
 document.getElementById("credits").textContent =
   credits
     .map((c) => [c.title, c.author, c.source, c.license].join("\n"))
     .join("\n\n") +
   "\nAdapted for racing: silhouette fit, bodywork, lacquer, tyres, wheel pivots and expressions.";
-const assets = [a0, a1, a2, a3, a4, a5, a6, a7];
+const assets = [a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14];
 export async function car(id, data) {
   await prepareLevels();
+  // Web builds resolve only the requested models. Offline builds provide bytes.
+  if (!data) {
+    const bytes = typeof assets[id]==="function" ? await assets[id]() : assets[id];
+    data = bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
+      ? bytes.buffer : bytes.slice().buffer;
+  }
   const { scene,scenes,parser } = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(
-    data || assets[id].slice().buffer,
+    data,
     "",
   );
   const root = new T.Group(),
