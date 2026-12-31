@@ -99,7 +99,16 @@ async function main(){
     fs.copyFileSync('report/'+i+'.json',folder+'/Silhouettes.json');
     fs.writeFileSync(folder+'/Readme.txt',credit(i));
     fs.copyFileSync('../build/Barlow-LICENSE',folder+'/Barlow-LICENSE.txt');
-    write(folder+'/Compare.html',[data(i,true,width)],true);
+    const page=data(i,true,width);
+    // Keep the review strip light. The two full-size views still load at native resolution.
+    page.thumbs={};
+    for(const name of page.shots){
+      if(!/^(Orbit|Detail)-/.test(name))continue;
+      const proof=await sharp(folder+'/Current/'+name+'.jpg')
+           .resize(156,94,{fastShrinkOnLoad:true}).jpeg({quality:81,chromaSubsampling:'4:2:0'}).toBuffer();
+      page.thumbs[name]='data:image/jpeg;base64,'+proof.toString('base64');
+    }
+    write(folder+'/Compare.html',[page],true);
    }
    break;
   default:throw Error('Expected proxy, review or native');

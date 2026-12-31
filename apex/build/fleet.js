@@ -23,17 +23,17 @@ export function van(b,d,t,y,x,col,n,work=true){
  const hood=x+front+.016,tail=x-back-.01;
  const screenTop=top-.09,roof=hood-1.197;
  b.plane([t-w+.062,y+1.235,hood-.571],[t+w-.062,y+1.235,hood-.571],[t+w-.085,screenTop,roof],[t-w+.085,screenTop,roof],haze,GLASS,n*2+1);
- b.across(hood,t-.571,t+.571,y+.683,y+1.024,black,LOUVRE,5);
- d.across(hood+.026,t-.235,t+.235,y+.515,y+.653,0xfada2e);
- b.across(tail,t-w+.144,t+w-.144,y+1.25,top-.073,haze,GLASS,n*2);
- d.across(tail-.024,t-.262,t+.262,y+.858,y+.982,0xffbe27);
+ b.side(t-.571,t+.571,y+.683,y+1.024,hood,black,LOUVRE,5);
+ d.side(t-.235,t+.235,y+.515,y+.653,hood+.026,0xfada2e);
+ b.side(t-w+.144,t+w-.144,y+1.25,top-.073,tail,haze,GLASS,n*2,true);
+ d.side(t-.262,t+.262,y+.858,y+.982,tail-.024,0xffbe27);
  d.box(t,(top+bottom)*.5,tail,.021,h-.485,.018,frame);
  for(let sign of [-1,1]){
    const i=t+w*sign;
    b.plane([i,y+1.32,hood-1.848],[i,y+1.32,hood-.652],[i,screenTop,roof-.113],[i,screenTop,hood-1.846],haze,GLASS,n*2+5);
-   if(!work)b.side(hood-3.814,hood-1.937,y+1.32,screenTop,i,haze,GLASS,n);
+   if(!work)b.across(i,hood-3.814,hood-1.937,y+1.32,screenTop,haze,GLASS,n);
    else{
-    d.side(tail+.132,hood-2.011,y+.873,y+1.188,i+.02*sign,0x464b54,FRAME);
+    d.across(i+.02*sign,tail+.132,hood-2.011,y+.873,y+1.188,0x464b54,FRAME);
     d.box(i+.016*sign,y+(h+1.292)*.5,hood-2.095,.018,h-1.263,.036,frame);
     d.box(i+.016*sign,y+(h+1.292)*.5,tail+.259,.018,h-1.263,.032,frame);
    }
@@ -63,8 +63,8 @@ export function transporter(b,d,t,y,x,n,color,primary,hitched=true){
  b.box(t,y+2.668,r+.026,2.379,2.553,.121,lighten,ALLOY);
  for(let sign of [-1,1]){
    let u=t+sign*w;
-   b.side(x+.02,r-.02,y+.939,y+1.668,u+sign*.008,color,FRAME);
-   b.side(x+2.665,x+10.903,y+2.015,y+3.571,u+sign*.014,0xf9f8f6,LABEL,n,sign>0);
+   b.across(u+sign*.008,x+.02,r-.02,y+.939,y+1.668,color,FRAME);
+   b.across(u+sign*.014,x+2.665,x+10.903,y+2.015,y+3.571,0xf9f8f6,LABEL,n,sign>0);
    d.box(u,y+2.539,x+.26,.094,3.062,.069,bright,ALLOY);
    d.box(u,y+2.539,r-.212,.094,3.062,.069,bright,ALLOY);
    d.box(u,y+3.874,x+6.794,.061,.089,13.538,color);
@@ -88,13 +88,13 @@ export function transporter(b,d,t,y,x,n,color,primary,hitched=true){
    b.box(t,y+2.669,cab-.179,2.376,2.247,1.979,lighten,ALLOY);
    b.box(t,y+3.82,cab-.149,2.391,.256,1.977,lighten);
    b.plane([t-1.173,y+1.99,a],[t+1.173,y+1.99,a],[t+1.162,y+3.18,a-.324],[t-1.162,y+3.18,a-.324],haze,GLASS,n);
-   b.across(a+.021,t-.841,t+.841,y+.596,y+1.864,0x181d21,LOUVRE,9);
-   b.across(a-.285,t-1.143,t+1.143,y+3.156,y+3.674,0xf8f8f8,LABEL,n,true);
+   b.side(t-.841,t+.841,y+.596,y+1.864,a+.021,0x181d21,LOUVRE,9);
+   b.side(t-1.143,t+1.143,y+3.156,y+3.674,a-.285,0xf8f8f8,LABEL,n,true);
    d.box(t,y+1.201,a+.037,.19,.228,.035,bright,ALLOY);
    d.box(t,y+.458,a,.445,.13,.057,0xffdc24);
    for(let sign of [-1,1]){
       let u=t+sign*1.214;
-      b.side(cab-.628,cab+.832,y+2.19,y+3.165,u,haze,GLASS,n+1);
+      b.across(u,cab-.628,cab+.832,y+2.19,y+3.165,haze,GLASS,n+1);
       d.box(u+sign*.132,y+2.569,cab+.811,.163,.525,.287,frame,ALLOY);
       d.box(u,y+1.748,cab-.538,.094,.113,.12,black);
       d.box(u-sign*.197,y+.966,a,.337,.298,.097,lamp,NEON,.495);

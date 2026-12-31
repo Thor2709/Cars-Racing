@@ -111,14 +111,14 @@ fs.mkdirSync(folder,{recursive:true});
       if(spec.startsWith("shot=")){await snap(spec.slice(5));continue;}
       if(spec.startsWith("area=")){
         let params=spec.slice(5).split('/').map(Number);
-        const info=await p.evaluate(([x,y,z,gx,gy,gz,fov=56,station=0,light=0])=>{
+        const info=await p.evaluate(([x,y,z,gx,gy,gz,fov=56,station=0,light=0,roll=0])=>{
           const a=review,v=a.inspect;
           v.enter();if(!v.hidden)v.toggle();a.hour=light;
           a.state[0][0]=station;a.dt=4.151;a.position();
           a.fleet.forEach(c=>c.root.visible=false);let p=a.frame(station).p;
           a.emit([],p,4.151,a.light);a.cast([],a.light);
           a.cam.clearViewOffset();a.cam.fov=fov;a.cam.near=y>=48?.83:y>15?.29:.072;
-          a.cam.up.set(0,1,0);a.cam.position.set(x,y,z);a.cam.lookAt(gx,gy,gz);a.cam.updateProjectionMatrix();
+          a.cam.up.set(0,1,0);a.cam.position.set(x,y,z);a.cam.lookAt(gx,gy,gz);a.cam.rotateZ(roll);a.cam.updateProjectionMatrix();
           a.weather(a.hour,p,a.cam,false);
           a.updateWorld(a.cam,p,true,a.light,4.151,"menu");
           a.renderer.info.autoReset=false;a.renderer.info.reset();a.render();

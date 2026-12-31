@@ -185,18 +185,21 @@ impl Strip {
                 }
             }
             1 | 3 | 5 => {
-                let h = if kind == 5 {
+                let branded = self.a[8] == 16.;
+                let h = if kind == 5 && branded {
+                    0.93
+                } else if kind == 5 {
                     0.635
                 } else if kind == 1 {
                     1.072
                 } else {
                     1.186
                 };
-                let t = if kind == 5 { 0.258 } else { 0.398 };
+                let t = if branded { 0.435 } else if kind == 5 { 0.258 } else { 0.398 };
                 self.sweep([-0.038, -0.238], [0.017, h - 0.032], 1., h);
                 self.slat([0.017, h - 0.032], [0.041, h], 1., h);
-                self.slat([0.041, h], [t, h], 6., 1.);
-                self.sweep([t, h], [t, -0.194], 1., h);
+                self.slat([0.041, h], [t, h], 6., if branded { 2. } else { 1. });
+                self.sweep([t, h], [t, -0.194], 1., if branded { 8. } else { h });
                 if ad {
                     self.graphic(-0.045, 0.062, h - 0.106);
                 }

@@ -71,11 +71,16 @@ function terrace(group,m,crowd,d){
      let t=a+j*gap;
      stand.side(t,t+gap,y-1.243,y-.194,-side*.0559,0xffffff,INK,j%2?2:10,side>0);
    }
-   for(let j=0;j<=bays;j++){
-     let t=a+j*gap;
-     detail.box(t,top+2.424,z,.078,5.136,.078,light,ALLOY);
-     let shade=[0xff5e13,0xf46715,0xff761c,0x14285d,0xf6f4e8][j%5];
-     detail.side(t,t+2.005,top+3.712,top+4.928,z,shade,FABRIC,j%4===0?10:0);
+   const pit=name==="Pit"||name==="Tarzan";
+   const count=pit?Math.round(width/3.763):bays;
+   for(let j=0;j<=count;j++){
+     let t=a+j*width/count;
+     const cap=pit?5.237:4.922;
+     const w=pit?2.248:2.005;
+     stand.box(t,top+cap*.47,z,.081,cap*1.081,.081,light,ALLOY);
+     stand.box(t,top+cap+.129,z,.114,.122,.114,steel,ALLOY);
+     let shade=pit?0xe9e9e4:[0xff5e13,0xf46715,0xff761c,0x14285d,0xf6f4e8][j%5];
+     stand.side(t,t+w,top+cap-1.24,top+cap,z,shade,FABRIC,pit?(j%11<7?13:10):j%4===0?10:0);
    }
  }
  for(let j=0;j<rows;j++){
@@ -83,7 +88,7 @@ function terrace(group,m,crowd,d){
    let x0=j*side*pitch,x1=(j+1)*side*pitch;
    stand.side(a,b,h-rake,h,x0,permanent?0x60646b:0x354150,FRAME);
    stand.slab(a,b,x0,x1,h,h,permanent?0x9d9e9b:0x545962,1);
-   stand.side(a,b,h+.04,h+.432,x0+side*.351,permanent?0xbdbfba:0x303640,SEAT);
+   stand.side(a,b,h+.04,h+.432,x0+side*.351,permanent?0xbdbfba:name==="Ben Pon"?0x306bab:name==="Pit"?0xbfc0b7:0x303640,SEAT);
  }
  for(let j=0;j<=bays;j++){
    let s=a+gap*j;

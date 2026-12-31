@@ -47,6 +47,8 @@ def body(i):
  shoe=c(R.choice(['191c21','b0b1b6','e9e8de']))
  official=i>=48
  seated=i<32
+ crew=i>=52
+ crouch=56<=i<60
  shorts=R.random()<.47
  if official:
   cap=c(['f2f1eb','fc5f01','ea580c','202b43'][i%4])
@@ -54,15 +56,25 @@ def body(i):
   pants=shirt*.91;shorts=False
   shoe=c('292d31')
  hx=rand(-.042,.042);hz=rand(-.08,.095)
- hip=.48 if seated else .888
+ if crew:
+  cap=shirt*.77
+  hx=rand(-.061,.061)
+  hz=rand(.198,.248) if crouch else rand(.07,.155)
+ hip=.48 if seated else .538 if crouch else .888
  for side in [-1,1]:
   a=[.1*side,hip,0]
   b=[side*rand(.122,.171),.50,.35] if seated else [side*.109,.509,.07]
   d=[side*.161,.126,.359] if seated else [side*.143,.11,.03]
+  if crouch:
+   b=[-.152,.11,.067] if side<0 else [.146,.527,.351]
+   d=[-.157,.119,-.309] if side<0 else [.164,.112,.287]
+  elif crew:
+   b=[side*.132,.492,.123+side*.073]
+   d=[side*.166,.112,side*.212]
   limb(a,b,.093,pants);limb(b,d,.062,skin if shorts else pants)
   ball([d[0],.067,d[2]+.037],[.064,.065,.128],shoe)
   ball([d[0],.021,d[2]+.054],[.066,.021,.12],shoe*.61)
-  if official:
+  if official and not crew:
    limb([side*.129,.265,.051],[side*.126,.297,.054],.068,c('e8e8d9'))
    limb([side*.127,.321,.055],[side*.126,.337,.055],.068,c('e8e8d9'))
   if shorts:limb([d[0],d[1]*.71,d[2]],[d[0],.171,d[2]],.055,shoe)
@@ -90,13 +102,30 @@ def body(i):
   ball(local([side*.093,-.015,0]),[.017,.032,.019],skin)
   if specs:ball(local([side*.042,.007,.094]),[.044,.026,.015],c('141e29'))
   else:ball(local([side*.033,.012,.097]),[.014,.007,.006],c('2d2624'))
- if R.random()<.696 or official:
+ if crew:
+  # Full helmet, dark visor, radio, lower chin cover and glove cuffs.
+  ball(local([0,.015,.0]),[.137,.16,.146],shirt*.741,big=True)
+  ball(local([0,.019,.068]),[.135,.078,.113],c('0f1926'),big=True)
+  ball(local([0,.042,.101]),[.131,.027,.084],c('475b73'))
+  ball(local([0,-.071,.059]),[.112,.052,.103],shirt*.92)
+  ball(local([0,-.074,.152]),[.066,.017,.023],c('171d29'))
+  for sign in (-1,1):
+   ball(local([sign*.128,.0,.007]),[.019,.044,.056],c('1a2231'))
+   ball(local([sign*.14,.0,.008]),[.012,.024,.027],c('c5c9cc'))
+  limb([-.109,hip+.446,-.024],[-.133,hip+.548,.035],.018,c('262f38'))
+ elif R.random()<.696 or official:
   ball(local([0,.088,-.006]),[.116,.072,.117],cap)
   ball(local([0,.055,.097]),[.102,.009,.087],cap*.844)
   ball(local([0,.094,.10]),[.031,.016,.007],c('f7f3dd'))
  for side in (-1,1):
   shoulder=[.188*side+hx,hip+.426,hz*.94]
-  if R.random()<(.26 if seated else .62) and not official:
+  if crouch:
+   elbow=[side*.243,hip+.216,.337]
+   hand=[side*.099,hip+.099,.574]
+  elif crew:
+   elbow=[side*.237,hip+.208,.113]
+   hand=[side*.086,hip+.189,.327]
+  elif R.random()<(.26 if seated else .62) and not official:
    elbow=[rand(.238,.33)*side,hip+rand(.545,.67),.086]
    hand=[rand(.129,.386)*side,hip+rand(.832,.953),.027]
   elif R.random()<.26:
@@ -111,7 +140,11 @@ def body(i):
   limb(shoulder,elbow,.052,shirt if official else skin)
   limb(shoulder,np.array(shoulder)*.41+np.array(elbow)*.59,.076,shirt)
   limb(elbow,hand,.045,shirt if official else skin)
-  ball(hand,[.044,.061,.037],skin)
+  ball(hand,[.049,.061,.048],c('191e26') if crew else skin)
+ if crouch:
+  limb([0,hip+.126,.454],[0,hip+.126,.692],.068,c('555c69'))
+  limb([0,hip+.126,.689],[0,hip+.126,.783],.033,c('27292d'))
+  limb([0,hip+.139,.528],[0,hip-.041,.497],.033,c('121521'))
  return np.concatenate(lines).astype('f')
 def build():
  ctx=gl.create_standalone_context(backend='egl')
@@ -141,8 +174,8 @@ def build():
  pix=width*2
  fb=ctx.simple_framebuffer((pix,pix*2),components=4)
  ctx.enable(gl.DEPTH_TEST)
- grid=np.zeros((width*2*14,width*16,4),'u1')
- for i in range(56):
+ grid=np.zeros((width*2*16,width*16,4),'u1')
+ for i in range(64):
   mesh=body(i)
   gpu=ctx.buffer(mesh)
   obj=ctx.vertex_array(prog,[(gpu,'3f 3f 3f','P','N','C')])

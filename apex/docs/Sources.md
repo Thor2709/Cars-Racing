@@ -39,3 +39,16 @@ The Moon uses the [Lunar Reconnaissance Orbiter camera and laser altimeter maps]
 
 The dawn panorama uses [Citrus Orchard Road](https://polyhaven.com/a/citrus_orchard_road_puresky) by Dimitrios Savva and Jarod Guest under CC0. Its low sun is oriented east-northeast at the circuit. The atmosphere is an artistic interpretation of an early morning at Zandvoort.
 
+## Camera and surface evidence for checkpoint 03
+
+These links identify the photographs used for comparison. They retain their creators’ rights.
+
+| Source | Evidence interpreted in the scene |
+|---|---|
+| [Circuit Zandvoort, Tarzanbocht by Chris Schotanus](https://circuit-zandvoort.b-cdn.net/production/Bochten-CMcom-Circuit-Zandvoort-Chris-Schotanus-1_0001_tarzan-bocht-1.jpg?v=1664454850&width=1200&height=795&quality=75&crop=1280%2C848%2C0%2C2) | The turn, the cantilever, the pit entry to the straight and the temporary club end |
+| [Dutch GP aerial](https://dutchgp.com/app/uploads/2026/03/DJI_0124.jpg) | Rooftop silhouette, stairs, tent positions, dimensions of the media office, working area beside Gerlach |
+| [Trackside gallery](https://dutchgp.com/app/uploads/2023/06/MGC1230-1920x1281.jpg) and [overhang](https://dutchgp.com/app/uploads/2023/06/JPG-RGB-72-DPI-MR_2023_GP-DUTCH_-PCLUB-035.jpg) | Upper terrace recesses, open decks, umbrella sizes, apron outline and barriers |
+| [Pit lane during practice](https://dutchgp.com/app/uploads/2023/06/JPG-RGB-72-DPI-MR_2023_GP-DUTCH_-PCLUB-028.jpg) | Service arms, timing hardware, trolley shapes, division of the pit apron |
+| [Hospitality by Wouter Kingma](https://dutchgp.com/app/uploads/2023/07/Dutch-GrandPrix-4sept-foto-Wouter-Kingma-214-1920x1280.jpg) and [start](https://dutchgp.com/app/uploads/2024/12/46A1251-1-1439x847.jpg) | Cladding, banner width, fencing and temporary flags |
+
+The 2025 aerial mosaic is sampled in RD New coordinates for road colour. The shader uses those intensity changes alongside the scanned textures. Paint, hero signage, low-frequency shading and the procedural tyre streaks are separate elements. The virtual cameras and measured image-space residuals are reproducible from `track/camera_match.py` and the images at the linked sizes.

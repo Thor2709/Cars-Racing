@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 05:28 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 06:24 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -8,7 +8,8 @@ Updated 31 December 2026 at 05:28 UTC. The milestones below can be checked indep
 - [x] Preserve originals. Recover the supplied DJ asset as far as possible, keeping a note about the damaged image. Trace reference outlines, calibrate cameras, rework geometry, add details and prepare higher-resolution materials.
 - [x] Integrate all eight as playable cars with separate wheel and body motion, suitable lighting, material response, exhausts, braking, suspension motion and an inspection mode.
 - [x] Build aligned front and rear before-and-after review sheets for each vehicle. Keep the same camera and lighting in each pair.
-- [ ] Complete a more extensive full-circle review of all eight. Include close-ups, 4K views of three revisions and separately labelled reference poses. Iterate where a reference clearly disproves the shape.
+- [x] Render all eight cars at 48 matching angles per stage, including a 24-stop orbit and close-up views. Verify the 1,152 4K studio images and deliver them on the main branch.
+- [ ] Finish the sixteen posed portraits. Deliver three-stage, per-car comparison sets to Drive and review each against separately labelled reference material. Iterate where a reference clearly disproves the shape.
 - [ ] Check the remaining movie discrepancies by feature. Priorities include Boost's low body and wing, DJ's audio hardware and lighting, Wingo's wing sections, Snot Rod's pitch, McQueen's printed details and expression, Sally's trim, Doc's alternate equipment and The King's decals. Verify light response and the individual outlet positions.
 - [x] Process Zandvoort lidar, terrain, RGB imagery and building geometry. Reconstruct the circuit and the race-weekend surroundings in Three.js. Integrate a 120 Hz Rust simulation with tyre, surface, suspension, aerodynamic, driver and powertrain calculations.
 - [ ] Maintain measurable checks on driving behaviour, lighting and geometric fit. Keep the distinction between survey resolution and actual reconstruction accuracy.
@@ -59,4 +60,12 @@ An image set must open, have the claimed dimensions and show the claimed model. 
 
 Checkpoint 01 was archived and independently verified. The Drive connector accepts files up to 100 MiB. Where needed, A, B and C are normal ZIPs with disjoint contents and shared directory paths. Extract them into one directory. Retain a single-download archive of the same tree on GitHub.
 
-Checkpoint 02 is live. The Drive set and the single [GitHub ZIP](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-02) were both verified. Repeat that check for every checkpoint. Next, align circuitside structures to individual photos and capture each change with a fixed camera.
+Checkpoint 02 added the night sky. The Drive set and the single [GitHub ZIP](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-02) were both verified. Repeat that check for every checkpoint. 
+
+## Reference checks for the circuit
+
+- [x] Calibrate the first two views at Tarzan and Gerlach. Check the sight line, timing bridge, lane wall, gallery, garage roof, rear office and service vehicles.
+- [x] Measure the large-scale colour variation of the asphalt around a whole lap. Test the revised materials under the different lighting presets.
+- [ ] Extend the comparisons to the banking, dune section, arena and sea-facing skyline. Revisit the circuit edges, roof geometry, glazing, spectator spacing, ground cover and temporary fencing. Check both driver and spectator views.
+- [x] Repeat the image, archive and deployment checks for checkpoint 03. Compare all extracted files against the same playable revision.
+

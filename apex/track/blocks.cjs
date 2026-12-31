@@ -13,9 +13,9 @@ import {writeFileSync} from 'node:fs';
 let scene=new T.Scene(),mat=new T.MeshBasicMaterial(),visitors={stand(){},put(){}};
 let g=collection(scene);
 for(let fn of [pit,paddock,hospitality,gantries,stands,officials])fn(g,mat,visitors);
-let n=0,blob=[];
+let n=0,blob=[],roster=[];const test=process.argv.includes("--check");
 for(let {mesh,cast} of g.pieces){
- if(!cast)continue;
+ if(!test&&!cast)continue;
  const p=mesh.geometry.attributes.position;
  const ix=mesh.geometry.index.array;
  const pos=new Float32Array(ix.length*3);
@@ -23,10 +23,12 @@ for(let {mesh,cast} of g.pieces){
    const u=ix[k];
    pos[3*k]=p.getX(u);pos[3*k+1]=p.getY(u);pos[3*k+2]=p.getZ(u);
  }
+ roster.push([mesh.name,ix.length/3]);
  n+=ix.length/3;
  blob.push(Buffer.from(pos.buffer));
 }
-writeFileSync("cache/buildings.f32",Buffer.concat(blob));
+if(test)writeFileSync("cache/batch-names.json",JSON.stringify(roster));
+writeFileSync(test?"cache/batch-all.f32":"cache/buildings.f32",Buffer.concat(blob));
 console.log({structures:g.pieces.length,triangles:n});`;
 const options={stdin:{resolveDir:require('path').resolve('../build'),contents:main,loader:"js"},
     write:false,platform:"node",bundle:true,loader:{".bin":"empty",".webp":"empty",".glb":"empty"}};

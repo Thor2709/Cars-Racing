@@ -114,7 +114,7 @@ function populateFleet(){
  $('fleet').hidden=pages.length===1;
  pages.forEach((page,i)=>{
    const btn=document.createElement('button'),img=document.createElement('img');
-   img.src=page.files.Current['Orbit-030'];img.alt='';btn.title=page.name;
+   img.src=page.thumbs?.['Orbit-030']||page.files.Current['Orbit-030'];img.alt='';btn.title=page.name;
    btn.append(img,page.name==="Lightning McQueen"?"McQueen":page.name);
    btn.onclick=()=>select(i);$('fleet').appendChild(btn);
  });
@@ -164,7 +164,7 @@ function mode(which,retain=false){
       btn.textContent=name(k);
       $('extras').append(btn);
     }else{
-      const img=document.createElement('img');img.src=car.files.Current[k];img.alt='';img.loading='lazy';
+      const img=document.createElement('img');img.src=car.thumbs?.[k]||car.files.Current[k];img.alt='';img.loading='lazy';
       btn.append(img,Number(k.split('-')[1])+'°');$('strip').append(btn);
     }
     btn.onclick=()=>{stop();frame(i);};

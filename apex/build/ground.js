@@ -1,3 +1,4 @@
+import {signage,sampleInk} from './signage';
 import {landTone,seabed,beach} from "./coast";
 import {apronCode,pitGround,serviceCourt} from "./apron";
 import * as T from "three";
@@ -64,6 +65,36 @@ const shader=/*glsl*/`
  tint*=1.-.164*exp(-8.*abs(dEdge-.124));
  ${serviceCourt}
  ${pitGround}
+ // Curved painted runoff on the outside of Tarzanbocht. The surface
+ // follows survey elevation, so the lettering also follows the camber.
+ if(localGround.x>246. && localGround.x<317. && localGround.y< -6.48 && localGround.y> -37.){
+    float s=localGround.x;float v=-localGround.y-localGround.w;
+    float e=max(.014,.63*fwidth(v)),aa=max(.012,.63*fwidth(s));
+    float u=s-251.11+.39*sin(1.14*v)+.51*smoothstep(1.,4.,v);
+    float span=4.01+1.08*cos(s*.147)+.344*smoothstep(19.,42.,u);
+    float cut=smoothstep(-aa,aa,u)*(1.-smoothstep(43.-aa,43.+aa,u));
+    float rough=clamp(.954+.898*(tram.g-.5)+.213*moisture,.43,1.24);
+    float field=smoothstep(.093-e,.093+e,v)*(1.-smoothstep(span-e,span+e,v));
+    vec2 desk=vec2(u/43.,1.-v/span);
+    vec3 paint=lettering(17.,desk);
+    float yellow=dot(paint,vec3(.107,.593,.31));
+    vec3 edgeColor=mix(vec3(.078,.266,.057),vec3(.31,.591,.066),smoothstep(.1,.23,yellow));
+    float imprint=max(smoothstep(.33,.624,paint.r),smoothstep(.12,.259,paint.b));
+    vec3 poster=mix(edgeColor,paint,imprint);
+    float rubber=exp(-1.83*abs(v-.658-1.124*sin(s*.092+6.25)))*.291;
+    float mat=field*cut;
+    tint=mix(tint,poster*rough*(1.-rubber),mat);
+    sealed=max(sealed,mat);
+    // Farther lettering remains rough over coloured aggregate.
+    float start=279.86+v*.392,stop=294.935+v*.403;
+    float mask=smoothstep(start-aa,start+aa,s)*(1.-smoothstep(stop-aa,stop+aa,s));
+    float floorInk=smoothstep(4.23-e,4.23+e,v)*(1.-smoothstep(23.2-e,23.2+e,v));
+    vec2 q=vec2(1.-(v-4.43)/18.571,1.-(s-start)/(stop-start));
+    vec3 ink=lettering(1.,vec2(q.x,.248+q.y*.53));
+    vec3 green=vec3(.293,.556,.013);
+    vec3 red=mix(green,ink,smoothstep(.29,.53,max(ink.r,ink.b))*smoothstep(.111,.39,q.x));
+    tint=mix(tint,red*(.78+.357*rock.g)*rough,floorInk*mask);
+ }
  float outer=max(abs(xz.x-800.),abs(xz.y-800.));
  float fadeOut=smoothstep(654.,798.,outer);
  vec3 beyond=district(xz);
@@ -72,15 +103,15 @@ const shader=/*glsl*/`
  tint=mix(tint,beyond,fadeOut);
  diffuseColor.rgb=tint;
 `;
-function groundMaterial(cover,thatch,shingle,roughSoil,paving,ecology,ortho,summerPhoto){
+function groundMaterial(cover,thatch,shingle,roughSoil,paving,ecology,ortho,summerPhoto,signs){
  const m=new T.MeshStandardMaterial({color:0xffffff});
  m.name="Zandvoort field, dunes and gravel";
  m.userData.road=true;
  m.customProgramCacheKey=()=>"dune";
  m.onBeforeCompile=s=>{
-   Object.assign(s.uniforms,{photo:{value:summerPhoto},ortho:{value:ortho},cover:{value:cover},ecology:{value:ecology},thatch:{value:thatch},shingle:{value:shingle},roughSoil:{value:roughSoil},paving:{value:paving}});
+   Object.assign(s.uniforms,{fascia:{value:signs},photo:{value:summerPhoto},ortho:{value:ortho},cover:{value:cover},ecology:{value:ecology},thatch:{value:thatch},shingle:{value:shingle},roughSoil:{value:roughSoil},paving:{value:paving}});
    s.vertexShader=vary+"attribute float shoreDist;attribute float margin;attribute vec4 laneStation;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nxyzShore=shoreDist;fieldXZ=vec3(position.xz,margin);localGround=laneStation;");
-   s.fragmentShader=vary+apronCode+"uniform sampler2D photo,ortho,cover,ecology,thatch,shingle,roughSoil,paving;\n"+landTone+s.fragmentShader
+   s.fragmentShader=vary+sampleInk+apronCode+"uniform sampler2D photo,ortho,cover,ecology,thatch,shingle,roughSoil,paving;\n"+landTone+s.fragmentShader
     .replace("#include <map_fragment>",shader)
     .replace("#include <roughnessmap_fragment>","float roughnessFactor=mix(.936-.156*sealed,.181,shore);")
     .replace("#include <normal_fragment_maps>",`
@@ -91,7 +122,7 @@ function groundMaterial(cover,thatch,shingle,roughSoil,paving,ecology,ortho,summ
  return m;
 }
 export async function ground(scene,binder,ortho){
- const m=groundMaterial(...await Promise.all([texture(habitat,false,4),texture(grassMap),texture(gravelMap),texture(sandMap),binder,texture(microclimate,false,4),ortho,texture(summer,false,3,true)]));
+ const m=groundMaterial(...await Promise.all([texture(habitat,false,4),texture(grassMap),texture(gravelMap),texture(sandMap),binder,texture(microclimate,false,4),ortho,texture(summer,false,3,true),signage()]));
  await tiles(faces,16,(g,n,v,id)=>{
    const edge=new Float32Array(n),shoreDist=new Float32Array(n),xyz=g.attributes.position.array;
    const map=new Float32Array(n*4),short=new Uint16Array(v.buffer,v.byteOffset,n*8);

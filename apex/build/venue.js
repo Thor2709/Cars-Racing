@@ -15,7 +15,7 @@ export async function venue(scene,w,tv){
  const hour={value:new T.Vector4()};
  const [m,city,fans]=await Promise.all([architectural(hour,flags,tv),surroundings(scene),supporters(scene,hour)]);
  const blocks=collection(scene);
- pit(blocks,m);paddock(blocks,m,fans);hospitality(blocks,m,fans);gantries(blocks,m);stands(blocks,m,fans);
+ pit(blocks,m,fans);paddock(blocks,m,fans);hospitality(blocks,m,fans);gantries(blocks,m);stands(blocks,m,fans);
  const posts=officials(blocks,m,fans);
  standingRoom(blocks,m,fans);
  const ride=wheel(scene,m);

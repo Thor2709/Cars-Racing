@@ -18,6 +18,7 @@ export async function supporters(scene,session){
    varying vec2 coord;
    varying vec3 tint;
    varying float lod;
+   varying vec2 clothing;
    #include <fog_pars_vertex>
    void main(){
      vec2 toward=cameraPosition.xz-seat.xz;
@@ -26,10 +27,11 @@ export async function supporters(scene,session){
      vec2 side=vec2(toward.y,-toward.x);
      float angle=acos(clamp(dot(toward,heading.xy),-1.,1.));
      float pick=floor(angle*.95493+.5);
-     float card=4.*heading.z+pick;
+     float card=4.*mod(heading.z,64.)+pick;
+     clothing=vec2(fract(sin(dot(seat.xz,vec2(22.913,85.799)))*9281.53),step(63.5,heading.z));
      vec2 lookUV=uv;
      if(dot(side,heading.xy)<0.)lookUV.x=1.-lookUV.x;
-     coord=(vec2(mod(card,16.),13.-floor(card/16.))+lookUV*.988+.006)/vec2(16.,14.);
+     coord=(vec2(mod(card,16.),15.-floor(card/16.))+lookUV*.988+.006)/vec2(16.,16.);
      float phase=seat.x*7.11+seat.z*.631+seat.y*.53;
      float upper=smoothstep(.315,.85,uv.y);
      float cheer=sin(4.92*session.x+phase)*.027;
@@ -49,11 +51,25 @@ export async function supporters(scene,session){
    varying vec2 coord;
    varying vec3 tint;
    varying float lod;
+   varying vec2 clothing;
    uniform sampler2D film;
    #include <fog_pars_fragment>
    void main(){
       vec4 body=texture2D(film,coord);
       if(body.a<mix(.423,.215,lod))discard;
+      // Hospitality and public grandstands have different dress mixes.
+      // Keep the faces, caps, arms, and shoes from the selected person.
+      float h=fract(coord.y*16.);
+      float torso=smoothstep(.385,.51,h)*(1.-smoothstep(.696,.755,h));
+      float select=1.-step(mix(.339,.92,clothing.y),clothing.x);
+      float hue=fract(clothing.x*3.791);
+      float light=dot(body.rgb,vec3(.415,.433,.152));
+      float hit=smoothstep(.037,.172,body.r-body.g)*smoothstep(.073,.298,body.r-body.b);
+      vec3 cloth=hue<.264?vec3(.092,.104,.145):hue<.481?vec3(.092,.182,.361):
+                 hue<.781?vec3(1.54,1.51,1.458):hue<.869?vec3(.139,.446,.357):
+                 hue<.943?vec3(.881,.086,.082):vec3(.479,.487,.598);
+      body.rgb=mix(body.rgb,cloth*light,torso*hit*select);
+      body.rgb=mix(body.rgb,vec3(dot(body.rgb,vec3(.233,.601,.166))),.065+.061*lod);
       gl_FragColor=vec4(tint*body.rgb,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -66,6 +82,7 @@ export async function supporters(scene,session){
  function put(entries,label){
    if(!entries.length)return;
    const g=new T.InstancedBufferGeometry().copy(plane);
+   if(label.startsWith("Hospitality"))for(let j=6;j<entries.length;j+=8)if(entries[j]<48)entries[j]+=64;
    g.instanceCount=entries.length/8;
    const seats=new T.InstancedInterleavedBuffer(new Float32Array(entries),8,1);
    g.setAttribute('seat',new T.InterleavedBufferAttribute(seats,4,0));
@@ -98,9 +115,10 @@ export async function supporters(scene,session){
          let dx=t*right.x*Math.cos(tilt)+front.x*Math.sin(tilt),dz=t*right.z*Math.cos(tilt)+front.z*Math.sin(tilt);
          let standing=rand()<(i>rows-3?.68:.218);
          let view=standing?32+Math.floor(16*rand()):Math.floor(32*rand());
-         if(rand()<.127)view=standing?39:29;
+         if(rand()<.051)view=standing?39:29;
          pose.copy(base).addScaledVector(front,along).addScaledVector(right,d);
-         let shade=(roof?.37+.24*(1.-i/rows):.842)*(.64+.72*rand());
+         let shade=(roof?.347+.264*(1.-i/rows):.806)*(.56+.89*rand());
+         if(name==="Pit"&&along< -52)shade*=.534+.427*(1.-i/rows);
          list.push(pose.x,level+(standing?0:.03),pose.z,.884+.174*rand(),dx,dz,view,shade);
        }
      }
