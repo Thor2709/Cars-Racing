@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
+  /><link rel="icon" href="data:," /><title>Zandvoort · Apex Run</title>
+  <style>
+    @font-face {
+      font-family: Race;
+      src: url(./title.woff2?v=2a3e8ed1cd6ae3);
+    }
+    @font-face {
+      font-family: B;
+      src: url(./body.woff2?v=87bea23eaaaeb6);
+    }
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      margin: 0;
+      color: #fff;
+      background: #111721;
+      font:
+        16px B,
+        sans-serif;
+      overflow: hidden;
+      --o: #ff601a;
+      touch-action: none;
+    }
+    #scene,
+    #menu,
+    #hud,
+    .shade {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .shade {
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, #060c16dc, transparent 56%),
+        linear-gradient(
+          0deg,
+          #070c14e6,
+          transparent 32%,
+          transparent 78%,
+          #080e164a
+        );
+    }
+    header,
+    footer,
+    .line,
+    .row,
+    .key {
+      display: flex;
+      align-items: center;
+    }
+    header,
+    footer {
+      position: absolute;
+      left: 4.5%;
+      right: 4.5%;
+      justify-content: space-between;
+    }
+    header {
+      top: 5%;
+    }
+    footer {
+      bottom: 6%;
+      align-items: flex-end;
+    }
+    .logo {
+      font: 27px Race;
+      letter-spacing: 0.7px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo i,
+    .bars {
+      display: inline-block;
+      width: 32px;
+      height: 21px;
+      background: linear-gradient(
+        90deg,
+        var(--o) 24%,
+        transparent 24% 38%,
+        var(--o) 38% 62%,
+        transparent 62% 76%,
+        var(--o) 76%
+      );
+      transform: skew(-25deg);
+    }
+    button {
+      cursor: pointer;
+      color: inherit;
+      border: none;
+      font: inherit;
+      background: none;
+      padding: 0;
+    }
+    button:hover {
+      filter: brightness(1.22);
+    }
+    button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+    .tool {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border-radius: 50%;
+      background: #10172285;
+      border: 1px solid #ffffff50;
+      backdrop-filter: blur(10px);
+    }
+    svg {
+      width: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .line {
+      gap: 10px;
+    }
+    .hero {
+      position: absolute;
+      left: 4.5%;
+      top: 23%;
+      text-shadow: 0 3px 25px #070d1444;
+    }
+    .small {
+      font: 600 12px B;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+    }
+    .flag {
+      width: 28px;
+      height: 18px;
+      background: linear-gradient(#c92d37 33%, white 33% 66%, #1c58a4 66%);
+    }
+    h1 {
+      font: clamp(55px, 8.5vw, 150px)/0.96 Race;
+      margin: 12px 0 18px -3px;
+      letter-spacing: -0.025em;
+    }
+    h2,
+    h3 {
+      font: clamp(25px, 3vw, 60px)/1 Race;
+      margin: 0;
+    }
+    .facts {
+      display: flex;
+      gap: 18px;
+      color: #eee;
+      font-size: 16px;
+    }
+    .facts b {
+      font-weight: 400;
+      color: white;
+    }
+    .facts span + span {
+      border-left: 1px solid #ffffff52;
+      padding-left: 18px;
+    }
+    #spec {
+      margin-top: 7vh;
+      border-left: 3px solid var(--o);
+      padding-left: 14px;
+    }
+    .muted {
+      color: #c5cbd5;
+    }
+    #spec div {
+      margin-top: 8px;
+      font-size: 15px;
+    }
+    #cars {
+      display: flex;
+      gap: 9px;
+      margin-top: 13px;
+    }
+    .card {
+      border: 1px solid #ffffff40;
+      width: min(13.7vw, 202px);
+      height: min(13.5vh, 128px);
+      min-height: 82px;
+      position: relative;
+      background: linear-gradient(135deg, #343d48cd, #10151eeb);
+      border-radius: 7px;
+      overflow: hidden;
+      transition: 0.18s;
+      backdrop-filter: blur(8px);
+    }
+    .card img {
+      position: absolute;
+      width: 95%;
+      height: 74%;
+      top: 1%;
+      left: 2%;
+      object-fit: contain;
+    }
+    .card span {
+      display: block;
+      position: absolute;
+      bottom: 7%;
+      left: 9%;
+      font: italic 16px B;
+      font-weight: bold;
+    }
+    .card[aria-pressed="true"] {
+      border: 2px solid var(--o);
+      background: linear-gradient(125deg, #854423ad, #17181eee);
+    }
+    .card[aria-pressed="true"]:after {
+      content: "✓";
+      position: absolute;
+      right: 8%;
+      bottom: 8%;
+      font: bold 14px B;
+      color: var(--o);
+    }
+    .start {
+      background: var(--o);
+      padding: 0 28px;
+      min-width: clamp(200px, 21vw, 370px);
+      border-radius: 6px;
+      font: clamp(22px, 2.1vw, 38px) Race;
+      height: clamp(62px, 8.6vh, 100px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      box-shadow: 0 8px 30px #160c0222;
+    }
+    .start svg {
+      width: 29px;
+    }
+    .key {
+      gap: 9px;
+      font-size: 13px;
+      color: #e4e8ed;
+      justify-content: center;
+      margin-top: 13px;
+    }
+    kbd {
+      font: 12px B;
+      padding: 3px 7px;
+      border: 1px solid #92969e;
+      border-radius: 4px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #hud {
+      background: linear-gradient(
+        #08101b85,
+        transparent 20%,
+        transparent 75%,
+        #08101b7d
+      );
+      pointer-events: none;
+    }
+    #hud button {
+      pointer-events: auto;
+    }
+    #dash {
+      position: absolute;
+      bottom: 5%;
+      right: 4%;
+      text-align: right;
+    }
+    #speed {
+      font: 86px/0.96 Race;
+    }
+    #gear {
+      font: 35px Race;
+      border: 2px solid var(--o);
+      padding: 0 13px;
+      margin-right: 14px;
+      border-radius: 5px;
+    }
+    #map {
+      position: absolute;
+      bottom: 4%;
+      left: 3%;
+      width: min(22vw, 285px);
+      filter: drop-shadow(1px 2px 4px black);
+    }
+    .meter {
+      width: 214px;
+      height: 8px;
+      transform: skew(-18deg);
+      background: #ffffff42;
+      margin: 9px 0;
+    }
+    .meter div {
+      background: var(--o);
+      height: 100%;
+    }
+    #center {
+      position: absolute;
+      left: 50%;
+      top: 28%;
+      transform: translateX(-50%);
+      font: 96px Race;
+      text-shadow: 0 2px 18px #0008;
+      white-space: nowrap;
+    }
+    #overlay {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: #070d19aa;
+      backdrop-filter: blur(7px);
+    }
+    .panel {
+      max-height: 94vh;
+      overflow: auto;
+      background: #141b25;
+      border: 1px solid #ffffff35;
+      border-radius: 12px;
+      padding: 32px;
+      width: min(430px, 92%);
+    }
+    .panel p {
+      line-height: 1.7;
+    }
+    .panel .start {
+      width: 100%;
+      margin-top: 22px;
+    }
+    .panel h2 {
+      font-size: 42px;
+    }
+    #load {
+      position: fixed;
+      inset: 0;
+      background: #10151f;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+    #touch {
+      display: none;
+    }
+    @media (max-width: 850px), (max-height: 590px) {
+      header {
+        top: 3%;
+      }
+      footer {
+        bottom: 4%;
+      }
+      .key {
+        display: none;
+      }
+      .card {
+        height: 18vh;
+        min-height: 60px;
+        width: 14vw;
+      }
+      .card span {
+        font-size: 13px;
+      }
+      .small {
+        font-size: 10px;
+      }
+      .facts {
+        font-size: 12px;
+        gap: 9px;
+      }
+      .facts span + span {
+        padding-left: 9px;
+      }
+      #spec {
+        margin-top: 4vh;
+      }
+      .hero {
+        top: 21%;
+      }
+      h1 {
+        margin: 7px 0 10px;
+      }
+      .tool {
+        width: 34px;
+        height: 34px;
+      }
+      .start {
+        min-width: 0;
+        padding: 0 15px;
+        gap: 12px;
+        height: 52px;
+      }
+      .logo {
+        font-size: 22px;
+      }
+      #speed {
+        font-size: 54px;
+      }
+      .meter {
+        width: 158px;
+      }
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .hero {
+        top: 13%;
+      }
+      h1 {
+        font-size: 15vw;
+      }
+      #spec {
+        display: none;
+      }
+      footer {
+        display: block;
+      }
+      .card {
+        width: 21vw;
+        height: 10vh;
+      }
+      #cars {
+        justify-content: space-between;
+      }
+      .start {
+        width: 100%;
+        margin-top: 14px;
+      }
+      .shade {
+        background: linear-gradient(#09122196, transparent 51%, #060b17ee);
+      }
+      #map {
+        width: 36vw;
+      }
+    }
+    @media (pointer: coarse) {
+      #touch {
+        display: flex;
+        position: absolute;
+        left: 3%;
+        right: 3%;
+        bottom: 4%;
+        justify-content: space-between;
+      }
+      #touch button {
+        width: 64px;
+        height: 58px;
+        background: #121820b8;
+        border: 1px solid white;
+        border-radius: 10px;
+      }
+      #touch button:active {
+        background: var(--o);
+      }
+      #map,
+      #dash {
+        bottom: 23%;
+      }
+      #hint {
+        display: none;
+      }
+    }
+    @media (max-width: 500px) {
+      .card span {
+        font-size: 11px;
+      }
+      .card[aria-pressed="true"]:after {
+        display: none;
+      }
+      .line {
+        gap: 6px;
+      }
+      .logo {
+        font-size: 19px;
+      }
+      #hint {
+        display: none;
+      }
+    }
+    .tool.pill,#viewer button,#inspect,#reveal{font:600 15px B;width:auto;padding:9px 15px;min-height:36px;border:1px solid #ffffff48;border-radius:5px;color:#fff;background:#0d1524b8;backdrop-filter:blur(10px)}
+    #inspect{margin-top:17px;display:flex;gap:13px;align-items:center}
+    #inspect b{color:#ffa471}
+    #viewer{position:fixed;inset:0;pointer-events:none} #viewer button,#reveal{pointer-events:auto}
+    #viewer .bar{position:absolute;left:3%;right:3%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    #viewer .bar>div{display:flex;gap:6px;align-items:center}
+    #viewer .bar.top{top:4%}#viewer .bar.bottom{bottom:5%;justify-content:center}
+    #viewer button[aria-pressed=true],#viewer button:hover,#inspect:hover{background:#ff6715e0;border-color:#ff7814}
+    #panelName{font:italic 700 23px T,B;margin:0 8px;text-shadow:0 1px 6px #000}
+    #viewer .tips{position:absolute;bottom:1.48%;text-align:center;width:100%;text-shadow:0 1px 5px #000;font-weight:600;font-size:13px;color:#eee}
+    #reveal{position:fixed;bottom:5%;right:4%;opacity:0;}
+    #reveal:hover,#reveal:focus{opacity:1}
+    #nitrous{display:flex;align-items:center;gap:9px;justify-content:flex-end;margin-top:7px}
+    #nitrous i{width:80px;border-radius:2px;background:#ffffff33;overflow:hidden}
+    #tank{height:4px;display:block;background:#9fecff}
+    #nitrous.active{color:#75f8ff}
+    #nitrous.active #tank{background:#67ebff;box-shadow:0 0 5px #68f}
+    @media(max-width:800px),(max-height:530px){
+       #viewer .bar{left:2.5%;right:2.5%;flex-wrap:wrap}
+       #viewer .bar.top{top:2.2%}#viewer .bar.bottom{bottom:2.8%}
+       #viewer .tips{display:none}
+       .tool.pill,#viewer button,#inspect{padding:5px 10px;font-size:14px;min-height:32px}
+       #panelName{font-size:18px}
+       #inspect{margin-top:6px}#graphics{display:none}
+    }
+    @media(max-width:575px){
+       #full{display:none}#menu .logo{font-size:13px}
+       #menu .line{gap:4px}
+       #viewer .bar.top{justify-content:center}
+       #viewer .bar.top>div{justify-content:center}
+       #viewer .bar.bottom{gap:4px}
+       #viewer .bar.bottom>div{flex-wrap:wrap;justify-content:center}
+       #reveal{opacity:.34;}
+    }
+  </style>
+  <canvas id="scene"></canvas>
+  <div id="menu">
+    <div class="shade"></div>
+    <header>
+      <div class="logo"><i></i>APEX RUN</div>
+      <div class="line">
+        <button class="tool pill clock" title="Time of day · T">Day</button>
+        <button class="tool pill" id="graphics" title="Switch detail level · G">Fine</button>
+        <button class="tool" id="quality" style="width:auto;padding:0 12px;font:600 14px B" title="Load the selected car’s 4K GLB">Load 4K</button>
+        <input type="file" id="masters" accept=".glb" multiple hidden/>
+        <button class="tool" id="help" aria-label="Driving controls">?</button
+        ><button
+          id="sound"
+          class="tool"
+          aria-label="Toggle engine sound"
+        ></button
+        ><button id="full" class="tool" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <section class="hero">
+      <div class="line small"><i class="flag"></i>Netherlands</div>
+      <h1>ZANDVOORT</h1>
+      <div class="facts">
+        <span>4.259 km</span><span>14 turns</span><span>1 lap</span>
+      </div>
+      <div id="spec">
+        <h2 id="name"></h2>
+        <div id="details"></div>
+      </div>
+      <button id="inspect">Inspect car <b>360°</b></button>
+    </section>
+    <footer>
+      <div>
+        <div class="row" style="justify-content:space-between"><div class="small">Select your car</div><button id="switch" style="font-size:16px;background:#121925ad;padding:5px 14px;border:1px solid #fff7;border-radius:5px">More cars ›</button></div>
+        <div id="cars"></div>
+      </div>
+      <div>
+        <button class="start" id="start">
+          START RACE
+          <svg viewBox="0 0 24 24"><path d="m5 5 7 7-7 7m8-14 7 7-7 7" /></svg>
+        </button>
+        <div class="key"><kbd>Enter</kbd> Race <kbd>Space</kbd> Spectate</div>
+      </div>
+    </footer>
+  </div>
+  <div id="viewer" hidden>
+    <div class="bar top">
+      <div><button id="back">‹ Grid</button><button id="prev" aria-label="Previous car">←</button><strong id="panelName"></strong><button id="next" aria-label="Next car">→</button></div>
+      <div><button class="clock" title="Time of day · T">Day</button><button id="finish" title="Show rubber scuffs, surface chips and dust">Clean</button><button id="deck" title="Show the rear wing and extend or stow it">Spoiler down</button><button id="wardrobe" title="Doc Hudson setup">Whitewalls</button><button id="expression" title="Expression">Auto face</button><button id="circuit" title="Toggle lights · L">Auto lights</button><button id="engine" title="Throttle and brake · Space">Idle</button><button id="hide">Hide</button></div>
+    </div>
+    <div class="bar bottom">
+      <div><button data-view="0">Front</button><button data-view="1">Rear</button><button data-view="5">Side</button><button data-view="4">Roof</button><button data-view="3">Face</button><button data-view="2">Detail</button></div>
+      <div><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button></div>
+    </div>
+    <div class="tips">Drag to orbit &nbsp; · &nbsp; Shift + drag to pan &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; H to hide or show controls</div>
+  </div>
+  <button hidden id="reveal">Show controls</button>
+  <div id="hud" hidden>
+    <header>
+      <div class="line">
+        <div>
+          <div class="small">Position</div>
+          <h3 id="pos"></h3>
+        </div>
+        <div style="margin-left: 24px">
+          <div class="small">Lap 01 / 01</div>
+          <h3 id="time"></h3>
+        </div>
+      </div>
+      <div class="line">
+        <button class="tool pill clock" title="Time of day · T">Day</button><button class="tool" id="drive">AI</button
+        ><button class="tool" id="camera" aria-label="Switch camera">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 7h5l2-3h6l2 3h5v13H2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg></button
+        ><button class="tool" id="pause" aria-label="Pause">❚❚</button>
+      </div>
+    </header>
+    <div id="center"></div>
+    <canvas id="map" width="530" height="455"></canvas>
+    <div id="dash">
+      <div class="small" id="mode"></div>
+      <div><span id="gear"></span><span id="speed"></span> km/h</div>
+      <div class="meter"><div id="rpm"></div></div>
+      <span class="small" id="tyre"></span><div class="small" id="nitrous"><span>Shift · Boost</span><i><b id="tank"></b></i></div>
+    </div>
+    <div
+      id="hint"
+      style="
+        position: absolute;
+        bottom: 5%;
+        left: 50%;
+        transform: translateX(-50%);
+      "
+      class="key"
+    >
+      <kbd>WASD</kbd> Drive <kbd>C</kbd> Camera <kbd>Space</kbd> Auto
+      <kbd>Esc</kbd> Pause
+    </div>
+    <div id="touch">
+      <div>
+        <button data-k="ArrowLeft">◀</button>
+        <button data-k="ArrowRight">▶</button>
+      </div>
+      <div>
+        <button data-k="ShiftLeft">Boost</button><button data-k="ArrowDown">Brake</button>
+        <button data-k="ArrowUp">Gas</button>
+      </div>
+    </div>
+  </div>
+  <div id="overlay" hidden>
+    <div class="panel">
+      <h2 id="heading"></h2>
+      <p id="desc"></p>
+      <button id="resume" class="start"></button
+      ><button id="return" style="margin-top: 18px">Back to grid</button>
+      <details style="margin-top: 14px; font-size: 13px; color: #c2ceda">
+        <summary style="cursor: pointer">Sources and credits</summary>
+        <p>
+          Track profile derived from AHN6, Het Waterschapshuis. Buildings
+          simplified from 3DBAG, TU Delft 3D geoinformation group and 3DGI.
+          Summer RGB, near-infrared and spring aerial imagery from Beeldmateriaal Nederland via PDOK (2025), adapted for terrain and routing.
+          <a
+            style="color: white"
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener"
+            >CC BY 4.0</a
+          >.
+        </p>
+        <p>
+          Kadaster BGT, Poly Haven materials, foliage and skies, CC0. Barlow by Jeremy Tribby, OFL.
+          Three.js, MIT. Fan prototype using supplied models. Character
+          rights remain with the respective owners.
+        </p>
+      <pre id="credits" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px"></pre></details>
+    </div>
+  </div>
+  <div id="load">
+    <div style="text-align:center">
+   <div class="logo"><i></i> LOADING ZANDVOORT</div>
+   <div style="height:4px;background:#2f394b;margin:24px auto 12px;width:min(78vw,348px);overflow:hidden;border-radius:8px">
+     <div id="loadbar" style="height:100%;width:0;background:#ff6325;transition:width .22s"></div>
+   </div>
+   <span id="loadline" role="status" aria-live="polite">Connecting</span></div>
+  </div>
+  <script type="module" src="./launch.js?v=cdf2f6bdba62b9"></script>
+</html>
