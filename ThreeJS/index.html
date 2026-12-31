@@ -270,6 +270,22 @@
     #hud button {
       pointer-events: auto;
     }
+    #roadLights{display:inline-grid;position:relative;place-items:center;vertical-align:middle;
+      width:41px;height:39px;margin:0 9px 8px 0;border-radius:12px;border:1px solid #ffffff3a;
+      background:#081119bc;color:#e0e6ec;padding:0;cursor:pointer}
+    #roadLights svg{width:25px;stroke-width:1.65}
+    #roadLights:after{position:absolute;right:3px;top:1px;font:700 10px B}
+    #roadLights[data-mode="0"]:after{content:"A"}
+    #roadLights[data-on="low"]{color:#82efa7}
+    #roadLights[data-on="high"]{color:#72caff}
+    #roadLights[data-on="idle"] .rays,
+    #roadLights:not([data-mode="1"]) .off{display:none}
+    #roadLights[data-on="low"] .rays{transform-origin:10px 12px;transform:skewY(-20deg)}
+    #roadLights[data-fog="true"]{border-color:#9afa9e}
+    @media(max-width:430px),(max-height:490px){
+      #roadLights{width:36px;height:35px;margin:0 5px 5px 0}
+      #roadLights svg{width:22px}
+    }
     #dash {
       position: absolute;
       bottom: 5%;
@@ -861,6 +877,9 @@
       #hud #dash,#hud #map{bottom:max(11%,75px)}
       #hud #carTelemetry{max-width:135px}
     }
+    @media(pointer:coarse) and (orientation:portrait){
+      #hud #center{top:51%;transform:translate(-50%,-50%);font-size:clamp(56px,12vh,88px)}
+    }
     @media(pointer:coarse) and (max-height:520px){
       #hud #dash,#hud #map{bottom:max(16%,66px)}
       #hud #dash{line-height:1}
@@ -986,7 +1005,7 @@
   <div id="viewer" hidden>
     <div class="bar top">
       <div><button id="back">‹ Grid</button><button id="prev" aria-label="Previous car">←</button><strong id="panelName"></strong><button id="next" aria-label="Next car">→</button></div>
-      <div><button class="clock" title="Time of day · T">Day</button><button id="finish" title="Show rubber scuffs, surface chips and dust">Clean</button><button id="deck" title="Show the rear wing and extend or stow it">Spoiler down</button><button id="wardrobe" title="Doc Hudson setup">Whitewalls</button><button id="expression" title="Expression">Auto face</button><button id="circuit" title="Toggle lights · L">Auto lights</button><button id="engine" title="Throttle and brake · Space">Idle</button><button id="hide">Hide</button></div>
+      <div><button class="clock" title="Time of day · T">Day</button><button id="finish" title="Show rubber scuffs, surface chips and dust">Clean</button><button id="deck" title="Show the rear wing and extend or stow it">Spoiler down</button><button id="wardrobe" title="Doc Hudson setup">Whitewalls</button><button id="expression" title="Expression">Auto face</button><button id="circuit" title="Automatic, off, low or high beam · L">Auto lights</button><button id="engine" title="Rev, brake and preview reverse lights on road cars · Space">Idle</button><button id="hide">Hide</button></div>
     </div>
     <div class="bar bottom">
       <div><button data-view="0">Front</button><button data-view="1">Rear</button><button data-view="5">Side</button><button data-view="4">Roof</button><button data-view="3">Face</button><button data-view="2">Detail</button></div>
@@ -1028,7 +1047,12 @@
     <canvas id="map" width="530" height="455"></canvas>
     <div id="dash">
       <div class="small" id="mode"></div>
-      <div><span id="gear"></span><span id="speed"></span> <span id="speedUnit">km/h</span></div>
+      <div><button id="roadLights" aria-label="Headlights" title="Cycle headlights · L">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 5.5Q21.7 5.5 21.7 12Q21.7 18.5 12 18.5Q9.5 12 12 5.5Z"/>
+          <path class="rays" d="M2 7.5h6M1.5 10.5h6M1.5 13.5h6M2 16.5h6"/>
+          <path class="off" d="M4 3.5l16 17"/>
+        </svg></button><span id="gear"></span><span id="speed"></span> <span id="speedUnit">km/h</span></div>
       <div class="meter"><div id="rpm"></div></div>
       <span id="shaft" hidden></span><span id="split" hidden></span>
       <span class="small" id="tyre"></span><div class="small" id="nitrous"><span>Shift · Boost</span><i><b id="tank"></b></i></div>

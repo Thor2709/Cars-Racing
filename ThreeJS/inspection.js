@@ -1,3 +1,4 @@
+import {indicator} from "./lamps";
 import * as T from 'three';
 const $=id=>document.getElementById(id),clamp=T.MathUtils.clamp;
 const detail=[
@@ -19,7 +20,7 @@ const detail=[
 ];
 const heights=[.712,1.03,1.26,.844,.772,.705,.803,.918,.663,.681,.733,.73,.684,.681,.743];
 const orbit=[8.57,8.28,9.58,9.01,8.47,8.16,8.6,8.97,8.32,8.01,8.52,9.08,8.18,8.65,9.33];
-export function inspection(refresh,switchTo){
+export function inspection(refresh,switchTo,remember=()=>{}){
  const s={wear:0,open:false,hidden:false,drag:false,lid:0,travel:0,wardrobe:0,expression:0,demo:0,lights:-1,preset:0,angle:.73,elevation:.116,zoom:1,target:new T.Vector3(),id:0};
  const pointers=new Map();
  const hit=el=>!el.closest("button,input,summary,details,footer,header,#overlay,#hud,#load");
@@ -29,7 +30,7 @@ export function inspection(refresh,switchTo){
    $("reveal").hidden=!(s.hidden&&s.open);
    $("finish").textContent=["Clean","Race wear","Gravel"][s.wear];
    $("finish").setAttribute("aria-pressed",s.wear?"true":"false");
-   $("engine").textContent=s.demo===1?"Revving":s.demo===2?"Braking":"Idle";
+   $("engine").textContent=s.demo===1?"Revving":s.demo===2?"Braking":s.demo===3?"Reverse":"Idle";
    $("engine").setAttribute("aria-pressed",String(s.demo!==0));
    $("expression").hidden=s.id>=8;
    document.querySelector('[data-view="3"]').textContent=s.id>=8?'Nose':'Face';
@@ -39,7 +40,7 @@ export function inspection(refresh,switchTo){
    $("deck").setAttribute('aria-pressed',String(!!s.lid));
    $("wardrobe").hidden=s.id!==6;
    $("wardrobe").textContent=['Whitewalls','Red wheels','Hornet 51','Pit chief'][s.wardrobe];
-   $("circuit").textContent=["Auto lights","Lights off","Lights on"][s.lights+1];
+   $("circuit").textContent=indicator[s.lights+1];
    $("panelName").textContent=$("name").textContent;
    $("scene").style.cursor=s.open?"grab":"";
    refresh();
@@ -77,7 +78,7 @@ export function inspection(refresh,switchTo){
    cam.lookAt(aim);
    if(!s.hidden)cam.setViewOffset(innerWidth,innerHeight,0,-innerHeight*(narrow?.035:.024),innerWidth,innerHeight);
  };
- s.effects=()=>{s.demo=(s.demo+1)%3;show();};
+ s.effects=()=>{s.demo=(s.demo+1)%(s.id>=8?4:3);show();};
  $("deck").onclick=()=>{
    s.lid=1-s.lid;
    if(s.preset===0||s.preset===2||s.preset===3){
@@ -98,7 +99,7 @@ export function inspection(refresh,switchTo){
  $("wardrobe").onclick=()=>{s.wardrobe=(s.wardrobe+1)%4;show();};
  $("expression").onclick=()=>{s.expression=(s.expression+1)%5;show();};
  s.toggle=()=>{s.hidden=!s.hidden;show();};
- s.lamp=()=>{s.lights=(s.lights+2)%3-1;show();};
+ s.lamp=()=>{s.lights=(s.lights+2)%indicator.length-1;remember(s.lights);show();};
  document.querySelectorAll('[data-view]').forEach(el=>el.onclick=()=>set(+el.dataset.view));
  $("inspect").onclick=s.enter;
  $("back").onclick=s.leave;

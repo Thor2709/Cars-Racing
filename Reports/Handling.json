@@ -195,14 +195,14 @@
     "id": 8,
     "reverse": -27.58,
     "msToPoint02RadAt90": 116.67,
-    "responseG": 0.36,
+    "responseG": 0.35,
     "abs": {
       "metres": 33.06,
       "modulations": 1161,
       "locked": 0
     },
     "unassisted": {
-      "metres": 38.18,
+      "metres": 38.19,
       "modulations": 0,
       "locked": 1137
     },
@@ -211,7 +211,7 @@
       "trims": 516
     },
     "fullPower": {
-      "peakSlip": 9.291,
+      "peakSlip": 9.331,
       "trims": 0
     }
   },
@@ -243,14 +243,14 @@
     "id": 10,
     "reverse": -24.89,
     "msToPoint02RadAt90": 125,
-    "responseG": 0.28,
+    "responseG": 0.27,
     "abs": {
       "metres": 34.78,
       "modulations": 1224,
       "locked": 0
     },
     "unassisted": {
-      "metres": 40.37,
+      "metres": 40.32,
       "modulations": 0,
       "locked": 1214
     },
@@ -259,7 +259,7 @@
       "trims": 530
     },
     "fullPower": {
-      "peakSlip": 9.826,
+      "peakSlip": 9.808,
       "trims": 0
     }
   },
@@ -267,14 +267,14 @@
     "id": 11,
     "reverse": -29.01,
     "msToPoint02RadAt90": 116.67,
-    "responseG": 0.34,
+    "responseG": 0.33,
     "abs": {
       "metres": 29.29,
       "modulations": 998,
       "locked": 0
     },
     "unassisted": {
-      "metres": 33.89,
+      "metres": 33.91,
       "modulations": 0,
       "locked": 1000
     },
@@ -298,16 +298,16 @@
       "locked": 0
     },
     "unassisted": {
-      "metres": 35.06,
+      "metres": 34.94,
       "modulations": 0,
-      "locked": 1042
+      "locked": 1038
     },
     "tractionControl": {
       "peakSlip": 0.111,
-      "trims": 254
+      "trims": 255
     },
     "fullPower": {
-      "peakSlip": 1.426,
+      "peakSlip": 1.432,
       "trims": 0
     }
   },
@@ -318,11 +318,11 @@
     "responseG": 0.45,
     "abs": {
       "metres": 25.05,
-      "modulations": 556,
+      "modulations": 557,
       "locked": 0
     },
     "unassisted": {
-      "metres": 29.08,
+      "metres": 29.14,
       "modulations": 0,
       "locked": 837
     },
@@ -331,7 +331,7 @@
       "trims": 522
     },
     "fullPower": {
-      "peakSlip": 8.981,
+      "peakSlip": 8.982,
       "trims": 0
     }
   },
@@ -339,7 +339,7 @@
     "id": 14,
     "reverse": -32.84,
     "msToPoint02RadAt90": 108.33,
-    "responseG": 0.36,
+    "responseG": 0.35,
     "abs": {
       "metres": 36.47,
       "modulations": 1287,
@@ -355,7 +355,7 @@
       "trims": 375
     },
     "fullPower": {
-      "peakSlip": 4.133,
+      "peakSlip": 4.213,
       "trims": 0
     }
   }

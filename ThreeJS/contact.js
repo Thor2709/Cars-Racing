@@ -16,7 +16,7 @@ vec4 footprint(){
  for(int j=0;j<8;++j){
     if(j>=carCount)break;
     vec3 local=(carSpace[j]*vec4(contactP,1.)).xyz;
-    if(abs(local.z)>32. || abs(local.y)>3.1 || abs(local.x)>9.7)continue;
+    if(local.z<-(bulbs[j].w>1.5?64.:32.) || local.z>6. || abs(local.y)>3.1 || abs(local.x)>9.7)continue;
     vec4 lamp=circuits[j];
     vec2 port=vec2(abs(local.x),local.z);
     vec2 t=abs(port);
@@ -42,6 +42,10 @@ vec4 footprint(){
         scatter+=accents[j].rgb*(.331*rim+.59*tube+.485*bumper)*lamp.x*overhang;
       }
       if(lamp.z>.01)scatter+=vec3(.65,.013,.003)*lamp.z*pulse((port-vec2(edges.z,edges.w+.37))*vec2(1.96,1.62));
+      if(ports[j].w>.5){
+        vec2 q=port-vec2(edges.z,edges.w+.62);
+        scatter+=bulbs[j].rgb*(.115*pulse(q*vec2(1.72,.97)));
+      }
       if(lamp.w>.01){
         bool side=accents[j].w>0.;
         vec4 source=ports[j];
@@ -53,10 +57,18 @@ vec4 footprint(){
     }
     float z=edges.y-local.z;
     if(lamp.y>.001 && z>0.){
-       float spread=.279+.181*z;
+       // A soft asymmetric dipped pattern for right-hand traffic. Both
+       // patches are evaluated in chassis space on the banked road surface.
+       float wide=step(1.5,bulbs[j].w);
+       float right=smoothstep(-1.5,1.5,local.x);
+       float reach=mix(18.+10.*right,57.,wide);
+       float spread=.279+mix(.181,.106,wide)*z;
        float x=(t.x-edges.x-z*.038)/spread;
-       float cone=exp(-x*x*.938)*smoothstep(.25,2.9,z)*exp(-z*.137);
-       scatter+=bulbs[j].rgb*lamp.y*(cone*.37+.11*pulse(vec2(t.x*.74,(z-1.9)*.72)));
+       float cone=exp(-x*x*.938)*smoothstep(.25,2.9,z)*exp(-z*mix(.098,.056,wide));
+       float fade=1.-smoothstep(.61*reach,reach,z);
+       float close=pulse(vec2(t.x*.74,(z-1.9)*.72))*.11;
+       if(bulbs[j].w<.5)close+=.176*pulse(vec2((t.x-.96)*.55,(z-3.32)*.49));
+       scatter+=bulbs[j].rgb*lamp.y*(cone*(.37+.123*wide)*fade+close);
     }
  }
  return vec4(scatter,shade);
@@ -100,13 +112,14 @@ export function contact(scene){
         const dx=car.id===3?.316:0,dz=car.id===3?-.171:.52;
         ports[j].set(single?tailpipe[0]:Math.abs(tailpipe[0])+dx,tailpipe[2]+dz,+single,0);
       }
+      ports[j].w=+car.driver.reverse;
       carSpace[j].copy(car.root.matrixWorld).invert();
       circuits[j].copy(amp);
       circuits[j].x*=.25+.79*dark;
       circuits[j].y*=.25+.88*dark;
       circuits[j].z*=.41+.51*dark;
       accents[j].set(trim.r,trim.g,trim.b,car.id===3?1:0);
-      bulbs[j].set(lampColor.r,lampColor.g,lampColor.b,1);
+      bulbs[j].set(lampColor.r,lampColor.g,lampColor.b,car.driver.full?2:car.driver.fog?0:1);
     });
  };
 }

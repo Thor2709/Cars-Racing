@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {roadSpill} from './spill';
 // The small, coloured sources share the body pivot with their actual lenses.
 // Evaluate in body space so rolling wheels, steering and suspension all agree.
 // Each term represents an extended source with a short, smooth cutoff.
@@ -41,6 +42,7 @@ const illumination=/*glsl*/`
 `;
 const vec=()=>({value:Array.from({length:14},()=>new T.Vector4())});
 export function illuminate(body,id){
+  if(id>=8)return roadSpill(body,id);
   const rig=body.userData.rig;
   if(!rig.lamps.length&&!rig.neon.length&&!rig.stops.length&&!rig.jets.length)return null;
   const props={fixturePower:{value:new T.Vector4()},fixturePos:vec(),fixtureTint:vec(),fixtureCount:{value:0},shellSpace:{value:new T.Matrix4()}};
@@ -87,6 +89,9 @@ export function illuminate(body,id){
     }else fit(x,y,z+.117,.574,[0xad1bff,0x20c7ff,0x15ff78][id],.973,3,rig.jets.length>1);
   }
   function attach(m){
+     // Screen and gauge overlays are unlit. Only the metal/roughness shaders
+     // define the surface terms and view-space position used by the spill.
+     if(!m.isMeshStandardMaterial)return;
      if(m.name==='Gaze'||m.name==='Eyelid assembly'||m.name==='Windshield portrait')return;
      const hook=m.onBeforeCompile.bind(m),key=m.customProgramCacheKey();
      m.customProgramCacheKey=()=>key+"-spill";

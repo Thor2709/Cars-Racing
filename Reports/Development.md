@@ -1,6 +1,167 @@
 # Development report · 31 December 2026
 
-## Checkpoint 01
+## Development build 05 · 31 December, 15:06 UTC
+
+**Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
+
+### Current release · 05
+
+All seven road vehicles received five rounds of body, glass, lamp, running gear and finishing work. See the [matched road-car review](AngleReview.json) and the separate [eight film-car checks](FilmAngles.json). The film cars retain their supplied geometry as the base, with the earlier revisions in place. They are playable, and all eight still need visual work. The two additional estate cars are in the reference collection stage. No track mesh changed in this release. The circuit, steering and handling are still under review.
+
+The complete deployed directory is **201.76 MB**, including the optional full-detail catalogue. A clean browser fetched **39.13 MB** to reach the grid and **57.43 MB** through the first eight-car race. Entering Night and Sky required no further data. The two offline game files total **95.44 MB**. Compared with 04, the site is 10.9% smaller, the race transfer fell 11.5% and the offline pair fell 31.4%. These numbers include the new models.
+
+### Controlled compression study · 04 content held constant
+
+The following measurements keep the models and circuit fixed to isolate the three lossless compression passes. The complete website in this controlled test dropped from 226.5 to 182.6 MB. The requested 10–20× reduction with immediate loading remains out of reach. The existing WebP images alone use 25.85 MB of the 38.44 MB required for the test grid. A tenfold reduction would allow just 4.11 MB total. None of the lossless methods tested reached that budget.
+
+| File bodies, decimal MB | Delivered 04 | Second pass | Third pass | Saved from 04 |
+| --- | ---: | ---: | ---: | ---: |
+| First visit to the grid | 41.09 | 39.17 | 38.44 | 6.4% |
+| Through the first eight-car race | 64.90 | 59.13 | 56.75 | 12.6% |
+| Further requests for Night and Sky | 0 | 0 | 0 | — |
+| Complete static site with every 4K option | 226.52 | 186.70 | 182.64 | 19.4% |
+| Offline game and vehicle files together | 139.20 | 92.53 | 87.09 | 37.4% |
+
+1. Tested lossless encoders on 66 files comprising the original 76.04 MB of vehicle, circuit, simulation and image assets in the web directory. The best per-file streams total 69.79 MB before including a decoder. The benchmark compares bytes for these streams only.
+2. Encoded the images inside the cars with Lepton and compressed the geometry and other data with LZMA2. The game uses a Rust decoder in a worker. The photo data is restored to the exact source JPEG. The 4K vehicle files remain available individually as in 04.
+3. Split vertex attributes into streams, stored integer differences and put the 630,756 plant records back in their original 719 tiles after decode. Tested all 15 full and 15 race GLBs, scene and simulation binaries and the newly separated course JSON. The reconstructed files matched the originals byte for byte. A browser test caught a startup fault in the initial candidate. The corrected build passed the cold grid, first race, night and telescope tests. It required 60 GETs at the grid versus 57. Both builds downloaded the same visual assets at each step.
+
+These are body sizes on a clean browser profile over loopback before any HTTP text compression, headers or caching. Decoding needs additional computation and temporary memory. Measurements do not predict download times over an individual connection. The offline pair excludes project source, the full master catalogue and the rest of the checkpoint ZIP. A [machine-readable comparison](Compression.json) includes per-file counts and original SHA-256 hashes.
+
+The original checkpoint 04 models and reference cameras are retained for comparison through five rounds of work per road car. Each release includes a complete Three.js archive with all files verified independently from the playable website.
+
+### 09:54 UTC · Bodywork and wheel housings
+
+**Pass 1 of 5 is complete for all seven road vehicles.** The [first bodywork review](../media/road/05/01/README.md) pairs two photographic angles per car with the new geometry. Rebuilt the lower shells, sills, fenders, turned wheel lips, wheel tubs and interior returns. A native Rust scan caught leather piercing the doors and tail lights. With the glass made opaque, visible upholstery fell from 108,482 pixels on the first draft to 657 and then 103 over 238 images. The largest remaining patch contained eleven pixels. These are counts of projected pixels, not separate defects.
+
+Both views are held fixed. Overlap on the first angle ranges from 94.0 to 95.5%. Some second angles lost a fraction of a point. In particular, the 2005 Vantage still needs work on the rear and window pillars. A silhouette score does not measure fine detail, realism or fit in an unseen view. The dimensions agree with the target table to within 0.001 mm on the meshes, which checks export precision only.
+
+### 10:09 UTC · Cabin outlines and joined roofs
+
+**Pass 2 of 5 is complete on all seven road vehicles.** The [glass and pillar review](../media/road/05/02/README.md) shows the two reference views with the new roof sections, seals, screens and side windows. Mean overlap with hand-traced side glass increased from 66.5% to 92.6%. The front or rear screen seen in the second photograph rose from 62.1% to 83.7%. These are averages of the seven individual scores. The 2005 Vantage rear screen is still the least accurate at 68.3%, and the outer silhouette at that angle fell from 93.1% to 91.1%. The rear quarter and bumper need further work.
+
+A sharp reflection on that car revealed a crease where the pillar joins the rear wing. Smoothed the profile and joined all fourteen roof rails. Before joining, two different mesh spacings produced discrepancies of up to 5.02 mm along the corresponding samples. All 4,984 edges on these joins now have exactly two triangles in the exported GLBs, both oriented correctly. The same upholstery check as in pass 1 found sixteen isolated pixels in 238 images.
+
+### 11:03 UTC · Front and rear details
+
+**Pass 3 of 5 is complete on all seven road cars.** The [nose, tail and lighting comparison](../media/road/05/03/README.md) includes eight renders per car, two overlays and the individual measurements. The centres of 31 beam and brake lights now miss the marked positions by a mean of 5.50 pixels in an 800-pixel-wide view, down from 16.59 on 04. These points guided the work. Other photographs can still reveal errors. The two largest offsets, 17.23 and 19.42 pixels, occur in the 2005 Vantage tail lights. That car’s rear silhouette improved from 91.1% in pass 2 to 92.4%, still below the 93.1% starting point. Both Porsches also lost some overall silhouette overlap. A closer lamp fit does not guarantee a better outline.
+
+The later Vantages and BMW now have 36 openings cut through curved front and rear panels. All 6,713 rim edges meet the return without a gap. The BMW common trim photographs show a pre-facelift 740d M Sport. The model retains a 730d badge and its own engine. Three isolated pixels of upholstery remained in the 238-view test, all on the BMW. This pass also fixed the GLB inspection data after panel trimming. The three affected exports retained identical binary data. All 4,984 roof edges were checked again. The live site and complete archive remain at checkpoint 04.
+
+### 11:33 UTC · Movie comparisons
+
+**All 16 posed portraits are now available.** Download the [combined viewer](https://raw.githubusercontent.com/Thor2709/Cars-Racing/main/apex/show/Compare.html) (93.4 MB) and open the saved file. Choose a car, then compare its game geometry in the studio with the original movie image or publicity artwork. The portraits use separate studio lighting and posed parts. They are not screenshots of the game. Camera estimates, animation timing, foreground objects and source resolution limit a direct match.
+
+The combined viewer includes 3,840-pixel portraits and 695-pixel previews. The [eight folders](../show/full) have 48 full-size views per stage per car, including the original, an intermediate revision and the race model. Tested all eight reference switches, the wipe, the angle controls and phone width. The [Snot Rod comparison](../show/full/3) still shows a difference in the blower position, wheel finish and light under the side pipes. Inspect those in the actual race and in the studio before accepting the match.
+
+### 11:48 UTC · Half-hour visual updates
+
+The 22:44 project note requests one brief before-and-after image for each 30 minutes of active development. Each update will identify the interval in UTC and distinguish test images from the live build. The [11:16 to 11:46 sheet](../media/updates/2026-12-31-1146.jpg) shows the driver view in the 944 Turbo S and the BMW's revised front wheel.
+
+Both the race and studio meshes passed the revolving brake tests after a pin on the high-detail calipers was moved. All seven models completed a lap in the instrumented test. The next task is to measure whether the tyres enter the liners and body under the recorded suspension movements. Driver camera position, moving instruments and the two modern central displays are in development. Checkpoint 04 remains live.
+
+### 12:11 UTC · Suspension and the view from the driver’s seat
+
+The follow-up project note at 22:53 asks each half-hour sheet to cover every changed topic. Keep one compact image per period, combining visual comparisons with measured results. Continue publishing full evidence in the repository and a complete Three.js ZIP in Drive at each actual checkpoint.
+
+The seven road cars now share a Rust suspension model with the renderer. Steering angle, caster, camber gain, corner travel and track-width changes affect the tyre contact point. Camber thrust enters the combined-slip tyre calculation before saturation. The DB5 and 1977 Vantage rear wheels follow a common axle angle. The linked-wheel model constrains tilt only. Their vertical loads are still integrated per corner. The film cars retain their previous wheel kinematics.
+
+Reworked the wheel tubs and undertrays, shortened the DB5 front bumper returns by 22 mm and allowed more space at the front of both the 930 and latest Vantage. Changed the pitch reference from ground level to mean hub height. A sample of maximum compression, droop and steering missed brief contact events, so the final test checks every simulated step. All 523,028 moving wheel poses on seven separate laps, 350 front-wheel steering positions and 28 neutral checks cleared in both test mesh resolutions. The closest measured gap was about 2.2 mm on the race mesh and 1.1 mm on the HD mesh. The envelope tolerance is 0.16 mm. The results apply to these laps and the named body parts. They cannot guarantee no contact at other settings or during accidents. [Measured poses and dial checks](Wheel-sweep.json)
+
+The original cockpit positions hid 56 of 598 scale marks. Adjusted four columns, two pairs of dials and the 930 column shroud. At default eye height with the wheel centred, the revised road cars expose all 598 marks. The 2005 Vantage has a counter-rotating rev counter and the two newest interiors show gear, speed and position on a live circuit map. The seat, column and linkage dimensions are estimated from reference images and suspension layout.
+
+The nine additional [multi-lap races](Suspension-races.json) covered 208 car-laps in production and mixed grids. Every car finished, with no stops reported or excessive lane departures flagged by that test. Separate tests cover reverse, stability and traction aids, braking, neutral steering on a curve and camera continuity. The 930 rear script is reversed in the inspection renders. Correct it during pass five. Checkpoint 04 remains live.
+
+### 12:13 UTC · Fourth correction on all seven road cars
+
+**28 of 35 road-car revisions have passed the stage checks.** The [fourth review](../media/road/05/04) has ten views of each car, two camera traces and measurements. It includes model-specific treads, castings, rotating discs, fixed calipers, side openings, handles, mirrors, cockpit assemblies and live instruments. The 49 exterior fitting marks project an average of 4.47 pixels away from the corresponding marks on the 800-pixel reference views. The BMW fuel door and the 2005 Vantage door handle are still over 10 pixels off in at least one view.
+
+The 12 side vents have 1,612 checked boundary edges. Roof joins passed on all 4,984 standard and 6,064 HD edges. Brake clearances at every rotation were positive, with a minimum 0.82 mm between rotating discs and stationary brake parts on the HD mesh. The [HD instrument and travel tests](Wheel-sweep-HD.json) also passed. The first seven pre-release cockpit comparisons are available in the review folders. Checkpoint 04 is unchanged.
+
+With opaque windows, the interior test still picked up 69 pixels across 238 views, including a group of five at the foot of the 1977 Aston windscreen. This is a high-priority fix for pass five, alongside badging, paint and lighting. The steering corrections above are independent of the remaining exterior work.
+
+### 12:43 UTC · Body seams and metal badges
+
+[Open the detail comparisons](../media/road/05/details) for 26 matched close-ups across all seven production cars. The fifth correction is in progress. Checkpoint 04 remains on Sites.
+
+- The geometry check now identifies the actual triangle behind an exposed trim pixel. With the glass treated as opaque, 69 interior pixels were visible in the 238 original views. The revised model showed zero at 1,000 × 600 and 1,920 × 1,152. A high-resolution check found a small joint on the 2005 car before the fix.
+- Fitted the 42 window seals to 14,762 edges. The 48 recesses now have 8,345 paired inner edges. Improved the triangulation of their liners and joined another 1,272 edge segments around the ends of the two modern Vantages and BMW.
+- Reversed three Porsche graphics, moved the early V8 emblem to match the grey reference car and removed extra side graphics. Added solid badges with shaped edges. Checked the direction of 46 graphics. The Rust contact test measured 4,508 locations on 26 raised marks. The projected perimeter matches its chosen depth within 0.001 mm. That tolerance is internal to the mesh. Badge dimensions are estimates.
+- The 930 wing naturally obscures the script when seen from high above. All 7,655 isolated face samples were visible from the rear at 22°. This assembly still needs a final material and lighting review.
+
+### 12:44 UTC · Full-car views in interval comparisons
+
+The owner’s 23:42 instruction adds full-car views from several angles to the existing half-hour comparisons. The [12:46 sheet](../media/updates/2026-12-31-1246.jpg) pairs three whole-car views per model with the changed details and test results. It covers all seven affected production cars. There was no circuit revision in this interval.
+
+### 13:10 UTC · Lamps, paint and saved lighting
+
+**In development for 05.** The [half-hour comparison](../media/updates/2026-12-31-1316.jpg) contains three full angles on both sides of the comparison for all seven cars. It includes the real settings panel and four in-game lighting conditions. The [lighting review](../media/road/05/lamps/README.md) links 39 studio pairs, seven game pairs and the test record. The site still runs 04.
+
+The updated Race settings remember the selected time of day. **T** cycles through midday, sunset, night and dawn. **N** from the grid opens the sky viewer and returns to the previous time on exit. **L** and a button on the speed display cycle automatic, off, low and high beam. The 944, 930, 1977 Vantage and 730d can also use front fog lamps with low beam. Opponents keep automatic lighting independent of the player. In inspection, **Space** cycles idle, engine revs, braking and reverse on the road cars. Different beam lengths, spread and falloff affect the track surface as the car pitches and rolls.
+
+Seven new paint settings separate the solid red Porsche finishes from the metallic greys, silver and green. The lamps now have individual optical parts and switched materials. The 930 centre panel no longer lights under braking. The green Vantage and BMW instrument displays now bypass a lighting shader intended for physical surfaces. The 944 passed electrical tests with a dark centre because a backing panel crossed the reflector bowl. Replacing both faces with open surrounds cleared the beam in the repeat studio capture.
+
+All 1,372 switch tests passed, plus 90 frames of the 944's pop-up mechanism. The settings panel passed layout checks at nine viewport sizes and restored the chosen time, lamps and fog setting after reload. The 238-view bodywork test also passed at 3,840 × 2,304 on the preceding window-seal revision. No track geometry change in this interval. Further work includes the 1977 auxiliary bowls, BMW projector contrast, bypassing the legacy shared material in the lower detail versions and repeating the four-sky checks on the final meshes. Beam shape, output and paint values are visual estimates.
+
+### 13:43 UTC · Lamp fit, body outlines and distance checks
+
+[See all seven cars and the two night comparisons](../media/updates/2026-12-31-1346.jpg) · [Open the Vantage chart, close-ups and measurements](../media/road/05/lamps/fit/)
+
+**The 2005 Vantage rear corner is closer in three of four checks.** I used three 2,592 × 1,944 photographs from Geneva and the camera's lens information to check the shape against the original wheels and silhouette. With the cameras fixed, I changed the hatch, tail lamps, reflector, exhaust surrounds, lower intake and rear edge of the roof. A close-up caught a triangular piece of the panel through one lamp. The shortened roof return now ends under the deck.
+
+At 800 pixels across, the average gap to the near lamp fell from 20.28 to 8.66 pixels. The side return fell from 25.96 to 19.68 and the exhaust from 10.45 to 5.71. The far lamp went from 3.53 to 8.09. The separate four-point light check moved from 10.99 to 11.22. The photographic fit remains approximate. The rear reflection needs a softer spread.
+
+**The front lights now show through their housings more clearly.** I corrected the 1977 spotlights, the 2005 dipped and full beams, the current Vantage's three running lights and two separate projectors, and the BMW's reversing lamps and front projectors. Verified 1,372 settings combinations and 90 additional pop-up frames. The 126 game frames span two revisions, seven cars and four time settings. I checked the further housing changes separately.
+
+All seven models retain their 45 switched parts at both viewing distances. Dropping 84 replacement lists saved 49,572 bytes of index data on the new geometry. It increases the triangle count on distant cars. These figures only refer to that file. The final race and gallery models still need tests and complete package measurements. Checkpoint 04 remains the playable release.
+
+### 14:12 UTC · One car per comparison and a new reference collection
+
+**The playable version remains checkpoint 04.** This is a development review. Use Settings → Race → Time of day, or press T, to choose Day, Sunset, Night or Dawn. N opens the night telescope on the grid. The earlier build includes a high-resolution NASA star panorama, ESA catalogue data, lunar imagery and separate deep-sky photographs. The latest road-car work is still being tested.
+
+**What changed in the last half hour.** On each road car two local light positions gave way to a set measured from the emitting triangles of the exported lamp assemblies. Colour and power now follow the actual material and switch. Red light still reaches nearby cars and asphalt. A shader check prevents the road light from creating an extra bright spot on the boot of the car that generated it. The 2005 Vantage was the clearest example. These are short-range reflection estimates. Lamp intensities have no calibrated photometric units.
+
+| Vehicle | Local light sections per side including central sections | Earlier outline overlap, two angles | Largest fitting error at 800 px width |
+|---|---:|---|---|
+| [944 Turbo S](../media/updates/2026-12-31-1416-08.jpg) | 6 | 95.2%, 92.6% | Mirror 6.7 px |
+| [911 Turbo S](../media/updates/2026-12-31-1416-09.jpg) | 5 | 94.1%, 92.1% | Mirror 6.7 px |
+| [DB5](../media/updates/2026-12-31-1416-10.jpg) | 5 | 95.2%, 94.5% | Vent 6.5 px |
+| [1977 Vantage](../media/updates/2026-12-31-1416-11.jpg) | 8 | 95.8%, 94.4% | Mirror 5.3 px |
+| [2005 Vantage](../media/updates/2026-12-31-1416-12.jpg) | 13 | 94.3%, 91.7% | Handle 10.6 px |
+| [Current Vantage](../media/updates/2026-12-31-1416-13.jpg) | 11 | 94.1%, 94.8% | Handle 8.6 px |
+| [730d xDrive](../media/updates/2026-12-31-1416-14.jpg) | 10 | 95.4%, 94.8% | Fuel cap 11.8 px |
+
+The table records older camera fits for context. None of these overlaps establishes millimetre accuracy. No body was traced from a rejected photograph. The lighting test exercised 126 combinations of distance and switch state, including 266 active light sections. The separate electrical test covered 1,372 states and 90 pop-up frames. The controlled bench rendered both versions of the local reflection calculation with the same cameras, paint, lamp power and exposure. All 84 files decoded at 850 × 510 with distinct before and after hashes. The rendering process returned a nonzero status at the end without a diagnostic. Completed game-camera pairs are identified separately in the sheets. The comparison interval made no circuit changes.
+
+**Reference research.** The first intake of the [new library](ReferenceLibrary.json) indexes 195 different files. Of these, 104 exceed 1,920 × 1,080 in both directions and 50 reach 3,840 × 2,160. This includes unsuitable views. First inspection placed 26 outside the modelling set, 34 in related-model research, 69 in visual context, 13 in detail review and 53 in whole-car or camera review. The 1,500 px Pixar finals are useful for lighting, with a shortage of higher-resolution front, rear, roof and underside views. Concept sheets and toys are excluded. The 2025 Vantage has 4,500 px engine and trim images. A 15,362 px Volvo still shows the front corner. Current Holden candidates mix SS wagons and Redline sedans. An exact Redline Sportwagon is still required.
+
+**New instructions, 00:43 and 01:00 local time on 1 January.** Give each changed car its own half-hour image including multiple whole views, details and checks. Give a changed circuit its own image. Prioritise a new reference collection with direct, high-resolution close-ups, resolve equipment and study the current meshes before further body edits. Use the new approved set exclusively for subsequent visual fitting. Older fits stay in historical reports. Add a very dark blue P2 Volvo V70 R and Red Hot Holden VF SS V Redline Sportwagon. Research each engine, moving engine bay, working opening panel, load and RPM sound, exhaust path and tyre noise. These are outstanding tasks. A faithful match requires independent images and recorded measurements. The active roster still has fifteen cars. Keep the complete Three.js archive with each numbered checkpoint.
+
+### 14:42 UTC · New photo comparisons and the packaged 05 build
+
+Seven new photographs were traced on an 800-pixel grid. Each pair uses one fitted camera across both revisions. [AngleReview.json](AngleReview.json) records the original files, equipment caveats, observed hub errors, body and glass comparisons, per-car findings, motion and braking. The 944 pods are folded in the matched profile. The generic studio views keep the lamps raised.
+
+| Mean across seven angles | 04 | 05 |
+| --- | ---: | ---: |
+| Body area overlap | 92.78% | 93.82% |
+| Side glass area overlap | 75.78% | 69.87% |
+| Mean outline miss at 800 px | 4.87 px | 4.16 px |
+
+Six of seven silhouettes improved. The 930 was essentially unchanged, slightly down. Four window fits got worse. The early Vantage dropped from 83.1% to 53.3% with the front point of the glass 40 px short. Check camera range and static side views before revising the pillars. A single perspective image cannot establish an engineering tolerance. The US 930 and early V8 specimen are family comparisons. All seven measurements use the new set only. The full revision history remains available.
+
+At 120 Hz the seven road cars made 523,028 moving wheel checks per resolution. Neither version reported a crossing of the body in these test laps. The 17 engine tests passed. The straight-line tests included assisted and unassisted stops, reverse and traction control. The new full models contain 4,863,913 triangles in total. All 15 race and 15 optional detailed models in the staged build decoded byte-for-byte. A local browser opened all 15 detail models. Cold grid and race fetched 39,127,394 and 57,432,057 cumulative bytes. Selecting night and opening the telescope added zero in this test. The whole build takes 201,762,958 bytes. Offline takes 95,444,532 bytes. This is an 11.5% reduction on the 04 cold race and 10.9% on the 04 site, including heavier geometry. The lossless target of 10–20 times smaller remains unmet.
+
+The 14:46 Drive set compares each car from three studio angles, the new photograph, a matched detail and the game at night. Two additional studies show reference improvements for the P2 V70 R and VF Sportwagon. Both wagons are in research. The open repository keeps original model renders, traced comparisons and source citations. The owner edition adds small photographic comparisons. No new mesh or circuit changes in this half hour. Review of new film frames, official stills, auction galleries and mechanical details continues. The live version remains 04 pending release checks.
+
+### 15:06 UTC · Private checkpoint 05 and individual film checks
+
+The owner-only site accepted version 6 on 31 December 2026. The deployed source is `27b2ecf12e6fa538e26f43c08cde6dc8500e8233`. The site rejected a 95.5 MiB Git upload. Four smaller batches carried the detailed car data and a final tree comparison verified the exact revision. The owner has not requested public access. The online date gate runs through 30 January 2027 in Amsterdam. It cannot guarantee a provider shutdown or uninterrupted hosting.
+
+We recovered all 15 detailed models with readable names and checked all 345,324,572 bytes. The offline pair reached the grid over a local server. Direct file URLs are restricted in the test browser. The screen-bounds check found a cropped map on five phone and tablet sizes. Removing the conflicting rule fixed all five. The [side-by-side game captures](../media/updates/2026-12-31-1516-99.jpg) show portrait and landscape.
+
+The [camera study](FilmAngles.json) uses the same view for each supplied and current car. Overlap improved for Boost, Wingo, Sally and Doc Hudson. DJ, Snot Rod, Lightning McQueen and The King lost area agreement. Doc went from 84.0% to 90.7%. The King went from 90.9% to 85.2%. Snot Rod repeats a frame seen in an earlier crop and is a control. Temporary expression, body roll, wheel pose, the camera fit and the small number of pixels on some cars all limit interpretation. These are diagnostic views. The bodies were unchanged this interval.
+
+## Checkpoint 01 · Historical record
 
 This is a playable development build. Eight film cars can be driven and inspected. All fourteen Zandvoort bends are connected. Daylight, sunset and a fictional night setup are available. Five stages still need work. They are matching character shape and materials across more views, adding the seven real vehicles, refining the circuit, validating vehicle dynamics, and profiling performance on real hardware.
 
@@ -163,10 +324,10 @@ These are calibration results on a virtual level strip with the compiled game en
 
 - In the regression test a driver accelerated onto a perfectly level 100 m radius arc with no steering. All 15 cars held a zero rack angle, with under 6 mm of horizontal drift in the original world frame over approximately 13 m. Their position relative to the curved median changed by about 0.86 m, as expected. The test isolates the steering fault.
 - Each of the 15 entries completed steering onset, reverse, handbrake, traction and braking checks. At 90 km/h the full digital command reached 0.02 rad of road wheel angle in about 0.10–0.13 seconds. That includes deliberate smoothing. It does not measure keyboard-to-screen latency. Compare [wheel tests](Handling.json).
-- The test field completed 30 one-lap starts across the [class](Class-laps.json) and [mixed](Mixed-laps.json) grids. Ten [longer races](LongRuns.json) added 376 completed car-laps. The [72-lap test](GrandPrix.json) added 576, with eight finishers. The harness checks order and sector consistency. It exercises AI and timing without rendering. 
+- The test field completed 30 one-lap starts across the [class](Class-laps.json) and [mixed](Mixed-laps.json) grids. Ten [longer races](LongRuns.json) added 376 completed car-laps. The [72-lap test](GrandPrix.json) added 576, with eight finishers. The harness checks order and sector consistency. It exercises AI and timing without rendering.
 - Six camera views follow the vehicle. The chase rig sampled 8,192 circuit positions, 360 vehicle/heading/view combinations and the same motion at 30 and 120 Hz. The test measured a 0.56 mm camera position difference at one-third of a second for the rate comparison. The test does not judge comfort.
 - Browser checks exercised manual driving, automatic takeover, controller mapping, vehicle selection, settings, time-of-day switching and a 4,096-pixel map on every high-detail car. Only the opening car was fetched at launch. The local build started a BMW grid using just the two offline files. Controller tests used simulated inputs. Test screenshots made with a controlled clock are unsuitable for measuring real frame rate.
-- The four-stroke pulse generator and filtered surface noise respond to RPM, load, slip, gear changes and neighbouring cars. An offline audio test covered all 15 profiles and checked finite stereo samples, levels and mute. These are synthesized effects. 
+- The four-stroke pulse generator and filtered surface noise respond to RPM, load, slip, gear changes and neighbouring cars. An offline audio test covered all 15 profiles and checked finite stereo samples, levels and mute. These are synthesized effects.
 
 ### Restoring the 04 build
 
@@ -181,3 +342,11 @@ The original four lighting states and the astronomy viewer are available with T 
 The original uncompressed distribution directory occupied 283 MiB and exceeded the host's expanded 256 MiB limit. The revised static site is 226,524,851 bytes, approximately 216 MiB excluding archive framing. For the masters the encoder rearranges bytes of the numerical mesh fields and uses integer differences before gzip. Every decoded GLB matched both its original file and its stored SHA-256. Standard geometry, track buffers and the WebAssembly module also pass lossless download checks. Chromium loaded all 15 compressed high-detail cars with the expected textures. No texture was reduced for this transport change.
 
 The first static transfer exceeded the source host’s per-push limit. Smaller asset commits retain the original launcher until the complete tree is ready. This only affects delivery. The project ZIP preserves the standard and high-detail editions and the code to recombine the latter.
+
+### Verified distribution of checkpoint 04
+
+The private deployment succeeded on 31 December. The offline edition remains playable after the hosted preview closes. The single [checkpoint 04 ZIP on GitHub](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-04) was downloaded again. It contains 2,207 files totalling 492,335,311 bytes in the GitHub archive. Every extracted file matched its local counterpart by path and SHA-256. The local source ZIP has 498,934,931 bytes. Its SHA-256 is `73ef14e1aa2c6406349ea486d1d4817c07ff730aea447fb6e7c303a92520cae8`. GitHub uses its own compression and enclosing directory.
+
+The Drive transfer limit required five ordinary ZIPs. The hashes and sizes for all five were checked against the server. Extract the complete set into the same directory to recover the whole project. A alone is enough for offline driving. B contains the project. The three numbered C files contain models and web data. A readme accompanies the set.
+
+The next build has two review requirements before release. Review the shapes and detailing of the seven real cars in five passes on each car. Compare three rounds of download and compression changes to 04, separating the data used to open the game, the race payload, the night sky, the optional 4K data and the full project. The aim is a tenfold to twentyfold reduction wherever possible with visual fidelity preserved. A compressed, demand-loaded file can become smaller on the network even if it still expands to the same original number of bytes in memory. Results will distinguish on-demand loading from compression.

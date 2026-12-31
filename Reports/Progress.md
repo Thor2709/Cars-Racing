@@ -73,3 +73,82 @@ All times are UTC. Related entries appear in [the development report](Developmen
 - Ran 30 one-lap starts, ten additional endurance runs and one full 72-lap field. Verified 1,192 car-laps in all. See the 04 engineering review for limits. Added matched before/after boards to Drive as the road-car studio sets finish. Full packages and per-angle sets stay on GitHub under the revised delivery instructions.
 - The full project ZIP for checkpoint 04 must include both offline files, the entire Three.js directory with dependencies, the hosted build with full-resolution masters and the reports. Check the restored paths and hashes before confirming the release.
 - 08:21–08:37. Verified the previous Drive ZIP sets again. The new site exceeded two separate transfer limits, so the source upload was divided into smaller pushes and its runtime payload compressed. The revised 216 MiB site payload passed byte-level verification of 15 standard models, 15 masters and the circuit assets. Each compressed 4K download was also tested in the browser. The earlier oversized candidate was never live. Its unpublished test packages were superseded by the corrected build.
+
+### 08:38–08:48 UTC · Release and new priorities
+
+- 08:43. Confirmed that the owner-only game is now running checkpoint 04. Captured a second studio portrait of Wingo. Verified the first six production-car comparison sets of 96 frames each at 3,840 × 2,304. The final 730d angles are rendering.
+- 08:47. Received a further project instruction after deployment. Complete five substantial comparison and correction passes on each of the seven road cars and three measured size-reduction passes before deploying checkpoint 05. Seek a 10–20-fold reduction without sacrificing detail. Report actual transfer and archive sizes. Repost the site link in the Drive report and in chat when published. Retain the existing driving, circuit and distribution work.
+- 08:48. Verified the tag for checkpoint 04 against all 2,207 files in the playable archive. Each earlier archive was separately rechecked against its stored project files and every corresponding Drive ZIP.
+
+- 08:49–08:50. Confirmed the sizes, SHA-256, folder and filename of all five Drive archives for 04. Downloaded the complete single ZIP from GitHub and compared the paths and file hashes of all 2,207 entries. All matched. Verified the Wingo portrait viewer and posted its two lit views and matching references. Began publishing full-resolution road-car comparisons to the repository.
+
+### 08:53–09:02 UTC · Studio and size tests
+
+- Finished 672 production-car studio frames at 3,840 × 2,304. Checked the last 730d pair and zoom controls, sent the BMW comparison as the seventh concise Drive board, and verified a combined local viewer spanning all seven cars. The full and portable views are for the repository.
+- Measured 41,088,565 bytes opening the 04 grid on a clean browser profile, 64,899,202 bytes cumulative at the first eight-car race, and 226,524,851 bytes in the full hosted directory. Measurements count file bodies served on loopback before optional HTTP text compression. Caching and server-specific header overhead are separate.
+- The 19:59 project note clarified that the goal is smaller physical files. Both unpublished experiments that deferred downloads have been set aside and do not count toward the three optimization passes. Restored the existing grid, loading order and complete night-sky startup assets from the 04 archive. Verify the output of the compression work against the same source files before publishing.
+### 09:03–09:31 UTC · Smaller physical files
+
+- Compared lossless gzip, Zstandard, unchanged and LZMA2 streams for 66 individual files. Built the Rust and WebAssembly transport decoder and collected redistribution notices. Added reversible JPEG compression for the full and race models. No scheduled download moved between the opening screen, race or sky.
+- Separated exact vertex streams and repacked 719 tiles of surveyed plants. Browser tests caught a generator reference left in launch.js and the fix was retested. Verified all 30 GLBs and the circuit data. Compared all three stages against the same 04 content. The measured cold grid reduction is 6.4%, the first race is down 12.6%, the hosted directory 19.4%, and the offline pair 37.4%. The requested 10–20× reduction has not been achieved.
+- Preserved both 04 mesh sets, reference cameras and measurements before the five new rounds of production-car work. No checkpoint 05 has been deployed. The first of two reference-lit portraits for The King has finished rendering.
+
+### 09:54 UTC · Bodywork and wheel housings
+
+- Matched seven additional photographic angles to the previous car meshes and locked those cameras. Traced body, wheel and window landmarks and built the silhouette and upholstery tests.
+- Completed the first of five passes on all seven vehicles. Published the shape data, modelling source, six comparison views and outline plots per car on GitHub. The King’s 4K portrait pair and viewer are also complete. Work on the windows is under way.
+
+### 10:09 UTC · Cabin outlines and joined roofs
+
+- Replaced the canopy and glass geometry of the seven road cars and used the frozen cameras for before-and-after measurements. Added a continuous tangent and joined the triangle edges at the two roof rails on each car, then checked the GLB triangle index buffers.
+- Finished the first 4K Sally portrait. The second is rendering. Began comparing 31 headlamp, brake and light-guide positions with the photographs in preparation for the front and rear work.
+
+### 11:03 UTC · Front and rear details
+
+Validated 21 of the 35 planned road-car passes. Rebuilt the fascias and wired their physical light positions. Mean lamp offset 16.59 → 5.50 px. All 6,713 tested opening edges and 4,984 roof edges are paired. Found and corrected offsets into the GLB vertex data for two Astons and the G11. Exported the comparison with fixed cameras. See the [third pass](../media/road/05/03/README.md).
+
+### 11:33 UTC · Movie comparisons
+
+Published and tested the final Snot Rod references and portraits. Bundled the 16 finished renders and all eight playable model comparisons. The standalone viewer passed at 1,456 and 390 pixels wide.
+
+### 11:48 UTC · Half-hour visual updates
+
+Added the owner's request for compact visual progress every 30 minutes. Saved and verified the first [comparison sheet](../media/updates/2026-12-31-1146.jpg). Next comparisons cover only changes in their interval.
+
+### 12:11 UTC · Suspension and the view from the driver’s seat
+
+The 22:53 project note requests all changed topics in the fewest possible files. Use one comparison image per half hour. Rebuilt the tubs, added caster and camber kinematics and corrected cockpit sight lines. The complete 120 Hz check found no intersections over seven recorded laps. The driver view exposes 598 of 598 printed scale marks at the standard seating position. Nine races added 208 finished car-laps.
+
+### 12:13 UTC · Fourth correction on all seven road cars
+
+Completed pass four on all seven production cars. [70 views and metrics](../media/road/05/04) plus [HD checks](Wheel-sweep-HD.json). Both resolutions cleared the wheel and gauge tests. The fifth pass still needs seam repairs, correct badge orientation, surface finishes, lighting and a new game build.
+
+### 12:43 UTC · Body seams and metal badges
+
+Verified [26 matched detail pairs](../media/road/05/details). Both exterior test sizes passed. Corrected the 944 and 930 script and crests, Aston wing graphics and BMW badges. The 3,840 px verification is under way.
+
+### 12:44 UTC · Full-car views in interval comparisons
+
+Added full car views to the compact progress images as requested in the 23:42 Drive note. The new layout has paired wide views, detail crops and the results of each test in one file.
+
+### 13:10 UTC · Lamps, paint and saved lighting
+
+The seven revised cars now have separate light circuits and individual paint settings. Confirmed 1,372 switch states, 90 additional pop-up frames and nine browser viewport sizes. The 944 had a visual obstruction after its electrical test passed. Opened both housings and rechecked the stills. The previous window-seal revision passed its 238-view test at 3,840 pixels across. See the [lighting comparison](../media/road/05/lamps/README.md) and [13:16 sheet](../media/updates/2026-12-31-1316.jpg).
+
+### 13:43 UTC · Lamp fit, body outlines and distance checks
+
+Compared the closer range and distance geometry for seven road cars. The [13:46 sheet](../media/updates/2026-12-31-1346.jpg) shows the same three angles of all seven, plus the four changed lamp assemblies, farther-view examples and two pairs of night screenshots. The [Geneva overlay](../media/road/05/lamps/fit/geneva/geometry.svg) keeps both the gains and the far-lamp regression visible. Building the final race meshes is underway.
+
+### 14:12 UTC · One car per comparison and a new reference collection
+
+- The two latest project notes refine the reference policy, split Drive reviews by car and add a Volvo V70 R P2, a Holden VF SS V Redline Sportwagon, detailed engine bays and physics-linked audio for all cars. See the plan for unresolved variant choices.
+- Rebuilt the light returns of all seven road models from their emitted geometry. Verified 58 sections, 126 nearby and distant states and 266 active section assignments. Checked 84 paired studio files. Four cars have additional on-circuit pairs in this review. Separate files are under [half-hour comparisons](../media/updates).
+- Started the new photo index with 195 distinct originals or source renditions. Use the qualified subset only for future body fits. Recheck the 2005 Vantage handle, current Vantage handle and BMW filler flap. No change to the published version or track this interval.
+
+### 14:42 UTC · New photo comparisons and the packaged 05 build
+
+The independent photo check found four side-window regressions. The early Vantage is the first priority for a second profile. Seven HD masters and seven race models passed 1,046,056 combined wheel-position checks. Local 05 passed all 30 car byte comparisons and 15 full model loads. Cold race used 57.43 MB. No track changes or new playable cars. The 14:46 Drive edition adds comparison photographs and separate Volvo and Holden reference sheets.
+
+### 15:06 UTC · Private checkpoint 05 and individual film checks
+
+Checkpoint 05 is live on the private site. Verified the source tree, closed the five mobile layout failures, restored all named masters and measured eight new comparisons. Four projected areas improved and four fell. Freeze the models while collecting independent additional angles. The next delivery steps are the matching GitHub release, Drive archive set and verification.

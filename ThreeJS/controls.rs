@@ -84,7 +84,7 @@ impl Human {
         let demand = x * (1. - shape + shape * x * x);
         // Normalised input is the driver's requested rack displacement.
         // At speed, apply steering ratio only. No aiming toward the centreline.
-        let lock = (wb / 4.38).atan().clamp(0.43, 0.61);
+        let lock = steering_lock(wb);
         let v = speed.abs();
         let a_ref = (10.7 * grip * cfg.steering).clamp(4.5, 26.);
         let k = cfg.speed_filter;

@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 08:21 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 15:06 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -9,7 +9,8 @@ Updated 31 December 2026 at 08:21 UTC. The milestones below can be checked indep
 - [x] Integrate all eight as playable cars with separate wheel and body motion, suitable lighting, material response, exhausts, braking, suspension motion and an inspection mode.
 - [x] Build aligned front and rear before-and-after review sheets for each vehicle. Keep the same camera and lighting in each pair.
 - [x] Render all eight cars at 48 matching angles per stage, including a 24-stop orbit and close-up views. Verify the 1,152 4K studio images and deliver them on the main branch.
-- [ ] Finish the sixteen posed portraits. Review the three-stage, per-car comparison sets in the repository against separately labelled reference material. Iterate where a reference clearly disproves the shape.
+- [x] Finish the sixteen posed portraits. See the [eight-car viewer](../show/Compare.html).
+- [ ] Review the three-stage, per-car comparison sets in the repository against separately labelled reference material. Iterate where a reference clearly disproves the shape.
 - [ ] Check the remaining movie discrepancies by feature. Priorities include Boost's low body and wing, DJ's audio hardware and lighting, Wingo's wing sections, Snot Rod's pitch, McQueen's printed details and expression, Sally's trim, Doc's alternate equipment and The King's decals. Verify light response and the individual outlet positions.
 - [x] Process Zandvoort lidar, terrain, RGB imagery and building geometry. Reconstruct the circuit and the race-weekend surroundings in Three.js. Integrate a 120 Hz Rust simulation with tyre, surface, suspension, aerodynamic, driver and powertrain calculations.
 - [ ] Maintain measurable checks on driving behaviour, lighting and geometric fit. Keep the distinction between survey resolution and actual reconstruction accuracy.
@@ -48,7 +49,7 @@ An image set must open, have the claimed dimensions and show the claimed model. 
 
 ## Archive requirement added at 04:54 UTC
 
-- [ ] Archive every playable checkpoint as a complete, versioned Three.js project ZIP in Drive, beginning with the first hosted revision. Capture the entire build folder, including dependencies, the Rust and JavaScript sources, model and texture data, offline HTML and the matching static site output.
+- [x] Verified checkpoints 01–04. Keep archiving every playable checkpoint as a complete, versioned Three.js project ZIP in Drive, beginning with the first hosted revision. Capture the entire build folder, including dependencies, the Rust and JavaScript sources, model and texture data, offline HTML and the matching static site output.
 - [ ] Verify each file's digest against the original, test ZIP integrity and confirm the remote file name and size. Retain earlier ZIPs and append the results to the log. A documentation-only commit does not supersede a playable build.
 
 ## Sky and time of day requested at 05:04 UTC
@@ -73,7 +74,7 @@ Checkpoint 02 added the night sky. The Drive set and the single [GitHub ZIP](htt
 ## Studio and road-car work after checkpoint 03
 
 - [x] Supply all 384 Current 4K renders separately in Drive. Keep the three model generations aligned, with a downloadable comparison viewer for all eight characters.
-- [ ] Finish the higher-sample portraits in the repository. The 07:44 delivery change supersedes the earlier per-car upload plan.
+- [x] Finish the higher-sample portraits in the repository. The 07:44 delivery change supersedes the earlier per-car upload plan.
 - [x] Trace the seven side elevations, preserve the first geometry, construct the detailed bodies and compare their silhouettes against a second photographed angle. Record axle, rim, tyre and body-envelope checks from exported files.
 - [ ] Correct the additional details that these views reveal. Review the results against other views, including the back, then put 360° and close-up sets in the repository and issue the playable build. The normal checkpoint ZIP, image, report, repository and site procedures still apply.
 
@@ -94,3 +95,104 @@ Checkpoint 02 added the night sky. The Drive set and the single [GitHub ZIP](htt
 - [ ] Check the remaining production-car photos and close-ups. Correct panel curvature, roof and pillar shapes, wheel detail and bumper surfaces. Recheck each physical envelope after geometry changes. Keep the picture and feature discrepancies visible in the report.
 - [ ] Extend the track study beyond the first corner and pit complex. Match elevation, position, barriers, curbs, ground cover, horizon and event-day details to actual sources. The current build still has conspicuous repeated crowd patterns and simplified materials.
 - [ ] Continue checking for active instructions and a stop signal while working. Apply the delivery and full-archive rules above for every subsequent playable version.
+
+## 08:47 UTC · Second driving review, written at 19:44 in the owner's time zone
+
+Checkpoint 04 was already live at the existing address when the new instruction was read. Finish the 04 archive verification and continue the existing checklist. Before the next site release complete the following work.
+
+- [ ] For each Porsche, Aston Martin and the BMW complete five substantial correction passes matched to independent photographs. Keep each stage testable. Cover profile and footprint, compound body and glass surfaces, front and rear fascia details, wheel and trim detail, material and lighting response. Revisit the order or emphasis to suit each model. Include the residual differences from real photographs.
+- [x] Make three measured reductions to build size and download requirements. Track the initial menu, first race, additional lighting, optional high-resolution data and complete offline project separately. Aim for 10–20× smaller downloads where possible. Keep the same visual content. Verify output against originals. Do not claim that deferring a download has reduced the complete data set.
+- [ ] After those checks publish the latest smaller build at the existing private site, repeat its link in the Drive report and in chat, archive the entire Three.js project and matching runtime on Drive, and update GitHub. Retain the limited Drive delivery rules from 07:44 UTC.
+
+## 09:00 UTC · Size priority clarified
+
+The 19:59 owner note asks for smaller actual files. Do not postpone loading, lower texture resolution, omit the stars or change what the player receives to meet a size target. The earlier pilots for loading skies or the scene later are withdrawn. Use the 04 network profile at the same settings as the baseline. Keep the original on-demand 4K option. Complete at least three actual file-compression passes before publishing checkpoint 05, while retaining the five corrections per real car. Compare unchanged asset streams by byte count and decode hashes, and list any model revisions separately. Repeat the game link in the private Drive report and in chat after the verified deployment.
+
+## 09:31 UTC · Before the next publication
+
+- [x] Rebuild the same game with three rounds of measured, lossless compression. Reconstruct the complete source files and compare them. Confirm that the grid and the race still request the same sets of car and environment assets. The requested factor of ten to twenty remains out of reach in the tests. Report actual savings on each build.
+- [ ] Run the new seven-car body review with frozen reference cameras. Check a second angle and side drawings, correct contours, join the glazing and bodywork, rebuild front and rear details, refine the wheels and trim, then adjust the coatings under varied lighting. Report each phase and outstanding visual differences.
+- [ ] Recheck the final production web directory, archive, offline pair and compressed source tree after the car and circuit changes. Confirm the latest site revision and put the link at the top of the private Drive report and in chat. Preserve every numbered project ZIP and keep the detailed image libraries on GitHub.
+
+#### 09:54 UTC · Bodywork and wheel housings
+
+- [x] Measure original profiles from two angles per car. Rebuild lower shells, wheel arches and wheel housings. Check dimensions and upholstery at 34 angles per car.
+- [x] Rebuild each roof, screen aperture, side window and seal. Check the openings against the photographs.
+- [ ] Complete the front and rear assemblies, running gear and trim, then finish the paint, glass and lighting on all seven models.
+
+#### 10:09 UTC · Cabin outlines and joined roofs
+
+- [x] Complete the glazing and roof stage on seven vehicles and check the exported joins. Fourteen of the 35 vehicle stages are complete.
+- [ ] Compare the actual emitting centres to 31 photographed locations. Rebuild the housings, rear surrounds, bumpers and running lights, then inspect with lights on and off. Revisit the 2005 Vantage rear profile.
+- [ ] Recheck all fourteen joins on the 4K masters and on the race build after all changes.
+
+#### 11:03 UTC · Front and rear details
+
+- [x] Third correction to every road car. Rebuild bumpers, grilles, lamps, recesses, tail sections and exhaust exits. Verify actual mesh positions and emitter wiring.
+- [ ] Finish fourth and fifth corrections, recheck the 2005 Vantage tail, inspect the remaining profile discrepancies and run daylight and night tests with the smaller build before publishing.
+
+#### 11:33 UTC · Movie comparisons
+
+- [x] Finish and validate the offline [combined film viewer](../show/Compare.html) and the eight native galleries on GitHub.
+- [ ] Revisit Snot Rod's blower, grille, wheels, mouth and ground splash. Preserve neutral stance and separate tests for the acceleration pose.
+
+#### 11:48 UTC · Half-hour visual updates
+
+- [x] Make the first short picture report with before-and-after images. The owner requested this in the 22:44 project note.
+- [ ] Continue with one concise sheet for each 30 minutes of active work. Use actual current renders and label test fixtures. Keep full galleries in the repository. Continue the separate complete ZIP, report and link at each release.
+
+#### 12:11 UTC · Suspension and the view from the driver’s seat
+
+- [x] Keep each half-hour update to one sheet, covering each change with images or measurements. This incorporates the 22:53 follow-up.
+- [x] Resolve wheel interference, test full 120 Hz laps in both mesh resolutions, check the default driver position and repeat manual steering and multi-lap tests.
+- [ ] Confirm the HD driver sight lines, repeat after packaging and explicitly inspect the 930 turbo lettering in the next pass. Include every resolved issue in the next checkpoint, with one combined project archive on GitHub and the full project ZIP set in Drive.
+
+#### 12:13 UTC · Fourth correction on all seven road cars
+
+- [x] Complete the fourth correction, 28 of 35 planned road-car revisions. Verify disc, tyre, caliper, wheel well, steering, instrument and pillar geometry in the exported files.
+- [ ] Address the 69 interior pixels, the tail script, fitting outliers and the finish and light response in pass five. Repeat the actual compressed runtime tests and the complete packaging process.
+
+#### 12:43 UTC · Body seams and metal badges
+
+The fifth correction remains open. Review the wider camera results, the new car materials and the day and night appearance before releasing. Keep all cumulative comparison media in GitHub and the compact interval sheet in Drive.
+
+#### 12:44 UTC · Full-car views in interval comparisons
+
+For each interval use one comparison image where practical. For every car touched, show the complete vehicle from a few matched angles before and after, plus detail views. Include the affected parts of the circuit when changed. Continue to cover all other work in short test notes. Archive the complete ThreeJS project ZIP at each checkpoint separately.
+
+#### 13:10 UTC · Lamps, paint and saved lighting
+
+- [x] Separate running, brake, reverse and main-beam functions on the seven road cars. Add independent automatic lights for AI and remember the selected time on reload.
+- [x] Compare the lamp pieces under fixed studio exposure, exercise the settings and check the original window repairs at 3,840 pixels across.
+- [ ] Check the 1977 inner spotlights, current Vantage projectors and BMW dipped beam. Compare the road cars at all four times and confirm that reduced meshes retain every switched surface and correct gear response.
+- [ ] Complete the fifth correction and rerun compression against that revision before publishing 05.
+
+#### 13:43 UTC · Lamp fit, body outlines and distance checks
+
+- [x] Open the 1977 spotlight inserts, expose the 2005 Vantage projectors, split the green Vantage lamp elements and clear the BMW optics.
+- [x] Review the distance meshes, switches, time controls and telescope return. Compare 126 frames across four skies and make focused night checks.
+- [ ] Check brake spill on the grey Vantage, compare the far lamp and wing with independent views, and follow up on the remaining side-view discrepancy.
+- [ ] Retest the full seven-car set in both mesh resolutions. Repeat transport and offline checks on those files, then publish, link and verify the complete 05 checkpoint and its project ZIP.
+
+#### 14:12 UTC · One car per comparison and a new reference collection
+
+- [x] Adopt the 00:43 and 01:00 instructions. Prepare one comparison file for each changed car, with several full views, magnified details and a short report. Use a separate file for work on the circuit. Continue half-hour reviews during active work and retain complete checkpoint ZIPs.
+- [x] Refit the seven road cars’ reflected lighting to the physical lens panels and check the emitter transforms, vehicle switches and 944 pod interlock. Record where a full independent photographic check remains necessary.
+- [ ] Assemble a new high-quality reference library. Check source, variant, camera, resolution and which surfaces are visible. Keep the originals separate from game distribution. Exclude toys, early concept designs and unrelated trim. Use only approved members of the new collection for future visual fit decisions.
+- [ ] Collect both profiles, front, rear, four corners, roof, underbody, cabin and opening panels for each vehicle. Record each lamp, seal, badge, graphic, vent, wheel, tyre, speaker, pipe, reflector, fastener and engine detail where visible. Fit cameras and measure landmarks, outline errors and visible parts. Audit every model before another body revision. Repeat with held-out views. A missing view is an open question.
+- [ ] Add Volvo V70 R P2 in very dark blue. Verify year, market, factory colour, AWD system, gearbox, suspension and running mass. Resolve early versus facelift differences.
+- [ ] Add Holden Commodore VF SS V Redline Sportwagon in Red Hot. Confirm series, motor, rear equipment and brakes using an actual Redline wagon. Distinguish the 6.0-litre VF and 6.2-litre VF II before fixing the specification.
+- [ ] Research engine layouts and reference audio for all seventeen vehicles. Tie ignition events to crank angle, firing order, throttle and engine load. Resolve induction, catalysts, manifolds, exhaust and pipe delay where supported. Verify RPM, spectral character, engine braking, gear shifts, tyre speed, scrub, slip, surface and load against usable samples. Restrict redistribution to recordings with appropriate rights. Document inferred parts and sound where no real engine exists.
+- [ ] Model engine bays with openable front or rear covers, pivots, latches, internals visible from outside, moving auxiliaries and inspection cameras. Check collisions and synchronize motion with the simulation. Do not claim exact audio or geometry without a comparison.
+- [ ] Retain the existing driving, track, storage, site expiry, stop-file, checkpoint, archive and compression requirements. Continue the full-resolution check and final 05 release tests.
+
+#### 14:42 UTC · New photo comparisons and the packaged 05 build
+
+Verify camera assumptions with stationary views, especially for the 944, 930 and both recent Vantages. Retain unfavourable results. Review the first film galleries for the tuner sequence. Confirm the Volvo year, Red Hot VF II specification and axle loads. Separate every photo of auction paperwork and identification plates from candidates. Bundled size and race download must remain separate measurements. Publish 05 with complete ZIP coverage, per-car and track comparisons where changed, latest code, report and renewed site link after verification.
+
+#### 15:06 UTC · Private checkpoint 05 and individual film checks
+
+- [x] Finish five road-car passes, test both detail levels and publish 05 privately. Keep the 10–20× size target open. Record actual savings separately.
+- [x] Refit eight camera views for the owner and measure the supplied and current meshes with identical camera settings. Treat repeated imagery as a control.
+- [ ] Complete the fresh angle collection before further body work. Confirm natural body pitch, steering, aero hardware, left and right glass apertures and lamp housings using multiple independent sources.
+- [ ] Verify each recovery path, retain all earlier releases and keep the owner's private site link with the project. Each subsequent checkpoint still requires the full Three.js ZIP set and 30-minute visual reports during work.
