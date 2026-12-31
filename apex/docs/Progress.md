@@ -144,3 +144,7 @@ Compared the closer range and distance geometry for seven road cars. The [13:46 
 - The two latest project notes refine the reference policy, split Drive reviews by car and add a Volvo V70 R P2, a Holden VF SS V Redline Sportwagon, detailed engine bays and physics-linked audio for all cars. See the plan for unresolved variant choices.
 - Rebuilt the light returns of all seven road models from their emitted geometry. Verified 58 sections, 126 nearby and distant states and 266 active section assignments. Checked 84 paired studio files. Four cars have additional on-circuit pairs in this review. Separate files are under [half-hour comparisons](../media/updates).
 - Started the new photo index with 195 distinct originals or source renditions. Use the qualified subset only for future body fits. Recheck the 2005 Vantage handle, current Vantage handle and BMW filler flap. No change to the published version or track this interval.
+
+### 14:42 UTC · New photo comparisons and the packaged 05 build
+
+The independent photo check found four side-window regressions. The early Vantage is the first priority for a second profile. Seven HD masters and seven race models passed 1,046,056 combined wheel-position checks. Local 05 passed all 30 car byte comparisons and 15 full model loads. Cold race used 57.43 MB. No track changes or new playable cars. The 14:46 Drive edition adds comparison photographs and separate Volvo and Holden reference sheets.

@@ -12,11 +12,12 @@ cv2.setNumThreads(1)
 observations=json.loads((root/'observations.json').read_text())
 lib=ctypes.CDLL(str(root.parent/'cars/tmp/scan.so'))
 class Shape:
- def __init__(self,i,stage):
+ def __init__(self,i,stage,hidden=()):
   self.b=Trace(i)
   d,att=decode(root/stage/f'{i}.glb')
   vv=[];tt=[];offset=0
   for nd,m,v,n,f in batches(d,att):
+   if nd in hidden:continue
    vv.append(v)
    tt.append(f.astype('int32')+offset)
    offset+=len(v)

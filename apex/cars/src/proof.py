@@ -79,6 +79,7 @@ def load(i,after,switches=None,comparison_indices=None):
  def geo():
   if not raw_input:
    for node in d['nodes']:
+    if i==8 and os.getenv('PODS_DOWN')=='1' and node['name']in ('PodL','PodR'):continue
     if i==6 and after and len(d['scenes'])>1:
      k=int(os.getenv('HERITAGE',0))
      name=node['name']

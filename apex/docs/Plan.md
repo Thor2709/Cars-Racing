@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 14:12 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 14:42 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -185,3 +185,7 @@ For each interval use one comparison image where practical. For every car touche
 - [ ] Research engine layouts and reference audio for all seventeen vehicles. Tie ignition events to crank angle, firing order, throttle and engine load. Resolve induction, catalysts, manifolds, exhaust and pipe delay where supported. Verify RPM, spectral character, engine braking, gear shifts, tyre speed, scrub, slip, surface and load against usable samples. Restrict redistribution to recordings with appropriate rights. Document inferred parts and sound where no real engine exists.
 - [ ] Model engine bays with openable front or rear covers, pivots, latches, internals visible from outside, moving auxiliaries and inspection cameras. Check collisions and synchronize motion with the simulation. Do not claim exact audio or geometry without a comparison.
 - [ ] Retain the existing driving, track, storage, site expiry, stop-file, checkpoint, archive and compression requirements. Continue the full-resolution check and final 05 release tests.
+
+#### 14:42 UTC · New photo comparisons and the packaged 05 build
+
+Verify camera assumptions with stationary views, especially for the 944, 930 and both recent Vantages. Retain unfavourable results. Review the first film galleries for the tuner sequence. Confirm the Volvo year, Red Hot VF II specification and axle loads. Separate every photo of auction paperwork and identification plates from candidates. Bundled size and race download must remain separate measurements. Publish 05 with complete ZIP coverage, per-car and track comparisons where changed, latest code, report and renewed site link after verification.

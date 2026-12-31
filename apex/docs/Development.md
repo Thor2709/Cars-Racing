@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 14:12 UTC
+## Development build 05 · 31 December, 14:42 UTC
 
 **Checkpoint 04 is live.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -128,6 +128,22 @@ The table records older camera fits for context. None of these overlaps establis
 **Reference research.** The first intake of the [new library](ReferenceLibrary.json) indexes 195 different files. Of these, 104 exceed 1,920 × 1,080 in both directions and 50 reach 3,840 × 2,160. This includes unsuitable views. First inspection placed 26 outside the modelling set, 34 in related-model research, 69 in visual context, 13 in detail review and 53 in whole-car or camera review. The 1,500 px Pixar finals are useful for lighting, with a shortage of higher-resolution front, rear, roof and underside views. Concept sheets and toys are excluded. The 2025 Vantage has 4,500 px engine and trim images. A 15,362 px Volvo still shows the front corner. Current Holden candidates mix SS wagons and Redline sedans. An exact Redline Sportwagon is still required.
 
 **New instructions, 00:43 and 01:00 local time on 1 January.** Give each changed car its own half-hour image including multiple whole views, details and checks. Give a changed circuit its own image. Prioritise a new reference collection with direct, high-resolution close-ups, resolve equipment and study the current meshes before further body edits. Use the new approved set exclusively for subsequent visual fitting. Older fits stay in historical reports. Add a very dark blue P2 Volvo V70 R and Red Hot Holden VF SS V Redline Sportwagon. Research each engine, moving engine bay, working opening panel, load and RPM sound, exhaust path and tyre noise. These are outstanding tasks. A faithful match requires independent images and recorded measurements. The active roster still has fifteen cars. Keep the complete Three.js archive with each numbered checkpoint.
+
+### 14:42 UTC · New photo comparisons and the packaged 05 build
+
+Seven new photographs were traced on an 800-pixel grid. Each pair uses one fitted camera across both revisions. [AngleReview.json](AngleReview.json) records the original files, equipment caveats, observed hub errors, body and glass comparisons, per-car findings, motion and braking. The 944 pods are folded in the matched profile. The generic studio views keep the lamps raised.
+
+| Mean across seven angles | 04 | 05 |
+| --- | ---: | ---: |
+| Body area overlap | 92.78% | 93.82% |
+| Side glass area overlap | 75.78% | 69.87% |
+| Mean outline miss at 800 px | 4.87 px | 4.16 px |
+
+Six of seven silhouettes improved. The 930 was essentially unchanged, slightly down. Four window fits got worse. The early Vantage dropped from 83.1% to 53.3% with the front point of the glass 40 px short. Check camera range and static side views before revising the pillars. A single perspective image cannot establish an engineering tolerance. The US 930 and early V8 specimen are family comparisons. All seven measurements use the new set only. The full revision history remains available.
+
+At 120 Hz the seven road cars made 523,028 moving wheel checks per resolution. Neither version reported a crossing of the body in these test laps. The 17 engine tests passed. The straight-line tests included assisted and unassisted stops, reverse and traction control. The new full models contain 4,863,913 triangles in total. All 15 race and 15 optional detailed models in the staged build decoded byte-for-byte. A local browser opened all 15 detail models. Cold grid and race fetched 39,127,394 and 57,432,057 cumulative bytes. Selecting night and opening the telescope added zero in this test. The whole build takes 201,762,958 bytes. Offline takes 95,444,532 bytes. This is an 11.5% reduction on the 04 cold race and 10.9% on the 04 site, including heavier geometry. The lossless target of 10–20 times smaller remains unmet.
+
+The 14:46 Drive set compares each car from three studio angles, the new photograph, a matched detail and the game at night. Two additional studies show reference improvements for the P2 V70 R and VF Sportwagon. Both wagons are in research. The open repository keeps original model renders, traced comparisons and source citations. The owner edition adds small photographic comparisons. No new mesh or circuit changes in this half hour. Review of new film frames, official stills, auction galleries and mechanical details continues. The live version remains 04 pending release checks.
 
 ## Checkpoint 01 · Historical record
 

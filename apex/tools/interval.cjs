@@ -31,6 +31,15 @@ function whole(rows){
  });
  return '<div class="full">'+both.join('')+'</div><div class="bar"><div>Before · Details</div><div>After · Details</div></div>';
 }
+// Comparison photographs are confined to the owner's review sheet.
+// The public rendering uses mesh renders, measured traces and citation text.
+function triple(item){
+ const [a,b,ratio,left,top,source,label]=item;
+ if(![ratio,left,top].every(Number.isFinite)||ratio<=0||ratio>900)throw Error("Invalid reference crop");
+ const privateFrame=process.env.OWNER_REVIEW==="1";
+ const center=privateFrame?'<div><small>'+E(label)+'</small><div class="reference"><img src="'+data(source)+'" style="width:'+ratio+'%;left:'+left+'%;top:'+top+'%"></div></div>':'';
+ return '<section class="triple"><div><small>04  /  Before</small>'+side(a)+'</div>'+center+'<div><small>05  /  After</small>'+side(b)+'</div></section>';
+}
 function table(c){
  if(!c)return '';
  const [top,...values]=c.rows;
@@ -70,6 +79,12 @@ aside>div+div{border-left:2px solid #304450;padding-left:24px}
 figure{margin:0;width:100%;position:relative;overflow:hidden;aspect-ratio:1.625;background:#0f1726}
 figure img{position:absolute;height:auto}
 legend{position:absolute;top:0;left:0;font:600 21px/1.06 Body;background:rgba(7,17,29,.90);padding:9px 16px;color:#d4e6f2}
+.triple{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:12px;margin:0 0 10px}
+.triple>div{min-width:0}
+.triple small{display:block;margin:0 0 6px;font-size:23px;color:#b3ced9}
+.triple>div:last-child small{color:#81eddb}
+.reference{background:#162330;aspect-ratio:5/3;position:relative;overflow:hidden}
+.reference img{position:absolute}
 .figurehead{margin:5px 0 11px;font-size:28px;letter-spacing:1px;color:#fff}
 table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
 td,th{padding:9px 18px;border:1px solid #283c4e}
@@ -84,13 +99,15 @@ footer{margin-top:29px;color:#9db2c4;font-size:24px}
 <h1>${E(d.title)}</h1>
 <div class=bar><div>${E(d.first||'Before')}</div><div>${E(d.last||'After')}</div></div>
 ${whole(d.whole)}
+${d.comparison?d.comparison.map(triple).join("")+'<div class="legend">'+E(d.credit)+'</div>':""}
 ${d.rows.map(([x,y,name,txt])=>'<section class="row"><article>'+[x,y].map(side).join('')+'</article><div class=caption><span>'+E(name)+'</span>'+E(txt)+'</div></section>').join('')}
 ${table(d.chart)}
 <aside>${d.notes.map(([x,y])=>'<div><strong>'+E(x)+'</strong>'+E(y)+'</div>').join('')}</aside><footer>${E(d.footer)}</footer>`;
 return body;
 }
 (async()=>{
- fs.mkdirSync('media/updates',{recursive:true});
+ const dest=process.env.OWNER_REVIEW==="1"?"dev/reports/owner":"media/updates";
+ fs.mkdirSync(dest,{recursive:true});
  const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   const p=await b.newPage({viewport:{width:1960,height:700}});
@@ -105,7 +122,7 @@ return body;
     if(Math.abs(a.children[0].getBoundingClientRect().height-a.children[1].getBoundingClientRect().height)>5)throw Error("Use matched aspect ratios");
    }
   });
-  await p.screenshot({path:'media/updates/'+d.id+'.jpg',quality:93,fullPage:true,timeout:60000});
+  await p.screenshot({path:dest+'/'+d.id+'.jpg',quality:93,fullPage:true,timeout:60000});
    console.log(d.id);
   }
  }finally{await b.close()}
