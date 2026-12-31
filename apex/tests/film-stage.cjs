@@ -20,8 +20,28 @@ function model(tag) {
 }
 for(const tag of tags)fs.accessSync(model(tag));
 (async()=>{
- const js=(await esbuild.build({absWorkingDir:build,stdin:{contents:fs.readFileSync(path.join(__dirname,'film-stage.js'),'utf8'),resolveDir:build},loader:{'.webp':'dataurl'},bundle:true,write:false,format:'iife'})).outputFiles[0].contents;
+ // Keep the *old* emitters on the before frame. The current game
+ // includes a new pulse law. Re-rendering both with it invalidates the pair.
+ const plugins=[];
+ if(id===3&&tags.includes('live')){
+  if(tags.length!==1)throw Error('Capture Snot Rod before and after in separate passes');
+  const rev='7554a60e6b3e3f9bfae4485d42cfbd23ca2d085f';
+  const repo=process.env.APEX_05_REPO||path.resolve(build,'../..');
+  plugins.push({name:'header-baseline',setup(api){
+   api.onLoad({filter:/\/(rig|emitters|afterfire)\.js$/},args=>{
+    if(path.dirname(args.path)!==build)return;
+    const name=path.basename(args.path);
+    const text=require('node:child_process').execFileSync('git',
+      ['-C',repo,'show',rev+':apex/build/'+name],{encoding:'utf8'});
+    return {contents:text+(name==='rig.js'?'\nexport function connectHeaders(){throw Error("New header law on the old mesh")}':''),loader:'js'};
+   });
+  }});
+ }
+ const js=(await esbuild.build({absWorkingDir:build,plugins,stdin:{contents:fs.readFileSync(path.join(__dirname,'film-stage.js'),'utf8'),resolveDir:build},loader:{'.webp':'dataurl'},bundle:true,write:false,format:'iife'})).outputFiles[0].contents;
  const server=http.createServer((req,res)=>{
+  if(req.url==='/engine'&&id===3){
+   res.setHeader("Content-Type","application/wasm");res.end(fs.readFileSync(path.join(build,'engine.wasm')));return;
+  }
   if(req.url==='/js'){res.setHeader("Content-Type","text/javascript");res.end(js);return}
   const tag=req.url.slice(5);
   if(req.url.startsWith('/car/')&&tags.includes(tag)){
@@ -43,7 +63,7 @@ for(const tag of tags)fs.accessSync(model(tag));
     console.log(tag,await p.evaluate(options=>window.mount(options),{id,tag,width,tune}));
     for(const [n,swatches] of palettes.entries())if(n>=skip)for(const item of views.trim().split(/\s+/)){
      const [key,mode='on',stamp='1.54']=item.split(':'),seconds=Number(stamp);
-     if(!shots[key]||!/^[a-z0-9_-]+$/.test(key)||!['on','day','off','jet','brake'].includes(mode)||!Number.isFinite(seconds))throw Error('Bad shot '+item);
+     if(!shots[key]||!/^[a-z0-9_-]+$/.test(key)||!['on','day','off','jet','brake','lift','part'].includes(mode)||!Number.isFinite(seconds))throw Error('Bad shot '+item);
      const file=path.join(dir,(tune?'cab'+n+'-':'')+(fx?'fx-':'')+(hi?'web-':'fast-')+tag+'-'+item.replaceAll(':','-')+'.jpg');
      const [image,triangles,calls]=await p.evaluate(settings=>window.take(settings),{shot:shots[key],mode,seconds,fx,swatches});
      const frame=Buffer.from(image,'base64');

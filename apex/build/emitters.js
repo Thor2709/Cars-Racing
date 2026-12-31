@@ -114,8 +114,11 @@ export function illuminate(body,id){
   if(rig.jets.length){
     const [x,y,z]=rig.jets[0];
     if(id===3){
-       fit(x+.127,y+.17,z-.176,.918,0xff862a,1.75,3);
-       fit(x+.01,y-.066,z-.176,.531,0xffd271,.855,3);
+       // Give the paint a soft reflection above the collectors and let
+       // the rear sidewalls pick up light from behind each bank.
+       fit(x+.167,y+.171,z-.17,.908,0xff8727,1.29,3);
+       fit(x+.074,y-.093,z-.177,.684,0xffd270,.647,3);
+       fit(x-.074,y+.143,z+.271,.816,0xffae50,1.074,3);
     }else fit(x,y,z+.117,.574,[0xad1bff,0x20c7ff,0x15ff78][id],.973,3,rig.jets.length>1);
   }
   function attach(m){

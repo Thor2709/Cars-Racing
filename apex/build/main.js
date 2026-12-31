@@ -9,7 +9,7 @@ import {widerShadows} from "./shadow";
 import {optics,broadcast} from "./optics";
 import {contact} from "./contact";
 import {atmosphere,hours} from "./daylight";
-import {lightBank} from "./rig";
+import {lightBank,connectHeaders} from "./rig";
 import {demoWear} from "./scrub";
 import {stargaze} from "./stargaze";
 import {inspection} from "./inspection";
@@ -24,6 +24,7 @@ async function run() {
   const w = (await WebAssembly.instantiate(wasm)).instance.exports;
   new Float32Array(w.memory.buffer, w.track(), 4096 * 13).set(road.flat());
   groundModel(w);
+  connectHeaders(w);
   const state = Array.from(
     { length: 8 },
     (_, i) => new Float32Array(w.memory.buffer, w.states() + 136 * i, 34),

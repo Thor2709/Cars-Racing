@@ -192,3 +192,7 @@ Built and read back both DJ candidates. Saved the [five-camera measurements](DJM
 ### 19:43 UTC · Wingo · lighting, expression and wing geometry
 
 Wingo now has a 424,342-triangle master and a 208,211-triangle racing model. [Study and outstanding details](WingoStudy.md) · [Comparison](../media/updates/2026-12-31-1946-02.jpg) · [Gallery](../media/film/06/wingo/). Sampled optics and aerofoil ends fit within the surrounding surfaces. Six source images guided the work. Exact glare, wing profile, body proportions and the driving view are still open.
+
+### 20:09 UTC · Snot Rod · blower and eight separate exhaust pulses
+
+Measured all seven selected Snot Rod views, made three trial builds and exported the 345,698-triangle master and 156,707-triangle race model. Checked 12,960 open and closed valve positions. Tested three archived before frames byte for byte and inspected six race renders. The 2327 outlet position regressed and the intake is still dark. [Full results](SnotStudy.md).

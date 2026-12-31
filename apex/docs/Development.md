@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 19:43 UTC
+## Development build 05 · 31 December, 20:09 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -236,6 +236,16 @@ The [Wingo study](WingoStudy.md) pairs 53 studio and 16 night views with the sam
 The front lamp mean fell from 19.42 to 4.30 px and the angled view from 10.10 to 4.65. Direct image comparisons put the visible iris centres within 2.68 px on average. The cover now spreads the primary beams. At a threshold of 235 the bright area measures about 19,544 equivalent pixels against 19,234 in the source. Very bright highlights, the close wing camera and the side windows remain uncertain. Neither GLB had a validation error or warning.
 
 The sheet for 19:16–19:46 covers Wingo alone. Three tuner candidates now exist for 06. The game, Drive ZIP and site remain at checkpoint 05. No track changes in this interval. The next complete checkpoint still requires the full Three.js project ZIP on Drive, the release and evidence on GitHub, and a verified update of the site link.
+
+### 20:09 UTC · Snot Rod · blower and eight separate exhaust pulses
+
+The fourth tuner now has a detailed and a race development model. See the [geometry and light study](SnotStudy.md), [80 before and after pairs](../media/film/06/snot/) and [one-image summary](../media/updates/2026-12-31-2016-03.jpg). The Drive edition includes the actual library images. The artist credits remain embedded.
+
+I shortened the intake lip, built a shared three-bore seat and rotating amber butterfly faces, added a braided hose and reshaped the mouth. Eight oblique pipe exits now use their own pulses from a Rust model of a four-stroke V8. An assumed firing order and approximate plume shader drive the display. The existing body paint is unchanged. No new engine audio is included.
+
+Rim error fell from 30.53 to 12.73 native pixels. Close pipe-centre errors fell from 91.40 to 27.89 and 117.92 to 40.54 px. The full side shot went from 13.46 to 21.74 px, worse in every camera sensitivity trial. The bright part of the burst reaches 178 of 202 pixels in the comparison crop. The new model still needs work on suspension pose, lamps, reflections, flame tips and wheels. Both exports passed glTF validation. The 922-step pulse test and all 19 Rust tests passed.
+
+This is a development comparison. Checkpoint 05 remains live. Each numbered checkpoint still requires the complete Three.js folder as a verified Drive ZIP or a complete set of ZIP parts, the updated site and link, sources and reports.
 
 ## Checkpoint 01 · Historical record
 

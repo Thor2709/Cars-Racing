@@ -1,5 +1,7 @@
 // Separate telemetry keeps the compact 34-float chassis ABI and the renderer independent.
 include!("packed/chassis.rs");
+#[path = "headers.rs"]
+mod headers;
 #[derive(Clone, Copy, Default)]
 #[repr(C)]
 struct Drive {
@@ -65,7 +67,7 @@ impl Drive {
             + DT * std::f32::consts::TAU
                 * c.rev
                 * [129., 116., 141., 128., 151., 128., 85., 137.][car])
-            % std::f32::consts::TAU;
+            % (std::f32::consts::TAU * if car == 3 { 2. } else { 1. });
         let arm = if ai {
             limit > c.v + 5. && c.v > 14. && (self.flow > 0.1 || self.tank > 0.38)
         } else {

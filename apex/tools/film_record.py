@@ -64,4 +64,22 @@ if __name__=='__main__':
     install(source/('fx-web-'+label.split('-')[0]+'-head'+('-off'if label.endswith('-off')else '')+'.jpg'),target/name)
     links.append('[!['+label+']('+name+')]('+name+')')
    print(' | '.join(links),file=out)
+ elif sys.argv[1]=='snot':
+  proof('snot','sd','intake butterfly throat flange case cast fire tubes spark outer bend header lead lip knee stance lamp level profile rubber burst flare tip track deck press pattern nose front left port rear right wide starboard roof high low rim face braces pipes other valves belt side bulbs rack visor tail frame stamp leftbank rightbank liner','intake intake-part burst-jet fire-lift header-lift-1.27 stance-lift press track-jet intake-jet leftbank-jet tail-brake tubes-lift-1.27 fire-jet header-jet stance-jet flare-jet tubes-jet spark-jet pattern lamp pipes-jet valves-jet rear-brake spark-lift-1.9 level-lift','Snot Rod','[High detail](../../../../cars/revision06/Snot%20Rod.glb) · [Race model](../../../../cars/revision06/3.glb) · [Measurements and limits](../../../../docs/SnotStudy.md)')
+  source=app/'dev/film06/snot'
+  target=app/'media/film/06/snot'
+  with (target/'README.md').open('a')as out:
+   print('\n## Header and throttle checks on the race mesh\n\nSame time, same in-game lighting engine. These views use a separate studio. The three-quarter and wheel cameras include the stage floor.\n\nView | Development master | Development race model\n---|---|---',file=out)
+   for k in 'intake-part fire-lift header-lift-1.27 burst-jet stance-lift press'.split():
+    labels=['06-fx-web-'+k+'.jpg','06-fx-fast-'+k+'.jpg']
+    install(source/('fx-fast-sd-'+k+'.jpg'),target/labels[1])
+    print(k+' | '+' | '.join('[!['+k+']('+name+')]('+name+')'for name in labels),file=out)
+   print('\n## Rejected or earlier versions\n\nStage | Test | Selected\n---|---|---',file=out)
+   for k,tag,note in [('fire','sa','Blind side of the first cut'),('fx-web-fire-lift','sb','First pulse and mixture'),('fx-web-burst-jet','sb','First burst length'),('fx-web-intake-part','sb','Too red at part throttle'),('fx-web-press','sb','Wide smile in the road shot')]:
+    group='fx-web-' if k.startswith('fx-web-')else ''
+    key=k[len(group):]
+    a='trial-'+group+tag+'-'+key+'.jpg'
+    install(source/(group+tag+'-'+key+'.jpg'),target/a)
+    b='06-'+k+'.jpg'
+    print(note+' | [![Trial]('+a+')]('+a+') | [![Selected]('+b+')]('+b+')',file=out)
  else:raise ValueError(sys.argv[1])

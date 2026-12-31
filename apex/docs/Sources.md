@@ -176,3 +176,7 @@ DJ uses film06-02260, film06-02255, film06-02320 and promo06-060, promo06-061 an
 ### Wingo · 31 December, 19:43 UTC
 
 User-supplied base file 2, with the original credits embedded. Frozen library entries film06-02291, 02294, 02297, 02301 and 02320 plus promo06-064 are the only photo references used in this revision. See [Wingo study](WingoStudy.md), [measured coordinates](../cars/wingo06.json) and [frame index](../refs/film-checks.psv). The reference frames stay in the private comparison. No new third-party model or music was added.
+
+### Snot Rod · 31 December 2026, 20:09 UTC
+
+Use the supplied GLB and seven existing files from [the reference index](ReferenceLibrary.json). Promo 022 and 060 provide the distant front and rear orientations. Film 2280 provides the intake, 2284 and 2287 the pipes, 2327 the side view and 2331 the burst. The reference list and licensing boundaries are unchanged. See [marked coordinates](../cars/snot06.json), [camera registrations](../cars/snot06-camera.json) and [test limits](SnotStudy.md). The cross-plane order and exhaust parameters are engineering assumptions. No external engine recordings were added.

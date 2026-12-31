@@ -3,7 +3,7 @@
 import * as T from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {optics,broadcast} from './optics';
-import {install,lightBank} from './rig';
+import {install,lightBank,connectHeaders} from './rig';
 import tables from './env/ephemeris.json';
 const renderer=new T.WebGLRenderer({alpha:false,antialias:true,preserveDrawingBuffer:true});
 renderer.toneMapping=T.ACESFilmicToneMapping;
@@ -71,6 +71,10 @@ function swatchTest(root){
 window.mount=async({id,tag,width,tune})=>{
  if(car){scene.remove(car.root);dispose(car.root);car=null;}
  renderer.setSize(width,Math.round(.6*width));
+ if(id===3&&tag!=='live'){
+   const wasm=await fetch('/engine');
+   connectHeaders((await WebAssembly.instantiate(await wasm.arrayBuffer())).instance.exports);
+ }
  const raw=await fetch('/car/'+tag);
  if(!raw.ok)throw Error('Vehicle unavailable');
  const data=await loader.parseAsync(await raw.arrayBuffer(),'');
@@ -104,7 +108,7 @@ window.take=({shot,mode,seconds,fx,swatches})=>{
  const {driver:d,root}=car;
  aim(shot.camera);
  if(car.tune)car.tune(swatches);
- const preview=true;
+ const preview=mode!=='lift'&&mode!=='part';
  const night=mode!=='day'?1:0,demo=mode==='jet'?1:mode==='brake'?2:0;
  const lights=mode==='off'||!night?0:2;
  renderer.toneMappingExposure=night?1.198:1.027;
@@ -116,7 +120,16 @@ window.take=({shot,mode,seconds,fx,swatches})=>{
  key.color.setHex(night?0xcbdcff:0xffefd9);
  if(night)key.position.fromArray(tables.moon.direction);else key.position.set(4,6,2);
  scene.environmentIntensity=night?.343:.84;
- d.update(camera,seconds,night,new Float32Array(34),new Float32Array(24),preview,demo,true,lights,0,0,[0,0,0,0],false);
+ // Controlled overrun and part throttle at a fixed road speed, through
+ // the same telemetry path as the race. No steering or suspension in this rig.
+ const vehicle=new Float32Array(34),engine=new Float32Array(24);
+ if(!preview){
+   vehicle[2]=32;vehicle[17]=.67;
+   engine[0]=mode==='part'?.25:.083;
+   engine[3]=mode==='lift'?.17:0;
+   engine[5]=(seconds*.67*128*Math.PI*2)%(4*Math.PI);
+ }
+ d.update(camera,seconds,night,vehicle,engine,preview,demo,true,lights,0,0,[0,0,0,0],false);
  root.updateMatrixWorld(true);
  bank([car],origin,seconds,night);
  if(fx&&!renderer.extensions.has('EXT_color_buffer_float'))throw Error('HDR unavailable');

@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 19:43 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 31 December 2026 at 20:09 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## Original scope
 
@@ -259,3 +259,7 @@ Finish the G11 source audit. Then test the older side opening on the 4.3 with th
 - [x] Check Wingo’s optics, wing joints, blink surface and two lens settings. Both master and race exports passed the geometry and screen checks.
 - [ ] Inspect Snot Rod’s blower, exposed drive, hot outlets and rear tyres against the locked library. Continue with Lightning McQueen, Sally, Doc and The King. Check Wingo’s window reflections, film glare, flame shape and blades again in the moving race scene.
 - [ ] Keep one Drive sheet per changed car every half hour. Put the full Three.js ZIP on Drive for each actual checkpoint, with its site link, and retain all earlier assignments.
+
+#### 20:09 UTC · Snot Rod · blower and eight separate exhaust pulses
+
+All four tuner candidates have paired reports and testable meshes. Continue the other four supplied cars with Lightning McQueen, Sally, Doc Hudson and The King. Revisit the 2327 side view using the suspension pose before moving the pipes. Keep the estates, road cars, mechanical audio and engine bay work, realistic handling and reference-based circuit work open. Continue Drive checks and half-hour reports. Upload the complete Three.js project as a ZIP at every numbered checkpoint and verify every part before marking it delivered.

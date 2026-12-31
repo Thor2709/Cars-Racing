@@ -95,6 +95,7 @@ def export(i,sz):
   if label not in used:continue
   if label in ('Eyelid','Lid edge','Brow underside','Brow bead'):key='Eyelid assembly'
   elif not light:key='Metal and rubber'
+  elif label=='Shaft':key='Intake spindle'
   elif label in ('Deck brake','Deck lenses'):key='Tail on deck'
   elif label=='Centre brake':key='Tail at roof'
   elif label in ('Brake','Stop'):key='Tail and brake'
@@ -124,6 +125,8 @@ def export(i,sz):
   z=mat(key,P.pop('rough',.32),P.pop('metal',.09),P.pop('coat',.3))
   z['pbrMetallicRoughness'].update(baseColorTexture=embed(pic,key))
   if 'pbr' in P:z['pbrMetallicRoughness']['metallicRoughnessTexture']=embed(P.pop('pbr'),key+' PBR')
+  if key=='Butterfly lacquer' and i==3:
+   z.update(emissiveFactor=[.144,.159,.088],emissiveTexture=z['pbrMetallicRoughness']['baseColorTexture'])
   if key=='Registration' and i==2:
    z.update(emissiveFactor=[.16,.529,.19],emissiveTexture=z['pbrMetallicRoughness']['baseColorTexture'])
   if key=='Registration' and i==0:

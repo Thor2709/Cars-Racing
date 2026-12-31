@@ -118,6 +118,7 @@ def rebuild(b):
   if i==5:u+=.004*np.exp(-(t/.31)**2)-.002*np.sin(3.5*t)
   if i==2:u-=.004*np.cos(t*4)
   if i==1:u+=.003*np.sin(t*3)
+  if i==3:u+=.005*q*np.sin(2.7*t)
   return u,h*q**.77
  # Both lips share a continuous row of vertices beyond the two dimples.
  def lip(upper):
@@ -244,6 +245,15 @@ def expressions(b):
    else:
     shift=-corner*1.37*(t*t-.241)+closure*dy+.006*t
     stretch=-.042
+   if i==3:
+    # Race expression uses the open arched mouth in the road shot.
+    # Narrow it for concentration and lift the corners for a grin.
+    if j:
+     shift=.111*(u*u-.422)-.174*dy-.003*u
+     stretch=.077
+    else:
+     shift=-.012*(u*u-.129)-.228*dy+.003*u
+     stretch=-.036
    d[j,:,0]=strength*stretch*x
    d[j,:,1]=strength*shift
    tangent=[.16,.053,.152,.664,0,.42][i]
@@ -266,4 +276,3 @@ def expressions(b):
   assert np.all(np.linalg.det(jac)>.031)
   norm[:,active]=unit(np.einsum('knba,nb->kna',np.linalg.inv(jac),n[active]))
   b.mouth[id(v)]=(delta,norm)
-

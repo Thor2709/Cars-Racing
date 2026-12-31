@@ -75,6 +75,11 @@ void main(){
       gas+=mix(veil,hot,.457)*smoothstep(.63,.91,flare)*(.36+.792*disk)*outer;
       // Keep a blue, nearly cylindrical injection cone just past the lip.
       gas+=hot*.911*(1.-smoothstep(.151,.206,r))*(1.-smoothstep(.079,.26,t));
+      #ifdef SIDE_BANK
+      // Retain luminous gas between the narrow flame fronts. The envelope
+      // is still sampled through the turbulent field and fades at the tip.
+      gas+=veil*(.051+.439*t)*outer*(.61+.862*disk);
+      #endif
       light+=thru*dt*gas*fade*.79;
       thru*=exp(-dt*fade*outer*1.63);
     }
@@ -88,7 +93,7 @@ const jets=[
   [[.009,1.33,6.7],[1.19,.019,3.4],[3.93,.067,5.]],
   [[.186,3.4,6.5],[.007,.43,4.15],[.037,3.14,5.78]],
   [[.021,3.58,4.8],[.066,3.83,.083],[1.06,4.57,.018]],
-  [[8.1,7.9,4.69],[4.6,.714,.008],[5.1,2.14,.018]],
+  [[6.4,5.93,2.19],[4.88,.598,.002],[5.28,2.36,.003]],
 ];
 const V=T.Vector3;
 const forward=new V(0,0,1);
@@ -97,13 +102,13 @@ export function flame(body,id,slot,port){
  const [inside,outer,tip]=jets[id];
  const center=new V(x,y,z);
  const u={
-   burst:{value:id===2?1.816:id===0?1.12:.731},phase:{value:0},seed:{value:slot*2.193+id*.528},
+   burst:{value:id===2?1.816:id===0?1.12:id===3?1.71:.731},phase:{value:0},seed:{value:slot*2.193+id*.528},
    strength:{value:1},rake:{value:0},slender:{value:1},
    hot:{value:new V(...inside)},body:{value:new V(...outer)},veil:{value:new V(...tip)}
  };
  const mat=new T.ShaderMaterial({
    transparent:true,depthWrite:false,blending:T.AdditiveBlending,
-   uniforms:u,vertexShader,fragmentShader,defines:{SLICES:id===3?18:26}
+   uniforms:u,vertexShader,fragmentShader,defines:{SLICES:id===3?27:26,...(id===3?{SIDE_BANK:1}:{})}
  });
  const fire=new T.Mesh(new T.BoxGeometry(2,2,1).translate(0,0,.5),mat);
  const normal=new V(nx,ny,nz).normalize(),direction=normal.clone();
@@ -112,23 +117,28 @@ export function flame(body,id,slot,port){
  fire.position.copy(center).addScaledVector(normal,-.012);
  fire.renderOrder=3;
  body.add(fire);
- return function(t,amount,speed,dark){
-    fire.visible=amount>.022;
+ return function(t,amount,speed,dark,energy=1){
+    fire.visible=amount>.022&&(id!==3||energy>.114);
     if(!fire.visible)return;
     const phase=slot*1.227;
     const pulse=1+.058*Math.sin(t*56.37+phase)+.101*Math.sin(t*29.62-phase*.32);
     const side=id===3;
-    const length=l*Math.pow(amount,.729)*pulse*[1.11,1.04,1.25,1.147][id];
-    const spread=r*[4.65,3.12,5.83,3.69][id]*(.52+.48*Math.sqrt(amount));
+    const length=side?l*Math.pow(amount,1.416)*(.098+1.197*Math.sqrt(energy))*pulse:
+             l*Math.pow(amount,.729)*pulse*[1.11,1.04,1.25][id];
+    const spread=side?r*(3.16+2.29*amount)*(.72+.28*energy):
+             r*[4.65,3.12,5.83][id]*(.52+.48*Math.sqrt(amount));
     fire.scale.set(spread*aspect,spread,length);
     u.slender.value=Math.min(5.9,length/spread);
     u.phase.value=t;
     u.strength.value=(.537+amount*.426)*(1.-.331*dark)*(1.+.11*Math.cos(t*31.+phase));
     if(side){
-       direction.copy(normal);direction.z+=.0131*speed;direction.normalize();
+       u.strength.value*=(1.504-.463*amount)*Math.pow(energy,.61);
+       direction.copy(normal);
+       direction.y*=.632+.442*amount;
+       direction.z+=(.0147-.0036*amount)*speed;
+       direction.normalize();
        u.rake.value=Math.sign(-nx)*Math.min(.26,speed*.0069);
     }
     fire.quaternion.setFromUnitVectors(forward,direction);
  };
 }
-

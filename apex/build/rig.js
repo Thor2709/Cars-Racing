@@ -60,6 +60,19 @@ function metallic(mat,glow,id,residue){
  });
 }
 
+// Keep this view separate from the chassis stride. The engine owns the
+// firing order and pulse envelope, and both preview and race sample it.
+let headerPulses;
+export function connectHeaders(w){
+ if(typeof w.header_output!=="function")throw Error("Missing header cycle model");
+ let sample;
+ headerPulses=(phase,hz,flash)=>{
+   const ptr=w.header_output(phase,hz,flash);
+   if(!sample||sample.buffer!==w.memory.buffer)sample=new Float32Array(w.memory.buffer,ptr,8);
+   return sample;
+ };
+}
+
 export function install({body,id,wheels,root}){
  const rig=body.userData.rig;
  if(!rig?.jets || !rig?.lamps)throw Error("Please use the matching Apex Run masters");
@@ -136,7 +149,12 @@ export function install({body,id,wheels,root}){
       lid.rotation.x=.718*(1-deployed);
       hinge.rotation.x=-1.14*(1-deployed**1.26);
     }
-    if(air)air.rotation.x=1.411*gas;
+    if(air){
+       air.rotation.x=1.411*gas;
+       // A warm band across the closed plates fades as the shaft rotates.
+       light("Butterfly lacquer",(.39+2.48*dark)*(1.-.514*gas)+.38*flash);
+       light("Intake spindle",.34+1.52*dark+.36*flash);
+    }
     if(pulley)pulley.rotation.z=preview?t*(11.+gas*38.):d[5];
     const focus=preview?(demo===2?.94:demo===1?.40:0.):d[6];
     const grin=preview?(demo===2?0.:demo===1?.22:.45):d[7];
@@ -159,7 +177,13 @@ export function install({body,id,wheels,root}){
       offset.value.set(delta/2.25,swivel*rake[id]*.378,1.+above*rake[id]*.68);
     }
     wiring?.update(t,near,amp,dark);
-    for (const step of flames)step(t,near?flash:0,preview?32:a[2],dark);
+    let outletEnergy;
+    if(near&&flash>.022&&id===3){
+       const hz=preview?14.+gas*86.:a[17]*128.;
+       const angle=preview?(t*hz*2.*Math.PI)%(4.*Math.PI):d[5];
+       outletEnergy=headerPulses?.(angle,hz,flash);
+    }
+    for(let j=0;j<flames.length;j++)flames[j](t,near?flash:0,preview?32:a[2],dark,outletEnergy?.[j]);
  };
  return driver;
 }
