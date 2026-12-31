@@ -8,7 +8,7 @@ Drive a surveyed reconstruction of Circuit Zandvoort in a browser. Three.js draw
 
 The 05 build updates the seven road cars, compresses the game assets losslessly and corrects the map on small screens. [Eight new film comparisons](apex/docs/FilmAngles.json) and [seven road-car comparisons](apex/docs/AngleReview.json) show where the meshes fit and where they still differ.
 
-**[Get the complete fourth checkpoint](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-04)**. Choose **Source code (zip)** and open `ThreeJS/play.html` after extraction. Keep `vehicles.js` in the same folder. Use the repository's [main branch](https://github.com/Thor2709/Cars-Racing/tree/main) to review the working files, tests and car studies.
+**[Get the complete fifth checkpoint](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-05)**. Choose **Source code (zip)** and open `ThreeJS/play.html` after extraction. Keep `vehicles.js` in the same folder. Use the repository's [main branch](https://github.com/Thor2709/Cars-Racing/tree/main) to review the working files, tests and car studies.
 
 ![BMW 730d xDrive at dawn during an eight-car race](apex/media/race/04/bmw-dawn.jpg)
 
@@ -53,6 +53,8 @@ On touchscreens drag the steering slider or enable arrows in **Settings → Driv
 - [Data, model credits and reproduction notes](apex/docs/Sources.md)
 - [Matched-camera comparisons](apex/media/film)
 - [Road-car comparisons](apex/media/road/Review) and [original 4K frames](apex/show/real)
+- [Half-hour image reports and model comparisons](apex/media/updates)
+- [Checkpoint 05 browser download test](apex/docs/Transfer05.json)
 - [Race images and setup screens from 04](apex/media/race/04)
 - [Driving tests](apex/tests) and [calibration data](apex/docs/Bench.json)
 - [In-game circuit images](apex/media/track)
