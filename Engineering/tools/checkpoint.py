@@ -68,6 +68,7 @@ if 'updates' in parts:
  fromdir(app/'media/race/08','*.jpg *.png *.json *.md')
  fromdir(app/'media/race/10','*.jpg *.png *.json *.md')
  if (app/'media/race/11').exists():fromdir(app/'media/race/11','*.jpg *.png *.json *.md')
+ if (app/'media/race/12').exists():fromdir(app/'media/race/12','*.jpg *.png *.json *.md')
  fromdir(app/'media/film/06','**/*.jpg **/*.json **/*.md')
  fromdir(app/'media/track/06','**/*.jpg **/*.png **/*.json **/*.md')
 if 'details' in parts:

@@ -39,7 +39,7 @@ def run(code,web,dest,mode='all'):
  for k,f in safe_files(P('media/updates'),('*.jpg',)):
   if '-' in code and code.split('-')[-1].isdigit() and '-'+code.split('-')[-1]+'-' in k and k.startswith('2027-01-01-'):
    src['Engineering/Images/'+k]=f
- for version in ('10','11'):
+ for version in ('10','11','12'):
   folder=P('media/race')/version
   if folder.is_dir():
    for k,f in safe_files(folder,('*.png','*.jpg','*.json','*.md')):
@@ -52,6 +52,8 @@ def run(code,web,dest,mode='all'):
    f=P('media/updates')/k
    assert f.is_file() and P(k).name==k and k.endswith('.jpg')
    src['Engineering/Images/'+k]=f
+  pdf=P('media/updates')/(k.rsplit('-',1)[0]+'-all.pdf')
+  if pdf.is_file():src['Engineering/Images/'+pdf.name]=pdf
  # Also include the research and test programs used to reproduce the analysis.
  for folder,patterns in [('tests',('*.cjs','*.js','*.py','*.rs')),('tools',('*.py','*.rs','*.cjs')),('refs',('*.psv','dynamics.py'))]:
   for k,f in safe_files(P(folder),patterns):
