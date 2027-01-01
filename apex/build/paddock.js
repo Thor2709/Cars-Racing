@@ -217,14 +217,16 @@ function bridge(b,d,g){
 }
 export function paddock(groups,m,fans){
  let rand=random(74178);
- for(let fn of [backWall,administration,loadingBay,bridge]){
+ // The persisted daylight index includes these identifiers. Minifying a
+ // function's JavaScript name must never change its entry in that index.
+ for(const [key,fn] of Object.entries({backWall,administration,loadingBay,bridge})){
    const basis=axes();
-   const b=new Builder(basis,"Paddock · "+fn.name);
+   const b=new Builder(basis,"Paddock · "+key);
    const d=new Builder(basis,b.name+" · fixtures");
    const g=guests(b,rand,fans);
    fn(b,d,g,rand);
    groups.save(b,m,512);
    groups.save(d,m,148);
-   g.finish(fn.name);
+   g.finish(key);
  }
 }

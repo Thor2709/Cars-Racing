@@ -1,12 +1,16 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 06:10 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 06:44 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
 [Checkpoint 05](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 15 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
 
 ## Current work for 06
+
+- [x] [One download phase](Startup06.md) · Request all race and 4K models, track, imagery, sound assets and lighting at startup. Repeat the disconnected browser test on each release.
+
+- [x] [Turn 9 shoulders](TurnNine06.md) · Rebuild the apex and two adjoining edges from 8,111 lidar returns, compare 17 pairs and update the clubhouse, dune and daylight.
 
 - [x] [Slotemaker and the crest](Crest06.md) · Fit the roof and road separately and together, update the club, marshal stations and branch, and record 19 matched camera pairs. Extend grass over the remaining face of the bank.
 
@@ -401,3 +405,10 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 
 - [x] Trace the roof and crest, rebuild the clubhouse and marshal area, update the branch and check 19 paired angles.
 - [ ] Cover the far part of the bank, check the Turn 9 kerb against the aerial map and continue along Scheivlak, Masters and the remaining corners. Carry forward the cars, sound, testing, delivery and full Three.js ZIP requirements.
+
+#### 1 January 2027 · 06:44 UTC · All downloads before the garage and a new Turn 9 profile
+
+- [x] Use the complete site asset list before gameplay. Load race and 4K cars, skies, scene and any audio data up front. Include the full download count and verify it. This replaces all earlier proposals for staggered downloads.
+- [x] Register Turn 9 from above and beside the fence. Fit the shoulders, check the actual game heights and extend vegetation below the clubhouse.
+- [x] Pass the disconnected checks with 15 cars, both detail settings, all four skies, the sky viewer and a full eight-car lap.
+- [ ] Repeat on the 17-car release. Check the coastline, Scheivlak and Masters, then the linked turns and banked finale. Preserve the complete ZIP, GitHub, site and Drive duties.

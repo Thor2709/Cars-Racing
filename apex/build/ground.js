@@ -91,6 +91,63 @@ const shader=/*glsl*/`
  tint*=1.+amount*beach*(shovel+rake-.133*machine*mower);
  tint=mix(tint,tint*vec3(.829,.849,.861),.67*beach*amount);
  detail*=1.+amount*beach*.283;
+ // At nine, the cut through the outside shoulder opens into the
+ // gravel. Quantities below use station and metres from the road edge.
+ if(along>1996. && along<2344. && dEdge<42.){
+   float nine=smoothstep(1996.,2031.,along)*(1.-smoothstep(2321.,2344.,along))*amount;
+   float d=max(0.,abs(localGround.y)-localGround.w);
+   float wobble=.467*edgeGrain+.631*moisture+.396*hoarfrost+.458*infield.x;
+   float ll=along+.248*wobble;
+   float dd=d+.393*wobble;
+   float blight=clamp(.52+.42*hoarfrost+1.38*edgeGrain-.36*infield.y,.0,1.);
+   vec3 scrub=mix(vec3(.033,.044,.008),vec3(.154,.093,.03),blight);
+   scrub*=clamp(.947+edgeGrain*.94+moisture+.24*hoarfrost,.39,1.74);
+   vec3 chalk=vec3(.427,.352,.275)*clamp(.937+1.14*(grain.g-.5)+wobble*.44,.25,1.45);
+   vec3 ballast=vec3(.317,.293,.271)*clamp(.987+1.221*(rock.g-.5)+.28*moisture+shovel*.55+rake-.027*machine*mower,.38,1.54);
+   if(localGround.y<0.){
+     float start=2193.2-.59*d;
+     float cut=2208.2-.93*d+.013*d*d;
+     float heel=2279.-.164*d;
+     float boundary=min(ll-start,cut-ll);
+     float blur=.077+.559*dS+.226*bandWidth;
+     float pitch=smoothstep(-blur,blur,boundary);
+     float path=3.02+1.79*smoothstep(2210.,2241.,ll)-.33*smoothstep(2253.,2276.,ll);
+     float gritEdge=smoothstep(path-.5,path+.51,dd);
+     float entry=smoothstep(2067.,2088.,ll);
+     float channel=smoothstep(-blur,blur,min(ll-cut,heel-ll));
+     float margin=mix(2.4,.135,smoothstep(2196.,2214.,ll));
+     vec3 hardpan=mix(chalk*.87,scrub,smoothstep(margin-.371,margin+.571,dd));
+     hardpan=mix(hardpan,tint,smoothstep(10.78,13.87,dd));
+     float old=1.-smoothstep(1.726,2.48,dd);
+     float seeds=smoothstep(.39,.72,wobble+.23*blight)*(1.-old);
+     vec3 run=mix(chalk*(1.-old*.164),scrub,seeds);
+     run=mix(run,ballast,gritEdge);
+     run*=1.-.168*exp(-3.*abs(dd-path-.484));
+     vec3 plane=mix(mix(tint,ballast,beach*.783),hardpan,entry*(1.-smoothstep(2275.,2282.,ll)));
+     plane=mix(plane,run,channel);
+     vec3 black=vec3(.019,.0195,.024)*clamp(1.+(tram.g-.5)*1.52+.23*hoarfrost,.47,1.62);
+     float bend=abs(ll-2204.1+.68*d-.004*d*d);
+     black*=1.-.492*exp(-4.6*abs(bend-.839));
+     plane=mix(plane,black,pitch);
+     float wear=1.-smoothstep(24.,39.,d);
+     tint=mix(tint,plane,nine*wear);
+     detail=mix(detail,mix(rock.rb-rock.gg,tram.rb-tram.gg,pitch)*1.91,nine*wear*(channel*gritEdge+pitch*(1.-channel*gritEdge)));
+   }else{
+     float trail=9.34-1.69*smoothstep(2151.,2183.,ll)-1.56*smoothstep(2209.,2225.,ll)+3.34*smoothstep(2270.,2309.,ll);
+     float span=1.143+1.148*exp(-.0025*(along-2152.)*(along-2152.));
+     float wear=1.-smoothstep(span*.27,span+.41,abs(dd-trail));
+     float dip=1.-smoothstep(.43,1.814,abs(dd-trail-.647));
+     float slip=1.-smoothstep(.64,2.6,abs(dd-trail-(2152.-ll)*.686));
+     wear=max(wear,max(.418*dip,slip*smoothstep(2131.,2141.,ll)));
+     float base=1.-smoothstep(6.,10.1,dd);
+     vec3 hill=mix(scrub*1.311,scrub,base);
+     float shoulder=smoothstep(2082.,2113.,along)*(1.-smoothstep(2321.,2334.,along));
+     hill=mix(hill,chalk,wear*clamp(.805+.521*wobble,.284,.98));
+     float pad=max(abs(ll-2150.)-2.64,abs(dd-22.4)-2.7);
+     hill=mix(hill,vec3(.144,.14,.134)*(.45+tram.g),1.-smoothstep(.14,.871,pad));
+     tint=mix(tint,hill,shoulder*nine*(1.-smoothstep(21.,39.,d))*.942);
+   }
+ }
  // A shallow compacted patch connects the foot of the temporary
  // grand wheel to the surveyed terrain. Feather out at its edges.
  vec2 festival=xz-vec2(95.22,1420.77);
@@ -144,11 +201,11 @@ const shader=/*glsl*/`
    tint=mix(tint,turfMark,.86*band*crestFade);
    float openFoot=smoothstep(5.45,6.3,nearEdge)*(1.-smoothstep(8.77,9.92,nearEdge));
    if(localGround.y>0.){
-     float fall=smoothstep(7.442,10.54,nearEdge)*(1.-smoothstep(13.976,15.652,nearEdge));
-     float heightCut=smoothstep(1008.,1031.,along)*(1.-smoothstep(1103.,1112.,along));
+     float fall=smoothstep(7.442,10.54,nearEdge)*(1.-smoothstep(13.976,15.652,nearEdge-12.611*smoothstep(697.,702.,xz.x)));
+     float heightCut=smoothstep(1008.,1031.,along)*(1.-smoothstep(1111.,1122.,along));
      float corrugation=sin(5.11*along+.67*side+3.42*harsh);
      float opening=1.-smoothstep(.921,2.847,abs(along-1113.24+.23*(nearEdge-5.)+.51*harsh));
-     vec3 bankTone=vec3(.113,.064,.023)*clamp(.845+1.383*edgeGrain+.318*hoarfrost+.117*corrugation,.286,1.954);
+     vec3 bankTone=vec3(.061,.031,.01)*clamp(.845+1.383*edgeGrain+.318*hoarfrost+.117*corrugation,.286,1.954);
      tint=mix(tint,bankTone,fall*heightCut*crestFade*(1.-opening)*.948);
      vec3 pathTone=vec3(.069,.053,.042)*(.786+.536*tram.g+.234*infield.y);
      tint=mix(tint,pathTone,crestFade*clamp(.673*openFoot+.442*opening*smoothstep(2.77,4.59,nearEdge),0.,.921));

@@ -40,8 +40,8 @@ async function getHD(id,signal){
   }
   return buf;
 }
-// Model downloads are demand-driven. A fast vehicle change cannot install
-// the previous model on a different car. The 4K edition stays opt-in.
+// Detailed models are downloaded up front. Install only the current selection
+// on the GPU, even if the player changes cars during local decoding.
 export function garage(scene,shades,mirrors,refresh,eager){
   const fleet=new Array(specs.length);
   const standard=new Map(),queue=new Map(),retired=[];
@@ -90,8 +90,8 @@ export function garage(scene,shades,mirrors,refresh,eager){
       hd=-1;
     }
     status.disabled=false;
-    status.textContent="Load 4K";
-    status.title=full?.[chosen]?"Load full geometry and 4K materials":"Select "+masterNames[chosen]+" from the Masters folder";
+    status.textContent=full?.[chosen]?"Use 4K":"Load 4K";
+    status.title=full?.[chosen]?"Use the downloaded 4K model":"Select "+masterNames[chosen]+" from the Masters folder";
     refresh();
   }
   async function high(){
@@ -100,8 +100,8 @@ export function garage(scene,shades,mirrors,refresh,eager){
     if(!full?.[id]&&!local.has(masterNames[id]))return;
     const controller=job=new AbortController();
     const {signal}=controller;
-    status.textContent="Loading…";
-    status.title="Cancel the 4K download";
+    status.textContent="Preparing…";
+    status.title="Cancel preparing the 4K model";
     try{
       const buf=await getHD(id,signal);
       if(signal.aborted)return;

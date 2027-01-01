@@ -106,7 +106,7 @@ function compile(){
  execFileSync(work+'/trace',[work+'/mesh',work+'/output'],{stdio:'inherit'});
 }
 function replace(file){fs.renameSync(file+'.next',file);}
-const code=buildSync({stdin:{resolveDir:base,contents:main,loader:'js'},write:false,target:'es2022',platform:'node',bundle:true,loader:{'.bin':'binary','.webp':'empty'}}).outputFiles[0].text;
+const code=buildSync({stdin:{resolveDir:base,contents:main,loader:'js'},write:false,minify:process.argv.includes('--minify'),target:'es2022',platform:'node',bundle:true,loader:{'.bin':'binary','.webp':'empty'}}).outputFiles[0].text;
 try{
  Function('require','base','work','check','compile','replace',code)(require,base,work,check,compile,replace);
 }finally{fs.rmSync(work,{recursive:true,force:true});}

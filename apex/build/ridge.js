@@ -103,7 +103,7 @@ function dining(b,d,g,rng){
  // across a sewn panel. Span breaks coincide with the steel poles in e008.
  const ends=[.499,5.46,10.074,15.049,19.742,24.74,29.644];
  const low=-10.148,high=-2.256;
- const shade=[0xcc301c,0xc5301e,0xbb3017,0xc72e1b];
+ const shade=[0xd3351d,0xcc331c,0xce311d,0xd1311b];
  const knot=(i,j)=>{
    let a=ends[i],x=j===0?low:high;
    let h=j===0?[3.171,3.469,3.044,3.344,3.169,3.368,3.104][i]:3.223+.112*Math.cos(i*3.21);
@@ -129,8 +129,9 @@ function dining(b,d,g,rng){
      const x=low+(high-low)*t;
      const dr=(r-.54)*1.92,dt=(t-.4)*2.04;
      const d=Math.sqrt(dr*dr+dt*dt+.014);
-     const lifted=2.39*Math.max(0,1.07-d)**2;
-     const rise=lifted-.235*Math.sin(2*Math.PI*r)**2-.18*Math.sin(Math.PI*t);
+     // Broader fabric radius leaves less of a gap behind each peak.
+     const lifted=1.728*Math.max(0,1.144-d)**1.39;
+     const rise=lifted-.382*Math.sin(2*Math.PI*r)**2-.139*Math.sin(Math.PI*t);
      return [u,(1-t)*edge(0)+t*edge(1)+rise,x];
    };
    const front=sample(.54,.4);
@@ -139,7 +140,12 @@ function dining(b,d,g,rng){
    for(let j=0;j<16;j++)for(let n=0;n<12;n++){
      let p=sample(j/16,n/12),q=sample((j+1)/16,n/12);
      b.plane(p,q,sample((j+1)/16,(n+1)/12),sample(j/16,(n+1)/12),shade[(i+(j>>2))%4]);
-     if(n===0)d.beam(p,q,.039,.047,0x741b11);
+     if(n===0){
+       d.beam(p,q,.039,.047,0x741b11);
+       const hem=([x,y,z])=>[x,y-.157,z+.034];
+       b.plane(p,q,hem(q),hem(p),shade[i]);
+       d.beam(hem(p),hem(q),.021,.031,0x8f2314);
+     }
    }
  }
  // Seats, low sofas, wicker backs, terrace lamps and tables.
@@ -245,7 +251,7 @@ function sector(blocks,m,people){
  a.box(-.589,2.843,-.187,.105,.418,.334,cream);
  a.box(-.527,2.831,-.182,.022,.216,.086,0x9d2a1d);
  for(let k=0;k<4;k++)a.box(2.178,.111+.12*k,1.874,.753,.117,.561,0x443830);
- marshal(seats,[[1115.74,6.98,1,-.22,-.976],[1114.53,7.071,1,.21,-.978]]);
+ marshal(seats,[[1114.12,6.23,1,-.22,-.976],[1112.18,6.48,1,.21,-.978]]);
  blocks.save(a,m,336);
  const z=fixture(1157.42,-1,7.37,"Slotemaker · communications");
  z.box(0,.518,0,.777,1.343,.619,0xb8b4a5,FRAME);

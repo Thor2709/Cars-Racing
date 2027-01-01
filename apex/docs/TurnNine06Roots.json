@@ -1,0 +1,26 @@
+[
+ {
+  "name": "Club",
+  "roots": 7761,
+  "shortest": 0.169,
+  "tallest": 1.031,
+  "nearest_edge": 9.4952,
+  "max_root_depth_mm": 17.4999
+ },
+ {
+  "name": "Turn 9 west",
+  "roots": 2734,
+  "shortest": 0.14,
+  "tallest": 1.659,
+  "nearest_edge": 10.5573,
+  "max_root_depth_mm": 17.4999
+ },
+ {
+  "name": "Turn 9 east",
+  "roots": 3743,
+  "shortest": 0.14,
+  "tallest": 1.667,
+  "nearest_edge": 9.5679,
+  "max_root_depth_mm": 17.4997
+ }
+]

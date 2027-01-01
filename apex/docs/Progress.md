@@ -286,3 +286,7 @@ The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 mea
 ### 1 January 2027 · 06:10 UTC · Slotemaker clubhouse and the uphill junction
 
 [Slotemaker and the climb](Crest06.md) · 38 game frames and 27 comparisons. Replaced the club walls, added the roof and terrace and revised signs at the short course branch. Comparison with a second camera showed the low dune still had sparse cover above the path. Check those plant roots in the next revision.
+
+### 1 January 2027 · 06:44 UTC · All downloads before the garage and a new Turn 9 profile
+
+[Turn 9](TurnNine06.md) and [startup](Startup06.md) · 34 matching game frames, 27 comparisons, two startup screens and a new check for the launcher. The 15-car test site is 202.51 MB up front. The offline test passed with zero later web requests. The two new wagons and refreshed fleet still require full integration. Continue through Scheivlak and Masters.

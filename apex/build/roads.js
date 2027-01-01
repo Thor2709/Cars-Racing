@@ -139,6 +139,19 @@ const street=/*glsl*/`
      pigment=mix(vec3(.661,.665,.638),pigment,smoothstep(1200.82-aa.y,1201.58+aa.y,s));
      pigment*=1.-.084*smoothstep(1210.,1221.,s)*(1.-smoothstep(1228.,1237.,s));
    }
+   // The outside lead-in has a chalked rib and a darker joint over
+   // the bridge to gravel. The inside end is bounded by a pale tail.
+   if(x<0. && s>2021. && s<2197.){
+     vec3 face=vec3(.619,.614,.568)*clamp(.93+grit*.516+speck*.682,.418,1.12);
+     pigment=mix(pigment,face,.874-.128*defect);
+     pigment*=1.-.096*ridges-.182*stripe(t-.885,.022,aa.x);
+   }
+   if(x>0. && s>2186. && s<2224.){
+     float nick=smoothstep(.139,.292,grit*1.143+speck+.097*sin(14.15*cm+3.72*s));
+     pigment=mix(pigment,vec3(.636,.623,.592),.84*smoothstep(2216.27-aa.y,2216.29+aa.y,s));
+     pigment*=1.-nick*.516-.093*t;
+   }
+   if(x<0. && s>2276. && s<2318.)pigment*=.889+.117*grit;
    float touched=1.-smoothstep(48.,126.,range);
    float hairline=1.-smoothstep(.006,.019+aa.x,abs(cm+.029*sin(s*.723)+.018*speck));
    float chipsEdge=1.-smoothstep(.025,.068+aa.y,saw);
@@ -265,6 +278,16 @@ const street=/*glsl*/`
    pigment=(pigment+.031*grit+.029*tide)*batchTint*(1.-.186*seam-.067*belt-rubber-marbles);
    pigment*=clamp(1.+mapped*.925,.583,1.29);
    finish-=.167*heat+.081*corner*line-.234*mapped+.235*tracks;
+   if(s>2036. && s<2360.){
+     float active9=smoothstep(2036.,2102.,s)*(1.-smoothstep(2322.,2360.,s));
+     float arc=(s-2206.)*.024;
+     float route=x-4.4+2.061*arc*arc-.364*arc;
+     float drag=stripe(abs(route)-.861,.127,.058+aa.x+.117*abs(arc)*aa.y);
+     float sweep=exp(-.245*route*route);
+     pigment*=mix(vec3(1.),vec3(.862,.937,1.012)*(1.-.186*sweep-.223*drag*(1.-smoothstep(1.54,2.118,abs(arc)))),active9);
+     float mark=stripe(s-2277.+.244*x,.067,aa.y+.244*aa.x);
+     pigment=mix(pigment,vec3(.552,.386,.071)*worn,mark*clamp(.758+grit+speck,.216,.911));
+   }
    float edgePaint=stripe(edge,.076,aa.x+.002);
    if(x>0. && p.y>-275. && p.y<449.){
      // Dashed convergence line on the straight and the tapered return lane past Tarzanbocht.

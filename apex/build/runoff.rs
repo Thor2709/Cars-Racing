@@ -48,7 +48,8 @@ unsafe fn ground_at(s: f32, q: &Section, x: f32) -> f32 {
 }
 unsafe fn terrain_at(s: f32, q: &Section, x: f32) -> f32 {
     let margin = x.abs() - q[5];
-    if margin <= 0.221 {
+    let scanned=sampled_edge(s,x);
+    if margin <= 0.117 || (margin<=0.221 && scanned==0.) {
         return surveyed_surface(s, q, x);
     }
     let (i, t) = sector_pair(s);
@@ -60,7 +61,8 @@ unsafe fn terrain_at(s: f32, q: &Section, x: f32) -> f32 {
     };
     let a = z(i);
     let y = a + (z(i + 1) - a) * t;
-    let w = ((margin - 0.221) * 2.1).min(1.);
+    let w = ((margin - 0.221) * 2.1).min(1.)
+        .max(scanned*edge_fade((margin-0.117)/0.237));
     surface(q, x) * (1. - w) + w * y
 }
 #[no_mangle]

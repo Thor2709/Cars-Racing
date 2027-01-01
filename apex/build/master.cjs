@@ -1,5 +1,5 @@
 // Compress the original master without resampling textures or re-quantizing
-// vertices. The limit applies per static object. Only a selected car is fetched.
+// vertices. The limit applies per static object. All blocks are fetched during startup.
 const fs=require('node:fs'),path=require('node:path'),z=require("node:zlib");
 const {createHash}=require("node:crypto");
 const {meshStreams}=require('./streams.cjs');

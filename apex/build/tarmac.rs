@@ -32,8 +32,23 @@ include!("env/gerlach.rs");
 fn gerlach_kerb(s:f32,x:f32)->bool{
     x>0. && (606.0..642.0).contains(&s)
 }
+// The Turn 9 scan includes the ramps and toes, including the negative
+// slope on the long outer shoulder. Only a small corrugation remains
+// between the sample rows. Fade back into the old ground over six metres.
+#[inline]
+fn edge_fade(u:f32)->f32{
+    let a=u.clamp(0.,1.);
+    a*a*(3.-2.*a)
+}
+#[inline]
+fn sampled_edge(s:f32,x:f32)->f32{
+    if s<2019. || s>2321. {return 0.}
+    let (lo,hi)=if x>0. {(2191.24,2219.66)}
+        else if s<2231. {(2025.,2193.)} else {(2279.,2315.)};
+    edge_fade((s-lo+6.)/6.)*edge_fade((hi+6.-s)/6.)
+}
 fn kerb_crest(s:f32,x:f32)->f32 {
-    if !gerlach_kerb(s,x){return 0.044}
+    if !gerlach_kerb(s,x){return 0.044-0.040*sampled_edge(s,x)}
     let i=T2_CREST.partition_point(|a|a.0<s).clamp(1,T2_CREST.len()-1);
     let (a,l)=T2_CREST[i-1];let (b,h)=T2_CREST[i];
     let f=((s-a)/(b-a)).clamp(0.,1.);

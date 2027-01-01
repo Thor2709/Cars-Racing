@@ -1,6 +1,7 @@
 // A separate seeded group immediately below the Slotemaker club, visible
 // from the long TV lens at the apex and the track 30 m below the terrace.
 // Height comes from the same WebAssembly profile used by the suspension.
+import strands from "./env/strand06.bin";
 import * as T from 'three';
 import {frame} from './coords';
 export function marramRoots(){
@@ -30,8 +31,8 @@ export function marramRoots(){
  }
  return new Uint16Array(packed);
 }
-export function marram(scene,source,plane){
- const raw=marramRoots();
+function hillPatch(scene,source,plane,raw,name,limit){
+
  const g=new T.InstancedBufferGeometry().copy(plane);
  const points=new T.InstancedInterleavedBuffer(raw,6,1);
  g.setAttribute('seed',new T.InterleavedBufferAttribute(points,4,0,false));
@@ -45,13 +46,33 @@ export function marram(scene,source,plane){
    vertexShader:source.vertexShader,
    fragmentShader:source.fragmentShader,fog:true,side:T.DoubleSide,alphaToCoverage:true
  });
- m.name="Marram on the club slope";
+ m.name=name;
  const mesh=new T.Mesh(g,m);
  mesh.matrixAutoUpdate=false;mesh.name=m.name;
  scene.add(mesh);
  return (camera,detail)=>{
-   const radius=detail?343:88;
+   const radius=detail?limit:86;
    mesh.visible=box.distanceToPoint(camera.position)<radius;
    m.uniforms.viewRadius.value=radius;
  };
+}
+
+export function bankSeeds(){
+ const raw=new DataView(strands.buffer,strands.byteOffset,strands.byteLength),groups=[];
+ let i=0;
+ while(i<strands.length){
+   const count=raw.getUint32(i,true);i+=4;
+   if(count===0||i+count*12>strands.length)throw Error("Grass survey group");
+   const start=strands.byteOffset+i;
+   const arr=start%2?new Uint16Array(strands.slice(i,i+count*12).buffer):new Uint16Array(strands.buffer,start,count*6);
+   groups.push(arr);i+=count*12;
+ }
+ if(groups.length!==3)throw Error("Grass survey count");
+ return groups;
+}
+export function marram(scene,source,plane){
+ const groups=[marramRoots(),...bankSeeds()];
+ const names=["Club slope","East face","Turn 9 west","Turn 9 east"];
+ const layers=groups.map((g,i)=>hillPatch(scene,source,plane,g,names[i],i>1?234:343));
+ return (cam,high)=>{for(const update of layers)update(cam,high);};
 }

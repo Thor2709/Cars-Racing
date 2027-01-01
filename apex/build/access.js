@@ -14,7 +14,12 @@ export async function attachExposure(data,blocks,fans){
  const raw=new Uint8Array(buffer);
  const size=new DataView(buffer).getUint32(0,true);
  const expected=JSON.parse(new TextDecoder().decode(raw.subarray(4,size+4)));
- if(JSON.stringify(expected)!==JSON.stringify(all.map(descriptor)))throw Error("Sky access needs rebuilding for these structures");
+ const actual=all.map(descriptor);
+ const mismatch=expected.findIndex(([k,n],i)=>actual[i]?.[0]!==k||actual[i]?.[1]!==n);
+ if(mismatch!==-1||expected.length!==actual.length){
+    const k=mismatch===-1?expected.length:mismatch;
+    throw Error("Sky access needs rebuilding for group "+k+" "+JSON.stringify(expected[k])+" / "+JSON.stringify(actual[k]));
+ }
  let pos=size+4;
  for(const mesh of all){
    const g=mesh.geometry,count=descriptor(mesh)[1];

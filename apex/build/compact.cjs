@@ -1,4 +1,4 @@
-// Encoders used during the build. Asset priority stays identical to checkpoint 04.
+// Encoders used during the build. Network policy is set in site.cjs.
 // Each candidate must reconstruct the complete original, including each JPEG.
 const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process");
 const os=require("node:os"),z=require("node:zlib"),crypto=require("node:crypto");

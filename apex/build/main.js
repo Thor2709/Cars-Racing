@@ -49,6 +49,8 @@ async function run() {
   let hour=0,dark=0,high=true;
   const keys={};
   const reviewMode=new URLSearchParams(location.search).has('review');
+  // The review camera may prepare every model on the GPU. This option
+  // affects scene allocation only. Networking finished in the launcher.
   const eager=reviewMode&&!location.search.includes("stream");
   let dirty = true;
   let chosen = 0,

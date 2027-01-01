@@ -31,7 +31,7 @@ fn height(s:f32, q: &Section, sign: i32, x: f32, u: f32) -> f32 {
         let width = q[if sign < 0 { 9 } else { 10 }];
         0.006 + (width / 0.34).min(1.) * kerb_crest(s,x) * (u * std::f32::consts::PI).sin()
     };
-    if sign != 0 && gerlach_kerb(s,x) {
+    if sign != 0 && (gerlach_kerb(s,x) || sampled_edge(s,x)>0.) {
         // Sample the complete toe and substrate, like each tyre in the dynamics model.
         return unsafe { ground_at(s,q,x) } + curb;
     }
@@ -84,7 +84,7 @@ pub unsafe extern "C" fn build_sector(sector: usize, sign: i32) -> usize {
                     sign as f32 * kerb_crest(station,lateral) * std::f32::consts::PI * (t * std::f32::consts::PI).cos()
                         / q[width_idx].max(0.34);
             }
-            if sign == 1 && gerlach_kerb(station, lateral) {
+            if sign != 0 && (gerlach_kerb(station, lateral)||sampled_edge(station,lateral)>0.) {
                 // Differentiate the complete transition, including the slope at both toes.
                 cross=(deck(station,lateral+0.014)-deck(station,lateral-0.014))/0.028;
                 grade=(deck(station+0.15,lateral)-deck(station-0.15,lateral))

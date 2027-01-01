@@ -1,6 +1,5 @@
-// Static, first-party game distribution. Externalise the large files, so the
-// browser can decode textures progressively and reuse unchanged meshes on updates.
-// Offline builds use bundle.cjs and do not need any fetches.
+// Website distribution. Put every playable asset into one startup list,
+// including original detailed models and all four lighting settings.
 const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node:crypto');
 const dist=path.resolve(process.argv[2]||'dist');
 const previous=process.env.APEX_REUSE&&path.resolve(process.env.APEX_REUSE);
@@ -8,7 +7,10 @@ process.chdir(__dirname);
 const codec=require("./compact.cjs");
 const hash=b=>createHash('sha256').update(b).digest('hex').slice(0,14);
 const files=new Map();
-const z=require("node:zlib");
+function add(key,url,data,type,size=data.length,mime){
+   if(files.has(url))throw Error('Duplicate file '+key);
+   files.set(url,{key,url,type,len:data.length,size,mime,hash:createHash('sha256').update(data).digest('hex')});
+}
 function put(key,data){
  if(key.startsWith('.')||key.includes('..')||path.isAbsolute(key))throw Error(key);
  const name=path.join(dist,key);
@@ -27,104 +29,72 @@ function put(key,data){
  return './'+key+'?v='+hash(data);
 }
 const assets={name:"site-assets",setup(build){
- build.onLoad({filter:/\.(bin|wasm|glb|webp|jpg)$|circuit\.json$/},async args=>{
+ build.onLoad({filter:/\.(bin|wasm|glb|webp|jpg|jpeg|png|ogg|wav|flac|mp3|ktx2)$|circuit\.json$/},async args=>{
    const base=path.relative(__dirname,args.path).replaceAll('\\','/');
    const bytes=await fs.promises.readFile(args.path);
    const wire=codec.encode(bytes,base);
    const url=put('assets/'+base+(wire!==bytes?".ar":""),wire);
+   const key=JSON.stringify(base);
+   let expr;
    if(/\.glb$/.test(base)){
-     // Keep the 15 cars out of the critical path for the circuit.
-     return {loader:"js",contents:"export default ()=>globalThis.__apexBuffer("+JSON.stringify(url)+","+wire.length+",null,"+bytes.length+");"};
+     add(base,url,wire,'vehicle',bytes.length);
+     expr="()=>globalThis.__apexBuffer("+JSON.stringify(url)+","+wire.length+",null,"+bytes.length+")";
+   }else if(/\.(bin|wasm|json|ktx2)$/.test(base)){
+     add(base,url,wire,'scene',bytes.length);
+     const getter="globalThis.__buffers.get("+key+")";
+     expr=base.endsWith(".json")?"JSON.parse(new TextDecoder().decode("+getter+"))":getter;
+   }else{
+     const mime={jpg:"image/jpeg",jpeg:"image/jpeg",webp:"image/webp",png:"image/png",ogg:"audio/ogg",wav:"audio/wav",flac:"audio/flac",mp3:"audio/mpeg"}[base.split('.').pop()];
+     if(!mime||wire!==bytes)throw Error('Unknown texture or audio asset '+base);
+     add(base,url,wire,'image',bytes.length,mime);
+     expr="globalThis.__apexTextures.get("+key+")";
    }
-   if(/\.(bin|wasm|json)$/.test(base)){
-     files.set(base,{url,len:wire.length,size:bytes.length});
-     const getter="globalThis.__buffers.get("+JSON.stringify(base)+")";
-     return {loader:"js",contents:"export default "+(base.endsWith(".json")?"JSON.parse(new TextDecoder().decode("+getter+"))":getter)+";"};
-   }
-   return {loader:"js",contents:"export default "+JSON.stringify(url)+";"};
+   return {loader:"js",contents:"export default "+expr+";"};
  });
 }};
 (async()=>{
  await codec.ready;
- const packed=await require('esbuild').build({absWorkingDir:__dirname,entryPoints:["main.js"],target:"es2022",bundle:true,format:"esm",write:false,minify:true,plugins:[assets]});
- const url=put("game.js",packed.outputFiles[0].contents);
- const data=JSON.stringify([...files].sort((a,b)=>b[1].len-a[1].len));
- const hd=require('./master.cjs')(put,dist);
+ const packed=await require('esbuild').build({absWorkingDir:__dirname,entryPoints:["main.js"],target:"es2022",bundle:true,format:"iife",write:false,minify:true,plugins:[assets]});
+ const game=put("game.js","export function start(){\n"+packed.outputFiles[0].text+"\n}\n");
+ const masters=require('./master.cjs')((key,data)=>{
+    const url=put(key,data);
+    add(key,url,data,key.endsWith('.json')?'catalogue':'master');
+    return url;
+ },dist);
+ if(!masters.every(Boolean)||masters.length!==[...files.values()].filter(x=>x.type==='vehicle').length)throw Error('A race car or 4K source is missing');
  const runtime=codec.runtime();
- const worker=put("decode-worker.js",runtime.worker);
+ const workerURL=put("decode-worker.js",runtime.worker);
+ add("worker",workerURL,Buffer.from(runtime.worker),"worker");
  const codecURL=put("transport.wasm.gz.bin",runtime.transport);
- const start=fs.readFileSync('window.js','utf8')+runtime.helper+`
+ add("codec",codecURL,runtime.transport,"codec");
+ const credits=["Three-LICENSE","Barlow-LICENSE","Meshopt-LICENSE","Sky-LICENSE","Transport-LICENSE"].map(f=>fs.readFileSync(f,"utf8")).join("\n");
+ const licences=put("licences.txt",credits);
+ add("licences",licences,Buffer.from(credits),"licences");
+ const manifest={game,workerURL,codecURL,masters,files:[...files.values()]};
+ const start=fs.readFileSync('window.js','utf8')+runtime.helper+'\n'+require('./initial.cjs').toString()+'\nconst startupPlan='+JSON.stringify(manifest)+';\n'+`
  if(await siteClock()){
- globalThis.__apexWindow=inWindow;
- document.addEventListener('visibilitychange',inWindow);
- window.addEventListener('pageshow',inWindow);
- globalThis.__apexHD=`+JSON.stringify(hd)+`;
- globalThis.__apexBuffer=async (url,length,signal,size=length)=>{
-   for(let i=0;i<3;i++){
-     try{
-       const res=await fetch(url,{cache:i?"reload":"default",signal});
-       if(!res.ok)throw Error(url.split('?')[0]+" • HTTP "+res.status);
-       const bytes=new Uint8Array(await res.arrayBuffer());
-       if(bytes.length!==length)throw Error("Incomplete download");
-       if(size===length)return bytes;
-       if(url.split("?")[0].endsWith(".ar"))return (await reader)(bytes,size);
-       const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-       if(raw.byteLength!==size)throw Error("Incorrect size for "+url);
-       return new Uint8Array(raw);
-     }catch(e){if(i===2||signal?.aborted)throw e;}
-   }
- };
- const todo=`+data+`;
- const reader=globalThis.__apexReader=(async()=>{
-   const url=`+JSON.stringify(codecURL)+`;
-   const packed=await globalThis.__apexBuffer(url,`+runtime.transport.length+`);
-   const code=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-   return AssetReader.openReader(code,`+JSON.stringify(worker)+`);
- })();
- reader.catch(()=>{});
- const wrap=document.getElementById("load");
- const line=document.getElementById("loadline");
- const bar=document.getElementById("loadbar");
- const total=todo.reduce((s,m)=>s+m[1].len,0);
- let now=0;
- const store=globalThis.__buffers=new Map();
- function update(){
-   bar.style.width=(now/total*100).toFixed(1)+"%";
-   line.textContent=now===total?"Preparing cars and circuit":(now/1e6).toFixed(1)+" / "+(total/1e6).toFixed(1)+" MB";
- }
- async function next(){
-   while(todo.length){
-     const [k,f]=todo.shift();
-     const bytes=await globalThis.__apexBuffer(f.url,f.len,null,f.size);
-     store.set(k,bytes);
-     now+=f.len;update();
-   }
- }
- try{
-   update();
-   await Promise.all([reader,...Array.from({length:6},next)]);
-   if(inWindow())await import(`+JSON.stringify(url)+`);
-   store.clear();delete globalThis.__buffers;
- }catch(e){
-    wrap.style.flexDirection="column";
-    wrap.textContent="The game could not load. "+e.message;
-    const b=document.createElement("button");b.textContent="Retry";b.onclick=()=>location.reload();wrap.append(b);
-    console.error(e);
- }
+    document.addEventListener('visibilitychange',inWindow);
+    window.addEventListener('pageshow',inWindow);
+    try{
+       await initialDownload(startupPlan,AssetReader,inWindow);
+    }catch(e){
+       const wrap=document.getElementById('load');
+       if(wrap){
+          const message=document.createElement('p');
+          message.textContent="The game could not load. "+e.message;
+          const b=document.createElement('button');
+          b.textContent="Retry";b.onclick=()=>location.reload();
+          const group=document.createElement('div');
+          group.append(message,b);wrap.replaceChildren(group);
+       }
+       console.error(e);
+    }
  }`;
  const boot=put("launch.js",start);
- const credits=["Three-LICENSE","Barlow-LICENSE","Meshopt-LICENSE","Sky-LICENSE","Transport-LICENSE"].map(f=>fs.readFileSync(f,"utf8")).join("\n");
- put("licences.txt",credits);
- let html=fs.readFileSync('index.html','utf8')
-   .replace(/(body|title)\.woff2/g,x=>put(x,fs.readFileSync(x)))
-   .replace('<div class="logo"><i></i> LOADING ZANDVOORT</div>',`<div style="text-align:center">
-   <div class="logo"><i></i> LOADING ZANDVOORT</div>
-   <div style="height:4px;background:#2f394b;margin:24px auto 12px;width:min(78vw,348px);overflow:hidden;border-radius:8px">
-     <div id="loadbar" style="height:100%;width:0;background:#ff6325;transition:width .22s"></div>
-   </div>
-   <span id="loadline" role="status" aria-live="polite">Connecting</span></div>`)
-   .replace(/<script>\s*\/\*APP\*\/\s*<\/script>/,'<script type="module" src="'+boot+'"></script>');
- if(!html.includes('launch.js?'))throw Error('boot not installed');
+ const source=fs.readFileSync('index.html','utf8')
+   .replace(/(body|title)\.woff2/g,n=>'data:font/woff2;base64,'+fs.readFileSync(n).toString("base64"));
+ const html=require("./loading-page.cjs")(source,boot,require('./circuit.json'),masters.length);
+ if(!html.includes('launch.js?')||!html.includes('id="loadroute"'))throw Error('boot not installed');
  put('index.html',html);
- console.log('Static game built',dist,files.size,'binary assets, Three.js',JSON.parse(fs.readFileSync('node_modules/three/package.json')).version);
+ console.log('Static game built',dist,files.size,'startup assets',masters.length,'models in both sizes, Three.js',JSON.parse(fs.readFileSync('node_modules/three/package.json')).version);
 })().catch(e=>{console.error(e);process.exitCode=1});

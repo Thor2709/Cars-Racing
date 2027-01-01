@@ -3,7 +3,7 @@ Total output lines: 594
 
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 06:10 UTC
+## Development build 05 · 1 January, 06:44 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -383,6 +383,16 @@ Rebuilt the terrace using 39 points from the 3DBAG city model. Added a red stret
 The four roof ties have an RMS error of 7.89 px. The road line, kerb and wall have median offsets of 1.54, 1.75 and 2.16 px in a 955 px view. The higher junction camera is approximate. The bank looks too pale and the opening is too narrow in projection. The view from the terrace also shows how much the close crowd still needs to improve.
 
 The live private site is unchanged at 05. Include the complete Three.js ZIP, results and site link in Drive at each new playable checkpoint.
+
+### 1 January 2027 · 06:44 UTC · All downloads before the garage and a new Turn 9 profile
+
+[Comparison](../media/updates/2027-01-01-0716-17.jpg) · [Turn 9](TurnNine06.md) · [Surface test](TurnNine06Checks.json) · [Web startup](Startup06.md)
+
+Rebuilt three shoulders, the gravel apron and access road, repainted the inside kerb, planted 14,238 clumps on the dune and clubhouse bank, and checked 17 matched cameras. The local height RMS on withheld strips fell from 52.05, 79.59 and 36.08 mm to 15.06, 16.60 and 21.51 mm. The photo comparison improved at the access road, gravel boundary and club slope. The dune is now too dark, and the distant skyline remains washed out.
+
+The latest owner instruction requires every download up front. The launcher now requests the full asset list before opening the garage, including both versions of every car. The F test uses the existing 15 cars and 202.51 MB of files. A held 4K block kept the menu locked. All 90 payload hashes matched. [Offline test](Startup06Check.json) opened all 15 standard and detailed cars and all four skies. All eight cars finished a lap without any further web requests. Fixed an unrelated minification fault in the light table and replayed all 277 groups.
+
+The live site is still 05. Test the integrated 17-car build before publishing. Include the complete Three.js folder ZIP, link and report in Drive for every numbered checkpoint.
 
 ## Checkpoint 01 · Historical record
 
