@@ -1,23 +1,19 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 09:37 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 12:07 UTC. **08 A is live on the private site**, Sites version 9. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). [Play the private version](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [Download 08 A](https://drive.google.com/open?id=1mnODGyoe7tOF_bBh0FkuBO1dTCF4rdVh) · [Latest measured results](Dynamics08.md)
 
-## What is ready to play
+## Physics and sound take priority
 
-[Checkpoint 07 A](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 17 cars, seven opponents, one to 72 laps and three surface presets and four lighting choices. **B** changes tarmac before the start. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
+The owner’s latest instruction pauses improvements to car and circuit visuals, including body, environment and engine-bay art. Earlier art tasks below are retained for context and are on hold. The next priority is to test and improve the mechanical and acoustic model across all 17 cars. The stop-file convention and the January 30 site limit remain active.
 
-## Current priority · Driving physics and validation
-
-- [x] Compare the previous Rust force path and control signals with published equations, component documentation and available test data. Record provenance and limits in [the engineering study](Dynamics07.md).
-- [x] Keep 06 G for comparison and run controlled before and after tests. Cover tyres, surfaces, transient steering, temperature, brake heat and fade, kerbs, ride motion, coasting and low speed.
-- [x] Implement and publish the first pass on coupling, suspension, load-sensitive forces, pressure, wet asphalt, split-surface controls, rolling load and aerodynamic balance. Recheck all camera entries and the complete upfront download.
-- [ ] Recheck the 255/55 reference, load and camber effects and combined demand on additional tyres. Separate sliding work from recoverable deformation. Compare on a held-out construction family.
-- [ ] Recover useful pressure on uneven grip while constraining heading and edge margin. Check the straight steering case as well as both signs of a driver correction. Test yaw damping and hydraulic calibration.
-- [x] Replay the dry Rookie incident at 1,589 m and all 408 cases with a closing-speed preview. The [Q9a trial](Closing07.json) had no contacts or exits.
-- [ ] Check longer races, disturbed starts and any new tyre or brake revision before deployment.
-- [ ] Improve wet reflections and spray, then resume the road and film body comparisons, circuit surroundings, remaining course sectors and the audio and engine work below.
-- [x] Save the [07 A project, site and offline build](Checkpoint07.json).
-- [ ] Preserve one complete Three.js archive for each numbered checkpoint, the private site link and photo comparisons. Retain evidence for the latest test and distinguish it from the deployed version.
+- [x] Fit an additional tyre construction response, check 30,240 family samples and assess the limit imposed by the combined force envelope.
+- [x] Advance the coupled suspension at 600 Hz. Test dissipation, pressure and flow, body motion, pitch and roll, and add three V70 R damper modes.
+- [x] Couple wheel and pavement histories, drainage, gusts, hydraulic braking and recovery control. Repair reverse and sideways motion. Rebuild and verify the upfront package.
+- [ ] Complete the 1,632-race matrix including the earlier dry Rookie incident. The one-lap campaign has completed **170 of 1,632 races**. So far there are 1,360 finishes and 3,634 passes, 0 car contacts, 0 barrier contacts, 91 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples.
+- [ ] Compare professional simulator inputs to each car and record provenance per parameter. Separate stock, modified and fictional configurations. Identify tyre fitments, carcass data, front/rear loads, motion ratios, spring and damper rates, torsional stiffness, inertias and power curves.
+- [ ] Extend combined slip, road contact, wrap over short bumps, thermal, pressure and structural compliance. Preserve energy, frame, symmetry and numerical convergence checks. Compare controller-on and controller-off slides with measured independent data.
+- [ ] Model intake, charge, valve timing, burning, work and exhaust waves. Map bank order, gas speed and reflections to audio. Couple tyre noise to dissipated sliding work and road texture. Avoid extra network fetches. Profile CPU time, silence, clipping, pitch, phase and response to RPM and load.
+- [ ] Run user-facing offline and site checks on each release. Keep the full Three.js project, playable offline ZIP, tests, reference lists, reports, comparisons and revision links current on Drive and GitHub. Deliver the rolling update every 30 minutes and preserve complete numbered checkpoints.
 
 ## Released in 06 G and continuing work
 

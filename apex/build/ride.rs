@@ -1,3 +1,4 @@
+const RIDE_STEPS:usize=5;
 // Seven coupled vertical DOFs. Body coordinates are downward heave,
 // nose-up pitch, left-side-down roll. Each unsprung displacement is up.
 // Linearisation is about the static loaded state with preloaded springs.
@@ -29,19 +30,20 @@ fn rolling_dof(u:&[f32;4],wb:f32,tracks:[f32;2],s:f32)->(f32,f32,f32){
 }
 struct RideInput {
     mass:f32,front:f32,cg:f32,g:f32,model:usize, down_f:f32,down_r:f32,drag:f32,
-    grade:f32,
+    grade:f32,aero_side:f32,aero_roll:f32,drag_height:f32,
 }
 fn ride_step(
     data:RideInput, c:&mut State, wheels:&mut [Contact;4],modes:&[CornerState;4],
-    log:&mut [[f32;CORNER_SIZE];4],point:&[Running;4]
+    log:&mut [[f32;CORNER_SIZE];4],point:&[Running;4],
+    hardware:&mut [Cylinder;4],sensors:&mut [[f32;SHOCK_STRIDE];4],mode:usize,air:f32
 ){
-    const SUB:usize=3;
+    const SUB:usize=RIDE_STEPS;
     const H:f32=DT/SUB as f32;
-    let RideInput{mass,front,cg,g,model,down_f,down_r,drag,grade}=data;
+    let RideInput{mass,front,cg,g,model,down_f,down_r,drag,grade,aero_side,aero_roll,drag_height}=data;
     let dim=DIMS[model];let wb=dim[0];let tracks=[dim[1],dim[2]];
     let spec=factory(model);
     let sport=model<8||model==12||model==13;
-    let pitch_axis=match model{9=>0.072,10|11=>0.133,14..=16=>0.111,_=>0.093};
+    let installation=HARDPOINTS[model];
     let mut links=[LinkForce::default();4];
     let mut xs=[0.;4];let mut ys=[0.;4];
     let mut sprung=mass;
@@ -51,13 +53,17 @@ fn ride_step(
     let mut newton=[0.;4];
     let mut iv=[0.;4];
     let mut damp_heat=[0.;4];
+    let mut power=[0.;4];
     // Tangential force at the contact patches excludes grade. Aerodynamic
     // drag acts above the road and must not pitch the chassis like braking.
-    let drag_accel=drag*clamp(c.v,1.)/mass;
+    let drag_accel=drag/mass;
     let tyre_ax=clamp(c.ax+grade*9.81+drag_accel,20.);
     let ay=clamp(c.ay,22.);
+    let tyre_ay=clamp(ay-aero_side/mass,22.);
+    let pitch_axis=installation.pitch_height(tyre_ax,fitment(model,0).brake_share,
+             spec.map_or(0.5,|x|x.split),wheels,cg);
     let mut acc_pitch=mass*(cg-pitch_axis)*tyre_ax-
-        drag*clamp(c.v,1.)*(cg-0.44);
+        drag*(cg-drag_height);
     let mut roll_transfer=0.;
     for j in 0..4{
         let f=j<2;
@@ -74,7 +80,7 @@ fn ride_step(
         let side=sign_side(j);
         let direction=if f{1.}else{-1.};
         let longitudinal=-mass*pitch_axis*tyre_ax*direction/(2.*wb);
-        let geometric= -mass*share*height*ay*side/tracks[j/2];
+        let geometric= -mass*share*height*tyre_ay*side/tracks[j/2];
         roll_transfer+=geometric*(-side*tracks[j/2]*0.5);
         let nominal=spec.map_or_else(||[50100.,43000.,48400.,36600.,56400.,41300.,31800.,52800.][model],|v|v.rate(f)*(m-u)/m);
         // Effective ride rate includes the compliant tyre in series.
@@ -101,47 +107,80 @@ fn ride_step(
     }
     // Downward loads ahead of the CG generate nose-down moment.
     acc_pitch-=down_f*xs[0]+down_r*xs[2];
-    let roll_moment=mass*cg*ay-roll_transfer;
+    let roll_moment=mass*cg*ay+aero_roll-roll_transfer;
     let pitch_inertia=sprung*(0.430*wb).powi(2);
     let roll_inertia=sprung*((0.373*(tracks[0]*share+tracks[1]*(1.-share))).powi(2)+0.24*(cg-rc).powi(2));
     let (mut heave,mut pitch,mut roll)=rolling_dof(&c.travel,wb,tracks,share);
     let (mut dz,mut dp,mut dr)=rolling_dof(&c.rate,wb,tracks,share);
     for n in 0..SUB{
-        let z=std::array::from_fn::<_,4,_>(|w|c.travel[w]+wheels[w].z);
-        let mut down=sprung*(g-9.81)+down_f+down_r;
-        let mut nose=acc_pitch;
-        let mut side=roll_moment;
-        for w in 0..4{
-            let link=links[w];
-            let p=&mut wheels[w];
-            let h=initial[w]+(point[w].rough-initial[w])*(n+1)as f32/(SUB as f32);
-            let rel=c.rate[w]+p.dz;
-            let coeff=if rel>0.{link.damping_compression}else{link.damping_return};
-            // Four-C approximation on the P2. Increase damping only when
-            // the damper can oppose motion of that body corner.
-            let ratio=if model==15 {
-                if rel*c.rate[w]>0.{1.23}else{0.88}
-            }else{1.};
-            let damper=shock_force(rel,coeff*ratio,if sport{0.25}else{0.17});
-            let jounce=resilient_stop(z[w]-link.bump,241000.);
-            let rebound=resilient_stop(-z[w]-link.droop,152000.);
-            let bar=(z[w]-z[w^1])*link.bar;
-            let reaction=link.spring*z[w]+bar+damper+jounce-rebound;
-            let deflect=h-p.z+link.mass*9.81/link.kt;
-            let contact=if deflect<=0.{0.}else{(link.kt*deflect+link.cd*(iv[w]-p.dz)).max(0.)};
-            let wheel_force=contact-link.mass*9.81-link.mu*(g-9.81)-reaction-link.direct;
-            p.dz=clamp(p.dz+H*wheel_force/link.mu,7.);
-            p.z=clamp(p.z+H*p.dz,0.19);
-            newton[w]+=contact/SUB as f32;
-            down-=reaction;nose+=xs[w]*reaction;side+=ys[w]*reaction;
-            damp_heat[w]+=damper*rel/SUB as f32;
+        // Predict midpoint velocities, then evaluate the whole chassis
+        // again from the same initial state. Advance the fluid, controller
+        // and heat store exactly once. Road and tyre deflection refer to
+        // the same instant on the 120 Hz linearly sampled profile.
+        let mut hub=std::array::from_fn::<_,4,_>(|w|wheels[w].dz);
+        let mut rate=c.rate;
+        let mut down=0.;
+        let mut nose=0.;
+        let mut side=0.;
+        for pass in 0..2{
+            let z=std::array::from_fn::<_,4,_>(|w|
+                c.travel[w]+wheels[w].z+0.5*H*(rate[w]+hub[w]));
+            down=sprung*(g-9.81)+down_f+down_r;
+            nose=acc_pitch;
+            side=roll_moment;
+            for w in 0..4{
+                let link=links[w];
+                let p=&mut wheels[w];
+                let h=initial[w]+(point[w].rough-initial[w])*(n as f32+0.5)/(SUB as f32);
+                let rel=rate[w]+hub[w];
+                let mut leg=hardware[w];leg.init(air,mode);
+                let scale=if model==15{
+                    leg.four_c(c.rate[w],p.dz,tyre_ax.hypot(ay),mode)
+                }else{1.};
+                let shock=leg.stroke(installation,w/2,c.travel[w]+p.z,rel,
+                      [link.damping_compression,link.damping_return],if sport{0.25}else{0.17},
+                      scale,air,c.v,H);
+                let spring=installation.spring_force(w/2,z[w],link.spring);
+                let damper=shock.wheel;
+                let jounce=resilient_stop(z[w]-link.bump,241000.);
+                let rebound=resilient_stop(-z[w]-link.droop,152000.);
+                let bar=(z[w]-z[w^1])*link.bar;
+                let reaction=spring+bar+damper+jounce-rebound;
+                let deflect=h-(p.z+0.5*H*hub[w])+link.mass*9.81/link.kt;
+                let contact=if deflect<=0.{0.}else{(link.kt*deflect+link.cd*(iv[w]-hub[w])).max(0.)};
+                let wheel_force=contact-link.mass*9.81-link.mu*(g-9.81)-reaction-link.direct;
+                down-=reaction;nose+=xs[w]*reaction;side+=ys[w]*reaction;
+                let next=clamp(p.dz+H*wheel_force/link.mu,7.);
+                if pass==0{
+                    hub[w]=0.5*(p.dz+next);
+                    continue
+                }
+                hardware[w]=leg;
+                p.z=clamp(p.z+0.5*H*(p.dz+next),0.19);
+                p.dz=next;
+                newton[w]+=contact/SUB as f32;
+                damp_heat[w]+=shock.dissipation/SUB as f32;
+                power[w]+=shock.power/SUB as f32;
+                if n+1==SUB{
+                    sensors[w]=[z[w],shock.shaft_travel,shock.shaft_velocity,shock.ratio,spring,
+                        damper,if model==15{leg.spool}else{-1.},leg.temperature,shock.elastic,damp_heat[w],
+                        power[w],pitch_axis/cg.max(0.05)];
+                }
+            }
+            if pass==0{
+                let mz=dz+0.5*H*down/sprung;
+                let mp=dp+0.5*H*nose/pitch_inertia;
+                let mr=dr+0.5*H*side/roll_inertia;
+                for w in 0..4{rate[w]=mz-xs[w]*mp-ys[w]*mr;}
+            }
         }
-        dz=clamp(dz+H*down/sprung,3.25);
-        dp=clamp(dp+H*nose/pitch_inertia,2.84);
-        dr=clamp(dr+H*side/roll_inertia,3.6);
-        heave=clamp(heave+H*dz,0.154);
-        pitch=clamp(pitch+H*dp,0.141);
-        roll=clamp(roll+H*dr,0.211);
+        let vz=clamp(dz+H*down/sprung,3.25);
+        let vp=clamp(dp+H*nose/pitch_inertia,2.84);
+        let vr=clamp(dr+H*side/roll_inertia,3.6);
+        heave=clamp(heave+0.5*H*(dz+vz),0.154);
+        pitch=clamp(pitch+0.5*H*(dp+vp),0.141);
+        roll=clamp(roll+0.5*H*(dr+vr),0.211);
+        dz=vz;dp=vp;dr=vr;
         for w in 0..4{
             c.travel[w]=heave-xs[w]*pitch-ys[w]*roll;
             c.rate[w]=dz-xs[w]*dp-ys[w]*dr;
@@ -172,23 +211,25 @@ mod body_response{
             let mut wheels=[Contact::default();4];
             let modes=[CornerState::start();4];
             let mut log=[[0.;CORNER_SIZE];4];
+            let mut hardware=[Cylinder::default();4];
+            let mut sensors=[[0.;SHOCK_STRIDE];4];
             let mut wheelpath=[Running::default();4];
             for w in 0..4{wheelpath[w].radius=DIMS[id][3+w]}
             let f=factory(id).map_or(0.5, |c|c.balance);
             let m=vehicle_mass(id);
             let cg=factory(id).map_or(0.48,|c|c.h_cg);
-            let input=||RideInput{mass:m,front:f,cg,g:9.81,model:id,down_f:0.,down_r:0.,drag:0.,grade:0.};
+            let input=||RideInput{mass:m,front:f,cg,g:9.81,model:id,down_f:0.,down_r:0.,drag:0.,grade:0.,aero_side:0.,aero_roll:0.,drag_height:0.44};
             for n in 0..660{
                 if n==0{wheelpath[0].rough=0.032;}
                 if n==9{wheelpath[0].rough=0.;}
-                ride_step(input(),&mut st,&mut wheels,&modes,&mut log,&wheelpath);
+                ride_step(input(),&mut st,&mut wheels,&modes,&mut log,&wheelpath,&mut hardware,&mut sensors,1,20.);
                 assert!(wheels.iter().all(|q|q.fz.is_finite()&&q.fz>=0.));
             }
             assert!(st.heave.abs()<0.0001&&st.roll.abs()<0.0001&&st.pitch.abs()<0.0001);
             let total=||wheels.iter().map(|q|q.fz).sum::<f32>();
             assert!((total()-m*9.81).abs()<2.);
             st.ax= -6.;st.ay=4.;
-            for _ in 0..720{ride_step(input(),&mut st,&mut wheels,&modes,&mut log,&wheelpath);}
+            for _ in 0..720{ride_step(input(),&mut st,&mut wheels,&modes,&mut log,&wheelpath,&mut hardware,&mut sensors,1,20.);}
             let error=wheels[0].fz+wheels[1].fz-m*(9.81*f+6.*cg/DIMS[id][0]);
             let roll=(wheels[0].fz-wheels[1].fz)*DIMS[id][1]*0.5+
                      (wheels[2].fz-wheels[3].fz)*DIMS[id][2]*0.5;

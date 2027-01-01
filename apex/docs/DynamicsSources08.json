@@ -1,0 +1,1669 @@
+{
+  "project": "Apex Run",
+  "stage": 8,
+  "scope": "Selected public engineering and test references checked during the dynamics study. A digest identifies the response used. Hosts may update it. Model, circuit and asset sources are catalogued separately.",
+  "count": 182,
+  "references": [
+    {
+      "id": "sapTire",
+      "topic": "Transient response",
+      "title": "Alcázar Vargas et al. Modeling of the Influence of Operational Parameters on Tire Lateral Dynamics, Sensors 22 (2022), 6380",
+      "usage": "Reference tyre only. Speed and normal-load dependence of relaxation length and load-dependent cornering stiffness. Equations 6 and 7.",
+      "url": "https://www.mdpi.com/1424-8220/22/17/6380",
+      "sha256": "208b394f46d31db99d5df6d5c73e17aceb3504a2b3aadaddeffd271cf9ec907e",
+      "bytes": 621830
+    },
+    {
+      "id": "chronoTire",
+      "topic": "Tyre models",
+      "title": "Project Chrono: Tire models",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://api.projectchrono.org/wheeled_tire.html",
+      "sha256": "14cfaf022cf12f9170662d2cd900ac106c8ef8a85588cff3a5fa064733cd3f9c",
+      "bytes": 47456
+    },
+    {
+      "id": "chronoTmeasy",
+      "topic": "Tyre models",
+      "title": "Project Chrono: chrono::vehicle::ChTMeasyTire Class Reference",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://api.projectchrono.org/classchrono_1_1vehicle_1_1_ch_t_measy_tire.html",
+      "sha256": "3f3a63d676753deb7934ba0d21c2c21edf158735e9c5fb0612a3d14f5510110d",
+      "bytes": 160908
+    },
+    {
+      "id": "rillMeas",
+      "topic": "Tyre models",
+      "title": "Project Chrono: chrono::vehicle::ChPac02Tire Class Reference",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://api.projectchrono.org/classchrono_1_1vehicle_1_1_ch_pac02_tire.html",
+      "sha256": "9fc43e8290137b52882663ee368f200d0cf523a07d6da8f9e46a45836f80d4cd",
+      "bytes": 140853
+    },
+    {
+      "id": "mathMF",
+      "topic": "Tyre models",
+      "title": "Combined Slip Wheel 2DOF - Combined slip 2DOF wheel with disc, drum, or mapped brake - Simulink",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://www.mathworks.com/help/vdynblks/ref/combinedslipwheel2dof.html",
+      "sha256": "1b3d4810395a4a2d886bd1be81bd8f38accdc80ed68189054158767949755f97",
+      "bytes": 825045
+    },
+    {
+      "id": "mftLoad",
+      "topic": "Tyre models",
+      "title": "Tire-Road Interaction (Magic Formula) - Tire-road dynamics given by Magic Formula coefficients - MATLAB",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://www.mathworks.com/help/sdl/ref/tireroadinteractionmagicformula.html",
+      "sha256": "762784f369cc04ffcc401ac97d9bc430e5cba937d22ff2e5f42fc6544440481f",
+      "bytes": 158435
+    },
+    {
+      "id": "mathTire",
+      "topic": "Tyre models",
+      "title": "Tire (Magic Formula) - Tire defined by Magic Formula coefficients - MATLAB",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://www.mathworks.com/help/sdl/ref/tiremagicformula.html",
+      "sha256": "4e6de8fcfc5100bd054ae01ccc6a4ab2483ae4466d74273364f99b17a8a2972d",
+      "bytes": 232626
+    },
+    {
+      "id": "mfCamberSlip",
+      "topic": "Tyre models",
+      "title": "Combined Slip Wheel STI - Combined slip wheel compliant with STI Tydex standard - Simulink",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://www.mathworks.com/help/vdynblks/ref/combinedslipwheelsti.html",
+      "sha256": "5d034dc59d406bf0ad9cbddf9aa76b5852ce5b40e2348b3bca8bcbc72b7198ca",
+      "bytes": 751627
+    },
+    {
+      "id": "racecarTyre",
+      "topic": "Tyre models",
+      "title": "Tyre dynamics - Racecar Engineering",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://www.racecar-engineering.com/tech-explained/tyre-dynamics/",
+      "sha256": "c7eeba0d92ade48d8565473e634ad8a7442d4facc76dc53fe0741aa21cb669bb",
+      "bytes": 163724
+    },
+    {
+      "id": "raceGrip",
+      "topic": "Tyre models",
+      "title": "Tyre grip - Racecar Engineering",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://www.racecar-engineering.com/tech-explained/tyre-grip/",
+      "sha256": "7d7ffff1efe75565e68efd50516049cf4e7d70936e4b9332035140416057d880",
+      "bytes": 152905
+    },
+    {
+      "id": "raceRubber",
+      "topic": "Tyre models",
+      "title": "How tyre rubber works - Racecar Engineering",
+      "usage": "Model choice, slip definitions, force limits, contact assumptions or comparison architecture. No make-specific calibration inferred.",
+      "url": "https://www.racecar-engineering.com/tech-explained/how-tyre-rubber-works/",
+      "sha256": "98c947daff1ceb1dd43fe117ccba82f3f70b6c2151d27f982e72f899eff84981",
+      "bytes": 163248
+    },
+    {
+      "id": "gPac",
+      "topic": "Reference curves",
+      "title": "Project Chrono sedan tyre, PAC2002 parameter file for 245/40 R18",
+      "usage": "Centred, offset-free test sections of these example files. Both use zero camber at the reference pressure. Rebuild with tests/rig.py.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/sedan/tire/Sedan_Pac02Tire.tir",
+      "sha256": "ef4c08a321d06927616416d6af2eb3c6db41fa8461927650b194c0ed79ac4af1",
+      "bytes": 12375
+    },
+    {
+      "id": "gT0",
+      "topic": "Reference curves",
+      "title": "Project Chrono generic tyre, MF 6.2 example parameters for 255/55",
+      "usage": "Centred, offset-free test sections of these example files. Both use zero camber at the reference pressure. Rebuild with tests/rig.py.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/generic/tire/MagicFormula62_Parameters.json",
+      "sha256": "39d356ad768ea7b7edacc159b5160dd7c166a1bd218327de59c908cc871ff196",
+      "bytes": 6417
+    },
+    {
+      "id": "gTM",
+      "topic": "Model families",
+      "title": "Project Chrono TMeasy sedan tyre parameters",
+      "usage": "Context for the range of model capabilities in publicly available examples. The game has its own force solver.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/sedan/tire/Sedan_TMeasyTire.json",
+      "sha256": "a2628023bc891e1e7e607d6cbe828c8ad625cd46a4f9dc9ee39ffc420945096b",
+      "bytes": 1283
+    },
+    {
+      "id": "gT4",
+      "topic": "Model families",
+      "title": "Project Chrono Fiala example tyre",
+      "usage": "Context for the range of model capabilities in publicly available examples. The game has its own force solver.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/generic/tire/FialaTire.json",
+      "sha256": "ef18299ac2ab2657376cb0164adcb53edbed8d5f9d3ddc7ef9daec473b0e7524",
+      "bytes": 658
+    },
+    {
+      "id": "licenseCh",
+      "topic": "Model families",
+      "title": "Project Chrono BSD licence",
+      "usage": "Context for the range of model capabilities in publicly available examples. The game has its own force solver.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/LICENSE",
+      "sha256": "0d00249f5e09ca39474074df5c2b63a5d683d033d14bdea312d94079c382e9c5",
+      "bytes": 1502
+    },
+    {
+      "id": "fhwaTexGuide",
+      "topic": "Road and tyre",
+      "title": "Technical Advisory T 5040.36 Surface Texture for Asphalt and Concrete Pavements - Pavements - Federal Highway Administration",
+      "usage": "Texture wavelengths, wet friction, surface profiles and road height fields. No local Zandvoort friction map is available from these sources.",
+      "url": "https://www.fhwa.dot.gov/pavement/t504036.cfm",
+      "sha256": "28c652d3a3f819b26ccd019441de1bb09cc135f735ff0b1666c28b31e7320103",
+      "bytes": 31753
+    },
+    {
+      "id": "fhwaAdvisory",
+      "topic": "Road and tyre",
+      "title": "Technical Advisory - Pavements - Federal Highway Administration",
+      "usage": "Texture wavelengths, wet friction, surface profiles and road height fields. No local Zandvoort friction map is available from these sources.",
+      "url": "https://www.fhwa.dot.gov/pavement/t504038.cfm",
+      "sha256": "a1a780aef9f5a0ebf1624ae9e9a9d209db1dc10a1d35d090e2843cf1780d5620",
+      "bytes": 23460
+    },
+    {
+      "id": "fhwaFriction",
+      "topic": "Road and tyre",
+      "title": "Index - Evaluation of Pavement Safety Performance , February 2015 - FHWA-HRT-14-065",
+      "usage": "Texture wavelengths, wet friction, surface profiles and road height fields. No local Zandvoort friction map is available from these sources.",
+      "url": "https://www.fhwa.dot.gov/publications/research/safety/14065/index.cfm",
+      "sha256": "b4c1835fb13a87d3f7200d2b47c60ed21dd576d8d2f85ed9570dad3046969220",
+      "bytes": 50911
+    },
+    {
+      "id": "isoRoad",
+      "topic": "Road and tyre",
+      "title": "ISO 8608:2016 - Mechanical vibration — Road surface profiles — Reporting of measured data",
+      "usage": "Texture wavelengths, wet friction, surface profiles and road height fields. No local Zandvoort friction map is available from these sources.",
+      "url": "https://www.iso.org/standard/71202.html",
+      "sha256": "03d685eece995d85a79326b04d3da59daa346986e41c164bada5876ba7492b4a",
+      "bytes": 91288
+    },
+    {
+      "id": "chronoTerrain",
+      "topic": "Road and tyre",
+      "title": "Project Chrono: Terrain models",
+      "usage": "Texture wavelengths, wet friction, surface profiles and road height fields. No local Zandvoort friction map is available from these sources.",
+      "url": "https://api.projectchrono.org/vehicle_terrain.html",
+      "sha256": "caf663f3e3fa768a3988a7e2fca41ec42b57eb2049e6fe3374d0630bc378f81f",
+      "bytes": 48348
+    },
+    {
+      "id": "adacUhp",
+      "topic": "Wet tyre evidence",
+      "title": "Sommerreifen 225/40 R 18 im ADAC Test (2025): 3 Reifen nicht zu empfehlen",
+      "usage": "ADAC test definitions, years, dimensions and braking speeds. Flooded trough and wet stopping are different tests.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/225-40-r18/",
+      "sha256": "364ce457046e8f3378eb98367a62e6ffe657d6391128bb770c891ad32665bb60",
+      "bytes": 843767
+    },
+    {
+      "id": "adacTest3",
+      "topic": "Wet tyre evidence",
+      "title": "ADAC Test (2024): 16 Sommerreifen-Modelle 215/55 R17",
+      "usage": "ADAC test definitions, years, dimensions and braking speeds. Flooded trough and wet stopping are different tests.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/215-55-r17/",
+      "sha256": "5fc3d437be9aa1242f718b213ed55367b6cb306dab606043b62f6eb18cd89f83",
+      "bytes": 813199
+    },
+    {
+      "id": "adacTest2",
+      "topic": "Wet tyre evidence",
+      "title": "50 Sommerreifen der Dimension 205/55 R16 V im Test | ADAC",
+      "usage": "ADAC test definitions, years, dimensions and braking speeds. Flooded trough and wet stopping are different tests.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/",
+      "sha256": "a6ff0bd53276c432e156c89d14065fa0615ef21613a3842e0441dbd55f159ce3",
+      "bytes": 937311
+    },
+    {
+      "id": "adacTest2x0",
+      "topic": "Wet tyre samples",
+      "title": "Goodyear EfficientGrip Performance 2 im Test | ADAC",
+      "usage": "2023 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/goodyear-efficientgrip-performance-2-id-4690/",
+      "sha256": "7b44cb46d03abd4e7441afda09746cb4f6264e076c462912088129f37a7902a8",
+      "bytes": 337352
+    },
+    {
+      "id": "adacTest2x1",
+      "topic": "Wet tyre samples",
+      "title": "Continental PremiumContact 6 im Test | ADAC",
+      "usage": "2023 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/continental-premiumcontact-6-id-4691/",
+      "sha256": "7356e56cd47bc6ecd53aef39e40c0099bb6dd44b5032c27741fdc554576997c2",
+      "bytes": 337156
+    },
+    {
+      "id": "adacTest2x2",
+      "topic": "Wet tyre samples",
+      "title": "Michelin Primacy 4+ im Test | ADAC",
+      "usage": "2023 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/michelin-primacy-4plus-id-4692/",
+      "sha256": "6d68dba2835c66f523135c5232e0bf2f332597f0485557e131cab1e0463f081c",
+      "bytes": 335824
+    },
+    {
+      "id": "adacTest2x3",
+      "topic": "Wet tyre samples",
+      "title": "Bridgestone Turanza T005 im Test | ADAC",
+      "usage": "2023 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/bridgestone-turanza-t005-id-4693/",
+      "sha256": "f22425f9e1249dd48985b3161c6631475524b3d805c8aaddd19b3fb0050689d6",
+      "bytes": 335715
+    },
+    {
+      "id": "adacTest2x4",
+      "topic": "Wet tyre samples",
+      "title": "Continental UltraContact im Test | ADAC",
+      "usage": "2023 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/continental-ultracontact-id-4696/",
+      "sha256": "e9b1b928474640768a12a9f96c867f56f2658943311f42eb6fd19f359409b4e8",
+      "bytes": 336599
+    },
+    {
+      "id": "adacTest2x5",
+      "topic": "Wet tyre samples",
+      "title": "Hankook Ventus Prime4 im Test | ADAC",
+      "usage": "2023 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/hankook-ventus-prime4-id-4698/",
+      "sha256": "f3d20c977c8f436f3712be457d002d88e226f65be12221088bba9112a29720d9",
+      "bytes": 336265
+    },
+    {
+      "id": "adacTest2x6",
+      "topic": "Wet tyre samples",
+      "title": "Dunlop Sport BluResponse im Test | ADAC",
+      "usage": "2023 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/205-55-r16/dunlop-sport-bluresponse-id-4705/",
+      "sha256": "8705de4b509ce2c517d54e5a7176f13338f0a50dbb2a91562db99463205eb7b5",
+      "bytes": 338818
+    },
+    {
+      "id": "adacTest3x0",
+      "topic": "Wet tyre samples",
+      "title": "Continental PremiumContact 7 im Test | ADAC",
+      "usage": "2024 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/215-55-r17/continental-premiumcontact-7-id-4796/",
+      "sha256": "2deb7c5a89c5b661b2221d55a0900fa9695615a37a2392a5681e3b8b52d5974e",
+      "bytes": 339645
+    },
+    {
+      "id": "adacTest3x1",
+      "topic": "Wet tyre samples",
+      "title": "Michelin Primacy 4+ im Test | ADAC",
+      "usage": "2024 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/215-55-r17/michelin-primacy-4plus-id-4797/",
+      "sha256": "bb1942d560747af6e51aa298829d72a31985b43e9d944cadd0124c67b2b89c7f",
+      "bytes": 336617
+    },
+    {
+      "id": "adacTest3x2",
+      "topic": "Wet tyre samples",
+      "title": "Dunlop Sport Maxx RT2 im Test | ADAC",
+      "usage": "2024 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/215-55-r17/dunlop-sport-maxx-rt2-id-4800/",
+      "sha256": "dd5597b0d9ccbc8d4eea2acbeb67994f76028992b86ae43667114bf5034c1023",
+      "bytes": 337735
+    },
+    {
+      "id": "adacTest3x3",
+      "topic": "Wet tyre samples",
+      "title": "Bridgestone Turanza 6 im Test | ADAC",
+      "usage": "2024 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/215-55-r17/bridgestone-turanza-6-id-4801/",
+      "sha256": "b0364fa7b55cd2cfce92782110cfd4ea5ac63521281575163de6c05c7db9bf32",
+      "bytes": 340011
+    },
+    {
+      "id": "adacTest3x4",
+      "topic": "Wet tyre samples",
+      "title": "Hankook Ventus Prime4 im Test | ADAC",
+      "usage": "2024 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/215-55-r17/hankook-ventus-prime4-id-4803/",
+      "sha256": "bd469ad9806f370ffa404f8babeefa5f709e37ee2731fe15dcadb82ac7d83e19",
+      "bytes": 338514
+    },
+    {
+      "id": "adacTest3x5",
+      "topic": "Wet tyre samples",
+      "title": "Goodyear EfficientGrip Performance 2 im Test | ADAC",
+      "usage": "2024 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/215-55-r17/goodyear-efficientgrip-performance-2-id-4804/",
+      "sha256": "f257f9a3964516dccd9b7abaf448dadf5f3231fa9f560ca3c3f5c6aa980302ea",
+      "bytes": 339556
+    },
+    {
+      "id": "adacUhpx0",
+      "topic": "Wet tyre samples",
+      "title": "Continental SportContact7 im Test | ADAC",
+      "usage": "2025 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/225-40-r18/continental-sportcontact7-id-4986/",
+      "sha256": "3ccd690ec5ee145c8caed28e76002a604f3c286bdbe8cc7cc66cb8bd61bee606",
+      "bytes": 339617
+    },
+    {
+      "id": "adacUhpx1",
+      "topic": "Wet tyre samples",
+      "title": "Bridgestone Potenza Sport im Test | ADAC",
+      "usage": "2025 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/225-40-r18/bridgestone-potenza-sport-id-4969/",
+      "sha256": "d763a54b2c85e261e2484616e56399fe10aef85a56458267d15324fceb6cab70",
+      "bytes": 340334
+    },
+    {
+      "id": "adacUhpx2",
+      "topic": "Wet tyre samples",
+      "title": "Goodyear Eagle F1 Asymmetric 6 im Test | ADAC",
+      "usage": "2025 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/225-40-r18/goodyear-eagle-f1-asymmetric-6-id-4971/",
+      "sha256": "b7c670a706fcf54bc07c7b90d7f21947b2aa64ff00d7246b196d3a9a5d62c4ac",
+      "bytes": 340243
+    },
+    {
+      "id": "adacUhpx3",
+      "topic": "Wet tyre samples",
+      "title": "Michelin Pilot Sport 5 im Test | ADAC",
+      "usage": "2025 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/225-40-r18/michelin-pilot-sport-5-id-4970/",
+      "sha256": "78561defdcea8c3a7d45218597794d9d029a24ccfae5d0bc88dbbda864b5c690",
+      "bytes": 340073
+    },
+    {
+      "id": "adacUhpx4",
+      "topic": "Wet tyre samples",
+      "title": "Dunlop Sport Maxx RT2 im Test | ADAC",
+      "usage": "2025 ADAC test. Selected tyre and size. The wet and dry average decelerations are computed from the published stopping distances.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/reifentest/sommerreifen/225-40-r18/dunlop-sport-maxx-rt2-id-4978/",
+      "sha256": "b7b086b479ef858a2a32967cba9a52b782bb980dd74d3b00ba0fc7e1e2be3d5a",
+      "bytes": 340253
+    },
+    {
+      "id": "adacWorn",
+      "topic": "Water and wear",
+      "title": "Test abgefahrene Reifen: So schnell wird es gefährlich",
+      "usage": "Tread, pressure and speed sensitivity. The ADAC depth comparison used winter tyres. Only the direction and order of magnitude transfer here.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/sicherheit/abgefahrene-reifen/",
+      "sha256": "e076933ee476c21076bdc2190b78c17110795be56c756467e39570d12256cd79",
+      "bytes": 500266
+    },
+    {
+      "id": "adacTief",
+      "topic": "Water and wear",
+      "title": "Mindestprofiltiefe bei Reifen: So misst man richtig!",
+      "usage": "Tread, pressure and speed sensitivity. The ADAC depth comparison used winter tyres. Only the direction and order of magnitude transfer here.",
+      "url": "https://www.adac.de/rund-ums-fahrzeug/ausstattung-technik-zubehoer/reifen/sicherheit/reifenprofil/",
+      "sha256": "384456805930db8837f198feb3d05e221ae77f3eff3894af1f081b2c8d4b7092",
+      "bytes": 496386
+    },
+    {
+      "id": "contiHydro",
+      "topic": "Water and wear",
+      "title": "What is aquaplaning | Continental Tires",
+      "usage": "Tread, pressure and speed sensitivity. The ADAC depth comparison used winter tyres. Only the direction and order of magnitude transfer here.",
+      "url": "https://www.continental-tires.com/products/b2c/tire-knowledge/aquaplaning/",
+      "sha256": "38be4439914a7dd8248459e9f09a10afaca3c5725f9000a9c1d6a9033f5743f1",
+      "bytes": 130809,
+      "finalUrl": "https://www.continental-tires.com/tire-knowledge/aquaplaning/"
+    },
+    {
+      "id": "michelinWet",
+      "topic": "Water and wear",
+      "title": "What is Aquaplaning and how to avoid it? | MICHELIN",
+      "usage": "Tread, pressure and speed sensitivity. The ADAC depth comparison used winter tyres. Only the direction and order of magnitude transfer here.",
+      "url": "https://www.michelin.co.uk/auto/advice/driving-tips/aquaplaning",
+      "sha256": "601c62cd448831c6d0675bae575b6551c3b27d55157f34e24388a05aab34cbe2",
+      "bytes": 1931274
+    },
+    {
+      "id": "mathBrake",
+      "topic": "Braking and stability",
+      "title": "Disc Brake - Frictional brake with pressure-applying cylinder and pads - MATLAB",
+      "usage": "Hydraulic torque, wheel-speed feedback and selective intervention. Implementation and gains are independent estimates.",
+      "url": "https://www.mathworks.com/help/sdl/ref/discbrake.html",
+      "sha256": "6a68742c63ffdf0975be14976158945f4eacbbd758962513ba458fc11d8927c9",
+      "bytes": 101735
+    },
+    {
+      "id": "mathABS",
+      "topic": "Braking and stability",
+      "title": "Model an Anti-Lock Braking System - MATLAB & Simulink",
+      "usage": "Hydraulic torque, wheel-speed feedback and selective intervention. Implementation and gains are independent estimates.",
+      "url": "https://www.mathworks.com/help/simulink/slref/modeling-an-anti-lock-braking-system.html",
+      "sha256": "74c9bbaec1f531642fa617dc8c329be510caafeacdf939abf2ea25c04022cb01",
+      "bytes": 70752
+    },
+    {
+      "id": "boschABS",
+      "topic": "Braking and stability",
+      "title": "Antilock braking system",
+      "usage": "Hydraulic torque, wheel-speed feedback and selective intervention. Implementation and gains are independent estimates.",
+      "url": "https://www.bosch-mobility.com/en/solutions/driving-safety/antilock-braking-system/",
+      "sha256": "810b210db81268c1e823fce9b4539849af992664f6bb7e295a3665f1b7136630",
+      "bytes": 233945,
+      "finalUrl": "https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/"
+    },
+    {
+      "id": "boschESC",
+      "topic": "Braking and stability",
+      "title": "Electronic stability program (ESP®)",
+      "usage": "Hydraulic torque, wheel-speed feedback and selective intervention. Implementation and gains are independent estimates.",
+      "url": "https://www.bosch-mobility.com/en/solutions/driving-safety/electronic-stability-program/",
+      "sha256": "63fbcbd5e3fce48b216f5e45c2c9c0f192726bf77c0ee11e468a42605ed799b4",
+      "bytes": 237063,
+      "finalUrl": "https://www.bosch-mobility.com/en/solutions/braking-systems/electronic-stability-program/"
+    },
+    {
+      "id": "ferodoDs",
+      "topic": "Brake heat",
+      "title": "Ferodo Racing DS2500 operating range",
+      "usage": "Product-specific pad examples, useful for temperature and compound sensitivity. Actual friction curves for the individual cars are unknown.",
+      "url": "https://www.ferodoracing.com/products/car-racing/brake-pads/ds2500/",
+      "sha256": "34f0c9836df343817ef0238709ee13c1f3244554d0945f07425a9d55fdc1c599",
+      "bytes": 58575,
+      "finalUrl": "https://www.ferodoracing.com/products/car-racing/brake-pads/ds2500"
+    },
+    {
+      "id": "ebcTherm",
+      "topic": "Brake heat",
+      "title": "RP-1™ Racing Brake Pads - EBC Brakes",
+      "usage": "Product-specific pad examples, useful for temperature and compound sensitivity. Actual friction curves for the individual cars are unknown.",
+      "url": "https://ebcbrakes.com/products/rp-1-racing-brake-pads/",
+      "sha256": "719208e22269b2b40f93f1c7b559777c8252d087e1a3ce099283940237a0c07e",
+      "bytes": 219538,
+      "finalUrl": "https://www.ebcbrakes.com/products/rp-1-racing-brake-pads/"
+    },
+    {
+      "id": "pagid",
+      "topic": "Brake heat",
+      "title": "Racing Brake Pads - PAGID Racing",
+      "usage": "Product-specific pad examples, useful for temperature and compound sensitivity. Actual friction curves for the individual cars are unknown.",
+      "url": "https://www.pagidracing.com/en/products/racing-brake-pads.html",
+      "sha256": "d24452fa019873a2d805eb0da99a45faa74c197ccdb4c01d02d8ac5e11b70e45",
+      "bytes": 94100,
+      "finalUrl": "https://www.pagidracing.com/products/race-products/racing-brake-pads"
+    },
+    {
+      "id": "euroBraking",
+      "topic": "Stability and test protocols",
+      "title": "UN Regulation No. 13-H, OJ L 335 of 22 December 2015, including Annexes 6 and 9",
+      "usage": "Engineering test concepts only. The simulations cannot demonstrate regulatory approval.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2015/2364/oj/eng",
+      "sha256": "ba3884489314fa1fec84984ca9b8d08114d60b995b4a21d0ef795d112009bfb4",
+      "bytes": 3404696
+    },
+    {
+      "id": "fmvss126",
+      "topic": "Stability and test protocols",
+      "title": "49 CFR § 571.126, electronic stability control",
+      "usage": "Engineering test concepts only. The simulations cannot demonstrate regulatory approval.",
+      "url": "https://www.law.cornell.edu/cfr/text/49/571.126",
+      "sha256": "e59ffe86af660ab72c12eaf142cff4e85409bd033bb997b43c2877f78880c6ed",
+      "bytes": 96726
+    },
+    {
+      "id": "fmvss135",
+      "topic": "Stability and test protocols",
+      "title": "49 CFR § 571.135, light vehicle brake systems",
+      "usage": "Engineering test concepts only. The simulations cannot demonstrate regulatory approval.",
+      "url": "https://www.law.cornell.edu/cfr/text/49/571.135",
+      "sha256": "04f8260cc37b53ba7b33d1d6440680807e377a01a4682fb2d20ee27ac0a68fd7",
+      "bytes": 200503
+    },
+    {
+      "id": "chronoSusp",
+      "topic": "Suspension and load transfer",
+      "title": "Project Chrono: Suspension models",
+      "usage": "Sprung and unsprung motion, damping, suspension geometry and rigid-body dynamics. Exact hard points are unavailable for most of the cars.",
+      "url": "https://api.projectchrono.org/wheeled_suspension.html",
+      "sha256": "61d7d31a2be24745f9596f7aa59530be4cc5f2ab6777fb935c569baf4e7e298b",
+      "bytes": 30464
+    },
+    {
+      "id": "mathSusp",
+      "topic": "Suspension and load transfer",
+      "title": "Independent Suspension - Double Wishbone - Double wishbone independent suspension - Simulink",
+      "usage": "Sprung and unsprung motion, damping, suspension geometry and rigid-body dynamics. Exact hard points are unavailable for most of the cars.",
+      "url": "https://www.mathworks.com/help/vdynblks/ref/independentsuspensiondoublewishbone.html",
+      "sha256": "f30a40d942e7fde58ef000e507ec7b7fc5c759a56d12e0bdb19a2916278f22b9",
+      "bytes": 294713
+    },
+    {
+      "id": "mathCamber",
+      "topic": "Suspension and load transfer",
+      "title": "Independent Suspension - MacPherson - MacPherson independent suspension - Simulink",
+      "usage": "Sprung and unsprung motion, damping, suspension geometry and rigid-body dynamics. Exact hard points are unavailable for most of the cars.",
+      "url": "https://www.mathworks.com/help/vdynblks/ref/independentsuspensionmacpherson.html",
+      "sha256": "ba9231007d2b2cd368485bd82b7f1ef48cc7cb9e95b20cf732789af8afaa53ba",
+      "bytes": 294601
+    },
+    {
+      "id": "mathDamper",
+      "topic": "Suspension and load transfer",
+      "title": "Shock Absorber - Spring and damper system that absorbs translational shocks - MATLAB",
+      "usage": "Sprung and unsprung motion, damping, suspension geometry and rigid-body dynamics. Exact hard points are unavailable for most of the cars.",
+      "url": "https://www.mathworks.com/help/sdl/ref/shockabsorber.html",
+      "sha256": "567b9a130029f99cbbbb8964dfe5c2392eba80525a3f715d57b22c53ee8e6a5a",
+      "bytes": 100296
+    },
+    {
+      "id": "mathAero",
+      "topic": "Suspension and load transfer",
+      "title": "Vehicle Body 6DOF - Two-axle vehicle body with translational and rotational motion - Simulink",
+      "usage": "Sprung and unsprung motion, damping, suspension geometry and rigid-body dynamics. Exact hard points are unavailable for most of the cars.",
+      "url": "https://www.mathworks.com/help/vdynblks/ref/vehiclebody6dof.html",
+      "sha256": "b4adbb321c65940e484826b13fafb9e8faf1697f5e26970d200b1ca08c49904d",
+      "bytes": 369475
+    },
+    {
+      "id": "math2axle",
+      "topic": "Suspension and load transfer",
+      "title": "Vehicle Body 3DOF - 3DOF rigid vehicle body to calculate longitudinal, lateral, and yaw motion - Simulink",
+      "usage": "Sprung and unsprung motion, damping, suspension geometry and rigid-body dynamics. Exact hard points are unavailable for most of the cars.",
+      "url": "https://www.mathworks.com/help/vdynblks/ref/vehiclebody3dof.html",
+      "sha256": "64129ec598a63362cb9ba424dd5514dad36ad919212442c756448c6162439573",
+      "bytes": 445506
+    },
+    {
+      "id": "raceDampers",
+      "topic": "Suspension and load transfer",
+      "title": "Dampers the basics Part 1, The Damper | Cars and Car Conversions - Racecar Engineering",
+      "usage": "Sprung and unsprung motion, damping, suspension geometry and rigid-body dynamics. Exact hard points are unavailable for most of the cars.",
+      "url": "https://www.racecar-engineering.com/tech-explained/dampers/",
+      "sha256": "0bedf709b0ba314c21f2941b9f5373849ae501dfe19e8455384cfc899326abce",
+      "bytes": 140121,
+      "finalUrl": "https://www.racecar-engineering.com/articles/dampers-the-basics-part-1-the-damper-cars-and-car-conversions/"
+    },
+    {
+      "id": "nasaAir",
+      "topic": "Aerodynamic forces",
+      "title": "Air Properties Definitions | Glenn Research Center | NASA",
+      "usage": "Dynamic pressure, drag, vertical load, wake effects and sensitivity to ride height. The game uses approximate coefficients.",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/air-properties-definitions/",
+      "sha256": "328b60c4c16d1e85abdf1d69453deea85f40cc5016e65464de1b7f7a9118fcdd",
+      "bytes": 40080
+    },
+    {
+      "id": "nasaDrag",
+      "topic": "Aerodynamic forces",
+      "title": "Drag Equation | Glenn Research Center | NASA",
+      "usage": "Dynamic pressure, drag, vertical load, wake effects and sensitivity to ride height. The game uses approximate coefficients.",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/",
+      "sha256": "9fa14d207150f60c3a6f05ebf83cccc5a9f6d0b739ec2db32959b3de957cb507",
+      "bytes": 37552
+    },
+    {
+      "id": "nasaLift",
+      "topic": "Aerodynamic forces",
+      "title": "Lift Equation | Glenn Research Center | NASA",
+      "usage": "Dynamic pressure, drag, vertical load, wake effects and sensitivity to ride height. The game uses approximate coefficients.",
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-equation/",
+      "sha256": "cb91d2594005723a0d7d4e9d67dae672b943952bfd66ba8c15d4d82f80edd11e",
+      "bytes": 36142
+    },
+    {
+      "id": "raceAeroFlow",
+      "topic": "Aerodynamic forces",
+      "title": "Slipstream and 'dirty air' explained - Racecar Engineering",
+      "usage": "Dynamic pressure, drag, vertical load, wake effects and sensitivity to ride height. The game uses approximate coefficients.",
+      "url": "https://www.racecar-engineering.com/tech-explained/slipstream-and-dirty-air-explained/",
+      "sha256": "525dd35528afbe6a379b9e514a8145a202e6068302aaad29ec7c018cbc6ca9fc",
+      "bytes": 155977
+    },
+    {
+      "id": "raceAero",
+      "topic": "Aerodynamic forces",
+      "title": "Diffusers: A bone of contention | F1 2009 | Formula One - Racecar Engineering",
+      "usage": "Dynamic pressure, drag, vertical load, wake effects and sensitivity to ride height. The game uses approximate coefficients.",
+      "url": "https://www.racecar-engineering.com/tech-explained/diffusers/",
+      "sha256": "686276eba66d781606def0593c2481d5a30eac8f5d02b66ac2f6e99d1a440751",
+      "bytes": 143994,
+      "finalUrl": "https://www.racecar-engineering.com/articles/f1/diffusers-a-bone-of-contention-f1-2009-formula-one/"
+    },
+    {
+      "id": "mathMotor",
+      "topic": "Powertrain",
+      "title": "Generic Engine - Generic internal combustion engine - MATLAB",
+      "usage": "Engine, converter, differential and rolling-resistance modelling. Reference implementations and terminology only.",
+      "url": "https://www.mathworks.com/help/sdl/ref/genericengine.html",
+      "sha256": "3242df55fde5447da77c1a8931e16975c743494d65ead05ad2e41be344e4ae37",
+      "bytes": 201462
+    },
+    {
+      "id": "mathTC",
+      "topic": "Powertrain",
+      "title": "Torque Converter - Torque converter coupling between two drive shafts - MATLAB",
+      "usage": "Engine, converter, differential and rolling-resistance modelling. Reference implementations and terminology only.",
+      "url": "https://www.mathworks.com/help/sdl/ref/torqueconverter.html",
+      "sha256": "debc0b6e5fe92327654de81a0bb60f737db4b0e3eb8ae63d5ec2859d43f9b8cc",
+      "bytes": 173874
+    },
+    {
+      "id": "mathDiffe",
+      "topic": "Powertrain",
+      "title": "Differential - Gear mechanism that allows driven shafts to spin at different speeds - MATLAB",
+      "usage": "Engine, converter, differential and rolling-resistance modelling. Reference implementations and terminology only.",
+      "url": "https://www.mathworks.com/help/sdl/ref/differential.html",
+      "sha256": "1e6517bc412b610228dcbb2443406d10a0c9a15ebbe9ce1d45898d391dc5205b",
+      "bytes": 121255
+    },
+    {
+      "id": "mathDiff",
+      "topic": "Powertrain",
+      "title": "Limited-Slip Differential - Reduce velocity difference between two connected shafts - MATLAB",
+      "usage": "Engine, converter, differential and rolling-resistance modelling. Reference implementations and terminology only.",
+      "url": "https://www.mathworks.com/help/sdl/ref/limitedslipdifferential.html",
+      "sha256": "8e74403e280a6bd1b1eb0b35cb5688395ef10b71b84d5c0f0266a60a7902dd63",
+      "bytes": 144212
+    },
+    {
+      "id": "mathAxle",
+      "topic": "Powertrain",
+      "title": "Limited Slip Differential - Limited differential as a planetary bevel gear - Simulink",
+      "usage": "Engine, converter, differential and rolling-resistance modelling. Reference implementations and terminology only.",
+      "url": "https://www.mathworks.com/help/vdynblks/ref/limitedslipdifferential.html",
+      "sha256": "5b6dc8641079944530424f5a88e1cd3008331fe03316da637347734320fca891",
+      "bytes": 178733
+    },
+    {
+      "id": "mftRolling",
+      "topic": "Powertrain",
+      "title": "Rolling Resistance - Model rolling resistance - MATLAB",
+      "usage": "Engine, converter, differential and rolling-resistance modelling. Reference implementations and terminology only.",
+      "url": "https://www.mathworks.com/help/sdl/ref/rollingresistance.html",
+      "sha256": "dac30bf63f439a31cb443c56250a82c60c7c12c9ab553508bd9fe1a62d833703",
+      "bytes": 99029
+    },
+    {
+      "id": "coastUS",
+      "topic": "Road load",
+      "title": "40 CFR § 1066.305, road-load force specification",
+      "usage": "Test procedure, coefficient units and road-load reporting conventions.",
+      "url": "https://www.law.cornell.edu/cfr/text/40/1066.305",
+      "sha256": "e21db950b1b13908bf6fbfe721b78812f8140c1f057794ef5fbb665d6c3edfaa",
+      "bytes": 31275
+    },
+    {
+      "id": "roadField40",
+      "topic": "Road load",
+      "title": "US EPA test car list field definitions, 2000–2009",
+      "usage": "Test procedure, coefficient units and road-load reporting conventions.",
+      "url": "https://www.epa.gov/system/files/documents/2026-08/fuel-economy-test-car-list-field-definitions-for-model-years-2000-2009_1.pdf",
+      "sha256": "e38af9b1d7ac9e15ebf4e934b8a7fe2d63ca850daf68e583e2f365736092f6b5",
+      "bytes": 1766127
+    },
+    {
+      "id": "epa04",
+      "topic": "Road load records",
+      "title": "US EPA light-duty test vehicles, model year 2004",
+      "usage": "EPA car list records. See the road-load table in the report for matching variants, surrogate comparisons and exclusions.",
+      "url": "https://www.epa.gov/sites/default/files/2016-07/04tstcar.csv",
+      "sha256": "0e83e0bd3d7de1c9e92f4527411194b81217a9169da624dec88032f5bfb4a273",
+      "bytes": 559976
+    },
+    {
+      "id": "epa06",
+      "topic": "Road load records",
+      "title": "US EPA light-duty test vehicles, model year 2006",
+      "usage": "EPA car list records. See the road-load table in the report for matching variants, surrogate comparisons and exclusions.",
+      "url": "https://www.epa.gov/sites/default/files/2016-07/06tstcar.csv",
+      "sha256": "17fec99cdb025787168f633bd24cce51e6edfe77523eee24a7ff5d56a8286f0e",
+      "bytes": 604922
+    },
+    {
+      "id": "epa17",
+      "topic": "Road load records",
+      "title": "US EPA light-duty test vehicles, model year 2017",
+      "usage": "EPA car list records. See the road-load table in the report for matching variants, surrogate comparisons and exclusions.",
+      "url": "https://www.epa.gov/sites/default/files/2018-06/17tstcar-2018-05-30.xlsx",
+      "sha256": "2ce0f03f09ef7a35be34e599b80d83e9ce1ce6b3b5a52bee0bbaaa8cf3759a64",
+      "bytes": 1695386
+    },
+    {
+      "id": "epa25",
+      "topic": "Road load records",
+      "title": "US EPA light-duty test vehicles, model year 2025",
+      "usage": "EPA car list records. See the road-load table in the report for matching variants, surrogate comparisons and exclusions.",
+      "url": "https://www.epa.gov/system/files/documents/2026-01/25-testcar-2026-01-21.xlsx",
+      "sha256": "f131cbb353d0737874e9d61215ba8055b47e4df845f34072bf77faaf780e9dbc",
+      "bytes": 1582108
+    },
+    {
+      "id": "epa26",
+      "topic": "Road load records",
+      "title": "US EPA light-duty test vehicles, model year 2026",
+      "usage": "EPA car list records. See the road-load table in the report for matching variants, surrogate comparisons and exclusions.",
+      "url": "https://www.epa.gov/system/files/documents/2026-11/26-testcar-2026-11-24.xlsx",
+      "sha256": "0e2777c9aa98131076d46c6ea2943a0315c904f1b2f28dce2c88765a4baa5d89",
+      "bytes": 1536945
+    },
+    {
+      "id": "adacG11",
+      "topic": "Instrumented road tests",
+      "title": "ADAC Autotest BMW 730d Steptronic",
+      "usage": "G11 rear-drive 730d and current Vantage road test comparisons. Year, drivetrain, brake options, tyre and launch procedures limit direct matching.",
+      "url": "https://assets.adac.de/image/upload/Autodatenbank/Autotest/AT5627_BMW_730d_Steptronic/BMW_730d_Steptronic.pdf",
+      "sha256": "80cdef804ac8beedf7bdd88e028e09c2fdd3021a29b6c09f6b8474371d2a9494",
+      "bytes": 790596
+    },
+    {
+      "id": "astonRecent",
+      "topic": "Instrumented road tests",
+      "title": "2025 Aston Martin Vantage Review, Pricing, and Specs",
+      "usage": "G11 rear-drive 730d and current Vantage road test comparisons. Year, drivetrain, brake options, tyre and launch procedures limit direct matching.",
+      "url": "https://www.caranddriver.com/aston-martin/vantage-2025",
+      "sha256": "e3915b0d594eb0eb13a04b87e2f66db3c9a87568b687344583394f27c2188e5e",
+      "bytes": 1222512
+    },
+    {
+      "id": "specSheet0",
+      "topic": "Porsche specifications",
+      "title": "1988 Porsche 944 Coupe Turbo S Specs, Performance, Comparisons",
+      "usage": "Selected 944 Turbo S and 930 S driveline, tyre or performance context. See the separate model-specific source files for identification.",
+      "url": "https://www.ultimatespecs.com/car-specs/Porsche/3603/Porsche-944-Coupe-Turbo-S.html",
+      "sha256": "b1b96d6352e0648a66b9a65c786858f1bc75870616aecb4e9e11020513a0c1b2",
+      "bytes": 171367
+    },
+    {
+      "id": "specSheet1",
+      "topic": "Porsche specifications",
+      "title": "Transaxle - General Information, Codes, and Gear Ratios",
+      "usage": "Selected 944 Turbo S and 930 S driveline, tyre or performance context. See the separate model-specific source files for identification.",
+      "url": "https://www.clarks-garage.com/shop-manual/trans-04.htm",
+      "sha256": "a6a2d57adee359b104fff94d380a0b3a917a7d5f5765c758a027c71223f0d173",
+      "bytes": 14156
+    },
+    {
+      "id": "specSheet3",
+      "topic": "Porsche specifications",
+      "title": "PORSCHE 930 TRANSAXLE SPECIFICATIONS – California Motorsports Inc",
+      "usage": "Selected 944 Turbo S and 930 S driveline, tyre or performance context. See the separate model-specific source files for identification.",
+      "url": "https://californiamotorsports.net/pages/porsche-930-transaxle-specification",
+      "sha256": "0fafa30ea8a0e801b04782236a366cc730af048dbe79ca007feb61b48305f4b6",
+      "bytes": 86283
+    },
+    {
+      "id": "specSheet6",
+      "topic": "Porsche specifications",
+      "title": "Porsche 911 Coupe (Type 930) 3.3 Turbo S (330 Hp, 1984 – 1989) | Technical Specs, Fuel consumption, Dimensions",
+      "usage": "Selected 944 Turbo S and 930 S driveline, tyre or performance context. See the separate model-specific source files for identification.",
+      "url": "https://www.auto-data.net/en/porsche-911-coupe-type-930-3.3-turbo-s-330hp-6655",
+      "sha256": "4735d88fe66963ef4f4bc05bda1c8a0f29d218262dac90d45e6696abefc29e95",
+      "bytes": 62203
+    },
+    {
+      "id": "specSheet7",
+      "topic": "Aston Martin specifications",
+      "title": "Aston Martin DB5 & DB5 Convertible (1963-1965) | Aston Martin",
+      "usage": "DB5, initial V540, early VH and contemporary Vantage. Variant-specific history and specification checks.",
+      "url": "https://www.astonmartin.com/en/models/past-models/db5-db5-convertible",
+      "sha256": "b0d3cf102a7be454fa3a7bb9478f148bdd8e98fd8ed0130b0eff0e400bc8779d",
+      "bytes": 130516
+    },
+    {
+      "id": "specSheet8",
+      "topic": "Aston Martin specifications",
+      "title": "V8 Vantage (bolt-on & flip-tail) « Aston Martins",
+      "usage": "DB5, initial V540, early VH and contemporary Vantage. Variant-specific history and specification checks.",
+      "url": "https://astonmartins.com/car/v8-vantage-v540-bolt-on-and-flip-tail/",
+      "sha256": "e83c50d1929a7aa6d7100334e5b29c6a7c60940cfd8656ce677b289aa6e44d61",
+      "bytes": 95367
+    },
+    {
+      "id": "specSheet9",
+      "topic": "Aston Martin specifications",
+      "title": "Aston Martin V8 Vantage V540 Guide — Supercar Nostalgia",
+      "usage": "DB5, initial V540, early VH and contemporary Vantage. Variant-specific history and specification checks.",
+      "url": "https://supercarnostalgia.com/blog/aston-martin-v8-vantage-v540",
+      "sha256": "8f29a43249d418b54c296c24eebf0e7e81a332ffd36cc93f538609f9c1750a89",
+      "bytes": 242727
+    },
+    {
+      "id": "specSheet10",
+      "topic": "Aston Martin specifications",
+      "title": "Aston Martin V8 Vantage (1977-1990) | Aston Martin",
+      "usage": "DB5, initial V540, early VH and contemporary Vantage. Variant-specific history and specification checks.",
+      "url": "https://www.astonmartin.com/en/models/past-models/v8-vantage",
+      "sha256": "8a467dd70540fe6d552e5450aea1921c0015c07b86cfc587974f468b4100a878",
+      "bytes": 130148
+    },
+    {
+      "id": "specSheet11",
+      "topic": "Aston Martin specifications",
+      "title": "V8 Vantage 4.3 « Aston Martins",
+      "usage": "DB5, initial V540, early VH and contemporary Vantage. Variant-specific history and specification checks.",
+      "url": "https://astonmartins.com/car/v8-vantage-4-3/",
+      "sha256": "04324961f5b910433190661d335b6c9871d1c3e445328e05e54ce082ef670f7c",
+      "bytes": 136099
+    },
+    {
+      "id": "specSheet12",
+      "topic": "Aston Martin specifications",
+      "title": "Aston Martin V8 Vantage (2005) 4.3 i V8 32V (385 Hp, 2005 – 2008) | Technical Specs, Fuel consumption, Dimensions",
+      "usage": "DB5, initial V540, early VH and contemporary Vantage. Variant-specific history and specification checks.",
+      "url": "https://www.auto-data.net/en/aston-martin-v8-vantage-2005-4.3-i-v8-32v-385hp-3054",
+      "sha256": "ac0e9a009135e291d7b59a3b927db00052246e62a574a49c50bfc79dad4d9be7",
+      "bytes": 63958
+    },
+    {
+      "id": "specSheet14",
+      "topic": "Aston Martin specifications",
+      "title": "Vantage | V8 Twin Turbo Sportscar | Aston Martin",
+      "usage": "DB5, initial V540, early VH and contemporary Vantage. Variant-specific history and specification checks.",
+      "url": "https://www.astonmartin.com/en/models/vantage-coupe",
+      "sha256": "43eb12bc5a44dcf0c05cabcdc907218e9aead052905f9910779119be4138a6d6",
+      "bytes": 304932
+    },
+    {
+      "id": "specSheet15",
+      "topic": "Aston Martin specifications",
+      "title": "Vantage Engineering | V8 Twin Turbo Sportscar | Aston Martin UK | Aston Martin",
+      "usage": "DB5, initial V540, early VH and contemporary Vantage. Variant-specific history and specification checks.",
+      "url": "https://www.astonmartin.com/en/models/vantage-coupe/engineering",
+      "sha256": "11eb1657f6f5d026b6d60b6c34155a0333230a4f5417145f969ee243e22eeeff",
+      "bytes": 279863
+    },
+    {
+      "id": "specSheet16",
+      "topic": "Aston Martin specifications",
+      "title": "Introducing new Vantage: Engineered for real drivers -",
+      "usage": "DB5, initial V540, early VH and contemporary Vantage. Variant-specific history and specification checks.",
+      "url": "https://media.astonmartin.com/introducing-new-vantage-engineered-for-real-drivers/",
+      "sha256": "2f5afdef98520e652414ff130f61f5146e24d0365351e2ce8c96698ea42bc5fd",
+      "bytes": 169529,
+      "finalUrl": "https://media.astonmartin.com/introducing-new-vantage-engineered-for-real-drivers/?lang=eng"
+    },
+    {
+      "id": "vfSheet",
+      "topic": "Other production cars",
+      "title": "Holden Commodore Ss-V Redline 2016 Price & Specs | CarsGuide",
+      "usage": "Holden reference. The project also carries separate sources on both wagons and the G11 BMW.",
+      "url": "https://www.carsguide.com.au/holden/commodore/price/2016/ss-v-redline",
+      "sha256": "be795a1d520ff0ac1558db5b04ef188fedcdb97cadae310c7da33eb5cb771976",
+      "bytes": 224041
+    },
+    {
+      "id": "caseT1",
+      "topic": "Tyre equations",
+      "title": "Project Chrono, 185/80 R14 example for a Volkswagen microbus, PAC2002",
+      "usage": "Two additional centred force, effective stiffness and trail comparisons in tests/family.py. Values at the same nominal pressure and zero camber. Combined response parameters informed the tall-sidewall sensitivity study.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/VW_microbus/json/mf_185_80R14.tir",
+      "sha256": "ff862ccd0d289ebd394bc5a27fb6dc73e0d8f7ad6a82060c7324a4ca9e10328a",
+      "bytes": 16998
+    },
+    {
+      "id": "caseT0",
+      "topic": "Tyre equations",
+      "title": "Project Chrono, SUV 265/70 R18 example, PAC2002",
+      "usage": "Two additional centred force, effective stiffness and trail comparisons in tests/family.py. Values at the same nominal pressure and zero camber. Combined response parameters informed the tall-sidewall sensitivity study.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/Nissan_Patrol/json/suv_Pac02Tire.tir",
+      "sha256": "d3d38c6f4309d18f6fd57b498cc8bb2558840abeba2d89cf86a379b071e36556",
+      "bytes": 15702
+    },
+    {
+      "id": "caseT4",
+      "topic": "Parameter provenance",
+      "title": "Project Chrono, UAZBUS 225/75 example, PAC2002",
+      "usage": "Checked the horizontal force coefficients for reuse. A shared example parameter table in multiple nominal sizes cannot support a claim of independent validation.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/uaz/tire/UAZBUS_Pac02Tire.tir",
+      "sha256": "cca76d9ed407f667badd46b1568492fcc20d24276c6a481c44d48602bdd1524c",
+      "bytes": 15668
+    },
+    {
+      "id": "caseT5",
+      "topic": "Parameter provenance",
+      "title": "Project Chrono, Polaris 279 mm nominal section example, PAC2002",
+      "usage": "Checked the horizontal force coefficients for reuse. A shared example parameter table in multiple nominal sizes cannot support a claim of independent validation.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/Polaris/Polaris_Pac02Tire.tir",
+      "sha256": "09125852e6ab569127c27bc31f992b97d421a2c4538f16ce3fb03a5d775e44a2",
+      "bytes": 15509
+    },
+    {
+      "id": "boschIB",
+      "topic": "Brake actuation",
+      "title": "Bosch Mobility. iBooster",
+      "usage": "Overview of electromechanical assistance. The simulated booster does not use a Bosch controller or its calibration.",
+      "url": "https://www.bosch-mobility.com/en/solutions/driving-safety/ibooster/",
+      "sha256": "e36ed1943aa97d93240c3c54314f3583d4890eeb2291895402cfd10374e4698d",
+      "bytes": 236575,
+      "finalUrl": "https://www.bosch-mobility.com/en/solutions/braking-systems/ibooster/"
+    },
+    {
+      "id": "boschIPB",
+      "topic": "Brake actuation",
+      "title": "Bosch Mobility. Integrated power brake",
+      "usage": "Overview of electromechanical assistance. The simulated booster does not use a Bosch controller or its calibration.",
+      "url": "https://www.bosch-mobility.com/en/solutions/driving-safety/integrated-power-brake/",
+      "sha256": "75a351a0edad77341b4593a5788a93af23fdd1e8cdbe95516b9eb561088fddd6",
+      "bytes": 238420,
+      "finalUrl": "https://www.bosch-mobility.com/en/solutions/braking-systems/integrated-power-brake/"
+    },
+    {
+      "id": "stopTechMath",
+      "topic": "Brake force accounting",
+      "title": "scR motorsports. Brake Bias and Performance",
+      "usage": "Piston area, force arm, clamp convention and brake balance. Reconstruct wheel torque independently from the exported channels.",
+      "url": "https://www.teamscr.com/motorsports/brake-bias-and-performance/",
+      "sha256": "1994769d1ebee7ee65457129cf37b6aa822d42a63eb613c2e70a43255b4b48ae",
+      "bytes": 106976,
+      "finalUrl": "https://teamscr.com/brake-bias-and-performance/"
+    },
+    {
+      "id": "apType19",
+      "topic": "Caliper reference",
+      "title": "4 Piston - Forged Radi-CAL - GT Rear - CP6480 | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/gt-range/4-piston-forged-radi-cal-gt-rear-cp6480",
+      "sha256": "fe23c45db343b372de7cd688cd27aea7c92786c698c747a270e55e1413426e57",
+      "bytes": 54571
+    },
+    {
+      "id": "apType26",
+      "topic": "Caliper reference",
+      "title": "CP6269 - GT3 Forged Radi-CAL - 6 Piston | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/gt-range/cp6269-gt3-forged-radi-cal-6-piston",
+      "sha256": "0016c9a2a635b6aeb52298c060f2750a4a1d16e8bbfb54739a75518813993238",
+      "bytes": 55297
+    },
+    {
+      "id": "apType34",
+      "topic": "Caliper reference",
+      "title": "CP2270 - Closed back Caliper - Ø41.3mm Bores | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/historic-range/cp2270-closed-back-caliper-o413mm-bores",
+      "sha256": "7e9c0de188956d82ca02c44e77b74043093b23d069dc501c1833c7cfefabf01b",
+      "bytes": 48413
+    },
+    {
+      "id": "apType35",
+      "topic": "Caliper reference",
+      "title": "CP2271 - Closed Backed also Known as \"Monte Carlo\" Caliper - Ø38.1mm Bores - Ø302x28mm Disc | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/historic-range/cp2271-closed-backed-also-known-as-monte-carlo-caliper-o381mm-bores-o302x28mm-disc",
+      "sha256": "89bf98ed624029231e1176d63b091c2ab224a022660a914afa9ae7457bad3976",
+      "bytes": 48678
+    },
+    {
+      "id": "apType36",
+      "topic": "Caliper reference",
+      "title": "CP2279 - Closed Backed Caliper - Ø44.5mm Bores | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/historic-range/cp2279-closed-backed-caliper-o445mm-bores",
+      "sha256": "a864efe86f6c7aaf1a1dfb931755bea1afe57ab6b4a6bfe7a8b2fde5e2e0ca92",
+      "bytes": 48556
+    },
+    {
+      "id": "apType37",
+      "topic": "Caliper reference",
+      "title": "CP2361 - Closed Backed Caliper - 38.1mm Bores - Ø267x21mm Disc | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/historic-range/cp2361-closed-backed-caliper-381mm-bores-o267x21mm-disc",
+      "sha256": "295322afcf05f22c1a15fe5e64c679c6f731bc6f64406fe30fcf348170fa5956",
+      "bytes": 48638
+    },
+    {
+      "id": "apType41",
+      "topic": "Caliper reference",
+      "title": "4 Piston - CP9440-2 / -3S4L - Front - 47.12cm² Piston Area | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/pro-5000-r-range/4-piston-cp9440-2-3s4l-front-4712cm2-piston-area",
+      "sha256": "dfdabd2fd15fe7d4870bae9cd77d1a688adb676d5be865eba02738a48071feb0",
+      "bytes": 53415
+    },
+    {
+      "id": "apType42",
+      "topic": "Caliper reference",
+      "title": "4 Piston - CP9441-2 / -3S4L - Rear - 36.19cm² Piston Area | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/pro-5000-r-range/4-piston-cp9441-2-3s4l-rear-3619cm2-piston-area",
+      "sha256": "e3c981f99fa1f6a942861834dcdcf920c2e3c257a925063109e17b794c034fe4",
+      "bytes": 53501
+    },
+    {
+      "id": "apType50",
+      "topic": "Caliper reference",
+      "title": "6 Piston - CP9660-2 / -3S4L - 180mm Centres - 18mm Thick Pad | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/pro-5000-r-range/6-piston-cp9660-2-3s4l-180mm-centres-18mm-thick-pad",
+      "sha256": "76ad374c6c986e8cbcf59622a05cf4b41771b821b53eccc3f0abd7b1427272ff",
+      "bytes": 53917
+    },
+    {
+      "id": "apType52",
+      "topic": "Caliper reference",
+      "title": "6 Piston - CP9668-2 / -3S7L - 180mm Centres - 25mm Thick Pad | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/pro-5000-r-range/6-piston-cp9668-2-3s7l-180mm-centres-25mm-thick-pad",
+      "sha256": "d90eceb9f87ba8e3d02342dee46306ba74fb293c841538b13dc67c625b744267",
+      "bytes": 53770
+    },
+    {
+      "id": "apType78",
+      "topic": "Caliper reference",
+      "title": "6 Piston - Two Piece Cast Body - CP5560 | AP Racing",
+      "usage": "Public AP Racing examples. Piston number, bore and area conventions, rotor and pad sizes inform plausible hardware ranges. They do not identify the calipers fitted to each car.",
+      "url": "https://apracing.com/race-car/brake-calipers/touring-car-range/6-piston-two-piece-cast-body-cp5560",
+      "sha256": "67892deb704ea5f92624cdabe0267a93df124a19b059e990240840081267fd89",
+      "bytes": 50947
+    },
+    {
+      "id": "apType82",
+      "topic": "Hydraulic reference",
+      "title": "CP4400 Type | AP Racing",
+      "usage": "AP Racing master cylinder packaging, actuation and bore examples. Pedal and booster ratios remain estimates.",
+      "url": "https://apracing.com/race-car/master-cylinders/bulkhead-mounted-types/cp4400-type",
+      "sha256": "3a1d6dac4833ee1f354035a23b2e380be21e6ef501dd0a6bcd4dc6825a61a16c",
+      "bytes": 44167
+    },
+    {
+      "id": "apType84",
+      "topic": "Hydraulic reference",
+      "title": "CP7198 - Push Type - Metric Threads - Flange Mount. | AP Racing",
+      "usage": "AP Racing master cylinder packaging, actuation and bore examples. Pedal and booster ratios remain estimates.",
+      "url": "https://apracing.com/race-car/master-cylinders/centre-valve-types/cp7198-push-type-metric-threads-flange-mount",
+      "sha256": "b026838e41860faa79df73188634187a9d73cf4a9fd171f69c47c715ce40c7f8",
+      "bytes": 47146
+    },
+    {
+      "id": "apType88",
+      "topic": "Hydraulic reference",
+      "title": "CP5540 Type | AP Racing",
+      "usage": "AP Racing master cylinder packaging, actuation and bore examples. Pedal and booster ratios remain estimates.",
+      "url": "https://apracing.com/race-car/master-cylinders/double-ended-tandem-type/cp5540-type",
+      "sha256": "af73b868ffb284d9b558c6e5a91f4f9905835661d2c369730383aa07049bb3b1",
+      "bytes": 46760
+    },
+    {
+      "id": "apType89",
+      "topic": "Hydraulic reference",
+      "title": "Offset Flange Type | AP Racing",
+      "usage": "AP Racing master cylinder packaging, actuation and bore examples. Pedal and booster ratios remain estimates.",
+      "url": "https://apracing.com/race-car/master-cylinders/flange-mounted-types/offset-flange-type",
+      "sha256": "b2ef969881338fdd1753a5bd58ae73d18d981badafc038ac800a1f11b9056fa9",
+      "bytes": 40628
+    },
+    {
+      "id": "shock8_00",
+      "topic": "Suspension layout",
+      "title": "Project Chrono, generic MacPherson strut example",
+      "usage": "Open suspension templates for installation geometry, units and body-to-hub linkage. No pickup coordinates were transplanted to a production model.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/generic/suspension/MacPhersonStrut.json",
+      "sha256": "3b11ad6da3c0167cc4a073a928392cdebf880b0e53fc4664a7181655d839defb",
+      "bytes": 1923
+    },
+    {
+      "id": "shock8_04",
+      "topic": "Suspension layout",
+      "title": "Project Chrono, sedan double wishbone example",
+      "usage": "Open suspension templates for installation geometry, units and body-to-hub linkage. No pickup coordinates were transplanted to a production model.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/sedan/suspension/Sedan_DoubleWishbone.json",
+      "sha256": "c2e01019ea3c15fb14d89050a569ff6a318cb19f6fea05476a5cf04c40142ff7",
+      "bytes": 2217
+    },
+    {
+      "id": "shock8_05",
+      "topic": "Suspension layout",
+      "title": "Project Chrono, generic multi-link example",
+      "usage": "Open suspension templates for installation geometry, units and body-to-hub linkage. No pickup coordinates were transplanted to a production model.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/sedan/suspension/Sedan_MultiLink.json",
+      "sha256": "7944409e578d7d657cf3a21d139f92bc63d4ee8f656e6716e6268e78aca5decd",
+      "bytes": 2726
+    },
+    {
+      "id": "shock8_01",
+      "topic": "Shock absorber representations",
+      "title": "Project Chrono, HMMWV front double wishbone specification",
+      "usage": "Compare a linear suspension example and distinct front and rear tabulated damper forms. The HMMWV force curves do not describe the player cars.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/hmmwv/suspension/HMMWV_DoubleWishboneFront.json",
+      "sha256": "cd70b6dd212a440e67172b547d3ab0a9b015e2fa11c59545be806ade7ee4bbc6",
+      "bytes": 2695
+    },
+    {
+      "id": "shock8_02",
+      "topic": "Shock absorber representations",
+      "title": "Project Chrono, HMMWV front double wishbone with tabulated damper",
+      "usage": "Compare a linear suspension example and distinct front and rear tabulated damper forms. The HMMWV force curves do not describe the player cars.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/hmmwv/suspension/HMMWV_DoubleWishboneFront_mapShock.json",
+      "sha256": "82e3ddfb67935e6c204fbcec52d88915ec0b15a4f34d1ea28f5c0cc97c171bee",
+      "bytes": 2742
+    },
+    {
+      "id": "shock8_03",
+      "topic": "Shock absorber representations",
+      "title": "Project Chrono, HMMWV rear double wishbone with tabulated damper",
+      "usage": "Compare a linear suspension example and distinct front and rear tabulated damper forms. The HMMWV force curves do not describe the player cars.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/data/vehicle/hmmwv/suspension/HMMWV_DoubleWishboneRear_mapShock.json",
+      "sha256": "d3d12bd6dd1723c1771f4b7240a0d45e141ad117be54053c19b7cbf06abb785d",
+      "bytes": 2736
+    },
+    {
+      "id": "p10532792",
+      "topic": "Contact and road adhesion",
+      "title": "A Study on the Contact Characteristics of Tires–Roads Based on Pressure-Sensitive Film Technology",
+      "usage": "Context for finite footprints, surface texture, rubber contact and adhesion. The project has no measured aggregate map for Zandvoort.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10532792/fullTextXML",
+      "sha256": "135abcfd1d20e3dfbbc71f4b2a4313326e3d6e8783836cf51c8199706f757549",
+      "bytes": 149134
+    },
+    {
+      "id": "p9228707",
+      "topic": "Contact and road adhesion",
+      "title": "Investigation of Adhesion Properties of Tire—Asphalt Pavement Interface Considering Hydrodynamic Lubrication Action of Water Film on Road Surface",
+      "usage": "Context for finite footprints, surface texture, rubber contact and adhesion. The project has no measured aggregate map for Zandvoort.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9228707/fullTextXML",
+      "sha256": "37c45aa75b6ccd44dcb574934b862079650c910a47959d905c48a6735382d1fd",
+      "bytes": 135349
+    },
+    {
+      "id": "p11825053",
+      "topic": "Surface hydraulics",
+      "title": "Prediction of pavement water film depth and estimation of critical rainfall conditions for refined road safety management: A simulation study",
+      "usage": "Water film modelling, sensitivity to texture, rain and slope. Table 3 supplies a reference Manning roughness of 0.016. The assumed crossfall floor and outlets remain synthetic.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11825053/fullTextXML",
+      "sha256": "b166495dbddc172bcb0b7bb2e05d9dfef727c11d7ef0d06a48b7d78e5060762d",
+      "bytes": 145661
+    },
+    {
+      "id": "p11991484",
+      "topic": "Wet surface limits",
+      "title": "Development of a Predictive Model for Runway Water Film Depth",
+      "usage": "Context for water depth, topography, rolling speed and the difference between local film thickness and an aquaplaning threshold. Runway results were not fitted to these cars.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11991484/fullTextXML",
+      "sha256": "b7672ec9b05bd117e99cdd02dc98dbf25da85e6174ceccddde6a658b15cc95fc",
+      "bytes": 131993
+    },
+    {
+      "id": "p12693772",
+      "topic": "Wet surface limits",
+      "title": "Methodology for Real-Time Hydroplaning Risk Estimation Using an Intelligent Tire System: An Analytical Approach",
+      "usage": "Context for water depth, topography, rolling speed and the difference between local film thickness and an aquaplaning threshold. Runway results were not fitted to these cars.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12693772/fullTextXML",
+      "sha256": "469ba9c11c62a9fb5d79bc452466637ebf207b1478de0ceb912a1e7d376d0615",
+      "bytes": 127389
+    },
+    {
+      "id": "p9266007",
+      "topic": "Wet surface limits",
+      "title": "Evaluation of Highway Hydroplaning Risk Based on 3D Laser Scanning and Water-Film Thickness Estimation",
+      "usage": "Context for water depth, topography, rolling speed and the difference between local film thickness and an aquaplaning threshold. Runway results were not fitted to these cars.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9266007/fullTextXML",
+      "sha256": "bfb45da88fe42446fbfb9774507c88da7e95aebf4d9689734f28a475a6b2687b",
+      "bytes": 121123
+    },
+    {
+      "id": "p12986543",
+      "topic": "Road heat storage",
+      "title": "Edge Zone Effect in Measurements of Asphalt Mixture Thermal Properties Using Transient Method",
+      "usage": "Pavement volumetric heat capacity and thermal conduction. The effective surface layer uses an estimated depth. Its cooling time is a modelling choice.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12986543/fullTextXML",
+      "sha256": "870284b75f83cbdb95aed0e4847a0da24cae40253d7678d19150580cc4425bc6",
+      "bytes": 131063
+    },
+    {
+      "id": "p13860140",
+      "topic": "Road heat storage",
+      "title": "Mesoscale Modeling of Thermal Conduction in Asphalt Mixtures Considering Aggregate Morphology, Gradation, and Air-Void Content, Verified by Dual Numerical Solvers",
+      "usage": "Pavement volumetric heat capacity and thermal conduction. The effective surface layer uses an estimated depth. Its cooling time is a modelling choice.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13860140/fullTextXML",
+      "sha256": "f798531df65475f9ee859d642f3c0308626dddd67f70ed0d2840003fb629ca19",
+      "bytes": 150260
+    },
+    {
+      "id": "p13809227",
+      "topic": "Suspension dynamics",
+      "title": "Velocity & acceleration-dependent damping characteristic modeling for adjustable shock absorbers based on hydraulic impedance physics",
+      "usage": "Damping hysteresis, semi-active control strategies and limits on preview. The four corner valves use measured simulation states only.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13809227/fullTextXML",
+      "sha256": "9ccd01b454dddd766606ab2dc1ab101bcfecf194987d62f94f3e86883c204edd",
+      "bytes": 203240
+    },
+    {
+      "id": "p13468885",
+      "topic": "Suspension dynamics",
+      "title": "Semi-Active Suspension Systems: From Advanced Control Algorithms to Emerging Off-Road and Agricultural Applications",
+      "usage": "Damping hysteresis, semi-active control strategies and limits on preview. The four corner valves use measured simulation states only.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13468885/fullTextXML",
+      "sha256": "7592715b485e39a873274226fb5b621f5bb7113d74095faf16514519c8dafac6",
+      "bytes": 339173
+    },
+    {
+      "id": "p12656291",
+      "topic": "Suspension dynamics",
+      "title": "Preview Control of a Semi-Active Suspension System Supplemented by an Active Aerodynamic Surface",
+      "usage": "Damping hysteresis, semi-active control strategies and limits on preview. The four corner valves use measured simulation states only.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12656291/fullTextXML",
+      "sha256": "5fb79f705e94a5ae8cdc0dc4e6f09d75459d9ab455bdd383164724551af8f985",
+      "bytes": 159376
+    },
+    {
+      "id": "p10708760",
+      "topic": "Suspension tests",
+      "title": "Design and Implementation of an Embedded Data Acquisition System for Vehicle Vertical Dynamics Analysis",
+      "usage": "Measurement and chassis response context. The four-post inputs in this repository are synthetic.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10708760/fullTextXML",
+      "sha256": "5d343b6bc8ecaba9c2767f3b9158b016804834262e9686f0c4daee1b3173ef6f",
+      "bytes": 88069
+    },
+    {
+      "id": "p12566140",
+      "topic": "Suspension tests",
+      "title": "Assessment of Vehicle Dynamic Behavior Under Piezoelectric Actuation via Simcenter AMESim Modeling †",
+      "usage": "Measurement and chassis response context. The four-post inputs in this repository are synthetic.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12566140/fullTextXML",
+      "sha256": "25d6daa1dd836be0cc2af15f3db35015389438611c3b8dd55ae82e0d24934264",
+      "bytes": 125148
+    },
+    {
+      "id": "p10819876",
+      "topic": "Brake and yaw control",
+      "title": "Review of Integrated Chassis Control Techniques for Automated Ground Vehicles",
+      "usage": "Research comparison for integrated chassis feedback and low-adhesion control. The implemented regulator is deterministic and does not use a trained network.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10819876/fullTextXML",
+      "sha256": "c9d1193e317c7447fb7c324d6afb80473da6cc88e944376f8db736fb8228fb06",
+      "bytes": 548744
+    },
+    {
+      "id": "p12654942",
+      "topic": "Brake and yaw control",
+      "title": "Research on vehicle lateral stability control under low-adhesion road conditions using proximal policy optimization algorithm",
+      "usage": "Research comparison for integrated chassis feedback and low-adhesion control. The implemented regulator is deterministic and does not use a trained network.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12654942/fullTextXML",
+      "sha256": "67ceaf00c36b85d6ba8ca562a3ae8ab11a810e774b2e258e0e3dfd260376aa83",
+      "bytes": 299391
+    },
+    {
+      "id": "p13529738",
+      "topic": "Brake and yaw control",
+      "title": "Improved deep reinforcement learning controls anti-lock braking via electro-hydraulic composite systems in in-wheel motor-driven electric vehicles",
+      "usage": "Research comparison for integrated chassis feedback and low-adhesion control. The implemented regulator is deterministic and does not use a trained network.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13529738/fullTextXML",
+      "sha256": "615e690f67e22df26d6e918d6f86a38fad74048c2348eaa4871d0690b3094721",
+      "bytes": 465911
+    },
+    {
+      "id": "air_cite8_03",
+      "topic": "Transient aerodynamic studies",
+      "title": "SAE 980392. Transient pressures and forces on a generic hatchback under a gust",
+      "usage": "Public abstracts only. Test design, transient wind-tunnel excitation, flow separation and handling metrics. No numerical tables are inferred from the abstracts.",
+      "url": "https://doi.org/10.4271/980392",
+      "sha256": "8b2f5519005b9ea41c3ee52c3158631305e61962b2e7d5975ccdd7da067b3c54",
+      "bytes": 133206,
+      "finalUrl": "https://saemobilus.sae.org/papers/aerodynamic-forces-induced-a-passenger-vehicle-response-a-transient-cross-wind-gust-a-relative-incidence-30-980392"
+    },
+    {
+      "id": "air_cite8_04",
+      "topic": "Transient aerodynamic studies",
+      "title": "SAE 2018-01-0722. Active Crosswind Generation and Its Effect on the Unsteady Aerodynamic Vehicle Properties Determined in an Open Jet Wind Tunnel",
+      "usage": "Public abstracts only. Test design, transient wind-tunnel excitation, flow separation and handling metrics. No numerical tables are inferred from the abstracts.",
+      "url": "https://doi.org/10.4271/2018-01-0722",
+      "sha256": "3ea126cab4c743f0c2fae76a718cf259b4dfa94ae0416d9edf1544f8cc446f0e",
+      "bytes": 146515,
+      "finalUrl": "https://saemobilus.sae.org/articles/active-crosswind-generation-effect-unsteady-aerodynamic-vehicle-properties-determined-open-jet-wind-tunnel-2018-01-0722"
+    },
+    {
+      "id": "air_pri10_00",
+      "topic": "Transient aerodynamic studies",
+      "title": "SAE 2016-01-1601. Fully coupled six degree of freedom crosswind study",
+      "usage": "Public abstracts only. Test design, transient wind-tunnel excitation, flow separation and handling metrics. No numerical tables are inferred from the abstracts.",
+      "url": "https://doi.org/10.4271/2016-01-1601",
+      "sha256": "2c73714894ccbce690f656c2a3437d76c361bd479d7dafc89a83fb2fc2c5fe6d",
+      "bytes": 145337,
+      "finalUrl": "https://saemobilus.sae.org/articles/a-fully-coupled-6-degree-freedom-aerodynamic-vehicle-handling-crosswind-simulation-using-drivaer-model-2016-01-1601"
+    },
+    {
+      "id": "air_pri10_01",
+      "topic": "Transient aerodynamic studies",
+      "title": "SAE 2020-01-0671. Experimental investigation of transient automotive aerodynamics",
+      "usage": "Public abstracts only. Test design, transient wind-tunnel excitation, flow separation and handling metrics. No numerical tables are inferred from the abstracts.",
+      "url": "https://doi.org/10.4271/2020-01-0671",
+      "sha256": "c780f314844f41407abab8f85cf62450c685730efda3fbea0cf6c724de8e6f06",
+      "bytes": 152267,
+      "finalUrl": "https://saemobilus.sae.org/articles/experimental-investigation-automotive-vehicle-transient-aerodynamics-a-reduced-scale-moving-model-crosswind-facility-2020-01-0671"
+    },
+    {
+      "id": "air_open9_05",
+      "topic": "Transient aerodynamic studies",
+      "title": "SAE 2001-01-0133. Passenger Car Stability Under Random Wind Excitation",
+      "usage": "Public abstracts only. Test design, transient wind-tunnel excitation, flow separation and handling metrics. No numerical tables are inferred from the abstracts.",
+      "url": "https://doi.org/10.4271/2001-01-0133",
+      "sha256": "d172fb051f84c3e9e3179586b09253ec41065436ff43affce434b586a689287d",
+      "bytes": 130900,
+      "finalUrl": "https://saemobilus.sae.org/papers/passenger-car-stability-random-wind-excitation-2001-01-0133"
+    },
+    {
+      "id": "air_open9_06",
+      "topic": "Transient aerodynamic studies",
+      "title": "SAE 2000-01-0874. Wake Surveys Behind a Passenger Car Subjected to a Transient Cross-Wind Gust",
+      "usage": "Public abstracts only. Test design, transient wind-tunnel excitation, flow separation and handling metrics. No numerical tables are inferred from the abstracts.",
+      "url": "https://doi.org/10.4271/2000-01-0874",
+      "sha256": "15806f63b669d654893640640abd045c02867d9e96d3a6bce2c5f9352695bf3a",
+      "bytes": 130750,
+      "finalUrl": "https://saemobilus.sae.org/papers/wake-surveys-behind-a-passenger-car-subjected-a-transient-cross-wind-gust-2000-01-0874"
+    },
+    {
+      "id": "air_ods10_00",
+      "topic": "Crosswind rig",
+      "title": "Chalmers, 2022. Driver subjective feedback study during crosswind gusts on driving simulator for high speed straight line driving",
+      "usage": "Table 3.2 gives the 1.6 second gust conditions, ±5 m/s and transition durations. Section 3.3 describes the coupling. The game rig uses smooth ramps, zero steering and a coasting car.",
+      "url": "https://odr.chalmers.se/server/api/core/bitstreams/4795171d-79b9-4ea8-a19a-b9c49fb8bac7/content",
+      "sha256": "194066b8533c4b5283bc721bf7eeadae5a1214033ac4b45b7e35bc96798e9413",
+      "bytes": 17025924
+    },
+    {
+      "id": "air_ods10_03",
+      "topic": "Aerodynamic reference shape",
+      "title": "Chalmers, 2014. Large Eddy Simulation of a Simplified Car Model Exposed to an Unsteady Harmonic Crosswind",
+      "usage": "Figures 1.2.3–4 and 4.3.1–2. Approximate magnitude of steady and transient coefficients on the 0.28 m Willy body at 21 m/s. Used for trends only. The exact yaw moment normalization is not assumed transferable.",
+      "url": "https://odr.chalmers.se/server/api/core/bitstreams/efe5ccff-fe40-468d-a994-dad557be40c1/content",
+      "sha256": "2eb90bb981b2fd8834288bae3a3f1312b22f069fb2994a5415563dc7a32b70eb",
+      "bytes": 4276520
+    },
+    {
+      "id": "air_ods10_01",
+      "topic": "Body shape and wind",
+      "title": "Chalmers. Shape Optimisation of Vehicles for Crosswind Stability Using Neural Networks",
+      "usage": "Sensitivity of body shape and rear geometry, reference area definitions and DrivAer test practice. The game measures projected areas directly and estimates pressure centres.",
+      "url": "https://odr.chalmers.se/server/api/core/bitstreams/14357168-acfb-494a-8c0c-a87edc462471/content",
+      "sha256": "3168b8528dc85ec97c0f5ebbd64660b0bf18701d2d0242257285647f884a8c65",
+      "bytes": 8272608
+    },
+    {
+      "id": "air_open8_13",
+      "topic": "Body shape and wind",
+      "title": "Technical University of Munich, DrivAer research geometry and experimental programme",
+      "usage": "Sensitivity of body shape and rear geometry, reference area definitions and DrivAer test practice. The game measures projected areas directly and estimates pressure centres.",
+      "url": "https://www.epc.ed.tum.de/en/aer/research-groups/automotive/drivaer/",
+      "sha256": "a82eaf7122af27345f40196f97c9fddf4ecf7d5801fc0e118f510272dfe8ad88",
+      "bytes": 57575
+    },
+    {
+      "id": "air_ods10_04",
+      "topic": "Body shape and wind",
+      "title": "Chalmers. Steady and Unsteady Numerical Analysis of the DrivAer Model",
+      "usage": "Sensitivity of body shape and rear geometry, reference area definitions and DrivAer test practice. The game measures projected areas directly and estimates pressure centres.",
+      "url": "https://odr.chalmers.se/server/api/core/bitstreams/947c2ef1-cc59-464a-abe1-95f5037ceea0/content",
+      "sha256": "cfe62c08195f7b39ebecfb50901f3b2ec2937a3dbc50745d23b0f09b73f92d49",
+      "bytes": 35512515
+    },
+    {
+      "id": "p11279279",
+      "topic": "Aerodynamic scope",
+      "title": "Drag reduction technology and devices for road vehicles - A comprehensive review☆",
+      "usage": "Drag and crosswind background. The desert highway and SUV conditions are distinct from Zandvoort.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11279279/fullTextXML",
+      "sha256": "39de6c0205110ff227a2a61678288fd81ae0962ffaaa91c49678f77d2d69630f",
+      "bytes": 250808
+    },
+    {
+      "id": "p12222866",
+      "topic": "Aerodynamic scope",
+      "title": "Numerical study on vehicle stability under crosswind conditions on desert highways",
+      "usage": "Drag and crosswind background. The desert highway and SUV conditions are distinct from Zandvoort.",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12222866/fullTextXML",
+      "sha256": "28064ecc28f6979cb65a1553f5af750827ba30c5c36e1d4b82e80e6e1e8243fa",
+      "bytes": 138557
+    },
+    {
+      "id": "vehicleK",
+      "topic": "Frame conventions",
+      "title": "Mendes, Vehicle Dynamics Lateral. Vehicle Simple Nonlinear Modeling",
+      "usage": "Coordinate frames, CG velocity, sideslip and separate body rotation. Check the direction of the lateral acceleration terms and handling of reverse travel.",
+      "url": "https://andresmendes.github.io/Vehicle-Dynamics-Lateral/docs/DocVehicleSimpleNonlinear/html/DocVehicleSimpleNonlinear.html",
+      "sha256": "311747cb1869bd5ee572b2131475ffa0cf52a00b70f2b9ee0b4585e391d989a5",
+      "bytes": 51600
+    },
+    {
+      "id": "mathVel2",
+      "topic": "Frame conventions",
+      "title": "MathWorks. Vehicle Dynamics Blockset, Bicycle Model",
+      "usage": "Coordinate frames, CG velocity, sideslip and separate body rotation. Check the direction of the lateral acceleration terms and handling of reverse travel.",
+      "url": "https://www.mathworks.com/help/vdynblks/ref/bicyclemodel.html",
+      "sha256": "e970d65d407fae736976baa199bc406259252fd78eb9747d2421d24d35d6137b",
+      "bytes": 194693
+    },
+    {
+      "id": "mathXY",
+      "topic": "Frame conventions",
+      "title": "MathWorks. Vehicle Body 1DOF Longitudinal",
+      "usage": "Coordinate frames, CG velocity, sideslip and separate body rotation. Check the direction of the lateral acceleration terms and handling of reverse travel.",
+      "url": "https://www.mathworks.com/help/vdynblks/ref/vehiclebody1doflongitudinal.html",
+      "sha256": "75657e134cce0445c965644cb0d92ff59206a2964b5e3cf4ac3662584d0404c4",
+      "bytes": 176597
+    },
+    {
+      "id": "chrTMeasy",
+      "topic": "Sliding and rolling tyre states",
+      "title": "Project Chrono. TMeasy, wheel-centred transport and bristle friction",
+      "usage": "Implementation comparisons. Examined limits of pure rolling slip, standstill and sliding transitions. The game uses its own strain integrator and force equations.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/src/chrono_vehicle/wheeled_vehicle/tire/ChTMeasyTire.cpp",
+      "sha256": "d61525e043ab1ace6b19170428de84a683e5e23731fa2b74a88eeef17107c8a2",
+      "bytes": 25238
+    },
+    {
+      "id": "chrTMsimple",
+      "topic": "Sliding and rolling tyre states",
+      "title": "Project Chrono. TMsimple, standstill and steady tyre forces",
+      "usage": "Implementation comparisons. Examined limits of pure rolling slip, standstill and sliding transitions. The game uses its own strain integrator and force equations.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/src/chrono_vehicle/wheeled_vehicle/tire/ChTMsimpleTire.cpp",
+      "sha256": "ef2e4dd51f981af8ce11bc764548eee49ae86998a606005d538ed4865a315ddd",
+      "bytes": 22031
+    },
+    {
+      "id": "chrFiala",
+      "topic": "Sliding and rolling tyre states",
+      "title": "Project Chrono. Fiala physical tyre model",
+      "usage": "Implementation comparisons. Examined limits of pure rolling slip, standstill and sliding transitions. The game uses its own strain integrator and force equations.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/src/chrono_vehicle/wheeled_vehicle/tire/ChFialaTire.cpp",
+      "sha256": "c4220068e735967b1a3d1263d3fb12a463937a30065b6bb385cfa2aa96df9d34",
+      "bytes": 9781
+    },
+    {
+      "id": "chrPac02",
+      "topic": "Sliding and rolling tyre states",
+      "title": "Project Chrono. PAC02 tyre model",
+      "usage": "Implementation comparisons. Examined limits of pure rolling slip, standstill and sliding transitions. The game uses its own strain integrator and force equations.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/src/chrono_vehicle/wheeled_vehicle/tire/ChPac02Tire.cpp",
+      "sha256": "913ce41c0fe0a6d1ef5c420c61251110a4bea34587932bd1d148683a39bcf623",
+      "bytes": 70121
+    },
+    {
+      "id": "chrPac89",
+      "topic": "Sliding and rolling tyre states",
+      "title": "Project Chrono. PAC89 tyre model",
+      "usage": "Implementation comparisons. Examined limits of pure rolling slip, standstill and sliding transitions. The game uses its own strain integrator and force equations.",
+      "url": "https://raw.githubusercontent.com/projectchrono/chrono/main/src/chrono_vehicle/wheeled_vehicle/tire/ChPac89Tire.cpp",
+      "sha256": "b83983eaac5b73fba66075b21e7efc0b9c6de43ad0e859e45058e7ed65f9c369",
+      "bytes": 12517
+    },
+    {
+      "id": "nhtRoll",
+      "topic": "Stability control",
+      "title": "NHTSA. Federal Motor Vehicle Safety Standards, Electronic Stability Control Systems, Controls and Displays. 2007 final rule, RIN 2127-AJ77",
+      "usage": "Context for the US sine-with-dwell test, sideslip and its time derivative. Current S5 and S7 thresholds are checked at 49 CFR 571.126. Nominal steering ratio and virtual test loads preclude certification.",
+      "url": "https://www.nhtsa.gov/sites/nhtsa.gov/files/esc_fr_03_2007.pdf",
+      "sha256": "fd0179df3b2b988b000ec78a51c0a0349ef281c1403de6d8cc299a1bfb0503e1",
+      "bytes": 4609940
+    },
+    {
+      "id": "sddl14_2",
+      "topic": "Motion cues",
+      "title": "Weiss and Gerdes. High Speed Emulation in a Vehicle-in-the-Loop Driving Simulator",
+      "usage": "Why yaw motion matters in a simulation. Desktop tests have no motion platform.",
+      "url": "https://ddl.stanford.edu/sites/g/files/sbiybj25996/files/media/file/high_speed_emulation_in_a_vil_driving_simulator_0.pdf",
+      "sha256": "d0b91139a9d6bae77477a5888c031f21e259a5621b0def311ec8d0a0b13a6bb4",
+      "bytes": 4809614
+    },
+    {
+      "id": "sddl14_4",
+      "topic": "Stability beyond peak forces",
+      "title": "Goh, Goel and Gerdes. A Controller for Automated Drifting Along Complex Trajectories, AVEC 2018",
+      "usage": "Difference between rotation of the body and rotation of the velocity direction. Check the sign of the derivative of sideslip. No drift controller is imported.",
+      "url": "https://ddl.stanford.edu/sites/g/files/sbiybj25996/files/media/file/marty_avec2018_fullpaper_0.pdf",
+      "sha256": "4fa0e17e24539ee217da29ce3638c6decf74c2042ad053fba966043e48de82d2",
+      "bytes": 8805265
+    },
+    {
+      "id": "sddl14_5",
+      "topic": "Trajectory control",
+      "title": "Laurense and Gerdes. Speed Control for Robust Path-Tracking for Automated Vehicles at the Tire-Road Friction Limit, AVEC 2018",
+      "usage": "Limits on correcting path deviation with steering as tyres saturate. Motivation for testing turn-in with simultaneous longitudinal force.",
+      "url": "https://ddl.stanford.edu/sites/g/files/sbiybj25996/files/media/file/laurense2018_speed_control_for_robust_path-tracking_for_automated_vehicles_at_the_tire-road_friction_limit_0.pdf",
+      "sha256": "ae9ce6363b4eb8bce4fbd7bbe903be20a231bfefb0a6cd899f81af41cccf4571",
+      "bytes": 1265599
+    },
+    {
+      "id": "sddl14_6",
+      "topic": "Tyres at low longitudinal speed",
+      "title": "Zhang, Thornton and Gerdes. Tire Modeling to Enable Model Predictive Control of Automated Vehicles From Standstill to the Limits of Handling, AVEC 2018",
+      "usage": "Why conventional slip formulas become ill-conditioned near zero rolling velocity. Reference for treating sideways motion and rest as different states.",
+      "url": "https://ddl.stanford.edu/sites/g/files/sbiybj25996/files/media/file/zhang_2018_avec_0.pdf",
+      "sha256": "2ec3358d486a1ec2870a39d5503eb76abd7b8bb434a2546169f836ee682d376f",
+      "bytes": 350634
+    },
+    {
+      "id": "vsmA",
+      "topic": "Engineering simulators",
+      "title": "AVL VSM™ | AVL",
+      "usage": "Vendor descriptions of virtual vehicles and real-time development and testing. Identify the inputs and validation steps missing in a desktop game. No third-party simulator was run.",
+      "url": "https://www.avl.com/en/simulation-solutions/software-offering/simulation-tools-a-z/avl-vsm",
+      "sha256": "5da34d79921907e71c9b0d5aaa628ddb3c99ea5edc31138d37a230a208385d64",
+      "bytes": 193725,
+      "finalUrl": "https://www.avl.com/en/simulation-solutions/simulation-software/avl-vsm"
+    },
+    {
+      "id": "carmaker15",
+      "topic": "Engineering simulators",
+      "title": "IPG Automotive, CarMaker virtual vehicle testing",
+      "usage": "Vendor descriptions of virtual vehicles and real-time development and testing. Identify the inputs and validation steps missing in a desktop game. No third-party simulator was run.",
+      "url": "https://www.ipg-automotive.com/en/products-solutions/software/carmaker/",
+      "sha256": "4d85eecd1df9f911cc83e5ee141d1d652ae9ddec32e2b4c8a36bc114c14c5746",
+      "bytes": 214811,
+      "finalUrl": "https://www.ipg-automotive.com/de/solutions/product-portfolio/carmaker"
+    },
+    {
+      "id": "vf15",
+      "topic": "Engineering simulators",
+      "title": "VI-CarRealTime | VI-grade",
+      "usage": "Vendor descriptions of virtual vehicles and real-time development and testing. Identify the inputs and validation steps missing in a desktop game. No third-party simulator was run.",
+      "url": "https://www.vi-grade.com/en/products/vi-carrealtime/",
+      "sha256": "39984ed2c7efd9a83a96e349738bd611754afac3cb36913b45222ba18901290b",
+      "bytes": 1333118
+    },
+    {
+      "id": "msim15",
+      "topic": "Engineering simulators",
+      "title": "CarSim Overview",
+      "usage": "Vendor descriptions of virtual vehicles and real-time development and testing. Identify the inputs and validation steps missing in a desktop game. No third-party simulator was run.",
+      "url": "https://www.carsim.com/products/carsim/",
+      "sha256": "ea6607233933c5f65963de4c97f3c2e4d64da494b8b90ecc2c8d6751851a1879",
+      "bytes": 51770
+    },
+    {
+      "id": "vf15t",
+      "topic": "Virtual road and driver",
+      "title": "VI-Road | The specialized software for three-dimensional road design",
+      "usage": "Measurement-derived road profiles and driver-in-the-loop workflows. Distinguish an interpolated reference road from a dense surface survey.",
+      "url": "https://www.vi-grade.com/en/products/vi-road/",
+      "sha256": "12dee39e091c16e50099ebee16fe263f89e3b2835072bcebf01aaf544012f6d8",
+      "bytes": 1318663
+    },
+    {
+      "id": "vf15p",
+      "topic": "Virtual road and driver",
+      "title": "VI-DriveSim | VI-grade",
+      "usage": "Measurement-derived road profiles and driver-in-the-loop workflows. Distinguish an interpolated reference road from a dense surface survey.",
+      "url": "https://www.vi-grade.com/en/products/vi-drivesim/",
+      "sha256": "63c08f92d9c8f15f44c7e898708301d40fe7d47075b8e7bcd84f265df6b87150",
+      "bytes": 1330867
+    },
+    {
+      "id": "ct15p",
+      "topic": "Tyre structure and thermal extensions",
+      "title": "cosin, FTire modelization and parameter specification, revision 2022-1-r2",
+      "usage": "Different roles of a compliant belt, local contact and temperature- and velocity-dependent tyre curves. No commercial parameters or software used.",
+      "url": "https://www.cosin.eu/wp-content/uploads/ftire_model.pdf",
+      "sha256": "9561129fb43f6e7ca330ba60de3dbd2ca061a14f9e2eeb5547b187bbe5e2b8a3",
+      "bytes": 1003191
+    },
+    {
+      "id": "mf15",
+      "topic": "Tyre structure and thermal extensions",
+      "title": "Simcenter Tire | Siemens",
+      "usage": "Different roles of a compliant belt, local contact and temperature- and velocity-dependent tyre curves. No commercial parameters or software used.",
+      "url": "https://plm.sw.siemens.com/en-US/simcenter/mechanical-simulation/tire-simulation/",
+      "sha256": "9858d34e9736025ba5a088d547ff18eb5f0b58a230a37d94ca4cb487a2dc020b",
+      "bytes": 408822,
+      "finalUrl": "https://www.siemens.com/en-us/products/simcenter/mechanical-simulation/tire-simulation/"
+    },
+    {
+      "id": "mf15a",
+      "topic": "Tyre structure and thermal extensions",
+      "title": "Siemens, temperature and velocity dependent tyre modelling in MF-Tyre and MF-Swift",
+      "usage": "Different roles of a compliant belt, local contact and temperature- and velocity-dependent tyre curves. No commercial parameters or software used.",
+      "url": "https://blogs.sw.siemens.com/simcenter/mf-tyre-mf-swift/",
+      "sha256": "3db3d86eb3eaa758e0722e9617c42abfe1152e77c1422cb2914eea084bc85b9f",
+      "bytes": 110719,
+      "finalUrl": "https://blogs.sw.siemens.com/simcenter/mf-tyre-mf-swift-v2020-2-introduces-temperature-and-velocity-dependent-tire-modeling/"
+    },
+    {
+      "id": "cantera15",
+      "topic": "Gas exchange and heat release",
+      "title": "Cantera 3.2, diesel engine example using a reactor network",
+      "usage": "Four-stroke state sequence and a time-resolved piston, valve and injection example. A chemical reactor example for a specific gas fuel is not a calibration for a production car.",
+      "url": "https://cantera.org/stable/examples/python/reactors/ic_engine.html",
+      "sha256": "68693c21920ff5149e15b856ae7ab465e2ca3fe9316a32f8bb8a75ec639ec23e",
+      "bytes": 223546
+    },
+    {
+      "id": "valve15",
+      "topic": "Gas exchange and heat release",
+      "title": "NASA Glenn, four-stroke engine",
+      "usage": "Four-stroke state sequence and a time-resolved piston, valve and injection example. A chemical reactor example for a specific gas fuel is not a calibration for a production car.",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/engopt.html",
+      "sha256": "bb48d0c1b7d081e08c3751389dedd9189aecb126eadaa0dc5ccd84707df36577",
+      "bytes": 19339
+    },
+    {
+      "id": "nasa15",
+      "topic": "Compressible nozzle flow",
+      "title": "NASA Glenn, mass flow choking",
+      "usage": "Derive mass-flow ceiling, pressure-ratio limits, thermodynamic state and a consistency check for the restriction used in the audio study.",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/mflchk.html",
+      "sha256": "58b26fc01b3c73f7cf00a59232a08ca8f08b40cb68681c02c2158c90db911975",
+      "bytes": 21670
+    },
+    {
+      "id": "nasa15c",
+      "topic": "Compressible nozzle flow",
+      "title": "NASA Glenn, isentropic flow",
+      "usage": "Derive mass-flow ceiling, pressure-ratio limits, thermodynamic state and a consistency check for the restriction used in the audio study.",
+      "url": "https://www.grc.nasa.gov/www/k-12/airplane/isentrop.html",
+      "sha256": "37b6e16c70157011d6e0d9e65c56a2c489fd08d06106ab13b687cbdb306aa499",
+      "bytes": 19700
+    },
+    {
+      "id": "gta15",
+      "topic": "Engine development tools",
+      "title": "Gamma Technologies, GT-POWER",
+      "usage": "Compare crank-angle models and dynamic gas exchange to professional one-dimensional system models. Product capability statements only.",
+      "url": "https://www.gtisoft.com/gt-power/",
+      "sha256": "890afa4b843ee99e9fc5a9d86255d7a528850841f22a744b4cefbd28262b8540",
+      "bytes": 389648,
+      "finalUrl": "https://www.gtisoft.com/products/gt-power/"
+    },
+    {
+      "id": "wave15",
+      "topic": "Engine development tools",
+      "title": "Realis Simulation, WAVE and WAVE-RT",
+      "usage": "Compare crank-angle models and dynamic gas exchange to professional one-dimensional system models. Product capability statements only.",
+      "url": "https://www.realis-simulation.com/products/wave/",
+      "sha256": "a68d7258dcf44bf74f1543a15ddfe2fc5ab7a663108e303606e987957d897dd8",
+      "bytes": 291751
+    }
+  ]
+}

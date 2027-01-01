@@ -1,10 +1,24 @@
 # Development report · 1 January 2027
 
+## Driving build 08 A · 1 January 2027 · 12:07 UTC
+
+**08 A is live on the private site**, Sites version 9. [Play](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [Offline ZIP](https://drive.google.com/open?id=1mnODGyoe7tOF_bBh0FkuBO1dTCF4rdVh) · [Physics study](Dynamics08.md) · [Fleet data](Fleet08.json) · [Race results](Grid08.json) · [Browser check](Startup08Check.json) · [Source index](DynamicsSources08.json)
+
+The physics update adds a choice of calm weather, a 5 m/s westerly or easterly, or gusts from the southwest. Try the V70 R with Comfort, Sport and Advanced damping. Compare the same turn on dry, damp and wet asphalt. Cars now disturb the water and leave rubber and grit. The surface responds to heat. Brake pedal and caliper geometry, tyre construction and the coupled 600 Hz suspension all affect the result. The former low-speed shortcut no longer traps cars sliding sideways. The race still runs at 120 Hz in Rust/WebAssembly.
+
+All **59 Rust tests** passed. In the new steering-reversal sweep, stability control gave zero flags out of 408, down from 58 in an early 08 trial. With assistance off there were 140 flags. The 340 separate slide cases returned no unwanted parking commands. The one-lap campaign has completed **170 of 1,632 races**. So far there are 1,360 finishes and 3,634 passes, 0 car contacts, 0 barrier contacts, 91 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples.
+
+The cold start totalled 235,639,614 bytes in 100 requests. With one detailed car file withheld, the garage stayed locked at 96 of 97. After all 97 checks the disconnected browser selected every standard and detailed car, visited all four time settings, opened the sky and finished an eight-car race. No more requests followed.
+
+**Scope decision.** The latest project instruction pauses vehicle and circuit art. Use the available time for a professional simulator comparison, vehicle-specific dynamics, combustion-driven audio and tyre squeal in Rust. Keep the earlier body review images for orientation. Report changes and update the whole game on Drive and GitHub every half hour. A stop file or direct instruction still takes precedence. The open engine project and Community Edition were reviewed separately. The demo was inaccessible. 08 A still contains the prior sound system.
+
+A measured fit to all 17 cars is pending. Full tyre rig files, K&C curves, engine pressure traces, aero maps and local road friction are incomplete. The 37.45 m and 36.31 m V70 R braking runs use different test surfaces. Their difference is not a before-and-after improvement. [930 correction](../media/updates/2027-01-01-1316-09.jpg) · [Circuit comparison](../media/updates/2027-01-01-1316-17.jpg)
+
 ## Development build 07 A · 1 January 2027
 
 **[Play Apex Run on ChatGPT Sites](https://apex-run-zandvoort.givingsun2048.chatgpt.site)** · [Vehicle dynamics study](Dynamics07.md) · [Sources](DynamicsSources07.json) · [Dry and wet screenshots](../media/race/07) · [Offline verification](Startup07Check.json)
 
-The private site is on **07 A**, Sites version 8. The deployment was verified at 09:14 UTC. It includes all 17 vehicles, the seven driving views, all 14 turns, seven opponents and races of one to 72 laps. A new wet road model, updated Rust suspension and tyre forces, brake feedback and a new telemetry panel now work together. Use **B** to switch between dry, damp and wet tarmac before the start. **T** cycles the four lighting presets and **N** opens the sky on the grid. The settings allow an axle pressure change of up to 30 kPa in either direction.
+The private site previously ran **07 A**, Sites version 8. The deployment was verified at 09:14 UTC. It includes all 17 vehicles, the seven driving views, all 14 turns, seven opponents and races of one to 72 laps. A new wet road model, updated Rust suspension and tyre forces, brake feedback and a new telemetry panel now work together. Use **B** to switch between dry, damp and wet tarmac before the start. **T** cycles the four lighting presets and **N** opens the sky on the grid. The settings allow an axle pressure change of up to 30 kPa in either direction.
 
 The server delivered 100 files totalling **235.63 MB**. Chromium checked all 97 payload hashes. With the network disconnected it opened all 34 vehicle variants, tried all four times, opened Sky and finished an eight-car race. The tests caught a camera table missing the two wagons. A repeated test confirmed a visible wet race and seven wheel pages. The [before](../media/race/07/q8d2-running.jpg) and [after](../media/race/07/q8f-running.jpg) show the actual difference.
 

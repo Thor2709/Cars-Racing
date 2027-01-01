@@ -370,13 +370,23 @@ unsafe fn plan(
         let length = 0.5 * (rig[7] + other[7]) + if bypass.is_some() { 0.95 } else { 0. };
         let clearance = lat.abs();
         let future = (lane_speed(p) - lateral_speed) * lat.signum();
-        let blocked = clearance + future.min(0.) * 0.42 < width + 0.40;
+        // When two lanes converge, reserve the time needed to shed the
+        // closing velocity. A fixed 0.42 s preview only works for small
+        // speed differences and cannot protect a closing car at turn-in.
+        let turn = (1. - k * c.lane) / (1. - k * p.lane).max(0.66);
+        let leader = p.v * turn.clamp(0.92, 1.08);
+        let closing=(v-leader).max(0.);
+        let relative_brake=6.75*(1.-0.24*ATMOSPHERE.moisture);
+        let horizon=(0.24+closing/relative_brake).clamp(0.42,1.48);
+        // Don't veto a passing lane for a distant car with a brief
+        // lateral transient. Apply the extra look-ahead near a possible pass.
+        let reserve=length+1.2+0.078*v+0.24*closing+0.5*closing*closing/relative_brake;
+        let preview=0.42+(horizon-0.42)*edge_fade((reserve+4.-gap)/4.);
+        let blocked = clearance + future.min(0.) * preview < width + 0.40;
         let crossing = PASS[j].side == intent.side && intent.mix > 0.2;
         if !blocked && !crossing {
             continue;
         }
-        let turn = (1. - k * c.lane) / (1. - k * p.lane).max(0.66);
-        let leader = p.v * turn.clamp(0.92, 1.08);
         limit = limit.min(following_speed(v, leader, gap, length));
     }
     // An unassisted human only feels the wake.

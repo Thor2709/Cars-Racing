@@ -2,7 +2,7 @@ import {validateCameras} from "./views";
 import * as T from "three";
 import {indicator} from "./lamps";
 import {engineSound} from "./engine-sound";
-import {applySurface,conditions} from "./surface";
+import {applySurface,conditions,updateSurface} from "./surface";
 import {setup,pace,wheelPages} from "./setup";
 import {chase,angles} from "./chase";
 import {instrumentsInRace,fmt,gamepad} from "./inrace";
@@ -196,6 +196,7 @@ async function run() {
     inspect.commit(chosen);
   }
   function position(emptyTrack = false) {
+    if(mode==="race")updateSurface(w);
     for(const car of fleet)if(car)car.root.visible=false;
     if(lens.open){
       let f=frame(3830),p=f.p;
@@ -675,7 +676,7 @@ async function run() {
       get grid(){return grid.slice()},
       get hour(){return hour},set hour(i){setHour(i);},
       race,home,step,clock,get mode(){return mode},get chosen(){return chosen},
-      set dt(v){anim=v;dirty=true;},set speed(v){time=v},set view(v){view=v},set high(v){high=v;resize()},
+      set dt(v){anim=v;dirty=true;},set speed(v){time=v;if(v>0)count=0},set view(v){view=v},set high(v){high=v;resize()},
       get time(){return time},get count(){return count},
       updateWorld,get light(){return dark},weather,cast,emit,road,frame,L
     };

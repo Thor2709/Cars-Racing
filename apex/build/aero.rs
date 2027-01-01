@@ -29,7 +29,13 @@ impl Aero{
     fn sample(&mut self,id:usize,s:&State,tow:f32)->[f32;4]{
         self.map(id,s,tow,BASE_AIR).0
     }
+    #[cfg(test)]
     fn map(&mut self,id:usize,s:&State,tow:f32,weather:Conditions)->([f32;4],[f32;8]){
+        let (a,b,_)=self.loads(id,s,tow,weather,[0.;2],&mut Passage::default());
+        (a,b)
+    }
+    fn loads(&mut self,id:usize,s:&State,tow:f32,weather:Conditions,local:[f32;2],
+             history:&mut Passage)->([f32;4],[f32;8],[f32;12]){
         let wing=if id==5{self.act(s.v)}else{0.};
         let spec=factory(id);
         let (area,front,back)=if let Some(v)=spec{
@@ -44,13 +50,18 @@ impl Aero{
         let rig=DIMS[id];
         let wb=rig[0];
         let balance=spec.map_or(0.5,|car|car.balance);
+        let p=&PROFILE[id];
         let density=1.225*293.15/(273.15+weather.air);
-        let q=0.5*density*(s.v*s.v+s.side*s.side);
-        let beta=s.side.atan2(s.v.abs().max(0.001));
-        let cross=beta.sin();let skew=cross*cross;
-        let wake=tow.clamp(0.,0.29);
-        let reverse=if s.v<0.{0.24}else{1.};
-        let yf=1.-0.45*skew;
+        let delayed=history.rear(local[1],s.v,wb);
+        let vx=s.v-local[0];
+        let vy=s.side-0.5*(local[1]+delayed);
+        let q=0.5*density*(vx*vx+vy*vy);
+        let beta=vy.atan2(vx.abs().max(0.00001));
+        let (cross,along)=beta.sin_cos();let skew=cross*cross;
+        // Displace the wake out of the following lane in a crosswind.
+        let wake=tow.clamp(0.,0.29)/(1.+2.8*skew+0.03*local[1].abs());
+        let reverse=if vx<0.{0.24}else{1.};
+        let yf=(1.-0.94*skew).max(0.);
         // Nose rise increases front clearance. The high compression
         // shoulder models flow separation when the underfloor is choked.
         let front_travel=s.heave-s.pitch*wb*(1.-balance);
@@ -69,13 +80,46 @@ impl Aero{
         let down_front=q*((front*front_factor*reverse)-pitch_trim);
         let down_rear=q*((back*rear_factor+0.218*wing*yf*(1.-wake*0.50))*reverse+pitch_trim);
         let pitch_drag=0.011*edge_fade((s.pitch.abs()-0.012)/0.083);
-        let longitudinal=(area+0.47*skew+pitch_drag)*(1.-wake);
-        let drag=q*longitudinal*beta.cos().max(0.);
-        let side_area=rig[7]*rig[8]*if race{0.188}else{0.165};
-        let side= -q*side_area*cross*(1.-0.42*wake);
-        let arm=wb*if id==9{-0.078}else if race{-0.161}else{-0.115};
-        let yaw=arm*side-0.125*density*s.v.abs()*side_area*wb*wb*s.yaw;
-        ([wing,drag,down_front,down_rear],[side,yaw,q,beta,front_factor,rear_factor,q*area*wake,density])
+        // Hold the rated CdA when level in calm air. Incremental induced
+        // drag about this datum responds to axle load and platform attitude.
+        // The finite-span approximation is only a first-order sensitivity.
+        let reference=front+back+0.218*wing;
+        let current=(down_front+down_rear)/q.max(0.01);
+        let induced=clamp((current.powi(2)-reference.powi(2))/
+            (std::f32::consts::PI*rig[8].powi(2)*0.74),0.095);
+        let projected_area=projected(p,beta);
+        let yaw_drag=0.113*(projected_area-p[0]).max(0.)*cross.abs()+0.17*skew;
+        let longitudinal=(area+yaw_drag+pitch_drag+induced)*(1.-wake);
+        let drag=q*longitudinal*along.max(0.);
+        let drag_signed=drag*vx.signum();
+        // Two stations. A common pressure centre partitions the force.
+        // Relative flow at each station includes yaw rate. Opposite force
+        // couples therefore damp yaw even without a lateral translation.
+        let mid=(0.5-balance)*wb;
+        let span=p[10].sqrt();
+        let (xf,xr)=(mid+span,mid-span);
+        let broad=edge_fade((cross.abs()-0.50)/0.50);
+        let sign=if vx<0.{-1.}else{1.};
+        let offset=wb*side_law(cross,p).1*sign-p[9]*broad;
+        let fraction=(0.5+0.5*offset/span).clamp(0.08,0.92);
+        let station=|x:f32,w:f32|{
+            let lat=s.side+x*s.yaw-w;
+            let square=vx*vx+lat*lat;
+            let cs=side_law(lat/square.sqrt().max(0.0001),p).0;
+            -0.5*density*square*cs*(1.-0.42*wake)
+        };
+        let syf=fraction*station(xf,local[1]);
+        let syr=(1.-fraction)*station(xr,delayed);
+        let side=syf+syr;
+        let yaw=xf*syf+xr*syr;
+        // Wheel-height force would incorrectly credit aero as tyre shear.
+        // Pass the resultant at its estimated pressure height to ride_step.
+        let roll=-side*p[8];
+        let drag_height=p[11]*0.78;
+        ([wing,drag,down_front,down_rear],
+          [side,yaw,q,beta,front_factor,rear_factor,q*area*wake,density],
+          [local[0],local[1],delayed,vx,vy,drag_signed,roll,drag_height,
+           syf,syr,projected_area,induced*q])
     }
 }
 #[cfg(test)]

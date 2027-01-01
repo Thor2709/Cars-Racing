@@ -353,10 +353,16 @@ const street=/*glsl*/`
    pigment*=mix(1.,coat*(1.-.776*tracks),max(ink,paint.b));
    grain*=1.-.46*ink;
  }
+ vec2 uvFilm=vec2((clamp(.5+x*.05,0.,1.)*64.+.5)/65.,s/lap.x+.5/4096.);
+ vec4 pathSample=texture2D(filmField,uvFilm);
+ float trackRubber=pathSample.g*clamp(1.+speck*.83+grit*.14,.58,1.32);
+ float gritPickup=clamp(pathSample.b*(1.+grit*.55),0.,.72);
+ pigment=mix(pigment,pigment*vec3(.42,.435,.49),min(trackRubber,.91));
+ pigment=mix(pigment,vec3(.29,.24,.17)*(.92+.29*grit),gritPickup);
+ finish=clamp(finish-.057*trackRubber+.068*gritPickup,.32,.985);
  float sheen=0.;
  if(wetRoad>0.){
-    vec2 uvFilm=vec2((clamp(.5+x*.05,0.,1.)*64.+.5)/65.,s/lap.x+.5/4096.);
-    float film=texture2D(filmField,uvFilm).r*2.;
+    float film=pathSample.r*4.;
     // Water fills the deeper gaps first. Retain rough patches and
     // the existing texture at driving distance. Low sections of the
     // road carry a wider sheen at shallow viewing angles.

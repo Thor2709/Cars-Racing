@@ -7,8 +7,14 @@ export const fmt=t=>{
 };
 export function instrumentsInRace(w,state,drives,specs){
  const rows=(id,n)=>Array.from({length:8},(_,i)=>new Float32Array(w.memory.buffer,w[id]()+4*n*i,n));
+ const wind=new Float32Array(w.memory.buffer,w.wind_data(),w.wind_stride());
+ const lift=new Float32Array(w.memory.buffer,w.aero_data(),4),airflow=new Float32Array(w.memory.buffer,w.flow_data(),8);
  const patches=rows("patch_data",64),score=rows("score_data",8),sectors=rows("timing",4);
  const stride=w.corner_stride();
+ const er=w.energy_stride(),tr=w.trace_stride();
+ const work=new Float32Array(w.memory.buffer,w.energy_data(),4*er);
+ const sh=w.shock_stride(),legs=new Float32Array(w.memory.buffer,w.shock_data(),sh*4);
+ const surface=new Float32Array(w.memory.buffer,w.trace_data(),4*tr);
  const corner=new Float32Array(w.memory.buffer,w.corner_data(),4*stride);
  const terrain=new Float32Array(w.memory.buffer,w.surface_data(),32);
  const units=["FL","FR","RL","RR"].map(name=>{
@@ -64,7 +70,8 @@ export function instrumentsInRace(w,state,drives,specs){
        const load=p[q+8]*.001,temperature=d[20+i];
        const percentage=f=>Math.round(f*100)+"%";
        const warn="#ff7547",ok="#85e0a1",cold="#78ceff",neutral="#c5d8e9";
-       const name=el.title;
+       const down=lift[2]+lift[3];
+       const name=prefs.channel===11?["Wind","Yaw",wind[5]<-0.5?"Push":"Drag",down<-0.5?"Lift":"Load"][i]:el.title;
        let a,b,c;
        switch (prefs.channel) {
         case 1:
@@ -90,6 +97,31 @@ export function instrumentsInRace(w,state,drives,specs){
         case 6:
          a=wetDepth.toFixed(2);b="mm film";
          c=wetDepth>.85?cold:neutral;
+         break;
+        case 7:
+         a=Math.round(work[i*er+3])+" Nm";b=(work[i*er+2]*.001).toFixed(1)+" kN";
+         c=fade<.97?warn:work[i*er+3]>100?ok:neutral;
+         break;
+        case 8:
+         a=work[i*er+5].toFixed(1)+" J";b=(work[i*er+7]*.001).toFixed(1)+" kW";
+         c=work[i*er+7]>10000?warn:work[i*er+6]<0?cold:neutral;
+         break;
+        case 11:{
+         const N=n=>Math.round(n)+" N";
+         a=[Math.hypot(wind[0],wind[1]).toFixed(1), (airflow[3]*180/Math.PI).toFixed(1)+"°", N(Math.abs(wind[5])),N(Math.abs(down))][i];
+         b=["m/s",Math.round(airflow[1])+" Nm", "Side "+N(airflow[0]), (lift[2]<-0.5?"F lift ":"F load ")+N(Math.abs(lift[2]))][i];
+         c=i===0?cold:i===1&&Math.abs(airflow[3])>.20?warn:i===3?ok:neutral;
+         break;
+        }
+        case 10:
+         a=legs[i*sh+7].toFixed(1)+"°";
+         b=legs[i*sh+2].toFixed(2)+" m/s";
+         c=legs[i*sh+7]>97?warn:legs[i*sh+2]<0?cold:ok;
+         break;
+        case 9:
+         a=surface[i*tr+3].toFixed(1)+"°";
+         b=wetDepth>0?percentage(surface[i*tr])+" clear":surface[i*tr+1].toFixed(2)+" g/m²";
+         c=surface[i*tr+2]>.06?warn:surface[i*tr]>.18?cold:neutral;
          break;
         default:
          a=Math.round(temperature)+"°";b=load.toFixed(1)+" kN";

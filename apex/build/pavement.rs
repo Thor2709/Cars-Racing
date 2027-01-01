@@ -3,6 +3,7 @@
 // roughness is a synthetic, deterministic spectrum, not measured laser texture.
 #[derive(Clone, Copy, Default)]
 struct Footprint {
+    place:PatchLocation, layer:TraceLayer,
     height: f32,
     film_mm: Option<f32>,
     drain:f32,hollow:f32,
@@ -72,7 +73,9 @@ unsafe fn scan_patch(st:f32,y:f32,r:&Section,fit:Fitment,angle:f32,v:f32)->Footp
     let mut p=Footprint::default();
     let base=ground_at(s,r,y);
     p.height=base;
-    p.material_at(u,y,len,r,ATMOSPHERE.moisture>0.);
+    p.material_at(u,y,len,r,false);
+    p.place=PatchLocation::from_track(u,y);
+    p.layer=p.place.read(&mut p.film_mm);
     let (sin,cos)=angle.sin_cos();
     let wy=(fit.width*0.465*cos.abs()+0.078*sin.abs()).max(0.054);
     if y.abs()>r[5]-0.19-wy {

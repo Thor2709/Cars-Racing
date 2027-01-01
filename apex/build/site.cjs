@@ -70,7 +70,11 @@ const assets={name:"site-assets",setup(build){
  const credits=["Three-LICENSE","Barlow-LICENSE","Meshopt-LICENSE","Sky-LICENSE","Transport-LICENSE"].map(f=>fs.readFileSync(f,"utf8")).join("\n");
  const licences=put("licences.txt",credits);
  add("licences",licences,Buffer.from(credits),"licences");
- const manifest={game,workerURL,codecURL,masters,files:[...files.values()]};
+ // esbuild visits independent imports concurrently. A stable key order
+ // keeps launch.js and its cache key identical across clean builds. The
+ // browser still starts the entire set in the same upfront pass.
+ const ordered=[...files.values()].sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
+ const manifest={game,workerURL,codecURL,masters,files:ordered};
  const start=fs.readFileSync('window.js','utf8')+runtime.helper+'\n'+require('./initial.cjs').toString()+'\nconst startupPlan='+JSON.stringify(manifest)+';\n'+`
  if(await siteClock()){
     document.addEventListener('visibilitychange',inWindow);

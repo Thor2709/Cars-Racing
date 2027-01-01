@@ -318,3 +318,12 @@ The Drive progress sheets cover component work and measured results at the time 
 ### 1 January 2027 · 09:37 UTC · Complete 07 A delivery and traffic rerun
 
 Published the full 07 A GitHub release, verified 2,483 files in the downloaded copy, checked seven separate Drive ZIPs and uploaded the [illustrated driving report](../media/updates/Apex-Run-07-A.pdf). A subsequent run of all 408 grids tested a closing-speed preview. There were no vehicle or rail contacts in the trial. The minimum projected clearance across the runs was 89 mm.
+
+## 08 A rolling status
+
+1 January 2027 · 12:07 UTC. **08 A is live on the private site**, Sites version 9. [Study](Dynamics08.md) · [Test results](Fleet08.json)
+
+- Followed the request for a second, extensive dynamics comparison covering tyres, tarmac, braking, aero, springs and control. Recorded 182 public references. Captured tyre rigs, four-post inputs, hydraulic sweeps, crosswind tests, split surfaces, tracking and steering reversals.
+- Fixed the false parking transition and unintended reverse braking after a 72 km/h sideways test. Retained the unassisted results and road-data uncertainties. All 59 native tests passed. All 17 cars loaded offline in both detail options.
+- Received the new direction to pause car and track visuals and work on car-specific physics, engine and tyre sound in Rust. Reviewed both linked code projects. The 30-minute report and whole-game update now includes Drive and GitHub. The source audit distinguishes extrapolated data from measurements.
+- The one-lap campaign has completed **170 of 1,632 races**. So far there are 1,360 finishes and 3,634 passes, 0 car contacts, 0 barrier contacts, 91 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples.

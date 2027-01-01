@@ -6,11 +6,15 @@ include!("suspension.rs");
 include!("fitment.rs");
 include!("pavement.rs");
 include!("water.rs");
+include!("drainage.rs");
+include!("texture.rs");
 include!("testpad.rs");
 include!("roadload.rs");
 include!("driveline.rs");
 include!("brakes.rs");
 include!("stability.rs");
+include!("cylinder.rs");
+include!("breeze.rs");
 include!("ride.rs");
 include!("tread.rs");
 include!("controls.rs");
@@ -66,6 +70,8 @@ pub unsafe extern "C" fn reset(len: f32) {
     ATMOSPHERE=BASE_AIR;
     PAD=None;
     reset_officials();
+    clear_traces();
+    invalidate_map();
     PASS.fill(Passing::default());
     INPUT = Human::default();
     HANDBRAKE=false;
@@ -74,13 +80,17 @@ pub unsafe extern "C" fn reset(len: f32) {
         MODULATOR[i]=YawControl::default();
         VECTOR_DATA[i]=[0.;8];
         SURFACE_DATA[i]=[[0.;8];4];
+        CYLINDERS[i]=[Cylinder::default();4];
+        SHOCK_LOG[i]=[[0.;SHOCK_STRIDE];4];
         CORNER[i]=[CornerState::start();4];
         CORNER_LOG[i]=[[0.;CORNER_SIZE];4];
         DRIVE[i] = Drive::fresh();
         PATCH[i] = [Contact::default(); 4];
+        ENERGY[i]=[[0.;8];4];
         SHAFT[i] = Shaft::default();
         AIR[i] = [0.; 4];
         FLOW[i] = [0.; 8];
+        GUST[i] = [0.;12];WAKE[i]=Passage::default();
         FILM[i] = [0.; 4];
         LIDS[i] = Aero::default();
         CARS[i] = State {
@@ -145,7 +155,10 @@ pub unsafe extern "C" fn tick(
             spec.map_or(1., Variant::speed_margin) * if i == 0 { 1. } else { CONFIG.field },
         );
         let reversing = !ai && INPUT.reverse;
+        // Changing gear against the direction of travel requires braking.
+        // Do not apply a phantom pedal when a coast becomes a spin.
         let oppose = if reversing { v > 0.25 } else { v < -0.22 };
+        let shift_brake=oppose && (reversing || throttle>0.015 || c.gear<0.);
         let hand=!ai&&HANDBRAKE;
         let aids=if ai{7}else{CONFIG.aids};
         let throttle_scale=MODULATOR[i].trim(c,aids,hand,rig[0]);
@@ -160,7 +173,7 @@ pub unsafe extern "C" fn tick(
         let stop = if ai {
             ai_brake
         } else {
-            INPUT.pressure(CONFIG, if oppose { 1. } else { brake })
+            INPUT.pressure(CONFIG, if shift_brake { 1. } else { brake })
         };
         c.brake = stop;
         let dsample = LEN / N as f32;
@@ -176,8 +189,10 @@ pub unsafe extern "C" fn tick(
         let g = (9.81 - bank * k * v * v) / (1. + bank * bank).sqrt() + hill;
 
         let mass = vehicle_mass(model);
-        (AIR[i],FLOW[i]) = LIDS[i].map(model,c,tow,ATMOSPHERE);
-        let [_, drag, front_aero, rear_aero] = AIR[i];
+        let current=BREEZE.local(c,&r);
+        (AIR[i],FLOW[i],GUST[i])=LIDS[i].loads(model,c,tow,ATMOSPHERE,current,&mut WAKE[i]);
+        let [_, _, front_aero, rear_aero] = AIR[i];
+        let drag=GUST[i][5];
         let shaft = &mut SHAFT[i];
         if c.gear < 1. {
             c.gear = 1.
@@ -229,6 +244,7 @@ pub unsafe extern "C" fn tick(
         let mut fx = 0.;
         let mut fy = 0.;
         let mut moment=FLOW[i][1];
+        let discs=Disc::pair(model,if ai{0.}else{CONFIG.bias});
         STABILITY_BRAKE[i]=0.;
         let mut slip = 0.;
         for w in 0..4 {
@@ -256,8 +272,10 @@ pub unsafe extern "C" fn tick(
             point[w]=Running{x,y,delta,radius,gamma,road,rough};
         }
         let grade=slope*c.heading.cos()+bank*c.heading.sin();
-        ride_step(RideInput{mass,front:static_front,cg,g,model,down_f:front_aero,down_r:rear_aero,drag,grade},
-           c,&mut PATCH[i],&CORNER[i],&mut CORNER_LOG[i],&point);
+        ride_step(RideInput{mass,front:static_front,cg,g,model,down_f:front_aero,down_r:rear_aero,drag,grade,
+           aero_side:FLOW[i][0],aero_roll:GUST[i][6],drag_height:GUST[i][7]},
+           c,&mut PATCH[i],&CORNER[i],&mut CORNER_LOG[i],&point,
+           &mut CYLINDERS[i],&mut SHOCK_LOG[i],if i==0{CHASSIS_MODE}else{1},ATMOSPHERE.air);
         for w in 0..4{
             let Running{x,y,delta,radius,gamma,road,..}=point[w];
             let front=w<2;
@@ -284,18 +302,19 @@ pub unsafe extern "C" fn tick(
             let (demand,stability)=vector.brake(w,stop);
             controller.effort=controller.effort.max((stop-demand).abs().max(stability));
             STABILITY_BRAKE[i]=controller.effort.max(1.-throttle_scale);
-            let bias=(fit.brake_share+if ai{0.}else{CONFIG.bias}).clamp(0.47,0.79);
+            // The pressure regulator acts on a pair of calipers.
+            // The conversion to tread force uses this corner's radius.
+            let disc=Disc{rolling:radius,yaw:stability,..discs[w/2]};
+            let capacity=disc.capacity();
             let normal=0.5*mass*9.81;
-            let bias_axle=if front{bias}else{1.-bias};
-            let circuit=if fit.sport{1.91}else{1.64};
-            let capacity=normal*bias_axle*circuit;
             let braking=demand*capacity+stability*fz;
             let parking=if hand&&!front{normal*1.42}else{0.};
             let crr=rolling_drag(model,v);
-            let (forward,across,alignment)=wheel.coupled(corner_state,channels,fit,w,
+            let (forward,across,alignment)=wheel.coupled(corner_state,channels,fit,&mut ENERGY[i][w],stop,
                 v-y*c.yaw,c.side+x*c.yaw,&mut c.spin[w],radius,mu,mu_ratio,
-                tractive,braking,parking,capacity,aids,road,fz,delta,gamma,&mut dyno.surface[w],ATMOSPHERE,crr);
+                tractive,braking,parking,disc,aids,road,fz,delta,gamma,&mut dyno.surface[w],ATMOSPHERE,crr);
             c.angle[w] = (c.angle[w] + c.spin[w] * DT) % std::f32::consts::TAU;
+            mark_surface(i,w,road,fit,wheel,corner_state,water,channels[22]);
             let use_ratio = wheel.use_grip;
             let road_speed = wheel.speed.abs();
             AXLES[i][7]+=channels[22];
@@ -317,40 +336,39 @@ pub unsafe extern "C" fn tick(
            vector.correction,controller.diff,controller.effort,c.side.atan2(v.abs().max(2.2))];
         c.grip = slip;
         c.heat = dyno.surface.iter().sum::<f32>() * 0.25;
-        c.ax = (fx - drag * clamp(v, 1.)) / mass
+        c.ax = (fx - drag) / mass
             - 9.81 * grade;
         c.ay=(fy+FLOW[i][0])/mass;
-        let vx = v + (c.ax + c.yaw * c.side) * DT;
-        c.v = if reversing && !oppose || v < -0.22 {
-            vx.max(-18.)
-        } else {
-            vx.max(0.)
-        };
-        if stop > 0. && c.v.abs() < 0.25 {
-            c.v = 0.;
-            if v.abs() < 0.1 && c.side.abs() < 0.08 && c.yaw.abs() < 0.15 {
-                c.side = 0.;
-                c.yaw = 0.;
-            }
-        }
         let gyration = if spec.is_some() {
             0.078 * (rig[7] * rig[7] + rig[8] * rig[8])
         } else {
             1.65
         };
-        c.yaw += DT * (moment / (mass * gyration) - c.yaw * 0.75);
-        c.side += DT
-            * (c.ay
-                - (c.yaw * v + 9.81 * (bank * c.heading.cos() - slope * c.heading.sin()))
-                    / (1. + bank * bank).sqrt());
-        // Roll out continuously. The tyre relaxation law supplies the
-        // low-speed cornering response, with parking hysteresis at rest.
-        let still=1.-edge_fade((c.v.abs()-0.08)/1.04);
+        let rotation=c.yaw*DT;
+        c.yaw+=DT*moment/(mass*gyration);
+        let yaw_step=0.5*(rotation+c.yaw*DT);
+        let ay=c.ay-9.81*(bank*c.heading.cos()-slope*c.heading.sin())/
+            (1.+bank*bank).sqrt();
+        let (vx,vy)=transport_body(v,c.side,c.ax,ay,yaw_step);
+        // Passive motion through 90 degrees is not a request to put
+        // the gearbox in reverse. Restrict powered reversing separately.
+        let along=if reversing&&!oppose && v>=-18.&&c.side.abs()<1.{vx.max(-18.)}else{vx};
+        let in_motion=along*along+vy*vy>1.26;
+        c.v=if in_motion||reversing&&!oppose||v< -0.22{along}else{along.max(0.)};
+        c.side=vy;
+        let still=parking_blend(c.v,c.side);
+        if stop>0.&&c.v.abs()<0.25&&c.side.abs()<0.25{
+            c.v=0.;
+            if v.abs()<0.1&&c.side.abs()<0.08&&c.yaw.abs()<0.15{
+                c.side=0.;
+                c.yaw=0.;
+            }
+        }
         c.side*=1.-0.126*still;
         c.yaw*=1.-0.157*still;
-        if stop > 0. && c.v == 0. && c.side.abs() < 0.04 {
-            c.side = 0.;
-            c.yaw = 0.;
+        if stop>0.&&c.v==0.&&c.side.abs()<0.04{
+            c.side=0.;
+            c.yaw=0.;
         }
         let ds = if c.v == 0. && v == 0. && c.side.abs() < 1e-4 {
             0.
@@ -358,10 +376,11 @@ pub unsafe extern "C" fn tick(
             (v * c.heading.cos() - c.side * c.heading.sin()) / (1. - k * c.lane).max(0.6)
         };
         let turn = yaw_frame(c.s, c.s + ds * DT);
-        c.heading = shortest_arc(c.heading + DT * c.yaw - turn);
+        c.heading = shortest_arc(c.heading + yaw_step - turn);
         c.lane += (v * c.heading.sin() + c.side * c.heading.cos()) * DT / (1. + bank * bank).sqrt();
         c.s += ds * DT;
     }
+    commit_traces();
     for i in 0..8 {
         for j in i + 1..8 {
             let (left, right) = CARS.split_at_mut(j);
@@ -422,3 +441,40 @@ pub unsafe extern "C" fn rank() -> u32 {
     rank_of(0)
 }
 include!("wall.rs");
+
+// The tyre and air impulses act in the body frame at the start of
+// the integration step. Rotate the resulting velocity into the new frame
+// once. A change in heading alone must not change kinetic energy.
+fn transport_body(u:f32,v:f32,ax:f32,ay:f32,delta:f32)->(f32,f32){
+    let (sn,cs)=delta.sin_cos();
+    let x=u+DT*ax;
+    let y=v+DT*ay;
+    (cs*x+sn*y,cs*y-sn*x)
+}
+fn parking_blend(u:f32,v:f32)->f32{
+    let z=u*u+v*v;
+    if z>1.26{return 0.}
+    1.-edge_fade((z.sqrt()-0.08)/1.04)
+}
+#[cfg(test)]mod velocity_checks{
+    use super::*;
+    #[test]fn yaw_does_not_supply_translational_work(){
+        for deg in (-180..=180).step_by(2){
+            let (s,c)=(deg as f32).to_radians().sin_cos();
+            for r in [-4.,-0.5,0.,0.5,4.]{
+                let (x,y)=transport_body(20.*c,20.*s,0.,0.,r*DT);
+                assert!((x*x+y*y-400.).abs()<0.00025);
+                assert_eq!(parking_blend(x,y),0.);
+            }
+        }
+    }
+    #[test]fn a_sideways_car_is_not_parked(){
+        assert_eq!(parking_blend(0.,0.),1.);
+        assert_eq!(parking_blend(0.,20.),0.);
+        let (x,y)=transport_body(0.,20.,0.,-9.81,0.);
+        assert_eq!(x,0.);
+        assert!((y-19.91825).abs()<0.00001);
+        let (x,y)=transport_body(0.,20.,0.,0.,-0.01);
+        assert!(x<0.&&y>19.99);
+    }
+}

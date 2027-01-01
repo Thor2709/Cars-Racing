@@ -9,11 +9,12 @@ const n=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
 const buttons=(title,items,def=0,desc)=>({title,items,def,desc});
 const range=(title,def,min,max,step=1,unit="%",desc)=>({title,def,min,max,step,unit,desc});
 const toggle=(title,def,desc)=>({title,def,desc});
-export const wheelPages=["Load","Pressure","Brakes","Grip","Travel","Tread","Water"];
+export const wheelPages=["Load","Pressure","Brakes","Grip","Travel","Tread","Water","Braking","Energy","Asphalt","Dampers","Airflow"];
 const race={
  laps:range("Race distance",1,1,72,1," laps","One to 72 laps. The grid starts behind the timing line."),
  strength:buttons("Opponent pace",["Rookie","Club","Pro","Expert"],1,"Changing the pace affects your opponents only."),
  time:buttons("Time of day",["Midday","Sunset","Night","Dawn"],0,"Press T to cycle. Sunset gives warm golden-hour light. The sky viewer opens with N from the grid."),
+ wind:buttons("Wind",["Calm","Westerly","Gusts","Easterly"],0,"Westerly and easterly blow at 5 m/s. Gusts move in from the southwest. Each car feels the wind along its own path. Press Y for Airflow. Yaw is the angle of incoming air. Lift or load is the total vertical force. F shows the front axle."),
  surface:buttons("Track surface",conditions.map(q=>q[0]),0,"B cycles the surface on the grid. Damp and wet asphalt also lower the road and air temperatures. Light is set independently."),
  lamps:buttons("Headlights",modes,0,"Press L to switch. Automatic uses low beam at sunset, night and dawn."),
  fog:toggle("Front fog lamps",false,"With low beam on the 944, 930, 1977 Vantage and BMW."),
@@ -21,8 +22,8 @@ const race={
  imperial:toggle("Show mph",false),
  map:toggle("Track map",true),
  splits:toggle("Live splits",true),
- telemetry:toggle("Wheel telemetry",false,"Press Y while driving to turn the wheel panel on, cycle views and hide it."),
- channel:buttons("Wheel data",wheelPages,0,"Select a view or tap the panel heading while driving. FL, FR, RL and RR identify the four wheels."),
+ telemetry:toggle("Live telemetry",false,"Press Y while driving to turn the data panel on, cycle views and hide it."),
+ channel:buttons("Live data",wheelPages,0,"Change with Y or the heading. Braking shows torque capacity and clamp force. Energy shows elastic energy and tyre loss. Asphalt shows surface temperature and water removed. Dampers shows oil temperature and shaft speed in metres per second."),
 };
 const drive={
  steering:range("Steering sensitivity",100,50,160,5,"%","Set the amount of lock available at speed."),
@@ -32,6 +33,7 @@ const drive={
  dead:range("Stick dead zone",10,0,35),
  brakes:range("Brake pressure",100,50,125,5),
  frontKpa:range("Front pressure",0,-30,30,1," kPa","Cold gauge pressure at 20°C. The slider adjusts this car’s reference value. Air inside the tyre warms as you drive."),
+ fourC:buttons("Volvo Four-C",["Comfort","Sport","Advanced"],1,"V70 R only. Changes the simulated damper valves. Comfort favours body isolation. Advanced favours body control."),
  rearKpa:range("Rear pressure",0,-30,30,1," kPa","The setting applies to both rear tyres. Each corner heats independently."),
  bias:range("Brake bias",0,-10,10,1," pts","Positive values move braking effort to the front."),
  abs:toggle("ABS",true,"Reduces pressure as a wheel approaches lock-up."),
@@ -77,6 +79,8 @@ export function setup(w, handlers){
  }
  function engine(){
    const p=prefs;
+   w.wind_mode(p.wind);
+   w.chassis_mode(p.fourC);
    w.controls(p.steering/100,p.response/100,p.speedFilter/100,p.brakes/100,p.bias/100,+p.abs+2*p.tc+4*p.esp);
  }
  function update(){
@@ -114,9 +118,10 @@ export function setup(w, handlers){
    [...tabs.children].forEach((el,j)=>el.setAttribute("aria-pressed",String(i===j)));
    bindings.clear();list.replaceChildren();
    for(const [name,s] of Object.entries(panels[i])){
+     if(name==="fourC"&&handlers.vehicle()!==15)continue;
      const id="opt-"+name;
      const tile=document.createElement("div");
-     const locked=handlers.racing()&&["laps","strength","surface","frontKpa","rearKpa"].includes(name);
+     const locked=handlers.racing()&&["laps","strength","surface","wind","frontKpa","rearKpa"].includes(name);
      tile.className="setting"+(locked?" locked":"");
      const label=document.createElement("label");label.htmlFor=id;
      label.append(s.title);tile.append(label);
@@ -170,7 +175,7 @@ export function setup(w, handlers){
  $("laps").onclick=()=>show(0);
  $("closePrefs").onclick=()=>box.close();
  $("resetPage").onclick=()=>{
-   for(const [name,s] of Object.entries(panels[page]))if(!$(("opt-"+name)).disabled)set(name,s.def);
+   for(const [name,s] of Object.entries(panels[page]))if($(("opt-"+name))&&!$(("opt-"+name)).disabled)set(name,s.def);
  };
  box.onclose=()=>{handlers.after();};
  box.onclick=e=>{

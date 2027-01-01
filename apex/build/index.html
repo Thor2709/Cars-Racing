@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
-  /><link rel="icon" href="data:," /><meta name="apex-checkpoint" content="07 A" /><title>Zandvoort · Apex Run 07 A</title>
+  /><link rel="icon" href="data:," /><meta name="apex-checkpoint" content="08 A" /><title>Zandvoort · Apex Run 08 A</title>
   <style>
     @font-face {
       font-family: Race;
@@ -901,6 +901,13 @@
       #hud #shaft,#hud #split{display:none}
       #hud #splits{font-size:12px}
     }
+  
+    #dash{isolation:isolate;text-shadow:0 2px 6px #000b}
+    #dash::before{content:"";pointer-events:none;position:absolute;inset:-6px -13px -9px -12px;z-index:-1;background:linear-gradient(111deg,#0a101d67,#0a101dad 48%,#0a101dbf);border-radius:10px}
+    @media(min-width:901px) and (min-height:555px){
+      #carTelemetry{top:auto;bottom:calc(5% + 230px);right:calc(4% - 13px)}
+      #hint{max-width:49vw}
+    }
   </style>
   <canvas id="scene"></canvas>
   <section id="lookout" aria-label="Night sky at Circuit Zandvoort" hidden>
@@ -1082,7 +1089,7 @@
       "
       class="key"
     >
-      <kbd>WASD</kbd> Drive <kbd>C</kbd> Camera <kbd>F</kbd> Recover <kbd>Space</kbd> Auto <kbd>Y</kbd> Tyres
+      <kbd>WASD</kbd> Drive <kbd>C</kbd> Camera <kbd>F</kbd> Recover <kbd>Space</kbd> Auto <kbd>Y</kbd> Data
     </div>
     <div id="touch">
       <div>

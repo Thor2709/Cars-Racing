@@ -4,7 +4,7 @@
 #[derive(Clone, Copy)]
 struct Fitment {
     width: f32, sidewall: f32, diameter: f32, cold_kpa: f32,
-    brake_share: f32, compound: f32, sport: bool, race: bool,
+    brake_share: f32, compound: f32, sport: bool, race: bool, period:bool,
 }
 // Front/rear tread width, section height, rotor OD, gauge pressure, nominal front
 // static brake proportion, relative casing stiffness at the reference size.
@@ -32,7 +32,7 @@ fn fitment(i:usize,w:usize)->Fitment {
     let q=EQUIPMENT[i];let a=w/2;
     Fitment { width:q[a]*0.001, sidewall:q[2+a]*0.001, diameter:q[4+a]*0.001,
         cold_kpa:q[6+a],brake_share:q[8],compound:q[9],sport:i<8||i==12||i==13,
-        race:i<8 }
+        race:i<8,period:i==10||i==11 }
 }
 impl Fitment{
     fn wheel_mass(self,radius:f32)->f32 {
@@ -56,8 +56,9 @@ impl Fitment{
 #[derive(Clone,Copy,Default)]
 struct CornerState {
     inflation:f32,test_wear:f32,core:f32,rotor:f32,hot_pad:f32, wear:f32, pickup:f32,
+    elastic:f32, dissipated:f32,
     eps_x:f32, eps_y:f32, slip_angle:f32, trail:f32,
-    line:f32, abs_target:f32, tc_open:f32, last_v:f32, decel:f32,
+    hydraulic:f32, line:f32, abs_target:f32, tc_open:f32, last_v:f32, decel:f32,
     fresh:bool, valve:f32, brake_hold:f32,drive_hold:f32, tire_work:f32,
 }
 impl CornerState{
@@ -91,7 +92,10 @@ static mut CORNER_LOG:[[[f32;CORNER_SIZE];4];8]=[[[0.;CORNER_SIZE];4];8];
 #[no_mangle] pub extern "C" fn corner_stride()->usize{CORNER_SIZE}
 #[no_mangle] pub unsafe extern "C" fn track_conditions(moisture:f32,road:f32,air:f32){
     if moisture.is_finite()&&road.is_finite()&&air.is_finite(){
+        let changed=ATMOSPHERE.moisture!=moisture.clamp(0.,1.);
+        if changed{invalidate_map();}
         ATMOSPHERE=Conditions{moisture:moisture.clamp(0.,1.), road:road.clamp(0.,64.),air:air.clamp(-10.,48.)};
+        if changed {prepare_flow();}
         if LEN>0. {speeds(LEN);}
     }
 }

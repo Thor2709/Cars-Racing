@@ -1,11 +1,5 @@
-// Free path in split friction and lane change. Physical brake applications,
-// no steering robot, no position overrides after the first braking instant.
-// Closed-loop virtual pad, individual stopping tests, split surfaces.
-// Run after building the game. Node 22+, no browser or network required.
-// Example: node tests/grip.cjs docs/Grip07.json 13,14,15
-// Vehicle dynamics / repeatable black-box comparison of the browser WASM.
-// Run from the project with node tests/dynamics.cjs [output.json].
-// The 34, 24, 16 and 4-float memories retain the baseline public ABI.
+// Virtual stripe tests. Run with node tests/split.cjs report.json [0,1,2].
+// Driver cases apply delayed countersteer. Fixed-rack runs never steer.
 'use strict';
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
@@ -72,7 +66,7 @@ function brake(j,muLeft,muRight,aids,speed=80,trace=false,switchM=null,driver=fa
  let steering=0,maximumWheel=0,maxFirst=0,maxMark=0,wobble=0,prior=0;
  const ratio=15.2, angularStop=api.front_wheel_lock(j,0,1);
  const dump=[false,false,false,false];
- for(let k=0;k<hz*17;k++){
+ for(let k=0;k<hz*36;k++){
   const v=Math.hypot(a[2],a[3]);
   distance+=v/hz;
   if(switchM&&distance>18)api.test_surface(switchM,switchM,0,0);
@@ -127,6 +121,7 @@ function brake(j,muLeft,muRight,aids,speed=80,trace=false,switchM=null,driver=fa
 }
 function signOr(x){return x<0?-1:1}
 const clip=(v,lo,hi)=>Math.min(hi,Math.max(v,lo));
+if(require.main!==module){module.exports={brake,ids,bytes}}else{
 const chosen=process.argv[3]?process.argv[3].split(',').map(Number):ids;
 const cases=chosen.map(i=>{
  const save=i===15||i===13;
@@ -143,3 +138,5 @@ const cases=chosen.map(i=>{
  return {id:i,uniform,low,a,b,absOnly,off,rise,fall,additional}
 });
 fs.writeFileSync(output,JSON.stringify({cases,hz,sha256:createHash('sha256').update(bytes).digest('hex'),method:'80 km/h full braking. Uniform and 30/100% split, fixed stripe boundary, left/right reversed and control variants. Aids=7 all on, 1 ABS only, 0 all off. Rise/fall change grip after 18 m. Distances include pedal ramp. Reference driver only in additional.hand and .noEsc. No lane restraint in any case.'},null,1)+'\n')
+
+}

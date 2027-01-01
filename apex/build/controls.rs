@@ -154,6 +154,11 @@ pub unsafe extern "C" fn recover_player() {
     FILM[0] = dust;
     SHAFT[0] = Shaft::default();
     PATCH[0] = [Contact::default(); 4];
+    // Recovery reseats the wheels. Retain the oil temperature, mode and
+    // controller clock. Do not launch the car on a stored damper transient.
+    for damper in &mut CYLINDERS[0]{damper.compression=0.;}
+    SHOCK_LOG[0]=[[0.;SHOCK_STRIDE];4];
+    WAKE[0]=Passage::default();GUST[0]=[0.;12];
     for q in &mut CORNER[0] { q.recover(); }
     CORNER_LOG[0]=[[0.;CORNER_SIZE];4];
     STABILITY_BRAKE[0]=0.;

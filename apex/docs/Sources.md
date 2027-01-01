@@ -1,5 +1,11 @@
 # Source register and reuse
 
+## Physics, professional simulation and engine sound · 08 A
+
+[References and purposes](DynamicsSources08.json) · [Engineering analysis](Dynamics08.md) · [Input details](Fleet08.json). This index records 182 checked public responses, their SHA-256 digests and the scope of use. It includes earlier driving references. A software product page documents capabilities, not independent validation. Parameter examples can test an equation without identifying a specific vehicle. Papers and proprietary libraries are not bundled.
+
+The [Engine Simulator source](https://github.com/ange-yaghi/engine-sim) and [Community Edition](https://github.com/Engine-Simulator/engine-sim-community-edition) have different scopes. The former was read to understand acoustic simulation. No binary, sample set or third-party engine code has been copied into the build.
+
 ## Vehicle dynamics and road surfaces · 07 A
 
 [Scope and tests](Dynamics07.md) · [97 references and response digests](DynamicsSources07.json) · [Reproduction URL list](../refs/vehicle07.psv)

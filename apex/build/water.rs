@@ -21,7 +21,7 @@ impl Footprint {
         let wet=c.moisture;
         let mut a=WetState{grains:m,tread:remaining,..Default::default()};
         if wet<=0.{return a;}
-        let depth=self.film_depth(wet);
+        let depth=self.film_depth(wet)*(1.-self.layer.removed);
         a.depth=depth;
         let film=(depth-0.23*m).max(0.);
         // Onset scale only. This is a progressive loss of load-bearing
@@ -54,7 +54,8 @@ impl Footprint {
         let w=c.moisture;
         let plain=(1.-self.loose()-self.paved-self.paint-self.kerb).max(0.);
         let line=if race {0.067}else{0.046};
-        let road=(base+line*self.clean+0.016*self.aggregate)*(1.-state.loss);
+        let wet_fraction=edge_fade(state.depth/0.75);
+        let road=(base+line*self.clean+0.016*self.aggregate)*(1.-state.loss)*self.layer.effect(wet_fraction);
         let edge=(1.-state.loss)*(1.-w*0.093);
         let result=road*plain+base*0.893*(1.-state.loss)*(1.-0.237*w)*self.paint+
            0.955*base.sqrt()*edge*self.kerb+0.923*base.sqrt()*(1.-state.loss)*self.paved+
@@ -95,7 +96,7 @@ mod film_tests{
     }
 }
 // Browser visualisation of the exact road-film function. Each row is
-// the next lidar cross-section, each column is 312.5 mm across. 0..2 mm
+// the next lidar cross-section, each column is 312.5 mm across. 0..4 mm
 // maps to 0..255. A lookup table is generated on a race setup change,
 // without loading a texture or sampling the contact physics in JavaScript.
 const WATER_PITCH:usize=65;
@@ -124,16 +125,13 @@ impl Footprint{
     let wet=ATMOSPHERE.moisture;
     if wet>0.{
         for i in 0..N{
-            let u=i as f32/N as f32;
             for j in 0..WATER_PITCH{
-                let y=20.*j as f32/(WATER_PITCH-1)as f32-10.;
-                let mut p=Footprint::default();
-                p.material_at(u,y,LEN,&ROAD[i],true);
-                FILM_ROWS[i][j]=(127.5*p.film_depth(wet)).round()as u8;
+                FILM_ROWS[i][j]=(WATER_COUNTS*DRAINAGE[i*WATER_PITCH+j].mm).round()as u8;
             }
         }
     }else{
         FILM_ROWS.fill([0;WATER_PITCH]);
     }
+    FILM_CURRENT=true;
     FILM_ROWS.as_ptr().cast()
 }

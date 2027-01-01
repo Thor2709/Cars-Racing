@@ -42,7 +42,7 @@ def fromdir(base,groups,skip=()):
 if 'app' in parts:
  install(app/'docs/README.md','README.md')
  (out/'.gitignore').write_text('node_modules/\n__pycache__/\n*.pyc\n*.so\n*.pending.jpg\napex/build/play.html\napex/build/vehicles.js\napex/build/dist/\napex/cars/tmp/\napex/track/cache/\napex/release/\n.env*\n.DS_Store\n')
- fromdir(app/'docs','*.md *.csv *.json')
+ fromdir(app/'docs','*.md *.csv *.json DynamicsSources*.txt')
  fromdir(app/'build','*.js *.cjs *.sh *.rs engine.wasm transport.wasm transport/Cargo.toml transport/Cargo.lock transport/src/*.rs *.json *.woff2 *-LICENSE index.html survey.txt swarf.webp models/credits.json env/* packed/*',{'vehicles.js'})
  fromdir(app/'tests','*.cjs *.js *.py *.rs')
  fromdir(app/'show','*.cjs *.in *.md report/*.json report/*.jpg')
@@ -63,6 +63,7 @@ if 'updates' in parts:
  fromdir(app/'media/road/06','*.jpg *.svg *.md')
  fromdir(app/'media/race/06','*.jpg *.png *.json *.md')
  fromdir(app/'media/race/07','*.jpg *.png *.json *.md')
+ fromdir(app/'media/race/08','*.jpg *.png *.json *.md')
  fromdir(app/'media/film/06','**/*.jpg **/*.json **/*.md')
  fromdir(app/'media/track/06','**/*.jpg **/*.png **/*.json **/*.md')
 if 'details' in parts:

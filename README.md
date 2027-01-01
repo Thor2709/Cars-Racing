@@ -1,18 +1,24 @@
 # Cars Racing · Apex Run
 
-Drive a surveyed reconstruction of Circuit Zandvoort in a browser. Three.js draws the track, vehicles and lighting. A Rust/WebAssembly simulation runs the race at 120 fixed steps per second.
+Drive a surveyed reconstruction of Circuit Zandvoort with 17 vehicles, seven opponents, four lighting choices and three pavement conditions. Three.js draws the scene. Rust/WebAssembly advances the race at 120 Hz and suspension at 600 Hz in 08 A.
 
-![Volvo V70 R at the start of a wet race](apex/media/race/07/q8f-running.jpg)
+![An earlier 08 A test session at Zandvoort](apex/media/race/08/q14b-9-0-1630.jpg)
 
 ## Play
 
-[Open checkpoint 07 A on the private site](https://apex-run-zandvoort.givingsun2048.chatgpt.site). Allow **236 MB** for a cold start. All 17 standard and detailed cars, track and sky are downloaded upfront. Press **B** on the grid to select dry, damp or wet tarmac, **T** for the four times of day and **N** for Sky. Axle pressures and assists are under Settings. Click the wheel panel heading during a race to change telemetry.
+**08 A is live on the private site**, Sites version 9. [Open 08 A on the private site](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [Download the 08 A offline ZIP](https://drive.google.com/open?id=1mnODGyoe7tOF_bBh0FkuBO1dTCF4rdVh)
+
+Extract the ZIP and open ThreeJS/play.html with vehicles.js beside it. The web build fetches all assets up front, about 236 MB from a cold start. On the grid use **B** for the surface, **T** for the time of day and **N** for the sky. In 08 A select **Wind** under Settings, then compare the V70 R’s three damper settings. Click the wheel panel heading in a race to cycle telemetry.
+
+[Engineering study](apex/docs/Dynamics08.md) · [Reference index](apex/docs/DynamicsSources08.json) · [All 17 car tests](apex/docs/Fleet08.json) · [Circuit trials](apex/docs/Grid08.json) · [Upfront check](apex/docs/Startup08Check.json) · [Development report](apex/docs/Development.md) · [Next steps](apex/docs/Plan.md)
+
+The one-lap campaign has completed **170 of 1,632 races**. So far there are 1,360 finishes and 3,634 passes, 0 car contacts, 0 barrier contacts, 91 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples. This is a development simulation. Detailed model-specific calibration and combustion sound remain in progress.
 
 [26-page illustrated driving study](apex/media/updates/Apex-Run-07-A.pdf) · [Complete 07 A download](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-07) · [Files and digests](apex/docs/Checkpoint07.json)
 
 [Tyres, brakes and vehicle dynamics](apex/docs/Dynamics07.md) · [Reference index](apex/docs/DynamicsSources07.json) · [Wet and dry photos](apex/media/race/07) · [Offline test](apex/docs/Startup07Check.json) · [All 408 race tests](apex/docs/Grid07.json) · [Remaining work](apex/docs/Plan.md)
 
-The revised suspension, combined tyre response and brake controls are live. All 3,264 AI entries finished in testing. One dry Rookie grid produced a car contact. The wet surface, component temperatures and control laws use estimates. The body and circuit reference work continues.
+The previous 07 A release revised suspension, combined tyre response and brake controls. All 3,264 AI entries finished in testing. One dry Rookie grid produced a car contact. The wet surface, component temperatures and control laws use estimates. The body and circuit reference work continues.
 
 [Illustrated review with 51 paired car views and nine circuit comparisons](apex/media/updates/Apex-Run-06-G.pdf) · [All 17 cars](apex/media/updates/Apex-Run-17-cars.jpg) · [Full browser test](apex/docs/Full06.json)
 
