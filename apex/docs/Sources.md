@@ -1,5 +1,15 @@
 # Source register and reuse
 
+<!-- release12 -->
+## Verification sources for 12 A
+
+[Raw trials](https://github.com/Thor2709/Cars-Racing/tree/main/apex/lab/grids12) · [Summaries](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Evidence12.json) · [Three dry laps](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/StintDry11.json) · [Three wet laps](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/StintWet11.json) · [Manual controls](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Parity12.json)
+
+12 A reuses the measured inputs and tyre equations recorded in [the tyre review](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Thermal10.md), [the brake protocol](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving10.md), [the original road and tyre comparisons](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Dynamics07.md) and [the broader physics review](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Dynamics08.md). The new measurements are from the game. Wear allowance and turn-in reserve are control parameters tested in simulation. None of these test results is a measured limit for a real vehicle or the real circuit.
+
+The audio model and its references are in [Acoustics09](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Acoustics09.md) and [Driving09](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving09.md). The experiment records distinguish published curves, approximations and borrowed measurements. The road condition data does not supply measured wet surface friction at Zandvoort. The earlier and revised body views are labelled as archival. This update used the supplied models without further changes.
+<!-- /release12 -->
+
 <!-- release11 -->
 ### Wheel computation · 11 A
 

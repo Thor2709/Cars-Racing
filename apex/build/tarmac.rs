@@ -394,6 +394,10 @@ unsafe fn plan(
         return (0., 0., 0., tow, limit);
     }
     let wet=ATMOSPHERE.moisture;
+    let wear=CORNER[i].iter().fold(0_f32,|m,w|m.max(w.wear));
+    if wear>0.31 {
+        limit*=tread_pace(fitment(grid_id(selected,i),0).race,wear,wet);
+    }
     limit *= 1. - intent.mix * (k.abs() * (2.67+0.94*wet)).min(0.050);
     // Preview the available width before turn-in. The projected corner
     // of a yawed car can be significantly wider than its straight track.
@@ -474,4 +478,41 @@ unsafe fn plan(
     let gas = ((limit - v) * 0.79).clamp(0., 1.);
     let stop = ((v - limit) * 0.53).clamp(0., 1.);
     (steer, gas, stop, tow, limit)
+}
+// An automatic driver must allow for the installed tread. Lateral
+// demand is v^2/R and the existing brake envelope is in v^2. Scale
+// both consistently with the lesser remaining force at the four tyres.
+// Keep additional reserve for loss of lateral stiffness during turn-in,
+// especially on wet pavement. Never change grip, steering or position.
+fn remaining_force(race:bool,wear:f32)->f32{
+    if race {1.-0.243*edge_fade((wear-0.37)/0.63)}
+    else {1.-0.055*edge_fade((wear-0.51)/0.49)}
+}
+fn tread_pace(race:bool,wear:f32,wet:f32)->f32{
+    let force=remaining_force(race,wear);
+    let spent=edge_fade((wear-0.31)/0.69);
+    (force*(1.-spent*((if race{0.099}else{0.026})+0.048*wet))).sqrt()
+}
+#[cfg(test)]mod tread_plan_tests{
+    use super::*;
+    #[test]fn speed_budget_is_monotone(){
+        for race in [false,true]{
+            for wet in [0.,0.5,1.]{
+                let mut prev=1.;
+                for k in 0..=100{
+                    let x=k as f32*0.01;
+                    let f=tread_pace(race,x,wet);
+                    assert!(f<=prev&&f>0.75);
+                    assert!(f*f<=remaining_force(race,x)+0.000002);
+                    if k<=30{assert_eq!(f,1.);}
+                    if k>=80{assert!(f<0.985);}
+                    prev=f;
+                }
+            }
+        }
+    }
+    #[test]fn water_and_casing_changes(){
+        assert!(tread_pace(true,0.90,0.)<tread_pace(false,0.90,0.));
+        assert!(tread_pace(false,0.95,1.)<tread_pace(false,0.95,0.));
+    }
 }

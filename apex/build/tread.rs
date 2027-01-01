@@ -75,8 +75,7 @@ impl TyreCurve {
         let temp_scale=cs.thermal.grip(fit,cs.core,temp);
         let pressure_cost=(1.-0.43*(p-1.).powi(2)).max(0.81);
         let grit=(1.-0.183*cs.pickup*(1.-loose)).clamp(0.7,1.);
-        let wear=if fit.race {1.-0.243*edge_fade((cs.wear-0.37)/0.63)}
-            else{1.-0.055*edge_fade((cs.wear-0.51)/0.49)};
+        let wear=remaining_force(fit.race,cs.wear);
         let common=mu*temp_scale*pressure_cost*grit*wear*n;
         let dp=(p-1.).clamp(-0.3,0.3);
         let peak_y=common*adhesion(ly)*(1.+s.reinforced*(0.077*dp+0.18*dp*dp));

@@ -1,0 +1,420 @@
+{
+ "stints": {
+  "dry": {
+   "sha256": "e727b8ff884d9a8841f3e8ff2851c019520c8aa29cba73349e33c6835e8ffb7a",
+   "measuredCars": 17,
+   "finishers": 136,
+   "laps": 51,
+   "samples": 7312,
+   "lapMedians": [
+    {
+     "endTreadC": 45.1575,
+     "endPressureKPa": 242.1,
+     "peakDiscC": 346.4013,
+     "peakPadC": 357.5202,
+     "lowestBrakeFactor": 1,
+     "peakRollDeg": 3.0166,
+     "peakPitchDeg": 1.9164,
+     "maxShoulderDeltaC": 11.0982,
+     "wearPctEnd": 0.71
+    },
+    {
+     "endTreadC": 57.3575,
+     "endPressureKPa": 257.91,
+     "peakDiscC": 427.4449,
+     "peakPadC": 451.7697,
+     "lowestBrakeFactor": 1,
+     "peakRollDeg": 2.9276,
+     "peakPitchDeg": 1.4872,
+     "maxShoulderDeltaC": 9.2713,
+     "wearPctEnd": 1.35
+    },
+    {
+     "endTreadC": 66.4625,
+     "endPressureKPa": 270.93,
+     "peakDiscC": 454.7665,
+     "peakPadC": 476.752,
+     "lowestBrakeFactor": 0.99,
+     "peakRollDeg": 2.9171,
+     "peakPitchDeg": 1.4898,
+     "maxShoulderDeltaC": 8.0823,
+     "wearPctEnd": 1.99
+    }
+   ],
+   "largestDisc": 593.7386,
+   "smallestBrakeFactor": 0.824,
+   "greatestRoll": 5.0718,
+   "greatestPitch": 3.5595,
+   "energyClampJ": 0,
+   "energyImbalanceJ": 7.53932,
+   "brakeAndTyreInputJ": 685187541.8209,
+   "aboveThresholdLockSec": 0,
+   "worstWearPct": 5.82
+  },
+  "wet": {
+   "sha256": "1d51c1604ef57a0466ec84c3e84d45f953da08307e37dea6bc502b7bf7478cd5",
+   "measuredCars": 17,
+   "finishers": 136,
+   "laps": 51,
+   "samples": 8765,
+   "lapMedians": [
+    {
+     "endTreadC": 29.635,
+     "endPressureKPa": 232.42,
+     "peakDiscC": 231.4811,
+     "peakPadC": 241.8676,
+     "lowestBrakeFactor": 1,
+     "peakRollDeg": 1.9528,
+     "peakPitchDeg": 1.4322,
+     "maxShoulderDeltaC": 2.775,
+     "wearPctEnd": 0.52
+    },
+    {
+     "endTreadC": 36.795,
+     "endPressureKPa": 244.26,
+     "peakDiscC": 268.3867,
+     "peakPadC": 279.8983,
+     "lowestBrakeFactor": 1,
+     "peakRollDeg": 1.7635,
+     "peakPitchDeg": 1.3007,
+     "maxShoulderDeltaC": 2.4342,
+     "wearPctEnd": 1
+    },
+    {
+     "endTreadC": 40.5425,
+     "endPressureKPa": 252.7,
+     "peakDiscC": 281.7645,
+     "peakPadC": 290.3719,
+     "lowestBrakeFactor": 1,
+     "peakRollDeg": 1.8937,
+     "peakPitchDeg": 1.2248,
+     "maxShoulderDeltaC": 2.1828,
+     "wearPctEnd": 1.47
+    }
+   ],
+   "largestDisc": 360.8217,
+   "smallestBrakeFactor": 1,
+   "greatestRoll": 3.6899,
+   "greatestPitch": 2.8089,
+   "energyClampJ": 0,
+   "energyImbalanceJ": 5.91997,
+   "brakeAndTyreInputJ": 545821032.5874,
+   "aboveThresholdLockSec": 0,
+   "worstWearPct": 2.93
+  }
+ },
+ "grids": {
+  "q19-prep-dry-cold": {
+   "sha256": "16bf91fd3b988ca13aa2a22902fd88682e3d25619e350517f9115dd606e15fee",
+   "engine": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d",
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "pace": "1",
+   "initialWear": 0,
+   "summary": {
+    "passes": 262,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 703551,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 0.158,
+    "edge": 0.327,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 146.637,
+    "largestCornerExit": 0
+   }
+  },
+  "q19-prep-dry-hot": {
+   "sha256": "d9294c94d02fa719adac46ab261da08ee4e659ff561b00848875ef42e9578f40",
+   "engine": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d",
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "pace": "1",
+   "initialWear": 0,
+   "summary": {
+    "passes": 267,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 712130,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 0.489,
+    "edge": 0.634,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 146.024,
+    "largestCornerExit": 0
+   }
+  },
+  "q19-prep-dry-used": {
+   "sha256": "d1011eede90fb3d1fa4f27da6e723d9262dbbf9e6324ca44506e2e7ade83d545",
+   "engine": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d",
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "pace": "1",
+   "initialWear": 0.9,
+   "summary": {
+    "passes": 263,
+    "outside": 3917,
+    "pairStarts": 2,
+    "railStarts": 53,
+    "envelopes": 662244,
+    "overlap": 30,
+    "finished": 136,
+    "mingap": -0.056,
+    "edge": -25.398,
+    "racesWithExit": 6,
+    "racesWithContact": 4,
+    "medianTimeSec": 148.206,
+    "largestCornerExit": 25.398
+   }
+  },
+  "q19-prep-dry-warm": {
+   "sha256": "a3f3aa888eb9cd1edef0eaa1670a5567f89025ab223f3d7f1ebf2bb859a7c702",
+   "engine": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d",
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "pace": "1",
+   "initialWear": 0,
+   "summary": {
+    "passes": 269,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 712884,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 0.489,
+    "edge": 0.606,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 145.967,
+    "largestCornerExit": 0
+   }
+  },
+  "q19-prep-wet-cold": {
+   "sha256": "902c442c02cc757ca2d18413530324ca0e27b97c0713180c6cf045844a0a3e10",
+   "engine": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d",
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "pace": "1",
+   "initialWear": 0,
+   "summary": {
+    "passes": 291,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 957828,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 0.985,
+    "edge": 1.097,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 180.39,
+    "largestCornerExit": 0
+   }
+  },
+  "q19-prep-wet-hot": {
+   "sha256": "013cab2dca3320a3cd36681c141d10b68bc346feee4f86fdca44fdfc807460a4",
+   "engine": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d",
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "pace": "1",
+   "initialWear": 0,
+   "summary": {
+    "passes": 292,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 946609,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 1.044,
+    "edge": 1.118,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 179.201,
+    "largestCornerExit": 0
+   }
+  },
+  "q19-prep-wet-used": {
+   "sha256": "7b6342397bf7e07116be9cf32a80ede1668f51167c5700ba97faad60b8d1f712",
+   "engine": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d",
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "pace": "1",
+   "initialWear": 0.9,
+   "summary": {
+    "passes": 280,
+    "outside": 1080,
+    "pairStarts": 0,
+    "railStarts": 19,
+    "envelopes": 1005153,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 0.051,
+    "edge": -4.754,
+    "racesWithExit": 1,
+    "racesWithContact": 1,
+    "medianTimeSec": 189.01,
+    "largestCornerExit": 4.754
+   }
+  },
+  "q19-prep-wet-warm": {
+   "sha256": "a4cd30e5d2e730732fed6e998aa0f7a654588a6c48c04f588f21c4f54da75e6e",
+   "engine": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d",
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "pace": "1",
+   "initialWear": 0,
+   "summary": {
+    "passes": 296,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 935974,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 1.016,
+    "edge": 1.108,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 174.153,
+    "largestCornerExit": 0
+   }
+  },
+  "q21-prep-dry-used": {
+   "sha256": "7064046762fe7088ca564c8e66d78acf1f32e45da0f552b5e423baed474c0d3d",
+   "engine": "89940d44eb708b010dee91d50253e492a94d4fbb0166a3fcb2b8bd458550033c",
+   "probe": "14a8d9f7b1badf3b5d34cdd08de81f37e3fec3aed8b61485e5fbfc71cefab6c1",
+   "pace": "1",
+   "initialWear": 0.9,
+   "summary": {
+    "passes": 240,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 642194,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 0.489,
+    "edge": 0.724,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 160.724,
+    "largestCornerExit": 0
+   }
+  },
+  "q21-prep-maxdry-used": {
+   "sha256": "d0284fa7249af1a74a58fa8ea6d822815d891db665b1bccce406f93e4d776732",
+   "engine": "89940d44eb708b010dee91d50253e492a94d4fbb0166a3fcb2b8bd458550033c",
+   "probe": "14a8d9f7b1badf3b5d34cdd08de81f37e3fec3aed8b61485e5fbfc71cefab6c1",
+   "pace": "1.025",
+   "initialWear": 1.0,
+   "summary": {
+    "passes": 233,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 574933,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 0.322,
+    "edge": 0.703,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 159.99,
+    "largestCornerExit": 0
+   }
+  },
+  "q21-prep-maxwet-used": {
+   "sha256": "f5b209fcbfaf5ee43ed5806fb1a3d4665722ece5fda1a11b1cb68912c55adc01",
+   "engine": "89940d44eb708b010dee91d50253e492a94d4fbb0166a3fcb2b8bd458550033c",
+   "probe": "14a8d9f7b1badf3b5d34cdd08de81f37e3fec3aed8b61485e5fbfc71cefab6c1",
+   "pace": "1.025",
+   "initialWear": 1.0,
+   "summary": {
+    "passes": 232,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 749939,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 1.047,
+    "edge": 1.107,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 200.989,
+    "largestCornerExit": 0
+   }
+  },
+  "q21-prep-wet-used": {
+   "sha256": "91937001ce3f5160c0217d6da807df15c4e9ddf0a66e126250b269902ebeeecd",
+   "engine": "89940d44eb708b010dee91d50253e492a94d4fbb0166a3fcb2b8bd458550033c",
+   "probe": "14a8d9f7b1badf3b5d34cdd08de81f37e3fec3aed8b61485e5fbfc71cefab6c1",
+   "pace": "1",
+   "initialWear": 0.9,
+   "summary": {
+    "passes": 239,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 834055,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 1.042,
+    "edge": 1.114,
+    "racesWithExit": 0,
+    "racesWithContact": 0,
+    "medianTimeSec": 199.349,
+    "largestCornerExit": 0
+   }
+  }
+ },
+ "paired": {
+  "dry": {
+   "differences": [
+    12.688,
+    18.108,
+    14.245,
+    22.303,
+    14.302,
+    15.572,
+    15.212,
+    13.806,
+    5.181,
+    2.996,
+    3.467,
+    0.54,
+    6.305,
+    8.199,
+    5.541,
+    2.398,
+    1.899
+   ],
+   "medianDeltaSeconds": 8.199,
+   "slower": 17
+  },
+  "wet": {
+   "differences": [
+    13.124,
+    16.715,
+    29.042,
+    15.153,
+    28.175,
+    7.618,
+    23.372,
+    16.98,
+    9.262,
+    12.578,
+    10.098,
+    9.496,
+    6.697,
+    4.228,
+    5.5,
+    6.512,
+    6.555
+   ],
+   "medianDeltaSeconds": 10.098,
+   "slower": 17
+  }
+ }
+}
