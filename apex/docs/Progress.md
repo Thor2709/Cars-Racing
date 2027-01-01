@@ -282,3 +282,7 @@ The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 mea
 ### 1 January 2027 · 05:43 UTC · Hugenholtz crossfall and Gerlach trackside equipment
 
 [Hugenholtz and Gerlach](Bowl06.md) · Revised crossfall, toe heights, verge signs, wall panels, steel, the camera platform footprint and event equipment. The continuous surface and the fine local mesh differ by up to 1.37 mm at sampled triangle centres. The previous mesh over the new surface differed by 5.49 mm. Nineteen of 21 slope estimates improved. Check high-side venues, the T2 fence, near marker, remaining foliage and most of the outer track before release.
+
+### 1 January 2027 · 06:10 UTC · Slotemaker clubhouse and the uphill junction
+
+[Slotemaker and the climb](Crest06.md) · 38 game frames and 27 comparisons. Replaced the club walls, added the roof and terrace and revised signs at the short course branch. Comparison with a second camera showed the low dune still had sparse cover above the path. Check those plant roots in the next revision.

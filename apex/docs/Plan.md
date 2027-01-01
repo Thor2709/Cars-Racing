@@ -1,12 +1,14 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 05:43 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 06:10 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
 [Checkpoint 05](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 15 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
 
 ## Current work for 06
+
+- [x] [Slotemaker and the crest](Crest06.md) · Fit the roof and road separately and together, update the club, marshal stations and branch, and record 19 matched camera pairs. Extend grass over the remaining face of the bank.
 
 - [x] [Banking and verge hardware](Bowl06.md) · Refine crossfall and the substrate beneath the kerbs. Check the road joins, move the television lift and compare 21 paired views, including the sign hardware and the painted apron.
 
@@ -394,3 +396,8 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 
 - [x] Update the bank, tyre and kerb heights. Check the rail, lift and Gerlach hardware against the photo set and the measured course. Document remaining differences and compare all 21 pairs.
 - [ ] Study the climb, shelter and sightlines outside Slotemakerbocht, Scheivlak, the outer dunes and the rest of the lap. Continue vehicle integration, sound, lighting and delivery tests. Include the complete Three.js ZIP in Drive for every checkpoint.
+
+#### 1 January 2027 · 06:10 UTC · Slotemaker clubhouse and the uphill junction
+
+- [x] Trace the roof and crest, rebuild the clubhouse and marshal area, update the branch and check 19 paired angles.
+- [ ] Cover the far part of the bank, check the Turn 9 kerb against the aerial map and continue along Scheivlak, Masters and the remaining corners. Carry forward the cars, sound, testing, delivery and full Three.js ZIP requirements.

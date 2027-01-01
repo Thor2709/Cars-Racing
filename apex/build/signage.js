@@ -70,9 +70,23 @@ function badge(c,id){
   case 10: 
     text(c,"DUTCH GRAND PRIX",764,129,1253,121,"180px Race");break;
   case 11:
-    text(c,"ZANDVOORT",763,129,950,115,"181px Race");break;
+    fill("#151c34");c.fillRect(0,0,1536,256);
+    fill("#ffffff");star(c,513,129,111,16);c.beginPath();c.arc(513,129,70,0,Math.PI*2);c.fill();
+    fill("#151c34");c.beginPath();c.arc(513,129,58,0,Math.PI*2);c.fill();
+    fill("#fff");text(c,"MSC",513,129,112,42,"bold 145px Georgia,serif");
+    text(c,"MSC",839,106,422,141,"164px Georgia,serif");
+    text(c,"C R U I S E S",839,210,381,32,"bold 121px Arial");break;
   case 12:
-    text(c,"A   P   E   X      R   U   N",763,129,1024,92,"181px Race");break;
+    // Dark hoardings by the Slotemaker terrace, with the blue cloud repeated
+    // at each joint. Badge and line height measured in the reverse direction.
+    fill("#172139");c.fillRect(0,0,1536,256);
+    fill("#1578ae");
+    for(let [x,y,r] of [[206,111,57],[276,82,58],[343,92,65],[399,123,67],[344,165,58],[263,160,63],[194,152,46]]){
+       c.beginPath();c.arc(x,y,r,0,6.28318531);c.fill();
+    }
+    fill("#fff");
+    text(c,"salesforce",310,128,242,44,"bold italic 129px Arial");
+    text(c,"salesforce",949,127,908,160,"bold 172px Arial");break;
   case 13:
     fill("#ed4212");text(c,"CIRCUIT",327,123,423,98,"180px Race");fill("#161824");
     text(c,"ZANDVOORT",996,127,819,117,"181px Race");break;

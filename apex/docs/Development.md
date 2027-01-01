@@ -3,7 +3,7 @@ Total output lines: 594
 
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 05:43 UTC
+## Development build 05 · 1 January, 06:10 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -373,6 +373,16 @@ Fitted 48,303 class 2 AHN6 points to improve the bank and made the Rust driving 
 Densified two sectors and verified 680 paired edges with zero gap. Rebuilt the steel rail backs, adjusted paint and signs, added equipment, cable supports, marshals and horns, and moved a television lift clear of the bank. The new outer strip follows the asphalt. The near board now has a closer width but its measured centre is 6.68 px from the reference. Verified 42 game images, 264 lighting batches, 266,902 road queries and 64 finishes.
 
 The private site stays on 05 until a tested playable checkpoint has its complete Three.js ZIP, release notes and site link in Drive.
+
+### 1 January 2027 · 06:10 UTC · Slotemaker clubhouse and the uphill junction
+
+[Before and after](../media/updates/2027-01-01-0646-17.jpg) · [19 paired cameras](Crest06.md) · [Camera traces](Crest06Survey.json) · [Details](Crest06Checks.json) · [Photo readings](Crest06Readings.json)
+
+Rebuilt the terrace using 39 points from the 3DBAG city model. Added a red stretch roof, timber shutters, rails, seating and 47 people. Updated the marshal opening, 244 rows of wall artwork and the branch at the top of the climb. Retested 272 lighting groups and the road and barrier joins.
+
+The four roof ties have an RMS error of 7.89 px. The road line, kerb and wall have median offsets of 1.54, 1.75 and 2.16 px in a 955 px view. The higher junction camera is approximate. The bank looks too pale and the opening is too narrow in projection. The view from the terrace also shows how much the close crowd still needs to improve.
+
+The live private site is unchanged at 05. Include the complete Three.js ZIP, results and site link in Drive at each new playable checkpoint.
 
 ## Checkpoint 01 · Historical record
 

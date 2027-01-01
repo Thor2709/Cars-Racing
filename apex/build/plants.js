@@ -4,6 +4,7 @@
 import * as T from 'three';
 import {MeshoptDecoder} from 'meshoptimizer';
 import {texture} from './tiles';
+import {marram} from "./marram";
 import {fescue} from "./fescue";
 import atlas from './env/canopy.webp';
 import plants from './env/plants.bin';
@@ -123,6 +124,7 @@ export async function foliage(scene){
      }`
   }));
  }
+ const hill=marram(scene,materials[1],plane);
  materials.push(low.material);
  const view=new DataView(plants.buffer,plants.byteOffset,plants.byteLength);
  let o=0;
@@ -152,6 +154,7 @@ export async function foliage(scene){
  return (camera,point,detail,dark,time)=>{
    const slot=dark<.2?0:dark>.8?2:1;
    beat.value=time;shade.value.copy(cast[slot]);sun.value.copy(dirs[slot]);
+   hill(camera,detail);
    const radii=detail?maxD:minD;
    for(const [n,m] of materials.entries())m.uniforms.viewRadius.value=radii[n];
    for(const {box,obj,layer} of batches){
@@ -159,4 +162,3 @@ export async function foliage(scene){
    }
  };
 }
-

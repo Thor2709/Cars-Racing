@@ -127,6 +127,67 @@ const shader=/*glsl*/`
  }
  // Race-straight grass is mown in long swathes. Distinguish the
  // thin, worn shoulders on both edges and interrupted brighter turf.
+ // The plateau beneath the temporary club is dry and steep. A bulldozed
+ // footpath comes up from the gap. Keep it distinct from the mown racing verge.
+ if(along>989. && along<1260. && dEdge<29.){
+   float crestFade=smoothstep(989.,1015.,along)*(1.-smoothstep(1225.,1260.,along))*amount;
+   float side=abs(localGround.y)-localGround.w;
+   float harsh=moisture*.69+.423*edgeGrain+.315*infield.x;
+   float nearEdge=side+.316*harsh;
+   float stripOut=localGround.y>0.?5.46+.66*cos(.034*along+.63):5.73;
+   float band=smoothstep(.074,.238,nearEdge)*(1.-smoothstep(stripOut-.36,stripOut+.439,nearEdge));
+   vec3 turfMark=vec3(.043,.072,.011)*clamp(1.03+1.644*edgeGrain+.38*hoarfrost,.247,1.95);
+   float row=sin(.34*along+.47*side+2.7*harsh);
+   float deposit=exp(-6.6*abs(nearEdge-.438-.096*row));
+   float flock=1.-smoothstep(.024,.078+bandWidth,abs(nearEdge-1.229-.109*row));
+   turfMark*=.939+.216*harsh+.044*row-.312*deposit-.163*flock;
+   tint=mix(tint,turfMark,.86*band*crestFade);
+   float openFoot=smoothstep(5.45,6.3,nearEdge)*(1.-smoothstep(8.77,9.92,nearEdge));
+   if(localGround.y>0.){
+     float fall=smoothstep(7.442,10.54,nearEdge)*(1.-smoothstep(13.976,15.652,nearEdge));
+     float heightCut=smoothstep(1008.,1031.,along)*(1.-smoothstep(1103.,1112.,along));
+     float corrugation=sin(5.11*along+.67*side+3.42*harsh);
+     float opening=1.-smoothstep(.921,2.847,abs(along-1113.24+.23*(nearEdge-5.)+.51*harsh));
+     vec3 bankTone=vec3(.113,.064,.023)*clamp(.845+1.383*edgeGrain+.318*hoarfrost+.117*corrugation,.286,1.954);
+     tint=mix(tint,bankTone,fall*heightCut*crestFade*(1.-opening)*.948);
+     vec3 pathTone=vec3(.069,.053,.042)*(.786+.536*tram.g+.234*infield.y);
+     tint=mix(tint,pathTone,crestFade*clamp(.673*openFoot+.442*opening*smoothstep(2.77,4.59,nearEdge),0.,.921));
+     detail+=.343*fall*heightCut*(herb.rb-herb.gg);
+   }
+ }
+ // Short course junction. The taper behind the kerb, branch lines
+ // and white triangle at the crest are from the PDOK survey and e010.
+ if(along>1250. && along<1423. && dEdge<28. && localGround.y>0.){
+   float d=localGround.y-localGround.w;
+   float boost=amount*smoothstep(1250.,1273.,along)*(1.-smoothstep(1387.,1423.,along));
+   float rough=.086*infield.x+.034*edgeGrain;
+   float u=along-1347.5;
+   float inside=max(.0,1359.6-along);
+   float arc=4.817+.00404*inside*inside-.091*max(.0,u);
+   float t=1346.421+.09*max(d,0.)-.508*d*d;
+   float mark=max(.0,min(8.55,arc-.033));
+   float derivative=max(.011,.652*fwidth(d));
+   float grassIn=max(smoothstep(.14,.297,d)*(1.-smoothstep(t-.28,t+.25,along))*
+     (1.-smoothstep(mark-.32,mark+.162,d)),smoothstep(1374.,1396.,along));
+   float endCut=smoothstep(1318.16,1319.278,along)*(1.-smoothstep(1337.877,1338.661,along));
+   float padEdge=4.04+.139*cos(.227*along);
+   float toe=1.-smoothstep(padEdge-.127,padEdge+.156,d);
+   grassIn*=1.-endCut*toe;
+   float stripeWidth=1.-smoothstep(.053,.107+derivative,abs(d-arc+.006*edgeGrain));
+   float lineStart=smoothstep(1335.,1348.43,along)*(1.-smoothstep(1381.,1389.,along));
+   float tip=1.-smoothstep(.026,.067+derivative,abs(along-1349.19+.357*d+.412*d*d));
+   float line=clamp(stripeWidth*lineStart+tip*(1.-smoothstep(2.38,3.86,d)),0.,1.);
+   float markFade=1.-smoothstep(13.82,18.577,d);
+   vec3 grassCold=vec3(.064,.092,.014)*clamp(.916+1.493*edgeGrain+.388*hoarfrost,.28,2.);
+   float shoulder=exp(-2.14*abs(d-arc+.244));
+   float leftTrack=exp(-15.*abs(d-2.542+.152*(along-1338.)+.0032*u*u));
+   float rightTrack=exp(-19.*abs(d-1.229+.312*(along-1339.)-.0041*u*u));
+   vec3 branched=vec3(.115,.114,.111)*(.74+.497*tram.g+rough-.179*shoulder-.422*leftTrack-.264*rightTrack);
+   float retained=1.-smoothstep(1313.,1319.,along);
+   vec3 revise=mix(branched,grassCold,grassIn);
+   revise=mix(revise,vec3(.622,.623,.591)*(.941+.238*(tram.g-.5)),line);
+   tint=mix(tint,revise,.898*boost*markFade*(1.-retained)*smoothstep(.013,.167,d));
+ }
  // Two different maintenance regimes in the first infield.
  // The telephoto view through Gerlach shows a lush narrow green strip,
  // with bare scree behind the fence. Do not recolour the paved exits.

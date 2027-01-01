@@ -120,6 +120,25 @@ const street=/*glsl*/`
      joint*=coat;
      ridges*=coat;
    }
+   if(x>0. && s>1317. && s<1352.){
+     // E010 has a broad white entry, then smaller orange panels.
+     // Angle the red, white and blue blocks across the far end.
+     float spanAA=max(.02,aa.y+.26*aa.x);
+     float q=s-.27*t+.019*speck;
+     float bandStart=1343.334;
+     pigment=mix(vec3(.735,.737,.708),pigment,smoothstep(1323.023-spanAA,1323.118+spanAA,q));
+     pigment=mix(pigment,vec3(.665,.012,.025),stripe(q-bandStart,.439,spanAA));
+     pigment=mix(pigment,vec3(.73,.734,.699),stripe(q-bandStart-.88,.441,spanAA));
+     pigment=mix(pigment,vec3(.018,.044,.236),stripe(q-bandStart-1.76,.434,spanAA));
+     pigment=mix(pigment,vec3(.708,.714,.697),smoothstep(1345.53-spanAA,1345.64+spanAA,q));
+     float acrossTyre=abs(t*border.y+.167*(q-1334.487));
+     float wornTyre=stripe(acrossTyre,.129,aa.x+aa.y*.148+.037);
+     pigment*=1.-wornTyre*(.193+.177*grit);
+   }
+   if(x<0. && s>1197. && s<1243.){
+     pigment=mix(vec3(.661,.665,.638),pigment,smoothstep(1200.82-aa.y,1201.58+aa.y,s));
+     pigment*=1.-.084*smoothstep(1210.,1221.,s)*(1.-smoothstep(1228.,1237.,s));
+   }
    float touched=1.-smoothstep(48.,126.,range);
    float hairline=1.-smoothstep(.006,.019+aa.x,abs(cm+.029*sin(s*.723)+.018*speck));
    float chipsEdge=1.-smoothstep(.025,.068+aa.y,saw);
@@ -155,6 +174,28 @@ const street=/*glsl*/`
      float skid=stripe(abs(delta)-.851,.089+random*.044,aa.x+.039);
      float centre=stripe(abs(delta)-.851,.019,aa.x+.014);
      skids+=skid*(1.-.39*centre)*fade*(.05+.29*brake+.139*corner)*(.38+random);
+   }
+   if(s>1216. && s<1452.){
+     // Black sweeps from several different lines through the short course junction.
+     // Two wheels follow each arc. A few spin marks run against the racing line.
+     float region=smoothstep(1216.,1289.,s)*(1.-smoothstep(1390.,1452.,s));
+     float approach=-4.592+8.573*smoothstep(1256.,1341.,s)-6.731*smoothstep(1342.,1420.,s);
+     float f=s-1328.719;
+     heat*=1.-.36*region;skids*=1.-.54*region;
+     for(int i=0;i<5;i++){
+       float tag=float(i);
+       float shift=.836*tag-2.428;
+       float trail=approach+shift+.911*sin(f*.038+tag*.765)-.000043*f*f;
+       float wearSide=abs(x-trail)-.796;
+       float bite=.71+.138*sin(f*.48+tag*3.)+.254*grit;
+       float grip=smoothstep(-61.+tag*4.76,-33.+tag*4.59,f)*(1.-smoothstep(3.+tag*6.11,22.+tag*7.562,f));
+       skids+=region*grip*bite*(.118*stripe(wearSide,.071+.006*tag,aa.x+.021)+.066*stripe(wearSide,.109,aa.x+.056));
+     }
+     float sweepA=x-3.187+.267*f+.001128*f*f;
+     float sweepB=x-.237-.354*f+.002181*f*f;
+     float spinA=stripe(abs(sweepA)-.837,.123,aa.x+aa.y*.316+.029);
+     float spinB=stripe(abs(sweepB)-.789,.093,aa.x+aa.y*.318+.048);
+     skids+=(spinA*.277+spinB*.211)*region*(1.-smoothstep(16.,28.,abs(f)))*clamp(.841+.171*speck+.231*tide,.08,1.093);
    }
    if(s>523. && s<683.){
      // Longer sweeps through Gerlach, with four different braking points.
