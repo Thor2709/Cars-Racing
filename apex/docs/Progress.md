@@ -274,3 +274,7 @@ The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 mea
 ### 1 January 2027 · 04:48 UTC · Lighting and all fourteen turns
 
 [Lighting and lap comparison](Skylight06.md) · Added the Rust sky visibility bake for 257 batches and 87,997 spectator positions. Compared fourteen driving views and nine detail cameras. The two sky seams are resolved. Track cameras now omit car reflection draws on wholly empty views. The wheel, banks, signage, barriers and vegetation still need review. The 17-car release is in development.
+
+### 1 January 2027 · 05:16 UTC · Gerlach, banking and grip surface
+
+[Gerlach and Hugenholtz](Bank06.md) · Added the orthophoto paint table, seven measured changes in kerb height and recovery of clipped ground distances. Verified 260 lighting batches, the rail geometry, 169 terrain tiles, 62 sector joins and 64 finishes. The two yellow markers are within 9 pixels of their locations in e005. The reference includes different sun, fence and crowd arrangements. The upper sign, outer slope and kerb sides remain open.

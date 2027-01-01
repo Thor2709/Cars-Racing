@@ -236,7 +236,7 @@ pub unsafe extern "C" fn tick(
             let track_x = c.lane + (y * cs + x * sn) / (1. + bank * bank).sqrt();
             let track_s = c.s + (x * cs - y * sn) / (1. - k * c.lane).max(0.64);
             let t = road_at(track_s);
-            let (kerb, dirt, rise) = shoulder(&t, track_x);
+            let (kerb, dirt, rise) = shoulder(track_s, &t, track_x);
             let material = if dirt { pavement(track_s, track_x) } else { 0 };
             let corrugation = if kerb {
                 rise * 0.23 * (track_s * 5.6).sin()

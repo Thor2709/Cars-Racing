@@ -1,12 +1,14 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 04:48 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 05:16 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
 [Checkpoint 05](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 15 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
 
 ## Current work for 06
+
+- [x] [Gerlach and Hugenholtz](Bank06.md) · Rebuild the first infield verges and paint with AHN6 and PDOK measurements. Record the 18 before-and-after game views, seven windows of crossfall and unresolved slope and fence differences.
 
 - [x] [Lighting around the lap](Skylight06.md) · Check the Rust lighting table and compare 14 turns plus nine detail cameras. Review the two horizon seams and the wheel contrast.
 
@@ -380,3 +382,8 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 
 - [x] Rebuild event shadowing, capture every corner at driver height and test the two cases where the sky panorama wrapped. Compare the wheel against e003. Check 6,912 individual rays and one roof example.
 - [ ] Check Gerlach, Hugenholtz and the first rise against the selected views and survey. Keep banked road checks, night, vehicle work and compression on the list. Retain a complete Three.js ZIP in Drive with every numbered checkpoint.
+
+#### 1 January 2027 · 05:16 UTC · Gerlach, banking and grip surface
+
+- [x] Use the ground survey and locked photos on the first infield corners. Record the paint spacing, crossfall, sign position, restored ground distances and remaining differences. Test runoff and mixed-grid racing.
+- [ ] Recheck the banking, kerb flanks, service areas and later turns. Continue the night pass, model integration, driving, engine, sound and lossless distribution work. Every playable checkpoint needs a verified complete Three.js ZIP in Drive, site link and source update.

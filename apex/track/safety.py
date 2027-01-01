@@ -11,7 +11,7 @@ def wall(sign):
 design={
 -1:[
  (0,0,4.36,1),(30,0,4.36,0),(92,0,4.36,1),(132,0,4.36,0),(205,0,4.36,17),(254,0,4.36,0),
- (274,4,4.2,0),(304,2,4.2,4),(413,2,4.2,0),(466,0,4.2,0),(516,0,4.2,4),
+ (274,4,4.2,0),(304,2,4.2,4),(413,2,4.2,0),(466,0,4.2,0),(516,0,4.2,3),
  (620,0,4.2,0),(640,2,3.8,2),(687,4,3.7,0),(738,0,0.,0),(848,0,0,0),
  (934,0,0,0),(988,0,4.12,5),(1129,0,4.12,0),(1219,0,4.12,2),(1258,0,0,0),
  (1324,0,3.98,0),(1356,0,4.13,3),(1492,0,4.13,0),(1559,2,4.12,5),
@@ -25,9 +25,9 @@ design={
  (3989,0,4.25,7),(4060,0,4.25,5),(4150,0,4.33,1),(4238,0,4.33,0),(4248,0,4.36,1)],
 1:[
  (0,1,3.52,17),(125,1,3.52,1),(131,1,0,16),(189,1,0,16),(195,0,4.05,0),(227,0,4.05,17),
- (339,0,3.93,0),(397,0,0,0),(423,0,3.95,0),(490,0,3.95,4),(553,0,3.95,0),
- (585,0,3.95,2),(698,0,3.95,0),(721,4,4.6,0),(743,3,4.65,3),
- (816,3,4.64,2),(870,3,4.35,0),(919,0,4.,0),(1014,0,4.,2),(1084,0,4.,0),
+ (339,0,3.93,0),(397,0,0,0),(423,0,3.95,0),(490,0,3.95,3),(553,0,3.95,0),
+ (585,0,3.95,3),(698,0,3.95,0),(721,4,4.6,0),(743,3,4.65,6),
+ (816,3,4.64,6),(870,3,4.35,0),(919,0,4.,0),(1014,0,4.,2),(1084,0,4.,0),
  (1120,0,0,0),(1207,0,0,0),(1243,0,0,0),(1285,0,0,0),
  (1321,0,0,0),(1404,0,0,0),(1500,0,0,5),(1577,0,0,0),(1799,0,0,0),
  (1887,0,0,0),(1973,0,0,0),(2025,0,0,0),(2244,0,0,0),(2346,0,0,0),
@@ -42,6 +42,19 @@ gaps={-1:[(622,626),(868,875),(974,980),(1257,1265),(1504,1510),(1851,1855),(195
  1:[(191,195),(402,414),(582,586),(705,709),(847,852),(1110,1116),(1241,1250),(1397,1402),
  (1544,1551),(1820,1825),(1948,1953),(2032,2037),(2595,2600),(2711,2717),(2833,2838),(3022,3027),
  (3164,3168),(3372,3382),(3630,3635),(3834,3838),(4092,4098)]}
+def artwork(ad,kind,u):
+ # Art intervals repeat an integral number of panels so no lettering is cropped.
+ cuts=np.r_[0,np.flatnonzero(np.diff(ad))+1,len(u)]
+ base=np.zeros_like(u);span=np.zeros_like(u)
+ for i,j in zip(cuts,cuts[1:]):
+  if not ad[i]:continue
+  end=min(len(u)-1,j)
+  size=u[end]-u[i]
+  count=max(1,round(size/(8.22 if ad[i]==16 else 6.14 if kind[i]==0 else 5.07)))
+  if size<3.9:ad[i:j]=0;continue
+  uv=(u[i:end+1]-u[i])*count/size
+  base[i:end]=uv[:-1];span[i:end]=np.diff(uv)
+ return base,span
 def prepare(q,t,sign,flags=None):
  xy=np.vstack([q,q[0]]) if flags is None else q
  T=np.r_[t,L] if flags is None else t
@@ -77,17 +90,7 @@ def prepare(q,t,sign,flags=None):
  # Shield the net from vertical discontinuities at start/end markers.
  netH=gaussian_filter1d(np.where(net>0,net,4.3),1.4,mode='nearest')
  post=(np.arange(len(u))%2==0).astype('f')
- # Art intervals repeat an integral number of panels so no lettering is cropped.
- cuts=np.r_[0,np.flatnonzero(np.diff(ad))+1,len(u)]
- base=np.zeros_like(u);span=np.zeros_like(u)
- for i,j in zip(cuts,cuts[1:]):
-  if not ad[i]:continue
-  end=min(len(u)-1,j)
-  size=u[end]-u[i]
-  count=max(1,round(size/(8.22 if ad[i]==16 else 6.14 if kind[i]==0 else 5.07)))
-  if size<3.9:ad[i:j]=0;continue
-  uv=(u[i:end+1]-u[i])*count/size
-  base[i:end]=uv[:-1];span[i:end]=np.diff(uv)
+ base,span=artwork(ad,kind,u)
  control=np.stack([xz[:,0],y,xz[:,1],out[:,0],out[:,1],u,kind,np.where(net>0,netH,0),ad,base,span,post*sign],1)
  print('Support samples',len(control),'max grade change %.3f'%err.max(),'elevation residual p95 %.3f'%np.percentile(err,95))
  return control.astype('<f4')
@@ -120,4 +123,3 @@ def make():
  a=np.rint(np.clip(extra*100,0,255)).astype('uint8')
  Path('../build/env/safe.bin').write_bytes(a.tobytes())
 if __name__=='__main__':make()
-

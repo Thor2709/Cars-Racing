@@ -33,11 +33,12 @@ function tiles(name,stride=12) {
    total+=nv;
  }
  const res=Buffer.concat(parts);
- fs.writeFileSync('env/'+name+'.bin',res);
+ const target='env/'+name+'.bin';
+ fs.writeFileSync(target+'.next',res);
+ fs.renameSync(target+'.next',target);
  console.log(name,total,'vertices',indexCount/3,'triangles',input.length,'→',res.length,'bytes');
 }
 Promise.all([encode.ready,decode.ready]).then(()=>{
  const names=process.argv.slice(2);
  for(const spec of names.length?names:['land']){let [name,stride]=spec.split(':');tiles(name,Number(stride)||(name==='land'?16:12))}
 });
-

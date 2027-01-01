@@ -103,6 +103,42 @@ const shader=/*glsl*/`
  // Race-straight grass is mown in long swathes. Distinguish the
  // thin, worn shoulders on both edges and interrupted brighter turf.
  float along=localGround.x;
+ // Two different maintenance regimes in the first infield.
+ // The telephoto view through Gerlach shows a lush narrow green strip,
+ // with bare scree behind the fence. Do not recolour the paved exits.
+ if(along>453. && along<635. && dEdge<18.){
+   float q=smoothstep(454.,504.,along)*(1.-smoothstep(606.,633.,along));
+   float side=abs(localGround.y)-localGround.w;
+   float outcrop=localGround.y<0.?5.6+.34*sin(.043*along):4.37;
+   float cut=smoothstep(outcrop-.81,outcrop+.89,side+.396*hoarfrost);
+   float salt=clamp(.78+1.532*edgeGrain+.75*moisture+.37*infield.y,.314,1.727);
+   vec3 green=vec3(.064,.126,.018)*salt;
+   green*=.89+.161*cos(side*3.71+.141*hoarfrost);
+   float scrub=clamp(.94+2.02*(rock.g-.5)+.44*hoarfrost+.393*edgeGrain,.381,1.61);
+   vec3 raw=vec3(.116,.080,.048)*scrub;
+   float verge=smoothstep(.28,.64,side)*(1.-smoothstep(8.9,12.79,side));
+   tint=mix(tint,mix(green,raw,cut),q*verge*amount*max(pasture*.879,cut*.781));
+   detail*=1.+.35*q*verge;
+ }
+ // Hugenholtz. The inside shoulder is stripped almost to earth with
+ // a sandier uphill section near the rail. Mix scales so no painted
+ // rings continue around the hairpin or onto the next section.
+ if(along>716. && along<889. && localGround.y<0. && dEdge<26.){
+   float side=-localGround.y-localGround.w;
+   float arc=smoothstep(720.,756.,along)*(1.-smoothstep(853.,881.,along));
+   float shadowEdge=.102*edgeGrain+.104*moisture;
+   float toe=smoothstep(.63,.994,side+shadowEdge)*(1.-smoothstep(12.,24.,side));
+   float worn=smoothstep(2.9,6.82,side+1.022*hoarfrost+.282*edgeGrain);
+   float patches=clamp(.918+1.328*(grain.g-.473)+1.247*(rock.g-.479)+.66*infield.x+.347*hoarfrost,.287,1.644);
+   float grooveA=abs(side-1.37-.187*cos(.27*along)-shadowEdge);
+   float grooveB=abs(side-1.81-.236*sin(.13*along)-shadowEdge);
+   float furrow=1.-smoothstep(.062,.22+bandWidth,min(grooveA,grooveB));
+   vec3 exposed=mix(vec3(.048,.034,.027),vec3(.221,.149,.081),worn)*patches;
+   float islands=smoothstep(.54,.843,hoarfrost+.6*edgeGrain+infield.x);
+   exposed*=vec3(1.)-vec3(.293,.312,.353)*furrow*mower;
+   tint=mix(tint,exposed,amount*toe*arc*(.989-.372*islands));
+   detail*=1.+.55*arc*toe;
+ }
  if(along>-282. && along<286. && localGround.y<0. && dEdge<17.){
    float side=-localGround.y-localGround.w;
    float run=smoothstep(-282.,-257.,along)*(1.-smoothstep(246.,260.,along));
@@ -204,9 +240,10 @@ export async function ground(scene,binder,ortho){
      shoreDist[i]=beach(xyz[i*3],xyz[i*3+2]);
      if(shoreDist[i]<58.)xyz[i*3+1]=seabed(xyz[i*3],xyz[i*3+1],xyz[i*3+2]);
      edge[i]=v[16*i+9]/4;
-     map[i*4]=short[i*8+5]/64-400;
+     const zone=v[i*16+14];
+     map[i*4]=(short[i*8+5]+65536*(zone&127))/64-660;
      map[i*4+1]=(short[i*8+6]-32768)/256;
-     map[i*4+2]=v[i*16+14]/255;
+     map[i*4+2]=zone>>>7;
      map[i*4+3]=v[i*16+15]/24;
    }
    g.setAttribute('shoreDist',new T.BufferAttribute(shoreDist,1));

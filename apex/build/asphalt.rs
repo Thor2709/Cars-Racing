@@ -13,12 +13,22 @@ pub unsafe extern "C" fn vertices() -> *const f32 {
 pub unsafe extern "C" fn indices() -> *const u16 {
     FACES.as_ptr()
 }
-fn height(q: &Section, sign: i32, x: f32, u: f32) -> f32 {
+// One signed fixed point paint coordinate per side per profile.
+// Keep the phase unwrapped across panels to interpolate smoothly across
+// vertices. Missing intervals retain the original course-wide estimate.
+const KERB_PHASE:&[u8;N*4]=include_bytes!("env/kerb06.bin");
+#[inline]
+fn paint_phase(i:usize,sign:i32,s:f32)->f32 {
+    let at=(i%N)*4+2*usize::from(sign>0);
+    let bits=i16::from_le_bytes([KERB_PHASE[at],KERB_PHASE[at+1]]);
+    if bits==i16::MIN {(s+1.685)/4.72} else {bits as f32/256.}
+}
+fn height(s:f32, q: &Section, sign: i32, x: f32, u: f32) -> f32 {
     let curb = if sign == 0 {
         0.
     } else {
         let width = q[if sign < 0 { 9 } else { 10 }];
-        0.006 + (width / 0.34).min(1.) * 0.044 * (u * std::f32::consts::PI).sin()
+        0.006 + (width / 0.34).min(1.) * kerb_crest(s,x) * (u * std::f32::consts::PI).sin()
     };
     surface(q, x) + curb
 }
@@ -51,13 +61,13 @@ pub unsafe extern "C" fn build_sector(sector: usize, sign: i32) -> usize {
             } else {
                 (q[5] + 0.085 + q[width_idx] * t) * sign as f32
             };
-            let h = height(q, sign, lateral, t);
-            let grade = (height(b, sign, lateral, t) - height(a, sign, lateral, t))
+            let h = height(station,q, sign, lateral, t);
+            let grade = (height(station+ds,b, sign, lateral, t) - height(station-ds,a, sign, lateral, t))
                 / (ds * (1. - lateral * q[4])).max(0.38);
             let mut cross = bank_at(q, lateral);
             if sign != 0 {
                 cross +=
-                    sign as f32 * 0.044 * std::f32::consts::PI * (t * std::f32::consts::PI).cos()
+                    sign as f32 * kerb_crest(station,lateral) * std::f32::consts::PI * (t * std::f32::consts::PI).cos()
                         / q[width_idx].max(0.34);
             }
             let len = (1. + grade * grade + cross * cross).sqrt();
@@ -76,7 +86,7 @@ pub unsafe extern "C" fn build_sector(sector: usize, sign: i32) -> usize {
                 q[4],
                 t,
                 q[width_idx],
-                LIMIT[ix % N],
+                if sign==0 {LIMIT[ix % N]}else{paint_phase(ix,sign,station)},
             ];
             if i < BLOCK && j < cells && (sign == 0 || q[width_idx] > 0.005 || b[width_idx] > 0.005)
             {

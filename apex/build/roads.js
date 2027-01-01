@@ -78,17 +78,39 @@ const street=/*glsl*/`
  if(isCurb){
    float t=border.x;
    float cm=(t-.5)*border.y;
-   float phase=fract((s+1.685)/4.72);
-   float da=clamp(aa.y/4.72+.0007,.0001,.22);
+   // Interpolate the unwrapped number of orange / white pairs from
+   // the physical arc fit. Filter before wrapping to avoid false seams.
+   float phase=fract(border.z);
+   float foot=.578*fwidth(border.z);
+   float da=clamp(foot+.0007,.0001,.22);
    float orange=stripe(phase-.5,.246,da);
-   orange=mix(orange,.5,smoothstep(.42,2.38,aa.y));
-   float saw=abs(fract(phase*2.+.5)-.5)*2.36;
+   orange=mix(orange,.5,smoothstep(.104,.516,foot));
+   float halfPanel=clamp(.5*aa.y/max(.0001,foot),.52,3.11);
+   float saw=abs(fract(phase*2.)-.5)*halfPanel;
    float joint=stripe(saw,.011,aa.y);
    float ridges=stripe(fract(s*2.54)-.5,.077,aa.y*2.54)*(1.-smoothstep(.04,.334,aa.y));
    float used=smoothstep(.31,.87,1.-t)*(.15+.27*abs(sin(s*.362+6.*cm))+grit*.5);
    float defect=smoothstep(.22,.43,speck+grit*.52);
    pigment=mix(vec3(.73,.738,.69),vec3(.93,.221,.009),orange);
    pigment=mix(pigment,vec3(.15,.147,.143),clamp(.08+used+defect,.0,1.));
+   // The race livery terminates in the national tricolour. Its
+   // colours and end treatment come from the Gerlach exit camera.
+   if(x<0. && s>538. && s<598.){
+     pigment=mix(vec3(.78,.776,.73),pigment,smoothstep(541.72,542.37,s));
+     float bandAA=max(.022,aa.y);
+     float mark=stripe(s-592.72,.338,bandAA);
+     pigment=mix(pigment,vec3(.719,.021,.024),mark);
+     pigment=mix(pigment,vec3(.81,.818,.774),stripe(s-593.408,.342,bandAA));
+     pigment=mix(pigment,vec3(.013,.031,.249),stripe(s-594.098,.336,bandAA));
+     pigment=mix(pigment,vec3(.753,.762,.691),smoothstep(594.437-bandAA,594.437+bandAA,s));
+   }
+   if(x>0. && s>606. && s<643.){
+     float coat=smoothstep(624.78-aa.y,625.62+aa.y,s);
+     pigment=mix(vec3(.739,.741,.708),pigment,smoothstep(629.82-aa.y,630.13+aa.y,s));
+     pigment=mix(vec3(.084,.08,.078)*(.865+.107*grit),pigment,coat);
+     joint*=coat;
+     ridges*=coat;
+   }
    pigment*=1.-.34*joint-.077*ridges;
    pigment*=.91+.17*worn;
    finish=.657;
@@ -118,6 +140,23 @@ const street=/*glsl*/`
      float skid=stripe(abs(delta)-.851,.089+random*.044,aa.x+.039);
      float centre=stripe(abs(delta)-.851,.019,aa.x+.014);
      skids+=skid*(1.-.39*centre)*fade*(.05+.29*brake+.139*corner)*(.38+random);
+   }
+   if(s>523. && s<683.){
+     // Longer sweeps through Gerlach, with four different braking points.
+     float run=smoothstep(523.,568.,s)*(1.-smoothstep(642.,683.,s));
+     float v=s-604.;
+     float pairing=-3.95+8.34*smoothstep(568.,629.,s);
+     for(int i=0;i<4;i++){
+       float j=float(i),st=.51*j;
+       float trackLane=pairing+1.182*cos(.048*v+st)-.214+.496*sin(.12*v+4.36*j);
+       float tyre=abs(x-trackLane)-.826;
+       float broad=stripe(tyre,.133,aa.x+.079);
+       float slick=stripe(tyre,.089,aa.x+.042);
+       float gum=.752+.195*sin(v*.78+st)+.183*grit;
+       skids+=run*(broad*.036+slick*.057)*gum;
+     }
+     skids*=1.-.29*run;
+     heat*=1.-.237*run;
    }
    // Braking rubber extends around the wide first turn. Laid-down
    // arcs differ from the short dark skid pair produced by each lock-up.

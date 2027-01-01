@@ -24,14 +24,34 @@ fn surface(r: &Section, x: f32) -> f32 {
     let lateral = u * r[5];
     r[2] + r[3] * lateral + u * u * (r[6] + u * (r[7] + u * r[8])) + (x - lateral) * bank_at(r, x)
 }
-fn shoulder(r: &Section, x: f32) -> (bool, bool, f32) {
+// Ground returns give a low shoulder before the raised right-hand kerb
+// at Gerlach. The same profile drives both wheel contacts and road geometry.
+include!("env/gerlach.rs");
+#[inline]
+fn gerlach_kerb(s:f32,x:f32)->bool{
+    x>0. && (606.0..642.0).contains(&s)
+}
+fn kerb_crest(s:f32,x:f32)->f32 {
+    if !gerlach_kerb(s,x){return 0.044}
+    let i=T2_CREST.partition_point(|a|a.0<s).clamp(1,T2_CREST.len()-1);
+    let (a,l)=T2_CREST[i-1];let (b,h)=T2_CREST[i];
+    let f=((s-a)/(b-a)).clamp(0.,1.);
+    l+(h-l)*f
+}
+// Recover the projected substrate under the crest using the surveyed
+// road polynomial. Blend continuously into the runoff at both toes.
+fn kerb_bed(s:f32,x:f32,q:&Section,rise:f32,base:f32)->f32{
+    if rise<=0. || !gerlach_kerb(s,x){return base}
+    base+(surface(q,x)-base)*(rise/kerb_crest(s,x)).clamp(0.,1.)
+}
+fn shoulder(s:f32, r: &Section, x: f32) -> (bool, bool, f32) {
     let margin = x.abs() - r[5];
     let width = if x < 0. { r[9] } else { r[10] };
     let kerb = margin > 0.085 && margin < width + 0.085 && width > 0.02;
     let dirt = margin > width + 0.26;
     let t = ((margin - 0.085) / width.max(0.012)).clamp(0., 1.);
     let rise = if kerb {
-        (width / 0.34).min(1.) * 0.044 * (t * std::f32::consts::PI).sin()
+        (width / 0.34).min(1.) * kerb_crest(s,x) * (t * std::f32::consts::PI).sin()
     } else {
         0.
     };
@@ -40,7 +60,8 @@ fn shoulder(r: &Section, x: f32) -> (bool, bool, f32) {
 #[no_mangle]
 pub unsafe extern "C" fn deck(s: f32, x: f32) -> f32 {
     let r = road_at(s);
-    ground_at(s, &r, x) + shoulder(&r, x).2
+    let rise=shoulder(s,&r,x).2;
+    ground_at(s,&r,x)+rise
 }
 // Prepare brake-limited corner speeds. Each bank is evaluated at the preferred lane.
 unsafe fn speeds(len: f32) {

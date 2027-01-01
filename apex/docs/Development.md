@@ -1,6 +1,9 @@
+Warning: truncated output (original token count: 23992)
+Total output lines: 594
+
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 04:48 UTC
+## Development build 05 · 1 January, 05:16 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -251,59 +254,7 @@ The fourth tuner now has a detailed and a race development model. See the [geome
 
 I shortened the intake lip, built a shared three-bore seat and rotating amber butterfly faces, added a braided hose and reshaped the mouth. Eight oblique pipe exits now use their own pulses from a Rust model of a four-stroke V8. An assumed firing order and approximate plume shader drive the display. The existing body paint is unchanged. No new engine audio is included.
 
-Rim error fell from 30.53 to 12.73 native pixels. Close pipe-centre errors fell from 91.40 to 27.89 and 117.92 to 40.54 px. The full side shot went from 13.46 to 21.74 px, worse in every camera sensitivity trial. The bright part of the burst reaches 178 of 202 pixels in the comparison crop. The new model still needs work on suspension pose, lamps, reflections, flame tips and wheels. Both exports passed glTF validation. The 922-step pulse test and all 19 Rust tests passed.
-
-This is a development comparison. Checkpoint 05 remains live. Each numbered checkpoint still requires the complete Three.js folder as a verified Drive ZIP or a complete set of ZIP parts, the updated site and link, sources and reports.
-
-### 20:13 UTC · Combined tuner race test
-
-All 64 cars finished across four class and four mixed races in an isolated build with the four new tuners. None crossed the projected road edge. The minimum sampled clearance was 0.5403 m. Snot Rod recorded 133.1 and 133.0 seconds. The wheel and axle measurements stayed unchanged. These are simulation checks. [Dimensions, sizes and laps](TunerLaps06.json).
-
-### 20:40 UTC · Lightning McQueen · five rear views closer, one farther away
-
-[Matched sheet](../media/updates/2026-12-31-2046-04.jpg) · [115 pairs and trials](../media/film/06/mcqueen/) · [Detailed study](McQueenStudy.md)
-
-Rebuilt the rear panel and stays, pan, printed graphics, wheel dish, lettering, side exits and facial expression. Both models passed glTF validation. Five rear views and both side ports measure closer to the marked frames. Promo 071 now averages 79.58 pixels against 22.16 before. The smaller drop trial helped three views but made three worse. I kept the candidate tested on track pending another joint review of the roof and tail.
-
-All 16 entrants finished the two isolated lap tests. The candidate was closer on promo 071 in only 451 out of 31,827 measured chassis poses. The issue remains open. The [two-lap record](McQueenLaps06.json), [pose test](McQueenPose.json) and [height test](McQueenHeight.json) explain the decision. Checkpoint 05 remains online.
-
-### 21:10 UTC · Sally · matching the stance and testing both front wheel wells
-
-[Study](SallyStudy.md) · [Render pairs](../media/film/06/sally/README.md) · [Coverage](SallyCoverage.json)
-
-The new 06 development model has five-spoke wheels, revised brakes, fitted amber cells and reflector bowls, new door pulls and locks, a revised face and more clearance under the front end. The wheel centres are on a common front axle. Steering in the game accounts for most of the apparent width difference in Studio 010. The measured height still falls short by 26 pixels with steering. The side frame 12733 has slightly worse height and marker errors. The programme still needs body, glass, lamp and expression work.
-
-The first static test missed contact in bump travel. I reshaped the wheel wells and repeated both races. All 16 cars finished the two checks. The 66,824 front-wheel positions cleared the sampled body surfaces. The full replay includes 155 direct retests where a conservative Rust bound was inconclusive. Results apply to those two simulated laps. The film source is the owner’s uploaded asset and fixed study library. This is a development revision. The playable release remains 05.
-
-### 21:43 UTC · Doc Hudson · measured grille, wheels and on-track clearance
-
-Rebuilt the front grille, V supports, enamel, lamp optics, lower blade, hood ornament, mirror and Hornet plaque. The new chrome and whitewall wheel has four rolled steps and its own lettering. The red wheels, number 51 livery and radio remain available. Across five fixed front views, 58 of 69 marked features came closer to their targets. The centre of the inner arch still has a slightly worse median. The parked tyre fits the marked width at a fitted 26.3° wheel angle and remains about 15 pixels too tall. The upper side crease needs more work. No source shows the complete rear, roof or broadside.
-
-The original wheel envelope reached 45.88 mm into the assembly. Both current front wheel sets clear the sampled surfaces at 41 steering settings and through two recorded 120 Hz Zandvoort laps, including 797 direct retests. Both GLBs passed validation and all 16 cars finished. See [Doc’s measurements](DocStudy.md) and [the 05 and 06 gallery](../media/film/06/doc/README.md). This remains a development model. The playable site and complete ZIP are still at 05.
-
-### 22:11 UTC · The King and the first combined 06 film grid
-
-[The King’s study](KingStudy.md) · [329 images](../media/film/06/king/README.md) · [Position checks](KingMeasurement.json) · [128 finishes](FilmLaps06.json) · [Contact audit](FilmContacts06.json)
-
-Reworked the owner-supplied eighth model over seven trials. The new 43, pressed wheel dishes, nine-rivet door covers, filler, outlets, fender ducts, nose slit, moving expression, reflector and sponsor strips use 14 camera fits from the 19 selected references. Forty of 45 markings moved closer. Both front marks moved farther away in the elevated finish view. The plate and the old cut-off Piston Cup letters are visible in the progression. Both export levels passed validation. Checked 64,026 front wheel positions in motion, including 34 direct retests. The static minimum changed from −47.91 mm to +16.44 mm.
-
-All eight film cars are now in the **development** directory. The test build finished all 128 car-laps in 16 single-class and mixed races inside the measured edges. A new counter found 33,067 car-pair correction steps, including repeated contact between the same two cars, and zero barrier corrections. Correct following and passing behaviour before the next release. The published game remains checkpoint 05. The owner comparison is a half-hour work report. The complete verified Three.js ZIP set, latest play link, source and reports remain required on each release.
-
-### 23:12 UTC · BMW glass and lights, first compression results and additional wagon photographs
-
-The [BMW race and master comparison](BMWOptics.md) includes 21 fixed angles and three successive lamp builds. Mean rear-light width error on the race car fell from 22.16 to 1.28 px at 800 px frame width. Both exports passed 34 checks for interior gaps. Seven BMW circuits passed 196 lighting states. Lower lamp position, rear lens height and two side views remain unresolved. [Comparison sheet](../media/updates/2026-12-31-2316-14.jpg)
-
-The [three transfer trials](Transfer06First.md) cut model transfers from 175.16 to 168.26 MB against the prior encoding on the same meshes. This is a 3.94% saving, far from the 10–20× target. The website and ZIP still need full-build comparisons. The 23:03 UTC owner note requested further road-car evidence, especially the estates, front shapes, lighting and Porsche rear lettering. The [expanded reference work](EstateReferences06.md) adds 38 inspected files. Of these, 32 support specific features. The estate sheets distinguish photographs from the earlier marked guides. Neither estate is drivable yet. Checkpoint 05 is live.
-
-### 23:41 UTC · Volvo V70 R · first model and four revisions
-
-[Open the study and both GLBs](P2Body.md) · [See 26 comparisons](../media/updates/2026-12-31-2346-15.jpg)
-
-The dark blue 2004 UK car now has race and inspection models. Both pass the glTF validator. They are outside the 05 selector. The first render exposed a left rear opening and a floating mirror. Both were corrected. Subsequent work covered raised lettering, the 4K material artwork, wheel hardware, head and tail lamps, glass positions, front wings and the rear bumper. Four body outlines, ten lamp contours and sixteen of seventeen glass outlines improved. Frame 059's right cargo pane got slightly worse, from 2.24 to 2.45 pixels. I retained the miss and the earlier photographs in the study.
-
-The private comparison contains 15 exterior views and 11 details with source photographs between matching perspectives. The public version contains only renders and measurements. Next steps include cockpit, engine, clearances, gearbox, tyre and AI calibration, then full field tests. The Holden needs its own stock-wagon geometry. Every numbered release still requires the complete ThreeJS archive, tests, site link and reports. This review is a development update.
-
-### 1 January 2027 · 00:12 UTC · Holden SS V Redline Sportwagon
+Rim error fell from 30.53 to 12.73 native pixels. Close pipe-centre errors fell from 91.40 to 27.89 and 117.92 to 40.54 px. The full side shot went from 13.46 to 21.74 px, worse in every camera sensitivity trial. The bright part of the burst reaches 178 of 202 pixels in the comparison crop. The new model still needs work on suspension pose, lamps, reflections, flame tips and wheels. Bo…1992 tokens truncated… V Redline Sportwagon
 
 The first [Red Hot Sportwagon](VFBody.md) uses a dedicated wagon profile and eight window openings. The [comparison](../media/updates/2027-01-01-0016-16.jpg) follows 28 views and details. Six raised badges, the bonnet vents, side gills, guide strips, five black spokes and four exhaust tips are now in the mesh. Both glTF exports passed validation. Three duplicates and one small view were excluded from nine further reference candidates.
 
@@ -395,13 +346,23 @@ The workshop build has not replaced checkpoint 05. Continue checking Drive as wo
 
 ### 1 January 2027 · 04:48 UTC · Lighting and all fourteen turns
 
-[Thirty-three comparisons](../media/updates/2027-01-01-0516-17.jpg) · [Full before and after views](Skylight06.md) · [Sky access](Skylight06.json) · [Image tests](Skylight06Readings.json)
+[Thirty-three comparisons](../media/updates/2027-01-01-0516-17.jpg) · [Full before and after views](Skylight06.md) · [Sky access](Skylight06B.json) · [Image tests](Skylight06Readings.json)
 
 Created a Rust ray tracer for the actual event structure and spectator positions. Its four-channel output covers 100,204 quads and 87,997 people, including hospitality and general admission. The table takes 245,049 bytes. It updates diffuse lighting, shade on the terraces and the response to morning and evening sunlight. Adjusted the haze, barriers, the base of the wheel, gravel, grass, worn road and paint response. The panorama now wraps correctly at due west.
 
 The sky seam above the Arena fell from 14.326 to 0.532 and from 11.596 to 0.539 in two views. The reverse-straight wheel contrast increased from 11.58 to 34.44, still below 62.89 in the selected photo. These values are distances in 8-bit image brightness. The 46 game screenshots are distinct and checked at both working sizes. The 14 driver-height views were taken at corresponding positions. The separate field photographs include other lenses, weather and event dates.
 
 Check the first infield corners and the trackside scenery next. The ground at the wheel, blocks on the skyline, temporary event hardware, vegetation and corner sequence need further passes. The website remains on checkpoint 05. Supply a full Three.js ZIP with each release.
+
+### 1 January 2027 · 05:16 UTC · Gerlach, banking and grip surface
+
+[Track review](../media/updates/2027-01-01-0546-17.jpg) · [18 camera pairs and notes](Bank06.md) · [Terrain and crossfall study](Bank06Study.json) · [Surface checks](Bank06Checks.json)
+
+Measured paint spacing directly on the 8 cm orthophoto and recovered 18 of 29 intervals. At 362 accepted orange centres, the RMS position error fell from 0.290 to 0.040 of a full repeat on the fitting image. Rust now supplies the phase and a shared height profile for the right kerb at Gerlach. The same AHN6 crop provides 59,933 road points in the banking and a check on inside, centre and outside slope.
+
+Updated signs, yellow and blue-green wall covers, the blue equipment canopy, vehicle marks, zinc, grass and bare shoulders. Restored ground station coordinates on 73,010 of 101,702 tile vertices. The screen and lift positions no longer obscure the main stand in the fitted camera. Rebuilt the lighting table, compared 36 original game images, checked 266,902 surface points, and ran eight mixed grids with no off-track steps. The upper sign location, foreground fence, shape of the kerb flanks, distant buildings and outer banking need another review.
+
+The private site still serves 05. The next playable checkpoint needs its own tested, complete Three.js ZIP in Drive, release files, report and updated site link.
 
 ## Checkpoint 01 · Historical record
 

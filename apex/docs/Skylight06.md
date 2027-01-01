@@ -1,6 +1,6 @@
 # Zandvoort • Daylight around the lap
 
-Workshop 06 B · 1 January 2027 · [The previous straight study](Straight06.md) · [Overview image](../media/updates/2027-01-01-0516-17.jpg) · [Camera parameters](Skylight06Cameras.json) · [Image measurements](Skylight06Readings.json) · [Per-structure data](Skylight06.json)
+Workshop 06 B · 1 January 2027 · [The previous straight study](Straight06.md) · [Overview image](../media/updates/2027-01-01-0516-17.jpg) · [Camera parameters](Skylight06Cameras.json) · [Image measurements](Skylight06Readings.json) · [Per-structure data](Skylight06B.json)
 
 ![Gerlachbocht at driver height](../media/track/06/light/t02-b.jpg)
 

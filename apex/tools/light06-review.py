@@ -9,7 +9,7 @@ directory=P('dev/circuit06')
 media=P('media/track/06/light')
 photo={i['key']:i for i in json.loads(P('docs/CircuitLibrary06.json').read_text())['references']}
 spec=json.loads(P('docs/Skylight06Cameras.json').read_text())
-obs=json.loads(P('docs/Skylight06.json').read_text())
+obs=json.loads(P('docs/Skylight06B.json').read_text())
 def around(name):
  return name[0]=='t' and name[1:].isdigit()
 def resolution(name):

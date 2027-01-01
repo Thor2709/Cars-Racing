@@ -39,7 +39,14 @@ pub unsafe extern "C" fn pavement(s: f32, x: f32) -> u8 {
     let (k, f) = sample_pair(edge);
     ZONES[zone(j, x) + 4 + 3 * (k + usize::from(f > 0.5))]
 }
+// A terrain triangle can cut underneath the kerb. Match the substrate
+// used by level(), the body reference plane and all four tyre samples.
 unsafe fn ground_at(s: f32, q: &Section, x: f32) -> f32 {
+    let base=terrain_at(s,q,x);
+    if !gerlach_kerb(s,x){return base}
+    kerb_bed(s,x,q,shoulder(s,q,x).2,base)
+}
+unsafe fn terrain_at(s: f32, q: &Section, x: f32) -> f32 {
     let margin = x.abs() - q[5];
     if margin <= 0.221 {
         return surface(q, x);

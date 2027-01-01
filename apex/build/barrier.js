@@ -35,8 +35,10 @@ function guardMaterial(ink){
       float ridge=(.67+.278*stripe)*(1.-smoothstep(.035,.172,metalAA));
       float joint=smoothstep(.001,.014+metalAA,abs(rib.y-.155));
       float shade=mix(.731,ridge+.8*smoothstep(.049,.162,metalAA),.75-.56*profile.y);
-      base=vec3(.285,.312,.327)*var0*shade*(.67+.33*joint)+bolt*.36;
-      metal=.584;gloss=.482;
+      float grainZinc=fract(sin(7.11*floor(course*96.)+19.13*floor(v.y*95.))*32621.);
+      float zinc=1.+(grainZinc-.5)*.134*(1.-smoothstep(.011,.051,alongAA));
+      base=vec3(.468,.481,.493)*zinc*var0*shade*(.67+.33*joint)+bolt*.36;
+      metal=.416;gloss=.526;
     }else if(style<1.5){
       float joint=smoothstep(.001,.016+alongAA*.11,picket);
       float salt=sin(course*7.31+sin(course*6.45))*sin(course*29.);

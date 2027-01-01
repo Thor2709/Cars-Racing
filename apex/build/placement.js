@@ -1,5 +1,6 @@
 // Keep the renderer and the offline ray tracer on exactly the same geometry.
 import {standingRoom} from "./enclosures";
+import {infield} from "./infield";
 import {officials} from "./posts";
 import {stands} from "./stands";
 import {hospitality} from "./hospitality";
@@ -12,6 +13,7 @@ export function place(blocks,m,fans){
  hospitality(blocks,m,fans);
  gantries(blocks,m);
  stands(blocks,m,fans);
+ infield(blocks,m);
  const posts=officials(blocks,m,fans);
  standingRoom(blocks,m,fans);
  return posts;

@@ -79,7 +79,11 @@ def pack(pos,f,vn,d):
  ids=q[:,0]+16*q[:,1]
  dest=Path('cache/land.bin')
  t,lane=station(pos[:,::2]);t=(t+660)%L-660
- intercept=np.c_[np.clip((t+400)*64,0,65535),np.clip(32768+lane*256,0,65535)].round().astype('<u2').view('u1')
+ # Keep 1/64 m resolution around the full lap. The seven spare bits in
+ # the pit flag now carry high bits of the longitudinal coordinate.
+ ticks=np.rint((t+660)*64).astype(np.uint32)
+ assert np.max(ticks)<(1<<23)
+ intercept=np.c_[ticks&65535,np.clip(32768+lane*256,0,65535)].round().astype('<u2').view('u1')
  chunks=[]
  for k in np.unique(ids):
   f0=f[ids==k]
@@ -94,7 +98,7 @@ def pack(pos,f,vn,d):
   a[:,6:9]=np.rint(vn[idx]*127).astype('i1').view('u1')
   a[:,9]=np.clip(d[idx]*4,0,255).round()
   a[:,10:14]=intercept[idx]
-  a[:,14]=((t[idx]>-380)&(t[idx]<549)&(lane[idx]>-16)&(lane[idx]<62))*255
+  a[:,14]=(ticks[idx]>>16)|(((t[idx]>-380)&(t[idx]<549)&(lane[idx]>-16)&(lane[idx]<62)).astype(np.uint32)<<7)
   a[:,15]=(interp(t[idx],road[:,5])*24).round().clip(0,255)
   chunks.extend([struct.pack('<iiII',int(shift[0]),int(shift[2]),len(idx),len(local)),a.tobytes(),local.astype('<u2').tobytes()])
  dest.write_bytes(b''.join(chunks))

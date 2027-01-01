@@ -50,6 +50,14 @@ function board(b,t,d){
  b.box(.071,high*.5,0,.072,high+.562,.072,steel,ALLOY);
  b.box(.05,y+.018,x,.138,.85,width,0x252831);
  b.across(-.027,x-width*.48,x+width*.48,y-.391,y+.391,white,LABEL,({150:40,100:41,50:42,DRS:43,200:44})[d.id]);
+ if(d.t===556||d.t===506){
+   // Painted backs facing the exit camera. Retain the distance label on approach.
+   b.box(.131,y,x,.02,.848,width,0xffcc04);
+   b.across(.146,x-width*.497,x+width*.497,y-.196,y+.196,0xffffff,INK,3,true);
+   t.box(.152,y-.275,x,.024,.186,.428,0x5c6063,ALLOY);
+   t.beam([.1,y+.467,.0],[.1,y+.467,x*1.65],.043,.046,steel);
+   t.beam([.1,y+.467,x*1.65],[.1,y+.338,x*1.65],.043,.046,steel);
+ }
  t.beam([.092,high-1.13,0],[.094,high-.215,x*1.48],.058,.063,steel);
  t.box(.144,high-.217,x,.037,.05,width*.94,steel,ALLOY);
 }
