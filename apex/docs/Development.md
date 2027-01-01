@@ -3,7 +3,7 @@ Total output lines: 594
 
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 06:44 UTC
+## Development build 05 · 1 January, 07:00 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -393,6 +393,14 @@ Rebuilt three shoulders, the gravel apron and access road, repainted the inside 
 The latest owner instruction requires every download up front. The launcher now requests the full asset list before opening the garage, including both versions of every car. The F test uses the existing 15 cars and 202.51 MB of files. A held 4K block kept the menu locked. All 90 payload hashes matched. [Offline test](Startup06Check.json) opened all 15 standard and detailed cars and all four skies. All eight cars finished a lap without any further web requests. Fixed an unrelated minification fault in the light table and replayed all 277 groups.
 
 The live site is still 05. Test the integrated 17-car build before publishing. Include the complete Three.js folder ZIP, link and report in Drive for every numbered checkpoint.
+
+### 1 January 2027 · 07:00 UTC · Five shoulder profiles, the coast and the site update request
+
+[Review](../media/updates/2027-01-01-0746-17.jpg) · [Scheivlak and Masters](Scheivlak06.md) · [Camera residuals](Scheivlak06Survey.json) · [40 captures](Scheivlak06Images.json)
+
+The new WebAssembly engine checks five local profiles against 11,266 ground returns. At the inside of Scheivlak the held-out strip error fell from 106.55 to 18.97 mm. The Masters inside dropped from 80.65 to 21.70 mm. Rebuilt the exit gravel, sand tongue, kerb markings and approach rubber. Corrected midday haze and missing coastal objects. The mean difference between 15 colour patches and the operator photo fell from 47.60 to 15.13. The nearer sea is now too dark, and the low pond, hotel and some grass areas need work.
+
+The owner asked at 06:49 UTC if the existing ChatGPT Site contained the latest changes and requested that update. The checked live version is 05 from 31 December. Prioritize checkpoint 06 publication over additional new track work. All 17 vehicles are now packed in a separate integration tree with new wagon powertrains, suspension and grid rules. All 22 Rust tests pass there. The Volvo first acceleration result is 6.42 seconds against a published 7.7. Calibration and browser checks are in progress. Keep every asset up front, compare three compression passes, verify Drive copies of the entire Three.js ZIP and update GitHub, the private site and its link.
 
 ## Checkpoint 01 · Historical record
 

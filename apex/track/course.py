@@ -5,11 +5,11 @@ from scipy.interpolate import CubicSpline
 from scipy import sparse
 from scipy.sparse.linalg import factorized
 from math import comb
-K={-1:[(376,454,1.9),(539,597,.69),(668,711,1.96),(745,860,.995),(1199,1241,.94),(1447,1474,.86),
-       (1746,1803,2.),(1837,1878,1.03),(2025,2193,2.08),(2279,2315,1.0),(2428,2516,1.04),
+K={-1:[(376,454,1.9),(539,597,.69),(668,711,1.96),(745,860,.995),(1199,1241,.94),(1448.92,1471.26,.898),
+       (1746.95,1806.04,1.974),(1836.52,1881.82,.975),(2025,2193,2.08),(2279,2315,1.0),(2428,2516,1.04),
        (2727,2754,.94),(2951,2994,1.12),(3082,3159,1.12),(3399,3427,.95),(3499,3584,1.98)],
  1:[(288,333,1.54),(504,532,.85),(607,641,1.05),(840,922,1.98),(1320,1349,.81),
-    (1666,1701,1.16),(1965,1986,1.41),(2191.24,2219.66,.836),(2524,2598,2.02),(3024,3054,1.31),
+    (1646.12,1698.27,.678),(1963.21,1987.09,1.778),(2191.24,2219.66,.836),(2524,2598,2.02),(3024,3054,1.31),
     (3156,3242,2.03),(3470,3500,.88),(3730,3788,.99)]}
 turns=[(301,'Tarzanbocht'),(648,'Gerlachbocht'),(792,'Hugenholtzbocht'),(990,'Hunserug'),(1196,'Slotemakerbocht'),(1385,'Scheivlak approach'),(1654,'Scheivlak'),(1965,'Mastersbocht'),(2206,'Turn 9'),(2448,'Turn 10'),(3038,'Hans Ernst'),(3108,'Hans Ernst exit'),(3461,'Turn 13'),(3755,'Arie Luyendykbocht')]
 def smooth(x):return x*x*(3-2*x)
@@ -82,9 +82,13 @@ def make(out=None):
   code=np.zeros(len(P))
   for start,end,width in K[sign]:
    signal=width*np.minimum(ramp(ar,start,start+3.1),1-ramp(ar,end-3.1,end))
-   if sign==1 and start==2191.24:
-    # The short Turn 9 kerb has an abrupt start and a white end plate.
-    signal=width*ramp(ar,start,start+.92)*ramp(ar,end,end-.86)
+   # Measured starts and terminals can be substantially shorter than
+   # the generic bevel in the oldest road fit.
+   tapers={1448.92:(1.12,.94),1646.12:(1.47,1.66),1746.95:(4.62,4.14),
+           1836.52:(1.05,1.51),1963.21:(3.89,4.46),2191.24:(.92,.86)}
+   if start in tapers:
+    enter,leave=tapers[start]
+    signal=width*ramp(ar,start,start+enter)*ramp(ar,end,end-leave)
    code=np.maximum(code,signal)
   kside[sign]=code
  # x east, z south, height, bank at centre, curvature, half-width, quadratic/cubic/quartic,

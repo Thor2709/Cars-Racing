@@ -32,7 +32,7 @@ export async function skies(){
 }
 const presets=[
  // sun hue, power, x y z, sky, ground, hemi, environment, haze, density, exposure
- [0xffefde,3.087,...rays[0],0xd8eeff,0xb29881,.878,.771,0xc3d1e1,.000657,1.014],
+ [0xffefde,3.087,...rays[0],0xd8eeff,0xb29881,.878,.771,0xc3d1e1,.000439,1.014],
  [0xffb56b,2.36,...rays[1],0xb6caff,0xb17c72,.579,.48,0xd19472,.000936,1.14],
  [0xcbdcff,.417,...astronomy.moon.direction,0x7487b8,0x53557f,.614,.343,0x231f38,.00271,1.198],
  [0xff9a6c,2.02,...rays[2],0xb2d0ff,0xb77a78,.756,.547,0xe0b1a0,.001227,1.189]
@@ -125,7 +125,9 @@ export function atmosphere(renderer,scene,envs){
       rim.intensity=[.196,.342,.455,.31][time];
     }
     const humidity=T.MathUtils.smoothstep(cam.position.y,12.,136.);
-   scene.fog.density=density*(1.-humidity*(time===2?.256:time===1?.507:.391));
+   scene.fog.density=density*(1.-humidity*(time===2?.256:time===1?.507:time===0?.724:.391));
+   const far=cam.position.y>199?6720:4720;
+   if(cam.far!==far){cam.far=far;cam.updateProjectionMatrix();}
    stars(time===2,cam,renderer);
    stadium(p,grade[time]);
     sky.position.copy(cam.position);

@@ -290,3 +290,7 @@ The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 mea
 ### 1 January 2027 · 06:44 UTC · All downloads before the garage and a new Turn 9 profile
 
 [Turn 9](TurnNine06.md) and [startup](Startup06.md) · 34 matching game frames, 27 comparisons, two startup screens and a new check for the launcher. The 15-car test site is 202.51 MB up front. The offline test passed with zero later web requests. The two new wagons and refreshed fleet still require full integration. Continue through Scheivlak and Masters.
+
+### 1 January 2027 · 07:00 UTC · Five shoulder profiles, the coast and the site update request
+
+[Scheivlak and Masters](Scheivlak06.md) · 20 paired cameras and 27 comparisons. Five local kerb profiles improved on reserved strips. The 15-patch error fell to 15.13. The owner requested immediate release integration. The 17-car test build passed 22 Rust checks and needs further work on wagon calibration, packaging and gameplay before replacing live 05.

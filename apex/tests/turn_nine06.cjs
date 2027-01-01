@@ -2,7 +2,8 @@
 // --observations to read binary triples of (station, offset, NAP y).
 const fs=require('node:fs'),assert=require('node:assert/strict'),base=__dirname+'/..';
 const {L,road}=require('../build/circuit.json'),N=road.length;
-const {zones}=require('../docs/TurnNine06Fit.json');
+const label=process.argv.includes('--dunes')?'Scheivlak06':'TurnNine06';
+const {zones}=require('../docs/'+label+'Fit.json');
 const w=new WebAssembly.Instance(new WebAssembly.Module(fs.readFileSync(base+'/build/engine.wasm'))).exports;
 new Float32Array(w.memory.buffer,w.track(),N*13).set(road.flat());
 w.reset(L);
@@ -62,4 +63,4 @@ for(const r of ranges){
  if(r.ground_returns)assert(Math.abs(r.rms_runtime_mm-r.fit_mm)<.012);
 }
 if(process.argv.includes('--save')&&process.argv.includes('--observations'))
- fs.writeFileSync(base+'/docs/TurnNine06Checks.json',JSON.stringify(report,null,1)+'\n');
+ fs.writeFileSync(base+'/docs/'+label+'Checks.json',JSON.stringify(report,null,1)+'\n');

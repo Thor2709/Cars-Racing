@@ -1,12 +1,14 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 06:44 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 07:00 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
 [Checkpoint 05](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 15 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
 
 ## Current work for 06
+
+- [x] [Scheivlak and Masters](Scheivlak06.md) · Five ground profiles and the view out to sea, evaluated with 20 pairs of game captures.
 
 - [x] [One download phase](Startup06.md) · Request all race and 4K models, track, imagery, sound assets and lighting at startup. Repeat the disconnected browser test on each release.
 
@@ -412,3 +414,10 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 - [x] Register Turn 9 from above and beside the fence. Fit the shoulders, check the actual game heights and extend vegetation below the clubhouse.
 - [x] Pass the disconnected checks with 15 cars, both detail settings, all four skies, the sky viewer and a full eight-car lap.
 - [ ] Repeat on the 17-car release. Check the coastline, Scheivlak and Masters, then the linked turns and banked finale. Preserve the complete ZIP, GitHub, site and Drive duties.
+
+#### 1 January 2027 · 07:00 UTC · Five shoulder profiles, the coast and the site update request
+
+- [x] Register the full circuit against n276. Check Scheivlak, Masters and the surroundings at 20 angles with five road-height fits, a paint check and another lighting test.
+- [x] Check the live version on request. Prepare all 17 cars outside the active build and run the new powertrain and grid tests.
+- [ ] Bring the live private site to the latest tested build now. Preserve every upfront download, check three lossless passes, the Volvo and Holden, browser controls and all four skies. Put the link and entire verified Three.js ZIP in Drive and update GitHub.
+- [ ] Continue the photographic circuit work at Turns 10–14, including the shoreline and marsh. Resume the outstanding vehicle, engine, driving, camera and sound work.

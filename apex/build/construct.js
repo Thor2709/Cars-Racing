@@ -106,10 +106,10 @@ export function collection(scene){
   for(let {mesh,limit,cast} of pieces){
     const sphere=mesh.geometry.boundingSphere;
     let distance=cam.position.distanceTo(sphere.center)-sphere.radius;
-    mesh.visible=distance<limit*(high?1:.614);
+    const aerial=limit>=310?Math.max(cam.position.y-41.,0.)*3.93:0.;
+    mesh.visible=distance<limit*(high?1:.614)+aerial;
     mesh.castShadow=cast&&distance<116;
   }
  };
  return {pieces,save,update};
 }
-

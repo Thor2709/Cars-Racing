@@ -152,6 +152,34 @@ const street=/*glsl*/`
      pigment*=1.-nick*.516-.093*t;
    }
    if(x<0. && s>2276. && s<2318.)pigment*=.889+.117*grit;
+   if(s>1443. && s<1887.){
+     if(x<0. && s>1742. && s<1812.){
+       // Long blocks at the exit unlike the short ones at the apex.
+       float span=(s-1753.3)/11.7;
+       orange=stripe(fract(span)-.5,.246,clamp(aa.y/11.7,.0001,.223));
+       orange*=smoothstep(1750.,1754.,s)*(1.-smoothstep(1804.,1806.,s));
+       joint=stripe(fract(span*2.+.5)-.5,.002,aa.y/5.85);
+     }
+     float scuff=clamp(.098+used*.816+.61*defect+.119*sin(s*.633+2.17*t),.051,.78);
+     vec3 fresh7=mix(vec3(.728,.711,.685),vec3(.905,.248,.039),orange);
+     pigment=mix(fresh7,vec3(.187,.183,.176),scuff);
+     if(s>1834.)pigment*=.892+.144*grit+.076*speck;
+   }
+   if(x>0. && s>1960. && s<1990.){
+     float u8=s-.29*t+.038*speck;
+     float w8=.022+aa.y+.27*aa.x;
+     float rail8=smoothstep(1969.7,1970.4,u8)*(1.-smoothstep(1980.9,1981.6,u8));
+     float rib8=rail8*stripe(t-.776,.183,.047+aa.x);
+     float rubber8=stripe(t-.701-.123*sin(u8*.425),.137,.041+aa.x);
+     vec3 wash8=mix(vec3(.961,.193,.018),vec3(.352,.178,.065),.63*rubber8);
+     pigment=mix(pigment,wash8,rib8*(1.-.734*defect));
+     pigment*=1.-.227*rubber8*rail8+.074*grit;
+     pigment+=vec3(.147,.091,.041)*stripe(t-.836,.036,aa.x)*rail8;
+     pigment=mix(pigment,vec3(.731,.015,.031),stripe(u8-1981.93,.394,w8));
+     pigment=mix(pigment,vec3(.716,.697,.666),stripe(u8-1982.72,.391,w8));
+     pigment=mix(pigment,vec3(.018,.047,.287),stripe(u8-1983.5,.391,w8));
+     pigment=mix(pigment,vec3(.676,.659,.641),smoothstep(1983.91-w8,1983.93+w8,u8));
+   }
    float touched=1.-smoothstep(48.,126.,range);
    float hairline=1.-smoothstep(.006,.019+aa.x,abs(cm+.029*sin(s*.723)+.018*speck));
    float chipsEdge=1.-smoothstep(.025,.068+aa.y,saw);
@@ -278,6 +306,16 @@ const street=/*glsl*/`
    pigment=(pigment+.031*grit+.029*tide)*batchTint*(1.-.186*seam-.067*belt-rubber-marbles);
    pigment*=clamp(1.+mapped*.925,.583,1.29);
    finish-=.167*heat+.081*corner*line-.234*mapped+.235*tracks;
+   if(s>1558. && s<2024.){
+     bool masters=s>1884.;
+     float ds7=masters?s-1971.:s-1670.;
+     float curvature7=masters?.0061:.00108;
+     float path7=x-(masters?4.5:3.701)+curvature7*ds7*ds7;
+     float mark7=stripe(abs(path7)-.858,.139,.042+aa.x+abs(2.*curvature7*ds7)*aa.y);
+     float tyre7=1.-smoothstep(7.,10.,curvature7*ds7*ds7);
+     pigment*=1.-tyre7*(.148*exp(-.179*path7*path7)+.283*mark7*clamp(.746+speck+grit,.21,1.));
+     finish-=.048*mark7*tyre7;
+   }
    if(s>2036. && s<2360.){
      float active9=smoothstep(2036.,2102.,s)*(1.-smoothstep(2322.,2360.,s));
      float arc=(s-2206.)*.024;

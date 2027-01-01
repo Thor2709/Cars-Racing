@@ -28,7 +28,8 @@ export const landTone=/*glsl*/`
   vec3 rgb=texture2D(ortho,(uv+2400.)/6400.).rgb;
   float value=dot(rgb,vec3(.233,.66,.107));
   vec3 matte=max(vec3(.009),rgb*1.16-value*.16);
-  return matte*vec3(.963,.974,.948);
+  float canopy=smoothstep(.003,.051,rgb.g-rgb.b)*(1.-smoothstep(.16,.36,value));
+  return matte*mix(vec3(.944,.923,.919),vec3(.643,.521,.357),canopy);
  }
 `;
 function fields(scene,ortho){
@@ -166,13 +167,18 @@ function sea(scene,u){
        float highlight=pow(max(0.,sun),301.);
        float f=pow(1.-clamp(look.y,0.,1.),5.);
        vec3 a=mix(vec3(.021,.054,.091),vec3(.044,.134,.133),.26*sw+.64*deep);
-       a=mix(a,vec3(.342,.471,.572),.43*f);
+       float highSea=(1.-smoothstep(.0,.32,skyGrade.w))*smoothstep(28.,217.,cameraPosition.y);
+       vec3 atlantic=mix(vec3(.032,.088,.247),vec3(.033,.132,.348),smoothstep(2410.,4310.,d));
+       atlantic*=.92+.16*band(slosh*vec2(.01,.00068))+.064*deep;
+       a=mix(mix(a,vec3(.342,.471,.572),.43*f),atlantic,highSea);
        vec3 tint=mix(vec3(1.),vec3(.262,.237,.363),skyGrade.w);
        vec3 colour=(a*(.821+.439*ripple)+vec3(4.21,2.35,1.235)*highlight)*tint;
        gl_FragColor=vec4(colour,1.);
        #include <tonemapping_fragment>
        #include <colorspace_fragment>
+       vec3 unfogged=gl_FragColor.rgb;
        #include <fog_fragment>
+       gl_FragColor.rgb=mix(gl_FragColor.rgb,unfogged,highSea*.72);
      }`});
  return add(scene,g,m,false,false,"North Sea · swell");
 }
@@ -188,7 +194,7 @@ export function coast(scene,ortho){
    terrain.visible=on;seaMesh.visible=on&&!cut;
    for(const b of town){
      let box=b.geometry.boundingSphere;
-     b.visible=on&&cam.position.distanceTo(box.center)-box.radius<(cut?665:2020);
+     b.visible=on&&cam.position.distanceTo(box.center)-box.radius<(cut?665:2020+Math.max(cam.position.y-39,0)*1.6);
    }
  };
 }

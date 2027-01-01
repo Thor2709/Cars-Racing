@@ -91,6 +91,42 @@ const shader=/*glsl*/`
  tint*=1.+amount*beach*(shovel+rake-.133*machine*mower);
  tint=mix(tint,tint*vec3(.829,.849,.861),.67*beach*amount);
  detail*=1.+amount*beach*.283;
+ // Scheivlak, from the meter grid on the orthophoto. Taper the outer trap
+ // to the guard rail and expose the low tongue of sand on the inside bank.
+ if(along>1404. && along<2034. && dEdge<53.){
+   float local7=amount*smoothstep(1404.,1473.,along)*(1.-smoothstep(2008.,2034.,along));
+   float d=abs(localGround.y)-localGround.w;
+   float crumb=clamp(.995+1.28*(rock.g-.5)+.24*moisture+shovel*.51+rake-.044*machine*mower,.38,1.54);
+   vec3 aggregate=vec3(.371,.333,.278)*crumb;
+   float silt=d+.21*moisture+.139*edgeGrain-.044*infield.x;
+   float cut7=local7*smoothstep(.21,.41,silt)*(1.-smoothstep(3.91,5.1,silt));
+   vec3 olive=mix(vec3(.128,.134,.033),vec3(.059,.076,.019),smoothstep(-.51,.65,hoarfrost));
+   olive*=clamp(.946+edgeGrain+.23*infield.y,.361,1.496)*(1.+.072*startCut*mower);
+   tint=mix(tint,olive,cut7*.779);
+   if(localGround.y<0.){
+     float swath=11.3+3.7*smoothstep(1517.,1560.,along)+10.9*smoothstep(1556.,1600.,along)
+        +8.1*smoothstep(1614.,1660.,along)-9.*smoothstep(1660.,1760.,along)
+        -15.15*smoothstep(1751.,1846.,along);
+     float toe=.58-.27*smoothstep(1581.,1635.,along)+1.74*smoothstep(1720.,1749.,along)
+        -.95*smoothstep(1806.,1837.,along);
+     float lip=smoothstep(1502.,1517.,along)*(1.-smoothstep(1850.,1857.,along))
+          *(1.-smoothstep(swath-.14,swath+.41,silt))*smoothstep(toe-.092,toe+.065,silt);
+     float second=smoothstep(1965.,1985.,along)*smoothstep(.82,1.18,silt)
+          *(1.-smoothstep(17.,22.,silt-1.46*(along-1980.)));
+     float fill=local7*max(lip,second);
+     tint=mix(tint,aggregate,fill);
+     sealed*=1.-fill;pasture*=1.-fill;
+     detail=mix(detail,(rock.rb-rock.gg)*1.84,fill*(1.-smoothstep(59.,164.,depth)));
+   }else{
+     float ridge=smoothstep(1514.,1544.,along)*(1.-smoothstep(1716.,1758.,along))*local7;
+     float strip=silt+.78*hoarfrost+.74*sin(along*.115);
+     float exposed=smoothstep(4.55,8.32,strip)*(1.-smoothstep(14.83,21.86,strip));
+     float brush=smoothstep(.198,.546,hoarfrost+.72*edgeGrain+.148*sin(silt+along*.092));
+     vec3 dune=mix(vec3(.384,.303,.187)*crumb,olive*.63,brush);
+     tint=mix(tint,dune,ridge*exposed*.934);
+     tint*=1.-.26*ridge*smoothstep(15.,23.,strip);
+   }
+ }
  // At nine, the cut through the outside shoulder opens into the
  // gravel. Quantities below use station and metres from the road edge.
  if(along>1996. && along<2344. && dEdge<42.){
@@ -140,7 +176,7 @@ const shader=/*glsl*/`
      float slip=1.-smoothstep(.64,2.6,abs(dd-trail-(2152.-ll)*.686));
      wear=max(wear,max(.418*dip,slip*smoothstep(2131.,2141.,ll)));
      float base=1.-smoothstep(6.,10.1,dd);
-     vec3 hill=mix(scrub*1.311,scrub,base);
+     vec3 hill=mix(scrub*vec3(1.83,1.65,1.48),scrub,base);
      float shoulder=smoothstep(2082.,2113.,along)*(1.-smoothstep(2321.,2334.,along));
      hill=mix(hill,chalk,wear*clamp(.805+.521*wobble,.284,.98));
      float pad=max(abs(ll-2150.)-2.64,abs(dd-22.4)-2.7);
@@ -355,6 +391,10 @@ const shader=/*glsl*/`
     vec3 red=mix(green,ink,smoothstep(.29,.53,max(ink.r,ink.b))*smoothstep(.111,.39,q.x));
     tint=mix(tint,red*(.78+.357*rock.g)*rough,floorInk*mask);
  }
+ float aerial=smoothstep(81.,308.,cameraPosition.y);
+ float highcover=aerial*(1.-smoothstep(570.,801.,max(abs(xz.x-800.),abs(xz.y-800.))));
+ tint*=mix(vec3(1.),vec3(.685,.60,.376),highcover*pasture);
+ tint=mix(tint,vec3(.002,.010,.047),highcover*shore*.937);
  float outer=max(abs(xz.x-800.),abs(xz.y-800.));
  float fadeOut=smoothstep(654.,798.,outer);
  vec3 beyond=district(xz);
@@ -373,7 +413,7 @@ function groundMaterial(cover,thatch,shingle,roughSoil,paving,ecology,ortho,summ
    s.vertexShader=vary+"attribute float shoreDist;attribute float margin;attribute vec4 laneStation;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nxyzShore=shoreDist;fieldXZ=vec3(position.xz,margin);localGround=laneStation;");
    s.fragmentShader=vary+sampleInk+apronCode+"uniform sampler2D photo,ortho,cover,ecology,thatch,shingle,roughSoil,paving;\n"+landTone+s.fragmentShader
     .replace("#include <map_fragment>",shader)
-    .replace("#include <roughnessmap_fragment>","float roughnessFactor=mix(.936-.156*sealed,.181,shore);")
+    .replace("#include <roughnessmap_fragment>","float roughnessFactor=mix(.936-.156*sealed,.181+.35*highcover,shore);")
     .replace("#include <normal_fragment_maps>",`
      vec3 rippleN=mat3(viewMatrix)*vec3(detail.x,0.,detail.y);
      normal=normalize(normal+rippleN);

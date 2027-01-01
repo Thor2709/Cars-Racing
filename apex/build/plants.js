@@ -101,7 +101,7 @@ export async function foliage(scene){
       light=shade*mix(soft,vec3(1.),clipped*.9)*mix(value,1.,.71*clipped);
       light*=mix(lit*shadow,1.,clipped*.8);
       sward*=light;
-      light*=attenuation;
+      light*=attenuation*mix(vec3(1.),vec3(.61,.452,.293),smoothstep(22.,163.,cameraPosition.y));
       cutoff=.436-mix(.014,.18,distanceSoft)+.043*clipped;
       cutoff=mix(.94,cutoff,fade);
       #include <fog_vertex>
@@ -155,7 +155,7 @@ export async function foliage(scene){
    const slot=dark<.2?0:dark>.8?2:1;
    beat.value=time;shade.value.copy(cast[slot]);sun.value.copy(dirs[slot]);
    hill(camera,detail);
-   const radii=detail?maxD:minD;
+   const radii=detail?[Math.min(1660,maxD[0]+Math.max(0,camera.position.y-33)*2.34),maxD[1],maxD[2]]:minD;
    for(const [n,m] of materials.entries())m.uniforms.viewRadius.value=radii[n];
    for(const {box,obj,layer} of batches){
       obj.visible=radii[layer]>0&&box.distanceToPoint(camera.position)<radii[layer];
