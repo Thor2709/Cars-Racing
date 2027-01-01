@@ -25,7 +25,8 @@ class Press:
   self.b=b;self.index=index;self.sign=-1 if not index else 1
   self.normal=[self.sign,0,0]
   seam=self.join=joints(b)[index]
-  if getattr(b,'vh43',False):grid,upper,rows=b.vh43[index]
+  if getattr(b,'am6',False):grid,upper,rows=b.am6[index]
+  elif getattr(b,'vh43',False):grid,upper,rows=b.vh43[index]
   elif getattr(b,"nose540",None):grid,upper,rows=(b.nose540,b.tail540)[index]
   else:grid,upper,rows=front_only(b) or data[b.slot][index]
   S=self.max=grid[-1]
@@ -126,6 +127,11 @@ class Press:
    # The Vantage script sits on the narrow return above the lock. The
    # normal run of wing stations skips this bevel in the race mesh.
    extra=np.r_[np.arange(633.,673.,5.),np.arange(766.,850.,3.)]
+   q=np.sort(np.r_[q,extra[np.min(abs(extra[:,None]-q),axis=1)>.36]])
+  if getattr(b,'am6',False) and self.index:
+   # Sample the shelf under the wings and the lettering closely enough
+   # to resolve the return onto the badge land, including at race LOD.
+   extra=np.arange(734.,907.,4.)
    q=np.sort(np.r_[q,extra[np.min(abs(extra[:,None]-q),axis=1)>.36]])
   if b.slot==14 and self.index:
    # The height parameter runs onto the nearly flat boot. Uniformly

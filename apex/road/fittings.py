@@ -127,7 +127,7 @@ def mirror(b,sg):
 def handle(b,s,sg,j):
  i=b.slot
  x,y={8:(2613.,756.),9:(2488.,754.),10:(2750.,819.),11:(2876.,814.),
-      12:((2558.,778.) if getattr(b,'vh43',False) else (2642.,817.)),13:(2796.,833.),14:((2515.,948.) if not j else (3561.,975.))}[i]
+      12:((2558.,778.) if getattr(b,'vh43',False) else (2642.,817.)),13:((2824.,809.) if getattr(b,'am6',False) else (2796.,833.)),14:((2515.,948.) if not j else (3561.,975.))}[i]
  w={8:151.,9:162.,10:134.,11:157.,12:154.,13:157.,14:183.}[i]
  note(b,'door' if not j else 'second',b.wall(x,y,sg,14. if i not in (12,13) else 3.))
  def at(x,y,h=0.):return b.wall(x,y,sg,h)
@@ -224,7 +224,12 @@ def fuel(b,sg):
    b.box('Bright',c+[0,15,0],[53.,8.,14.],3.)
   else:
    f=Field(b,lambda x,y,h:b.pane_side(x,y,sg,h),[0,0,sg])
-   f.seam('Shadow',squircle(3509.,1003.,142.,90.,33,.51,.23),1.84,1.,8.)
+   if getattr(b,'am6',False):
+    contour=squircle(3737.,994.,151.,76.,58,.92,-.143)
+    f.seam('Shadow',contour,1.77,1.25,6.)
+    f.seam('Paint',squircle(3737.,994.,143.,68.,58,.92,-.143),1.32,1.43,6.)
+    note(b,'fuel',b.pane_side(3737.,994.,sg,1.38))
+   else:f.seam('Shadow',squircle(3509.,1003.,142.,90.,33,.51,.23),1.84,1.,8.)
   return
  x={12:3612. if getattr(b,'vh43',False) else 3517.,14:4153.}[i]
  # Lay the flap over the shoulder in arc length. Keep it out of the

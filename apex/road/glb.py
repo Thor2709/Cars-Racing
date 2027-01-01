@@ -130,6 +130,7 @@ def export(b,path):
            15:(.282,.588,.964),16:(.287,.015,.951)}
    if getattr(b,'nose06',False):finish[9]=(.297,.008,.843)
    if getattr(b,'db5press',False):finish[10]=(.285,.61,.915)
+   if getattr(b,'am6',False):finish[13]=(.295,.651,.926)
    val=(b.spec['colour'],*finish[b.slot])
    name="Pearl base and lacquer"
   elif getattr(b,'db5press',False) and mat=='Glass':val=('21313a',.123,.111,.874,.61)
@@ -164,6 +165,13 @@ def export(b,path):
   elif getattr(b,'vh43',False) and mat=='Clear':val=('819cc3',.086,.082,.86,.132)
   elif getattr(b,'vh43',False) and mat=='Garnet cover':val=('ce0416',.115,.173,.957,.39)
   elif getattr(b,'vh43',False) and mat=='Reverse':val=('ebe7d9',.137,.543,.824)
+  elif getattr(b,'am6',False) and mat=='Carbon edge':val=('16191f',.297,.43,.418)
+  elif getattr(b,'am6',False) and mat=='Privacy':val=('121b27',.161,.127,.78,.87)
+  elif getattr(b,'am6',False) and mat=='Glass':val=('121e39',.134,.167,.853,.741)
+  elif getattr(b,'am6',False) and mat=='Clear':val=('243157',.089,.105,.93,.135)
+  elif getattr(b,'am6',False) and mat=='Daylight':val=('fbfffc',.126,.284,.71)
+  elif getattr(b,'am6',False) and mat=='Garnet cover':val=('e30814',.134,.116,.824,.51)
+  elif getattr(b,'am6',False) and mat=='Bright':val=('eeeef6',.159,.867,.52)
   elif mat in ('Lamp','Full beam') and b.slot==13:val=('131528',.114,.58,.51)
   elif mat=='Glass' and b.slot in (10,11):val=('496469',.126,.19,.85,.445)
   elif b.slot==16 and mat=='Bead':val=('d2cfca',.135,.64,.52)
@@ -222,6 +230,7 @@ def export(b,path):
   mats[mat]=add('materials',m);return mats[mat]
  parts=list(b.flatten())
  if getattr(b,'vh43',False):d['asset']['extras']['series']='VH43-manual'
+ if getattr(b,'am6',False):d['asset']['extras']['series']='AM6-V8'
  if getattr(b,'nose540',False):d['asset']['extras']['series']='V540-manual'
  if hasattr(b,'glass_mm'):d['asset']['extras']['windows']=b.glass_mm
  if hasattr(b,'rolling'):d['asset']['extras']['rollingAssembly']=b.rolling

@@ -44,6 +44,15 @@ def tub(b,j,side):
  liner[:,1]-=t*15.
  q.append(liner)
  opening=np.stack(q)
+ if j==0 and getattr(b,'am6',False):
+  # Sample the actual shell over the whole width. With this bonnet the
+  # old wheel-tub bridge intersected the low regions near the bonnet vents.
+  q=np.concatenate([opening[:7],np.stack([lerp(opening[6],opening[7],i) for i in np.linspace(.042,.962,23)]),opening[7:]])
+  x=q[...,0];z=q[...,2]/b.half(x)
+  roof=b.hood(x,z)
+  q[...,1]=np.minimum(q[...,1],roof-11.)
+  opening=q
+  liner=q[-1]
  b.sheet('Rubber',opening,P(-s,-t,side*.076))
  low=liner.copy()
  low[:,1]=np.minimum(b.rock(liner[:,0])-5.,liner[:,1]-5.)

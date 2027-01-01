@@ -20,6 +20,10 @@ def trim(b,tag,surface,rect):
  i=b.slot
  if getattr(b,'db5press',False) and tag=='mark':return 93.,10.25,1.48,'Bright'
  if getattr(b,'nose540',False) and tag=='mark':return 161.,16.1,1.58,'Bright'
+ if getattr(b,'am6',False):
+  if tag=='crest':
+   return (176. if surface[...,0].mean()<b.axis else 135.),None,2.36,'Bright'
+  if tag=='lettering':return 376.,21.2,3.0,'Bright'
  if getattr(b,'vh43',False):
   if tag=='script':return 109.,20.8,2.9,'Bright'
   if tag=='crest':

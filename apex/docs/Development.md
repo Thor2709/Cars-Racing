@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 03:27 UTC
+## Development build 05 · 1 January, 03:52 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -372,6 +372,16 @@ Rebuilt the twin projector modules, swept covers, stepped light strips, washer c
 Fitted 375 marks on 15 photos, kept nine earlier cameras and made 48 detail comparisons. On both exports 122 of 124 outline measures improved, including all 40 front lighting checks. Two windscreen controls are unchanged. Master mean error fell from 8.145 to 1.543 pixels at 1,070 px width. Replaying the files reproduced all four sets of contour measurements. These fitted views cannot prove a one-to-one match. Check the far headlamp in three-quarter views, corner surfaces, glazing, cabin and finishes.
 
 The live release stays at 05 while the new candidates are tested. Continue the current Vantage and the track study, engine and sound work, controls, physics, performance and release checks. Every complete release includes a verified full Three.js ZIP on Drive, refreshed site address, GitHub files, comparisons and reports.
+
+### 1 January 2027 · 03:52 UTC · Current Vantage, 4.0 twin-turbo coupe
+
+[80 comparisons](../media/updates/2027-01-01-0416-13.jpg) · [Vehicle study](AM6.md) · [Measured results](AM6Study.json)
+
+The ninth production vehicle now has detailed and race workshop files. The current green Vantage uses 19 newly fitted views, 462 observed points or heights, 11 earlier control views and 50 close crops. I rebuilt the front lamp units, five-vane grille and stays, inlet edges, bonnet and wing joints, wheel tubs, vent blades, wings and lettering, glass and fuel flap, wheel finishes, rear light ribbon, reflector panels, tailpipes, outlet mesh and diffuser. I corrected a wheel-liner intersection, changed the contour scoring to use projector position, and added support for the badge on the lighter mesh after a mounting test failed.
+
+Both meshes improve 133 of 134 traces. Mean error on the detailed car fell from 11.8175 to 2.4074 px. All 45 front lighting contours improved. The rear badge regressed from 0.807 to 1.711 px in view D. The closest angles of the tailpipe and rear name still need review. The exported files passed all 196 lighting states apiece, physical mounting, wheel clearance, window seam and static dimension tests. The 05 release is still live.
+
+The circuit comparison now has priority. Four supplied YouTube URLs returned access errors again, so no frames have been claimed. Use primary circuit, race organiser and aerial photos, plus the existing height data. Continue the handling, camera, controls, performance, sound and engine work. Each numbered release includes the complete Three.js ZIP, reports, images, site address and GitHub updates.
 
 ## Checkpoint 01 · Historical record
 

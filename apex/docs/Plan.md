@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 03:27 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 03:52 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -15,7 +15,8 @@ Updated 1 January 2027 at 03:27 UTC. The milestones below can be checked indepen
 - [x] Construct and inspect the first [Holden SS V Redline Sportwagon models](VFBody.md) in Red Hot.
 - [x] Rework the 930 nose, wheels and side trim. Check both exports against earlier and additional photo angles. [Measurements and limitations](Type930Front.md)
 - [x] [Rebuild the 944 pop-up headlights](Type951.md) and inspect both exported meshes through the lift.
-- [ ] Continue the seven production-car studies, complete Volvo and Holden systems and integration, verify engine and sound behaviour, and match more of the circuit to photographs. Track unresolved details in the individual study reports.
+- [x] Complete the latest set of bodywork studies on all nine production cars. Check both exports against the vetted photographs and retain open findings in each study.
+- [ ] Complete Volvo and Holden systems, integration, engine and sound work. Continue the photographic review of the circuit inside and outside the fences. Revisit unresolved vehicle details in the individual study reports.
 - [ ] Deliver one compact comparison per subject every half hour during active work. Recheck Drive for instructions, update GitHub and put the full verified Three.js ZIP set in Drive at each numbered checkpoint.
 
 The dated entries below preserve the requests as they arrived. Later results supersede earlier targets.
@@ -360,3 +361,8 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 
 - [x] Compare and revise both exports of the 4.3 V8 Vantage using the UK and Australian pictures. Recheck lamps, front, rear, wheels, opening edges, mounts, controls and all 72 visual pairs.
 - [ ] Continue the current green Vantage. Revisit oblique lamp views, wheel arches and cabin in-game. Complete the track reference study inside and outside the circuit. Continue sound, engines, physics, controls, transfer tests, full ZIP, live site and publication checks.
+
+#### 1 January 2027 · 03:52 UTC · Current Vantage, 4.0 twin-turbo coupe
+
+- [x] Current green Vantage. Two exports, 80 pairs, 134 contours and 196 lighting combinations per variant. Preserve the oblique rear badge regression.
+- [ ] Continue full circuit and surroundings study with the combined reference set. Recheck aero, grip, controls, steering transitions, suspension, camera, sound, engines, storage, vehicle integration and real play. Maintain compact half-hour reviews by changed subject, GitHub updates and the full verified Three.js ZIP at every numbered checkpoint.

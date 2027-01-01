@@ -52,8 +52,12 @@ def dress(b):
    from gaydon import vh
    vh(b)
  if b.slot==13:
-  from gaydon import am6
-  am6(b)
+  if getattr(b,'am6',False):
+   from am6 import panels
+   panels(b)
+  else:
+   from gaydon import am6
+   am6(b)
  if b.slot==14:
   from dingolfing import seven
   seven(b)

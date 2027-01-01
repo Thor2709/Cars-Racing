@@ -262,3 +262,7 @@ The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 mea
 ### 1 January 2027 · 03:27 UTC · V8 Vantage 4.3 manual, 2005
 
 [2005 V8 Vantage](VH43.md) · 72 matched views and 124 checks on both exported meshes. The master and race each improved 122 outlines. The detailed model's mean front lighting error fell from 10.70 to 1.76 px. All 196 light states passed per mesh. The current Vantage is next, then further circuit, vehicle, engine bay, audio, controls and publication work. 05 remains live.
+
+### 1 January 2027 · 03:52 UTC · Current Vantage, 4.0 twin-turbo coupe
+
+[Current green Vantage](AM6.md) · 80 comparisons, 134 traced outlines per mesh, 133 improved on each, including 45 of 45 front lighting checks. Projector identity is now determined by position. The nine regular vehicles and eight supplied cars all have 06 candidates. Integration and circuit, engine, sound and driving work continue. 05 stays live.

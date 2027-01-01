@@ -68,7 +68,7 @@ function wings(i){
   if(!modern)r+=line('M941 89 Q882 298 600 319',edge,6);
   s+='<g transform="translate(600 0) scale('+sign+' 1) translate(-600 0)">'+r+'</g>';
  }
- s+=rect(354,127,492,106,edge,6)+rect(361,134,478,92,modern?'#0e1111':'#193f32',4);
+ s+=rect(354,127,492,106,edge,6)+rect(361,134,478,92,modern?(process.env.APEX_COACHWORK==='6'?'#174339':'#0e1111'):'#193f32',4);
  s+=title(602,200,'ASTON MARTIN',55,W,500,sans,1);
  return s+line(shape,edge,12);
 }
@@ -195,6 +195,26 @@ function dbWings(){
  q+=rect(386,158,420,75,'#181c2a',4)+title(598,212,'ASTON MARTIN',48,W,600,sans,1);
  return q;
 }
+// Production tail lettering drawn from the Dubai rear detail.
+function am6Tail(){
+ const letters={
+  A:'M6 94L47 6H58L96 94M29 58H76',
+  S:'M81 17C65 1 25 0 15 19C1 50 84 42 83 72C81 98 31 102 8 82',
+  T:'M5 8H94M49 9V94',
+  O:'M49 6C109 6 109 95 49 95C-9 95 -9 6 49 6Z',
+  N:'M10 94V7L89 94V7',
+  M:'M8 94V7L53 62L94 7V94',
+  R:'M12 94V8H54C98 8 96 51 55 51H12M53 51L93 94',
+  I:'M19 7V94'
+ };
+ let out='',x=0;
+ for(let c of 'ASTON MARTIN'){
+  if(c===' '){x+=96;continue;}
+  out+='<path transform="translate('+x+' 0)" d="'+letters[c]+'"/>';
+  x+=c==='I'?83:147;
+ }
+ return '<g transform="translate(121 36) scale(2.4 2.24)" stroke="white" fill="none" stroke-linecap="square" stroke-width="11.7" stroke-linejoin="bevel">'+out+'</g>'
+}
 async function one(i){
  const db=i===2&&process.env.APEX_COACHWORK==='6';
  const series=i===0&&process.env.APEX_COACHWORK==='6';
@@ -213,7 +233,7 @@ async function one(i){
  a+=patch('script',o,2400,412);
  a+=patch('mark',i===3&&process.env.APEX_COACHWORK==='6'?earlyVantage():db?touring():series?'<g transform="translate(12 50) scale(.292 0.81)">'+reflectorLegend()+'</g>':title(600,262,i===6?'M':i<2?'S':'V8',238,W,700,sans,4,'italic'),1200,340);
  let clr=i===1?K:W;
- a+=patch('lettering',series?reflectorLegend(true):late?reflectorLegend():title(2016,213,letters,220,clr,i===5?500:700,sans,i===6?5:58,i===6?'italic':'normal'),4032,292);
+ a+=patch('lettering',i===5&&process.env.APEX_COACHWORK==='6'?am6Tail():series?reflectorLegend(true):late?reflectorLegend():title(2016,213,letters,220,clr,i===5?500:700,sans,i===6?5:58,i===6?'italic':'normal'),4032,292);
  for(const [k,key] of [[0,'frontTyre'],[3,'rearTyre']]){
    const rubber=tyre[k]+' / '+tyre[k+1]+' R '+tyre[k+2];
    a+=patch(key,title(998,228,rubber,196,'#4a4846',700,sans,19),1996,306);
@@ -237,7 +257,7 @@ async function one(i){
  } else diagram=title(756,244,'P  R  N  D',163,W,500,sans,2);
  a+=patch('hand',diagram,1512,392);
  let buf=Buffer.from('<svg width="4096" height="4096" xmlns="http://www.w3.org/2000/svg">'+a+'</svg>');
- const file='textures/'+car.id+(late||series||db||(i===3||i===4)&&process.env.APEX_COACHWORK==='6'?'r6':'')+'.png';
+ const file='textures/'+car.id+(late||series||db||(i===3||i===4||i===5)&&process.env.APEX_COACHWORK==='6'?'r6':'')+'.png';
  await sharp(buf).png().toFile(file+'.writing');
  fs.renameSync(file+'.writing',file);
 }

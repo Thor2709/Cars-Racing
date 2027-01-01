@@ -272,6 +272,9 @@ def vh(q):
  q.ring('Alloy',[(z-41.,R-16.),(z-39.,R-20.),(z-33.,R-21.),(z-14.,R-18.),(z-11.,R-17.)],inside=True)
  cup(q,C-.24,'Alloy',63.)
 def am6(q):
+ if getattr(q.b,'am6',False):
+  from am6 import forged
+  return forged(q)
  z=q.lip;R=q.R;C=q.c
  casting(q,'Gloss',[0.,39.,56.,72.,87.],[C-1.,C+.47,C-2.6,C-1.41,C-6.23],pi/5.,lip=14.6)
  # Five double-spoke wheels, green factory presentation. Separate pads

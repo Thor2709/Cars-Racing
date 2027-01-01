@@ -120,7 +120,10 @@ def intakes(b,sg):
   F.seam('Paint',opening,2.6,.51,11.)
   F.seam('Bright',[(1208.,y-1.),(1275.,y),(1544.,y+6.)],8.85,10.,9.,10)
   F.seam('Steel',[(1225.,y-9.),(1535.,y-3.)],3.46,8.,10.)
- if i==13:
+ if getattr(b,'am6',False):
+  from am6 import side_vent
+  side_vent(b,F,sg)
+ elif i==13:
   # On the new car the side trough curves under a black horizontal blade.
   opening=cv([(1376.,727.),(1401.,745.),(1568.,758.),(1629.,764.),(1650.,741.),(1645.,692.),(1605.,637.),(1562.,604.),
               (1517.,595.),(1482.,602.),(1440.,626.),(1402.,661.)],17.)
