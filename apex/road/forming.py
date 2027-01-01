@@ -129,6 +129,9 @@ def overhang(b,x,y,z):
  r=1.-soften((b.tail-x)/(b.tail-b.ra-b.arch[1]-13))
  if getattr(b,'lift06',False):
   from type951 import offset
+  if getattr(b,'tail951',False):
+   from type951_tail import bend
+   return x+offset(b,x,np.abs(z))+bend(b,x,z)
   return x+offset(b,x,np.abs(z))-r*(curl(c)+92.+16.*q*q)
  if b.slot==8:return x+f*(curl(a)+25.)-r*(curl(c)+92.+16.*q*q)
  if b.slot==10:
@@ -203,6 +206,9 @@ def bonnet(b,x,t):
  if getattr(b,'lift06',False):
   from type951 import surface
   ys=surface(b,x,a,ys)
+  if getattr(b,'tail951',False):
+   from type951_tail import shoulder
+   ys=shoulder(b,x,a,ys)
  return ys
 
 def flank(b,x,y):
@@ -252,7 +258,9 @@ def flank(b,x,y):
  roll=.969-.542*soften((lower+177.-y)/185.)
  if getattr(b,'lift06',False):
   inset*=lerp(.147,1.,soften((x-b.nose)/416.))
- return wide-inset*(1.-roll*full)-edge*valley
+ result=wide-inset*(1.-roll*full)-edge*valley
+ if getattr(b,'tail951',False):result=lerp(result,wide-(14.*t*t+8.*t**4),soften((x-3582.)/436.))
+ return result
 
 def wing_lip(b,j,side):
  # Stamped flange with a folded return. The visible outer surface follows
@@ -315,7 +323,7 @@ def top_sheet(b,X,T,side):
   grad=b.half(x[shoulder],1)
   sign=np.sign((got[:,2]*side).sum())
   n[shoulder]=P(-grad,0.,side)*sign
- if b.slot==9 and b.revision>=6 and T[0]>=.54:
+ if (b.slot==9 and b.revision>=6 or getattr(b,'tail951',False)) and T[0]>=.54:
   if not hasattr(b,'quarterPatches'):b.quarterPatches=[]
   b.quarterPatches.append(dict(first=sum(len(p[0])for p in b.geo['Shell','Paint']),
     start=int(np.searchsorted(X,3580.)),side=int(side),rows=len(T),columns=len(X)))

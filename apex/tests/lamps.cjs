@@ -51,7 +51,12 @@ for(let id=8;id<=14;++id){
   if(models.includes(id))lights.push(name);
  }
  for(const name of [...lights,tail,stop])assert(slots(name).every(m=>m.emissive.r>0)&&slots(name).length,id+" lacks "+name);
- assert(slots("Reflector").length,id+" reflector");
+ // The 951 carries a separate faceted reflex square below each clear
+ // reverse lamp. Require the actual material and test every passive layer.
+ const cut951=id===8&&doc.asset.extras?.inlays?.some(e=>e.tag==="lettering"&&e.components===10);
+ const passive=cut951?["Ruby facets","Ruby","Fog well","Red glass"]:["Reflector"];
+ for(const name of passive)assert(slots(name).length,id+" "+name+" missing");
+ if(cut951)assert(slots("Plate lamp").length,"951 registration illumination missing");
  const visible=name=>slots(name).some(m=>m.emissiveIntensity*m.emissive.r>.001);
  let t=1;
  function run(sw,h,brake,reverse,fog,near=false,preview=false,demo=0){
@@ -67,6 +72,8 @@ for(let id=8;id<=14;++id){
   check("Headlamps",dip);check("Reverse",r);check("Full beam",sw===2&&id!==9&&id!==10);
   check("Daylight",sw!==0&&id>=13);check("Fog lamp",hasFog&&dip&&sw!==2&&fog);
   check("Position",dip&&[10,11,12].includes(id));check("Reflector",false);
+  for(const name of passive)check(name,false);
+  if(cut951)check("Plate lamp",dip);
   check(tail,dip||(tail===stop&&b>0));
   if(stop!==tail)check(stop,b>0);
   if(b>0)assert(slots(stop).every(m=>m.emissiveIntensity>6),"stop intensity");

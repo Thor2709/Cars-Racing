@@ -30,6 +30,10 @@ def trim(b,tag,surface,rect):
   if i==14:return (82.,82.,4.,'Bright') if front else (78.,78.,4.,'Bright')
   if i<=9:return 51.,67.,2.8,'Gold'
   return ([122.,127.,118.,146.][i-10]if front else[93.,108.,92.,126.][i-10]),None,3.28,'Gold' if i==11 else 'Bright'
+ if getattr(b,'tail951',False):
+  if tag=='mark':return 244.,13.45,1.15,'Charcoal'
+  if tag=='script':return 223.,38.,3.34,'Alloy'
+  if tag=='lettering':return 837.,23.4,.34,'Bead'
  if tag=='mBadge':return 55.,21.,2.7,'Bright'
  if tag=='mark':return 45.,16.,2.03,'Bright'
  if tag=='script':
@@ -140,6 +144,7 @@ def fit(b,tag,g,rect):
  assert b.part=='Shell',(b.slot,b.part)
  field=b.inlays[-1]
  field['carrier']='Lens' if tag=='lettering' and b.slot==9 else 'Gloss' if abs(V[:,2].mean())>731 and tag in ('lettering','script') else 'Paint'
+ if getattr(b,'tail951',False) and tag=='mark':field['carrier']='Rubber'
  if b.slot==15 and tag=='mBadge' and V[:,0].mean()<b.axis:field['carrier']='Gloss'
  if b.slot==16:
   field['carrier']='Gloss' if tag=='crest' and V[:,0].mean()<b.axis else 'Paint'

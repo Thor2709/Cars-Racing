@@ -132,7 +132,10 @@ def waist(b,x,y,side,off):
  w=b.rail0-(b.rail0-b.rail1)*tumble-squeeze
  if getattr(b,'nose06',False):
   w=w+(15.6-6.7*tumble)*(1.-soften((x-1586.)/481.))
- return P(x,y,side*(flare(b,x,y,w)+off))
+ z=flare(b,x,y,w)
+ if getattr(b,'tail951',False):
+  z-=73.*soften((x-3554.)/462.)
+ return P(x,y,side*(z+off))
 def skin(b,x,t,rise=0):
  # Carry a shallow crown out into the post. The last station matches
  # both the position and tangent plane of the side at the same X and Y.
@@ -140,6 +143,11 @@ def skin(b,x,t,rise=0):
  X=x+sweep(b,x)*a**2.25
  u=clamp((a-.796)/.204)
  drop=b.crown_drop*(.55*a**2+.45*u**3.3)
+ if getattr(b,'tail951',False):
+  # Curved rear glass continues down the flank almost to the waist.
+  # Use the same height function when unrolling the side aperture.
+  from type951_tail import edge_drop
+  drop+=edge_drop(b,x,a)
  Y=b.roof(x)-drop
  width=waist(b,X,b.roof(x)-b.crown_drop,1,0)[...,2]
  outer=waist(b,X,Y,1,0)[...,2]
@@ -254,11 +262,12 @@ def roof(b):
   seal(b,loop,rail,[0,1,0],'Bright' if b.slot in (10,11) else 'Gloss',major=True)
   if j:
    a,c,w1,w2,ga,gc,_=slot
-   n=11 if b.slot<12 else 13
+   n=18 if getattr(b,'tail951',False) else 11 if b.slot<12 else 13
    t=np.linspace(-.925,.925,38)
    for s in np.linspace(.111,.917,n):
     x=lerp(a+ga*t*t,c+gc*t*t,s)
     grid=b.roof_skin(x,t*lerp(w1,w2,s),-3.88)
+    if getattr(b,'tail951',False):grid=b.roof_skin(x+8.2*t*t,t*lerp(w1,w2,s),-2.05)
     b.tube('Heater',grid,.57,4,axis=[0.,1.,0.])
  # Pale underside with a black reveal along each edge of the headliner.
  lo=slots[0][1]+max(0.,slots[0][5])+9.

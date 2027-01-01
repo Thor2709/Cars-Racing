@@ -23,7 +23,7 @@ function patch(key,content,w,h){
 }
 function plate(key,name,x){
  const uk=x>=2&&x<=5,black=x===2;
- const bg=black?K:(uk||x===1&&process.env.APEX_COACHWORK==='6')&&key==='back'?'#ffc428':W,fg=black?S:K;
+ const bg=black?K:(uk||x<2&&process.env.APEX_COACHWORK==='6')&&key==='back'?'#ffc428':W,fg=black?S:K;
  let s=rect(1,1,518,106,fg,9)+rect(3,3,514,102,bg,8);
  if(x===6){
    s+=rect(4,4,42,100,"#0b4491",5)+title(26,91,"D",28,W);
@@ -80,7 +80,7 @@ function turbo(){
 // Late impact bumper reflector. The seven characters share a wide
 // rectangular construction and the end stroke is part of the small R.
 // Coordinates follow the red-on-red panel visible in pr89r-028.
-function reflectorLegend(){
+function reflectorLegend(outline=false){
  const g=[
   'M0 40V0H70Q79 0 79 9V18Q79 27 70 27H9V40ZM9 9V18H68Q70 18 70 16V11Q70 9 68 9Z',
   'M10 0H68Q78 0 78 10V30Q78 40 68 40H10Q0 40 0 30V10Q0 0 10 0ZM11 9Q9 9 9 11V29Q9 31 11 31H67Q69 31 69 29V11Q69 9 67 9Z',
@@ -90,6 +90,8 @@ function reflectorLegend(){
   'M0 0H9V15.5H69V0H78V40H69V24.5H9V40H0Z',
   'M0 0H78V9H9V16H78V24H9V31H78V40H0Z'
  ];
+ // A separate, much thinner outline for the transaxle car's foil strip.
+ if(outline)return '<g transform="translate(33 19) scale(5.833 6.32)">'+g.map((p,i)=>'<path transform="translate('+(i*100.3)+' 0)" fill="none" stroke="#e4e5df" stroke-width="1.71" stroke-linejoin="round" d="'+p+'"/>').join('')+'</g>';
  return '<g transform="translate(36 16) scale(6.513 6.5)">'+g.map((p,i)=>'<path transform="translate('+(i*88.3)+' 0)" fill-rule="evenodd" fill="#dc1322" d="'+p+'"/>').join('')+'</g>';
 }
 function roundel(){
@@ -159,6 +161,7 @@ function dial(i,r){
  return patch(r?'rotor':'dial',s,1000,1000);
 }
 async function one(i){
+ const series=i===0&&process.env.APEX_COACHWORK==='6';
  const late=i===1&&process.env.APEX_COACHWORK==='6';
  let car=cars[i],tyre=car.tyres,px=['944 TURBO S','930 TURBO S','DB 5','V8 1977','V8 2005','VANTAGE','M 730 D'][i],script=['turbo S','turbo S','DB5','V8 Vantage','V8 VANTAGE','V A N T A G E','730d'][i];
  let letters=['P O R S C H E','P O R S C H E','ASTON MARTIN','ASTON MARTIN','ASTON MARTIN','ASTON MARTIN','xDrive'][i];
@@ -166,14 +169,14 @@ async function one(i){
  let font=i===2?serif:sans;
  let size=[227,227,253,202,183,185,246][i],ital=i<4;
  let o=i<2?turbo():title(1200,300,script,size,W,i===6?600:700,font,2,ital||i===6?'italic':'normal');
- if(late){
-   // The LE photographed rear lid carries the joined turbo script alone.
+ if(late||series){
+   // The photographed rear lid carries the joined turbo script alone.
    o=o.replace(/M1610 88[^"]*/,'');
  }
  a+=patch('script',o,2400,412);
- a+=patch('mark',title(600,262,i===6?'M':i<2?'S':'V8',238,W,700,sans,4,'italic'),1200,340);
+ a+=patch('mark',series?'<g transform="translate(12 50) scale(.292 0.81)">'+reflectorLegend()+'</g>':title(600,262,i===6?'M':i<2?'S':'V8',238,W,700,sans,4,'italic'),1200,340);
  let clr=i===1?K:W;
- a+=patch('lettering',late?reflectorLegend():title(2016,213,letters,220,clr,i===5?500:700,sans,i===6?5:58,i===6?'italic':'normal'),4032,292);
+ a+=patch('lettering',series?reflectorLegend(true):late?reflectorLegend():title(2016,213,letters,220,clr,i===5?500:700,sans,i===6?5:58,i===6?'italic':'normal'),4032,292);
  for(const [k,key] of [[0,'frontTyre'],[3,'rearTyre']]){
    const rubber=tyre[k]+' / '+tyre[k+1]+' R '+tyre[k+2];
    a+=patch(key,title(998,228,rubber,196,'#4a4846',700,sans,19),1996,306);
@@ -197,7 +200,7 @@ async function one(i){
  } else diagram=title(756,244,'P  R  N  D',163,W,500,sans,2);
  a+=patch('hand',diagram,1512,392);
  let buf=Buffer.from('<svg width="4096" height="4096" xmlns="http://www.w3.org/2000/svg">'+a+'</svg>');
- const file='textures/'+car.id+(late?'r6':'')+'.png';
+ const file='textures/'+car.id+(late||series?'r6':'')+'.png';
  await sharp(buf).png().toFile(file+'.writing');
  fs.renameSync(file+'.writing',file);
 }

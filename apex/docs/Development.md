@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 01:37 UTC
+## Development build 05 · 1 January, 02:05 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -332,6 +332,16 @@ The master improves on 56 of 62 front outlines and the race export on 57. The av
 The [944 front study](Type951.md) uses a pair of raised and closed views of the same related UK Turbo and checks shared components against the US 1988 Turbo S and three Australian examples. [Compare 38 views](../media/updates/2027-01-01-0146-08.jpg). The revised wings have real openings, with their covers, shrouds, H4 glass and reflectors now on the same hinge. New lower lamps, an intake bridge, twin slots, jets, front screen, side moulding and wheel details complete the current pass.
 
 The detailed GLB improved 64 of 66 front outlines. Mean bidirectional edge distance fell from 8.527 to 1.472 pixels. At a low angle the far glass was worse, and the crest slipped slightly on one Australian view. Both mesh levels passed 121 sampled poses per lamp against the fixed shell. The [sequence](Type951.md#through-the-lift) includes the intermediate positions and the earlier disappearing cover. Lighting, wheel and glass checks passed. The rear still needs a dedicated comparison and the car has yet to run with these changes in the full 06 race. The engine bay is unfinished. The private site, Drive site link and checkpoint ZIP still refer to 05.
+
+### 1 January 2027 · 02:05 UTC · 944 liftback, European lighting and apron
+
+[44 comparisons](../media/updates/2027-01-01-0216-08.jpg) · [Rear study and source choices](Type951Tail.md) · [Traces, hashes and checks](Type951TailStudy.json)
+
+The 1988 Porsche 944 Turbo S now has a wraparound hatch with the blade parked at the left, a tapered rubber lip with moulded lettering, a lock, metal Turbo script, six lenses on each side, outline lettering on the painted ledge, a black impact strip and a single oval exhaust. A related UK Turbo supplies the European trim. The 1988 US car and three more Australian cars check shared forms. The bumper and exhaust vary by market. There is no claim of factory dimensional accuracy.
+
+With cameras fixed, mean error over 105 rear outlines fell from 14.13 to 2.66 px at a reference width of 1,072 px on the master. All 105 improved on both exports. The visible rear opening improved from 6.39 to 4.04 px across six photos. All 66 measured front outlines were unchanged. Both exports passed file, light, quarter, wheel, glazing, badge and 121-position hinge checks. The lighting harness checks the actual passive reflector layers. The diagram outputs now separate front and rear tests.
+
+Workshop 06 remains under test. Checkpoint 05 stays online with the four time settings and the sky viewer. Next up are the DB5 and the other Aston Martins, then additional in-game comparisons, controls, drivetrain, sound, performance and circuit work. A half-hour comparison is a workshop update. A full checkpoint still requires a verified Three.js ZIP and the site link in Drive.
 
 ## Checkpoint 01 · Historical record
 

@@ -361,6 +361,9 @@ def front(b):
  hood(b).seam('Shadow',np.c_[309.+.000006*z*z,z],1.63,.7,11.)
  crest(b,207.,81.)
  nose(b)
+ if getattr(b,'tail951',False):
+  from type951_tail import rear
+  return rear(b)
  from weissach import hatch,transaxle_rear
  hatch(b)
  transaxle_rear(b)

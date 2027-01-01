@@ -118,6 +118,7 @@ def exterior(b):
   intakes(b,sg)
   marker(b,sg)
   fuel(b,sg)
+  if getattr(b,'tail951',False):continue
   x=np.linspace(b.wind[0]+60,b.wind[-1]-119,60)
   b.tube(bright,b.wall(x,b.sash(x)-26,sg,2),4.9 if idx in (11,14) else 3.,7,axis=[0,0,1])
  # Bonnet panel divisions.

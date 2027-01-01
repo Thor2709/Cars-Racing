@@ -2,7 +2,7 @@
 
 1 January 2027 · Workshop 06 · Slot 8
 
-[38 comparison views](../media/updates/2027-01-01-0146-08.jpg) · [Registered cameras](Type951Cameras.json) · [All measurements](Type951Study.json) · [Race GLB](../road/revision06/8-race.glb) · [Detailed GLB](../road/revision06/8-master.glb)
+[38 comparison views](../media/updates/2027-01-01-0146-08.jpg) · [Registered cameras](Type951Cameras.json) · [All measurements](Type951Study.json) · [GLBs at this stage](https://github.com/Thor2709/Cars-Racing/tree/4c08492ce6a927bcc2b843ee7bd901a0797d1b6d/apex/road/revision06) · [Revised front and rear](Type951Tail.md)
 
 The 1988 Porsche 944 Turbo S remains left-hand drive in Guards Red with a European bumper. In the earlier version, the game hid both lamps at the closed stop. A sheet of painted bodywork ran underneath. It had two conflicting shut lines. The upright lamp sat high on the wing, and the auxiliary lamps looked like identical boxes.
 
@@ -102,4 +102,4 @@ PX=1840 python road/type951_view.py road/revision06/8-master.glb dev/road06/u86 
 
 The results file also preserves the intermediate design trials. The comparison script can reuse stored trial results from this file when building the table outside the workshop. The script does not need the original photographs to measure GLB edges. The earlier and revised panels each need their own GLB.
 
-The rear hatch, spoiler, rear lighting, exhaust and bumper await a separate study. Check the wheel faces and lower grille under track lighting, too. The engine cover is fixed and the engine bay is unfinished. The complete Three.js release remains at checkpoint 05 while the workshop builds, controls, traffic changes, sky and performance are tested together.
+The [rear study](Type951Tail.md) now covers the hatch, spoiler, rear lighting, exhaust and bumper. Check the wheel faces and lower grille under track lighting, too. The engine cover is fixed and the engine bay is unfinished. The complete Three.js release remains at checkpoint 05 while the workshop builds, controls, traffic changes, sky and performance are tested together.

@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 01:37 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 02:05 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -340,3 +340,8 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 - [x] Replace the disappearing 944 lamp covers with a rigid hinge and an opening on either wing. Record [the 38-view study](Type951.md), including the early trim interference and both final sweeps.
 - [ ] Revisit the 944 hatch, lettering, spoiler, lamps, bumper, exhaust, side shut lines and the far headlamp in a low-angle view. Keep the old 05 controls for the rear study.
 - [ ] Use the same approved-photo method for the four Aston Martins and circuit surroundings. Retain race integration, controls and camera testing, engine bays, sound, compression and deployment checks in the queue. The 30-minute Drive image is a progress review. Include the complete Three.js ZIP, backup and site link with the next full checkpoint.
+
+#### 1 January 2027 · 02:05 UTC · 944 liftback, European lighting and apron
+
+- [x] Rebuild and audit the 944 liftback, rear optics, European lettering, bumper and exhaust. Keep the 930 reflector and 944 foil stripe distinct. Retain the 44 comparison pairs and both glass measurements.
+- [ ] Check the new 944 rear under actual low sun and night lighting. Revisit outboard returns, lens clarity, exhaust and rear glass. Continue with all four Aston Martins using the approved references and comparable audits. Keep traffic and handling tests, track work and the complete ZIP at each release in the plan.

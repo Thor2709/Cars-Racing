@@ -139,6 +139,9 @@ class Body(Forms):
   xi=xi[keep]
   if getattr(self,'nose06',False) or getattr(self,'lift06',False):
    xi=np.r_[np.linspace(self.nose,438.,46 if dense else 31),xi[xi>439.]]
+  if getattr(self,'tail951',False):
+   pressure=self.tail-np.float64([2.6,6.,15.,26.,34.,47.,52.,56.,62.,69.,78.,96.,112.,144.,176.])
+   xi=np.unique(np.r_[xi[xi<self.tail-179.],pressure,self.tail])
   import pressing
   bounds=pressing.joints(self)
   if bounds:xi=np.unique(np.r_[bounds,xi[(xi>bounds[0]+.12)&(xi<bounds[1]-.12)]])
@@ -214,13 +217,16 @@ class Body(Forms):
    base=edge.copy();base[:,1]=431
    self.sheet('Leather',lerp(edge,base,u),[sign,0,0])
    self.tube('Leather',edge,11,6)
-  self.box('Well',[(self.tail+self.nose)*.5,265,0],[self.tail-self.nose-537,67,self.W*.495],18)
+  if getattr(self,'tail951',False):
+   self.box("Well",[(self.tail+self.nose)*.5-73.,285,0],[self.tail-self.nose-699,51,self.W*.483],19)
+  else:self.box('Well',[(self.tail+self.nose)*.5,265,0],[self.tail-self.nose-537,67,self.W*.495],18)
   self.box('Well',[self.axis,259,0],[self.wb-self.rad.sum()-131,140,self.W*.699],21)
   if bounds:
    pressing.attach(self,t)
    return
   for front in [True,False]:
    if front and getattr(self,'lift06',False):continue
+   if not front and getattr(self,'tail951',False):continue
    xx=self.nose if front else self.tail;d=-1 if front else 1
    lo=self.rock(xx)
    tau=np.r_[-t[1:][::-1],t]
@@ -246,6 +252,7 @@ class Body(Forms):
   a,b,c,d=self.wind
   return (1-soften((x-a)/(b-a)))*min(88.,(b-a)*.245)-soften((x-c)/(d-c))*min(84.,(d-c)*.23)
  def top_rail(self,x):
+  if getattr(self,'tail951',False):return self.roof_skin(x,1.)[...,1]
   u=clamp(x,self.roofStart,self.roofEnd)
   return self.roof(u)-self.crown_drop
  def rail_floor(self,x):
