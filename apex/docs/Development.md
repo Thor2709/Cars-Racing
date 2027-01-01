@@ -17,6 +17,12 @@ The server delivered 100 files totalling **235.63 MB**. Chromium checked all 97 
 
 The previous development report had lost part of its first page to an output truncation marker. That passage has been restored from the earlier saved revision. The dated entries below describe the build being discussed at the time.
 
+### 1 January 2027 · 09:37 UTC · Complete 07 A delivery and traffic rerun
+
+[Read the 26-page driving report](../media/updates/Apex-Run-07-A.pdf) or [download checkpoint 07 A](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-07). The report compares the earlier geometry and 06 G bodies, the same cars on dry and wet asphalt, the tyre rigs, a repeated-stop test and the incident replay. The body geometry is unchanged in this pass. The GitHub ZIP was downloaded and checked against all 2,483 master files, including 2,160 in ThreeJS. All seven Drive ZIPs passed their SHA-256 checks. Part A runs alone. Extract all seven into the same parent folder for the full tree. [Transfer record](Checkpoint07.json).
+
+**After 07 A**, a development branch changed the fixed 0.42 s lateral preview to a 0.42–1.48 s window. It depends on the closing speed and estimated relative braking on the selected road. The window grows only where the vehicles might meet. In the dry Rookie replay the minimum projected separation over the lap changed from −0.209 m to +0.232 m. Across all 408 repeats, 3,264 entries finished with no measured boundary crossings, barrier hits, vehicle contacts or projected overlaps. The narrowest margin anywhere was 0.089 m. Dimensions, yaw and road coordinates enter the body test. A pass here does not establish clearance for the rendered mirrors or for a human driver. The [development result and source change](Closing07.json) and [07 A results](Grid07.json) are kept side by side. The published 07 A binary still includes the original behaviour.
+
 ## Checkpoint 06 G · Historical record
 
 **Checkpoint 06 G shipped on the private ChatGPT Site.** It had 17 drivable cars, one to 72 laps against seven opponents, seven camera choices, with incomplete wagon coverage and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.

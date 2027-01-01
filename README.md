@@ -8,6 +8,8 @@ Drive a surveyed reconstruction of Circuit Zandvoort in a browser. Three.js draw
 
 [Open checkpoint 07 A on the private site](https://apex-run-zandvoort.givingsun2048.chatgpt.site). Allow **236 MB** for a cold start. All 17 standard and detailed cars, track and sky are downloaded upfront. Press **B** on the grid to select dry, damp or wet tarmac, **T** for the four times of day and **N** for Sky. Axle pressures and assists are under Settings. Click the wheel panel heading during a race to change telemetry.
 
+[26-page illustrated driving study](apex/media/updates/Apex-Run-07-A.pdf) · [Complete 07 A download](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-07) · [Files and digests](apex/docs/Checkpoint07.json)
+
 [Tyres, brakes and vehicle dynamics](apex/docs/Dynamics07.md) · [Reference index](apex/docs/DynamicsSources07.json) · [Wet and dry photos](apex/media/race/07) · [Offline test](apex/docs/Startup07Check.json) · [All 408 race tests](apex/docs/Grid07.json) · [Remaining work](apex/docs/Plan.md)
 
 The revised suspension, combined tyre response and brake controls are live. All 3,264 AI entries finished in testing. One dry Rookie grid produced a car contact. The wet surface, component temperatures and control laws use estimates. The body and circuit reference work continues.
@@ -16,7 +18,7 @@ The revised suspension, combined tyre response and brake controls are live. All 
 
 **Inside 06 G** · [Scheivlak and Masters](apex/docs/Scheivlak06.md) · [One download phase](apex/docs/Startup06.md) · [Turn 9 shoulders](apex/docs/TurnNine06.md) · [Slotemaker and the crest](apex/docs/Crest06.md) · [Banking and verge hardware](apex/docs/Bowl06.md) · [Gerlach and Hugenholtz](apex/docs/Bank06.md) · [Lighting around the lap](apex/docs/Skylight06.md) · [Starting straight and Tarzan](apex/docs/Straight06.md) · [Current Vantage](apex/docs/AM6.md) · [2005 V8 Vantage](apex/docs/VH43.md) · [1977 V8 Vantage](apex/docs/V540.md) · [DB5 body and lighting](apex/docs/DB5.md) · [944 rear and European lighting](apex/docs/Type951Tail.md) · [944 lamp motion and front panels](apex/docs/Type951.md) · [930 front, wheels and sides](apex/docs/Type930Front.md) · [930 rear and reflector](apex/docs/Type930.md) · [Holden SS V Redline wagon](apex/docs/VFBody.md) · [Volvo V70 R models](apex/docs/P2Body.md) · [BMW optics](apex/docs/BMWOptics.md) · [Traffic tests](apex/docs/Traffic.md) · [Earlier and revised drivers](apex/media/race/06/README.md) · [Film car studies](apex/docs/Development.md) · [Remaining work](apex/docs/Plan.md)
 
-**[Download all of checkpoint 06 G](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-06)**. Choose **Source code (zip)** and open `ThreeJS/play.html` after extraction. Keep `vehicles.js` in the same folder. Use the repository's [main branch](https://github.com/Thor2709/Cars-Racing/tree/main) to review the working files, tests and car studies.
+**[Download all of checkpoint 07 A](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-07)**. Choose **Source code (zip)** and open `ThreeJS/play.html` after extraction. Keep `vehicles.js` in the same folder. Use the repository's [main branch](https://github.com/Thor2709/Cars-Racing/tree/main) to review the working files, tests and car studies.
 
 ![BMW 730d xDrive at dawn during an eight-car race](apex/media/race/04/bmw-dawn.jpg)
 

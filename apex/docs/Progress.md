@@ -314,3 +314,7 @@ The request was to investigate the engine against real tyre, road, suspension, b
 All 37 native tests passed. All 17 standard and detailed models loaded from the upfront transfer. A replay after disconnect used 22,138 ticks with zero subsequent requests. All 408 eight-car test races finished with one car contact and no track exits. The dry Rookie incident and a weak tall-tyre comparison remain recorded. The split-grip controller sacrifices too much straight-ahead deceleration. No new body shape or circuit structure is claimed for this build.
 
 The Drive progress sheets cover component work and measured results at the time of each set. The 10:16 local set shows 204 completed test races. The final count incorporates the 204 additional runs, including the incident. The next development trial cleared that specific replay. Its fleet rerun is separate from 07 A. Keep updates to the code, reports, comparison images, complete checkpoint ZIPs and private site synchronized. Keep the January 30 Amsterdam site cutoff and monitor owner stop and instruction files during work.
+
+### 1 January 2027 · 09:37 UTC · Complete 07 A delivery and traffic rerun
+
+Published the full 07 A GitHub release, verified 2,483 files in the downloaded copy, checked seven separate Drive ZIPs and uploaded the [illustrated driving report](../media/updates/Apex-Run-07-A.pdf). A subsequent run of all 408 grids tested a closing-speed preview. There were no vehicle or rail contacts in the trial. The minimum projected clearance across the runs was 89 mm.

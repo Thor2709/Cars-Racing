@@ -1,0 +1,6 @@
+chronoMap https://api.github.com/repos/projectchrono/chrono/git/trees/main?recursive=1
+mfEval https://api.github.com/repos/teasit/magic-formula-tyre-library/git/trees/main?recursive=1
+tyreAngle https://api.projectchrono.org/namespacechrono_1_1vehicle.html
+mfParam https://www.mathworks.com/help/sm/ref/magicformulatireforceandtorque.html
+mfCombined https://www.mathworks.com/help/vdynblks/ref/combinedslipwheel2dof.html
+tyreLugre https://www.mathworks.com/help/sdl/ref/tirefrictionparameterized.html

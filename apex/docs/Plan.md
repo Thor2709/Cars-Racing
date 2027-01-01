@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 09:24 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 09:37 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -13,8 +13,10 @@ Updated 1 January 2027 at 09:24 UTC. The milestones below can be checked indepen
 - [x] Implement and publish the first pass on coupling, suspension, load-sensitive forces, pressure, wet asphalt, split-surface controls, rolling load and aerodynamic balance. Recheck all camera entries and the complete upfront download.
 - [ ] Recheck the 255/55 reference, load and camber effects and combined demand on additional tyres. Separate sliding work from recoverable deformation. Compare on a held-out construction family.
 - [ ] Recover useful pressure on uneven grip while constraining heading and edge margin. Check the straight steering case as well as both signs of a driver correction. Test yaw damping and hydraulic calibration.
-- [ ] Review the dry Rookie incident at 1,589 m. Replay the same mixed grid, then all 408 one-lap cases with changed closing-time estimates. Keep failed cases and extend the endurance and disruption checks.
+- [x] Replay the dry Rookie incident at 1,589 m and all 408 cases with a closing-speed preview. The [Q9a trial](Closing07.json) had no contacts or exits.
+- [ ] Check longer races, disturbed starts and any new tyre or brake revision before deployment.
 - [ ] Improve wet reflections and spray, then resume the road and film body comparisons, circuit surroundings, remaining course sectors and the audio and engine work below.
+- [x] Save the [07 A project, site and offline build](Checkpoint07.json).
 - [ ] Preserve one complete Three.js archive for each numbered checkpoint, the private site link and photo comparisons. Retain evidence for the latest test and distinguish it from the deployed version.
 
 ## Released in 06 G and continuing work
@@ -447,3 +449,7 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 #### 1 January 2027 · 07:40 UTC · Downloads verified and collision test repeated
 
 - [x] Verify the extracted files individually, recheck contact and edge measurements with separate counters and upload the site address and full restoration links.
+
+#### 1 January 2027 · 09:37 UTC · Complete 07 A delivery and traffic rerun
+
+Retain 07 A and its failed merge as the fixed baseline. Test the closing-speed change with new tyre constructions, longer races and interruptions. The complete 07 A set is available on Drive and GitHub.
