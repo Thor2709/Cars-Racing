@@ -1,5 +1,23 @@
 # Cars Racing development plan
 
+<!-- release10 -->
+## 10 A · Starting tyres and braking · 1 January 2027 · 15.16 CET review
+
+[Play on the private site](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [Offline edition](https://drive.google.com/open?id=1z_3FetGgXSbA3ZkPbTVostBptVlZydEY) · [17 car tests and track sheet](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80) · [Driving report](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving10.md) · [What changed in Rust](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Thermal10.md)
+
+Sites confirmed version 11 for 10 A at 14.03 UTC. All 17 cars now support a warm, cold or overheated set and starting wear. Set these in **Settings → Driving** before the race. In the race, press **Y** to see tread, rim, gas and road temperatures. The initial download includes the entire grid, both detail levels and sound. The disconnected test finished a full race with zero later requests.
+
+The 306 setup and recovery trials and 119 sudden or split-grip runs complement the original 323-stop comparison. The calibrated physics candidate completed 272 eight-car circuit races. The closest measured pair was 0.055 m apart. Reading the road temperature before the first contact step in 10 A can briefly show zero. An instrument correction and faster wheel calculation are being tested separately. The body and track art remain unchanged.
+
+### Delivery plan and remaining issues
+
+The development cutoff is **14.55.23 UTC on 1 January 2027**. Preserve the game, engineering reports, executable, test sources, comparison images and whole project on Drive and GitHub. After development ends, finish only file delivery and verification. No automatic development or monitoring is scheduled.
+
+- Completed the staged heat study. Scoring the later 94 s of a single measured response gave 6.61 °C error after revision. The early response, compound differences and cooler shoulder still need independent data.
+- Completed the grid, braking and disconnected tests. The time trial and full-lap state checks are separate from the hosted build. Retain the existing physics unless parity is demonstrated. Record any wheel-to-wheel incidents from extreme setups.
+- On hold by direction of the owner are bodywork, engine-bay art, track scenery, lighting and route photography. Other gaps are production-specific tyre data, spring and damper measurements, vehicle sound measurements, frequency-dependent exhaust losses and mobile device tests. Open-source licensing of code does not transfer third-party asset rights.
+<!-- /release10 -->
+
 <!-- tyres1446 -->
 ## Physics review · 1 January 2027 · 14.46 CET · 10 A laboratory version
 

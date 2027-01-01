@@ -1,0 +1,209 @@
+{
+ "procedure": "Instrumented races with measured road, two grids and 17 player selections for each of eight candidate groups. Instrumented review of the game with one mixed grid per player tyre setup. Counts reflect completed groups only. A negative edge margin is a sampled road-edge excursion.",
+ "candidate": {
+  "passes": 5099,
+  "outside": 0,
+  "pairStarts": 0,
+  "railStarts": 0,
+  "envelopes": 22033025,
+  "overlap": 0,
+  "finished": 2176,
+  "edge": 0.597,
+  "mingap": 0.055,
+  "races": 272
+ },
+ "gridStarts": {
+  "passes": 531,
+  "outside": 0,
+  "pairStarts": 0,
+  "railStarts": 0,
+  "envelopes": 1416435,
+  "overlap": 0,
+  "finished": 272,
+  "edge": 0.327,
+  "mingap": 0.158,
+  "races": 34
+ },
+ "entries": [
+  {
+   "id": "q18b-gusts-damp-pro",
+   "summary": {
+    "passes": 627,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2601528,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.747,
+    "edge": 0.928
+   },
+   "episodes": [],
+   "races": 34,
+   "probe": "fa259018f80664b705e93425cb6273d84da2e17740445f7c5dfd3a707ba46242",
+   "wasm": "7542318437265852e8635da0a5d1d362af48576793b11f2b99d916de07782277"
+  },
+  {
+   "id": "q18b-gusts-dry-expert",
+   "summary": {
+    "passes": 541,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 1929304,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.055,
+    "edge": 0.597
+   },
+   "episodes": [],
+   "races": 34,
+   "probe": "fa259018f80664b705e93425cb6273d84da2e17740445f7c5dfd3a707ba46242",
+   "wasm": "7542318437265852e8635da0a5d1d362af48576793b11f2b99d916de07782277"
+  },
+  {
+   "id": "q18b-gusts-dry-rookie",
+   "summary": {
+    "passes": 743,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 3587260,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.491,
+    "edge": 0.963
+   },
+   "episodes": [],
+   "races": 34,
+   "probe": "fa259018f80664b705e93425cb6273d84da2e17740445f7c5dfd3a707ba46242",
+   "wasm": "7542318437265852e8635da0a5d1d362af48576793b11f2b99d916de07782277"
+  },
+  {
+   "id": "q18b-gusts-wet-expert",
+   "summary": {
+    "passes": 632,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2892678,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.885,
+    "edge": 1.117
+   },
+   "episodes": [],
+   "races": 34,
+   "probe": "fa259018f80664b705e93425cb6273d84da2e17740445f7c5dfd3a707ba46242",
+   "wasm": "7542318437265852e8635da0a5d1d362af48576793b11f2b99d916de07782277"
+  },
+  {
+   "id": "q18b-west-damp-pro",
+   "summary": {
+    "passes": 634,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2619860,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.831,
+    "edge": 1.002
+   },
+   "episodes": [],
+   "races": 34,
+   "probe": "fa259018f80664b705e93425cb6273d84da2e17740445f7c5dfd3a707ba46242",
+   "wasm": "7542318437265852e8635da0a5d1d362af48576793b11f2b99d916de07782277"
+  },
+  {
+   "id": "q18b-west-dry-expert",
+   "summary": {
+    "passes": 539,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 1921967,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.289,
+    "edge": 0.768
+   },
+   "episodes": [],
+   "races": 34,
+   "probe": "fa259018f80664b705e93425cb6273d84da2e17740445f7c5dfd3a707ba46242",
+   "wasm": "7542318437265852e8635da0a5d1d362af48576793b11f2b99d916de07782277"
+  },
+  {
+   "id": "q18b-west-dry-rookie",
+   "summary": {
+    "passes": 750,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 3601412,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.787,
+    "edge": 0.97
+   },
+   "episodes": [],
+   "races": 34,
+   "probe": "fa259018f80664b705e93425cb6273d84da2e17740445f7c5dfd3a707ba46242",
+   "wasm": "7542318437265852e8635da0a5d1d362af48576793b11f2b99d916de07782277"
+  },
+  {
+   "id": "q18b-west-wet-expert",
+   "summary": {
+    "passes": 633,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2879016,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.864,
+    "edge": 1.091
+   },
+   "episodes": [],
+   "races": 34,
+   "probe": "fa259018f80664b705e93425cb6273d84da2e17740445f7c5dfd3a707ba46242",
+   "wasm": "7542318437265852e8635da0a5d1d362af48576793b11f2b99d916de07782277"
+  },
+  {
+   "id": "q19-prep-dry-cold",
+   "summary": {
+    "passes": 262,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 703551,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 0.158,
+    "edge": 0.327
+   },
+   "episodes": [],
+   "races": 17,
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "wasm": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d"
+  },
+  {
+   "id": "q19-prep-dry-warm",
+   "summary": {
+    "passes": 269,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 712884,
+    "overlap": 0,
+    "finished": 136,
+    "mingap": 0.489,
+    "edge": 0.606
+   },
+   "episodes": [],
+   "races": 17,
+   "probe": "49c7c056ba6ba178e340a3835fd83a635808994a10f58e5a7993e001e1d77fc5",
+   "wasm": "dcb62d6deef8a8453446b37fbfaeefd31c2a76c655bd5efc4e8d8f86f7fd687d"
+  }
+ ]
+}

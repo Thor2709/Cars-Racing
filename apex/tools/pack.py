@@ -39,6 +39,11 @@ def run(code,web,dest,mode='all'):
  for k,f in safe_files(P('media/updates'),('*.jpg',)):
   if '-' in code and code.split('-')[-1].isdigit() and '-'+code.split('-')[-1]+'-' in k and k.startswith('2027-01-01-'):
    src['Engineering/Images/'+k]=f
+ for version in ('10','11'):
+  folder=P('media/race')/version
+  if folder.is_dir():
+   for k,f in safe_files(folder,('*.png','*.jpg','*.json','*.md')):
+    src['Engineering/media/race/'+version+'/'+k]=f
  if P('media/audio').exists():
   for k,f in safe_files(P('media/audio'),('*.mp3','*.md','*.csv','*.json')):
    src['Engineering/media/audio/'+k]=f

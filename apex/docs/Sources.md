@@ -1,5 +1,13 @@
 # Source register and reuse
 
+<!-- release10 -->
+### Tyre setup and ABS · 10 A
+
+- [UN Regulation 13-H, Annex 6](https://eur-lex.europa.eu/eli/reg/2015/2364/oj/eng), sections 5.3.1–5.3.6. We selected the sudden grip loss, sudden recovery and split surface exercises. The connected driveline, virtual surface properties, load cases and controller in the game differ from those prescribed. The 50 km/h recovery test is closest to section 5.3.3. The 40 and 100 km/h variants are sensitivity checks.
+- [Bosch on anti-lock braking](https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/) describes wheel-speed signals and reducing and restoring brake pressure. [MathWorks ABS example](https://www.mathworks.com/help/simulink/slref/modeling-an-anti-lock-braking-system.html) shows wheel slip, tyre force and hydraulic modulation for a single wheel. We record slip at each of four contacts, pressure in MPa, motion of the whole car and a sustained deceleration threshold. We have no manufacturer controller maps.
+- [Numerical tests and limitations](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving10.md) · [Source data for tread behaviour](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/ThermalSources10.json) · [Tyre and brake model](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Thermal10.md) · [Reproducibility files](https://github.com/Thor2709/Cars-Racing/tree/main/apex/lab/solver11)
+<!-- /release10 -->
+
 <!-- tyres1446 -->
 **14.46 CET · Tyre heat**  
 

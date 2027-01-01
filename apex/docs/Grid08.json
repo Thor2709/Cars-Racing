@@ -2,11 +2,11 @@
  "engineSha256": "c7563762eb5fab09ac1db899a80705406239482798cbf62b7b3fdfc39f50f071",
  "procedure": "One lap. Four winds, three surfaces, four AI levels, two grids, seventeen car choices. Completed groups of 34 only. Full trial files can be regenerated using tests/scenario.py.",
  "summary": {
-  "races": 1428,
+  "races": 1632,
   "goal": 1632,
-  "finished": 11424,
-  "outside": 542,
-  "passes": 27523,
+  "finished": 13056,
+  "outside": 567,
+  "passes": 31732,
   "pairStarts": 0,
   "railStarts": 0,
   "overlap": 0,
@@ -405,6 +405,21 @@
    "incidents": []
   },
   {
+   "id": "east-damp-club",
+   "summary": {
+    "passes": 681,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 3137765,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.812,
+    "edge": 0.902
+   },
+   "incidents": []
+  },
+  {
    "id": "east-damp-expert",
    "summary": {
     "passes": 567,
@@ -690,6 +705,231 @@
    ]
   },
   {
+   "id": "east-dry-pro",
+   "summary": {
+    "passes": 549,
+    "outside": 25,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2087300,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.453,
+    "edge": -0.018
+   },
+   "incidents": [
+    {
+     "grid": 1,
+     "id": 1,
+     "minimum": [
+      -0.018,
+      57.983,
+      5,
+      11,
+      1385.808,
+      -3.451,
+      28.25,
+      -2.44,
+      0.093,
+      0.277,
+      0.021,
+      0.836,
+      0,
+      0.709,
+      7.348
+     ],
+     "boundaries": [
+      [
+       1.116,
+       49.867,
+       0,
+       1,
+       1357.117,
+       -2.055,
+       34.811,
+       -1.694,
+       0.047,
+       0.272,
+       0.015,
+       0.764,
+       0,
+       1.602,
+       8.268
+      ],
+      [
+       1.213,
+       47.767,
+       1,
+       9,
+       1055.817,
+       -2.321,
+       38.594,
+       -1.419,
+       0.048,
+       0.126,
+       0.005,
+       0.584,
+       0,
+       3.046,
+       5.267
+      ],
+      [
+       1.052,
+       45.383,
+       2,
+       2,
+       1238.968,
+       2.096,
+       36.059,
+       1.215,
+       -0.044,
+       -0.188,
+       -0.016,
+       0.606,
+       0,
+       2.389,
+       -8.067
+      ],
+      [
+       2.286,
+       65.933,
+       3,
+       10,
+       1483.91,
+       -1.27,
+       35.046,
+       -0.077,
+       0.002,
+       -0.005,
+       0,
+       0.063,
+       0,
+       -0.316,
+       0.278
+      ],
+      [
+       1.229,
+       63.717,
+       4,
+       3,
+       1858.03,
+       2.035,
+       35.353,
+       1.549,
+       -0.026,
+       -0.328,
+       -0.011,
+       0.668,
+       0,
+       -1.228,
+       -7.063
+      ],
+      [
+       -0.018,
+       57.983,
+       5,
+       11,
+       1385.808,
+       -3.451,
+       28.25,
+       -2.44,
+       0.093,
+       0.277,
+       0.021,
+       0.836,
+       0,
+       0.709,
+       7.348
+      ],
+      [
+       1.176,
+       41.1,
+       6,
+       4,
+       1072.564,
+       -2.006,
+       45.909,
+       -0.704,
+       0.019,
+       0.111,
+       0.008,
+       0.53,
+       0,
+       6.273,
+       4.352
+      ],
+      [
+       1.716,
+       141.858,
+       7,
+       12,
+       3619.299,
+       -2.648,
+       31.164,
+       -1.141,
+       0.036,
+       0.28,
+       0.014,
+       0.634,
+       0.147,
+       -3.856,
+       6.538
+      ]
+     ],
+     "models": [
+      1,
+      9,
+      2,
+      10,
+      3,
+      11,
+      4,
+      12
+     ],
+     "times": [
+      137.747,
+      156.677,
+      133.851,
+      174.287,
+      136.089,
+      160.271,
+      139.451,
+      156.972
+     ],
+     "margin": -0.018,
+     "outside": 25,
+     "pairStarts": 0,
+     "pairSteps": 0,
+     "railStarts": 0,
+     "railSteps": 0,
+     "speedExchanges": 0,
+     "passes": 17,
+     "firstChange": 3.15,
+     "finalSwaps": 17,
+     "sideBySideSec": 79.225,
+     "hardBrakeSec": 0.2,
+     "maxAx": 13.474,
+     "events": [],
+     "envelopes": 40685,
+     "overlap": 0,
+     "minGap": 0.923,
+     "nearest": [
+      4965,
+      2,
+      6,
+      1085.08,
+      1085.275,
+      1.35,
+      -1.976,
+      49.065,
+      46.55,
+      0.024,
+      0.014
+     ]
+    }
+   ]
+  },
+  {
    "id": "east-dry-rookie",
    "summary": {
     "passes": 759,
@@ -746,6 +986,21 @@
     "finished": 272,
     "mingap": 0.925,
     "edge": 1.164
+   },
+   "incidents": []
+  },
+  {
+   "id": "east-wet-rookie",
+   "summary": {
+    "passes": 801,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 5067645,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.927,
+    "edge": 1.253
    },
    "incidents": []
   },
@@ -1331,6 +1586,21 @@
     "finished": 272,
     "mingap": 0.883,
     "edge": 1.108
+   },
+   "incidents": []
+  },
+  {
+   "id": "gusts-wet-rookie",
+   "summary": {
+    "passes": 810,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 5018149,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.918,
+    "edge": 1.223
    },
    "incidents": []
   },
@@ -2262,6 +2532,21 @@
    ]
   },
   {
+   "id": "west-dry-pro",
+   "summary": {
+    "passes": 555,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2068771,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.53,
+    "edge": 0.317
+   },
+   "incidents": []
+  },
+  {
    "id": "west-dry-rookie",
    "summary": {
     "passes": 745,
@@ -2318,6 +2603,21 @@
     "finished": 272,
     "mingap": 0.865,
     "edge": 1.115
+   },
+   "incidents": []
+  },
+  {
+   "id": "west-wet-rookie",
+   "summary": {
+    "passes": 813,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 5029812,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.908,
+    "edge": 1.2
    },
    "incidents": []
   }

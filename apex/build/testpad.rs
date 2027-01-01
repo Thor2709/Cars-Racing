@@ -8,6 +8,7 @@ struct TestPad{ film:Option<f32>,left:f32, right:f32, boundary:f32, line:f32 }
 static mut PAD:Option<TestPad>=None;
 #[no_mangle]
 pub unsafe extern "C" fn test_surface(left:f32,right:f32,boundary:f32,line:f32){
+    SURFACE_STEP=None;
     PAD=if left.is_finite()&&right.is_finite()&&boundary.is_finite()&&line.is_finite(){
         Some(TestPad{film:None,left:left.clamp(0.1,1.2),right:right.clamp(0.1,1.2),boundary,line:line.clamp(0.,1.)})
     }else{None};
@@ -44,5 +45,30 @@ pub unsafe extern "C" fn test_film(depth:f32,wear:f32){
                s.test_wear=percent;
            }
        }
+    }
+}
+// Step between two surfaces on the laboratory straight. The caller
+// locates one boundary in metres. Each footprint crosses it at its own
+// wheel station. The controller receives no location or friction data.
+static mut SURFACE_STEP:Option<[f32;3]>=None;
+#[no_mangle]pub unsafe extern "C" fn test_transition(station:f32,post:f32,width:f32)->u32{
+    if PAD.is_none()||!station.is_finite()||!post.is_finite()||!width.is_finite(){return 0}
+    SURFACE_STEP=Some([station,post.clamp(0.1,1.2),width.clamp(0.02,6.)]);
+    1
+}
+fn patch_transition(st:f32,p:&mut Footprint,change:Option<[f32;3]>){
+    if let Some([line,after,length])=change{
+        let mix=((st-line)/length+0.5).clamp(0.,1.);
+        p.adjustment+=mix*(after-1.-p.adjustment);
+    }
+}
+#[cfg(test)]mod test_surface_step{
+    use super::*;
+    #[test]fn ends_and_centre(){
+        for (x,g)in [(99.6,1.),(100.,0.6),(100.4,0.2)]{
+            let mut p=Footprint::default();
+            patch_transition(x,&mut p,Some([100.,0.2,0.16]));
+            assert!((1.+p.adjustment-g).abs()<0.00001);
+        }
     }
 }

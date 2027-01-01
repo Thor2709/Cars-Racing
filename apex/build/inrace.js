@@ -11,6 +11,7 @@ export function instrumentsInRace(w,state,drives,specs){
  const lift=new Float32Array(w.memory.buffer,w.aero_data(),4),airflow=new Float32Array(w.memory.buffer,w.flow_data(),8);
  const patches=rows("patch_data",64),score=rows("score_data",8),sectors=rows("timing",4);
  const stride=w.corner_stride();
+ const nr=w.thermal_stride(),thermal=new Float32Array(w.memory.buffer,w.thermal_data(),4*nr);
  const er=w.energy_stride(),tr=w.trace_stride();
  const work=new Float32Array(w.memory.buffer,w.energy_data(),4*er);
  const sh=w.shock_stride(),legs=new Float32Array(w.memory.buffer,w.shock_data(),sh*4);
@@ -106,6 +107,25 @@ export function instrumentsInRace(w,state,drives,specs){
          a=work[i*er+5].toFixed(1)+" J";b=(work[i*er+7]*.001).toFixed(1)+" kW";
          c=work[i*er+7]>10000?warn:work[i*er+6]<0?cold:neutral;
          break;
+        case 12:{
+         const j=i*nr;
+         a=Math.round(thermal[j+1])+"°";
+         b="L "+Math.round(thermal[j])+"  R "+Math.round(thermal[j+2]);
+         c=Math.max(thermal[j],thermal[j+1],thermal[j+2])>108?warn:thermal[j+5]<48?cold:ok;
+         break;
+        }
+        case 13:
+         a=Math.round(thermal[i*nr+4])+"°";
+         b="Gas "+Math.round(thermal[i*nr+3])+"°";
+         c=thermal[i*nr+3]>92?warn:thermal[i*nr+3]<40?cold:ok;
+         break;
+        case 14:{
+         const heat=thermal[i*nr+7];
+         a=(heat*.001).toFixed(1)+" kW";
+         b=surface[i*tr+3].toFixed(1)+"°C";
+         c=heat>8000?warn:heat<0?cold:neutral;
+         break;
+        }
         case 11:{
          const N=n=>Math.round(n)+" N";
          a=[Math.hypot(wind[0],wind[1]).toFixed(1), (airflow[3]*180/Math.PI).toFixed(1)+"°", N(Math.abs(wind[5])),N(Math.abs(down))][i];

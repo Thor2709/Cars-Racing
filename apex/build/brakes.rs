@@ -178,16 +178,6 @@ impl CornerState {
             abs:if enabled{((braking-self.abs_target)/braking.max(0.001)).clamp(0.,1.)}else{0.},
             tc:1.-self.tc_open}
     }
-    fn braking_heat(&mut self,fit:Fitment,c:Conditions,v:f32,power:f32){
-        let radius_scale=fit.diameter/0.33;
-        let rotor=self.rotor;let pad=self.hot_pad;
-        let ambient=c.air;
-        let transfer=(pad-rotor)*54.*radius_scale;
-        let wind=(11.+1.23*v.abs().min(82.))*radius_scale*(1.+0.30*c.moisture);
-        let radiation=4.2e-9*radius_scale*((rotor+273.15).powi(4)-(ambient+273.15).powi(4));
-        self.rotor=(rotor+DT*(power*0.89+transfer-wind*(rotor-ambient)-radiation)/fit.rotor_capacity()).clamp(ambient,1150.);
-        self.hot_pad=(pad+DT*(power*0.11-transfer-(pad-ambient)*4.7)/(525.*radius_scale)).clamp(ambient,1120.);
-    }
 }
 #[cfg(test)]
 mod brakes_check{
@@ -207,10 +197,14 @@ mod brakes_check{
         let mut s=CornerState::start();let fit=fitment(10,2);
         let f=|s:&mut CornerState|s.command(fit,Disc::pair(10,0.)[1],28.,23.,0.,0.,3500.,0.,0,0.).fade;
         assert!(f(&mut s)>0.98);
-        for _ in 0..1440{s.braking_heat(fit,BASE_AIR,20.,166000.);}
+        let mut t=69.;
+        let mut out=[0.;HEAT_BAND];
+        let h=HeatInput{speed:20.,air_speed:20.,air:20.,road:32.,radius:0.325,brake:166000.,..HeatInput::default()};
+        for _ in 0..1440{s.heat(fit,&mut t,h,Footprint::default(),&mut out);}
         let peak=s.rotor;
         assert!(peak>410.&&f(&mut s)<0.94);
-        for _ in 0..30000{s.braking_heat(fit,BASE_AIR,30.,0.);}
+        let coast=HeatInput{speed:30.,air_speed:30.,brake:0.,..h};
+        for _ in 0..30000{s.heat(fit,&mut t,coast,Footprint::default(),&mut out);}
         assert!(s.rotor<peak*0.3&&f(&mut s)>0.95)
     }
 }
