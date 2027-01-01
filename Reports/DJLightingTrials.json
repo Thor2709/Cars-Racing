@@ -1,0 +1,650 @@
+{
+ "criterion": "Mean absolute 8-bit channel difference of colour medians plus 84 times near-white share difference and 20 times hue-mask coverage difference. Calculate each circuit separately. The two controls share a window and affect each other.",
+ "source": {
+  "centre": {
+   "rgb": [
+    109,
+    253,
+    245
+   ],
+   "nearWhite": 0,
+   "colourFraction": 0.76576
+  },
+  "rim": {
+   "rgb": [
+    128,
+    6,
+    243
+   ],
+   "nearWhite": 0,
+   "colourFraction": 0.51432
+  }
+ },
+ "heldCamera": [
+  251.29680325868588,
+  1.6409763168778877,
+  -10.43418592323954,
+  11.138069463709812,
+  455.62512418860535,
+  177.94774377216572,
+  387.2890568422064
+ ],
+ "trials": [
+  {
+   "centre": {
+    "rgb": [
+     83,
+     181,
+     189
+    ],
+    "nearWhite": 0.23669,
+    "colourFraction": 0.4315
+   },
+   "rim": {
+    "rgb": [
+     209,
+     57,
+     249
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.69586
+   },
+   "number": 0,
+   "rimSetting": [
+    100,
+    0,
+    177
+   ],
+   "hubSetting": [
+    0,
+    208,
+    177
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 77.9005,
+   "rimScore": 49.6308
+  },
+  {
+   "centre": {
+    "rgb": [
+     198,
+     243,
+     242
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.50843
+   },
+   "rim": {
+    "rgb": [
+     183,
+     24,
+     250
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.62484
+   },
+   "number": 1,
+   "rimSetting": [
+    66,
+    0,
+    167
+   ],
+   "hubSetting": [
+    0,
+    160,
+    142
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 39.1466,
+   "rimScore": 28.8771
+  },
+  {
+   "centre": {
+    "rgb": [
+     171,
+     235,
+     236
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.50656
+   },
+   "rim": {
+    "rgb": [
+     159,
+     9,
+     251
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.55154
+   },
+   "number": 2,
+   "rimSetting": [
+    46,
+    0,
+    156
+   ],
+   "hubSetting": [
+    0,
+    131,
+    118
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 34.8507,
+   "rimScore": 14.7444
+  },
+  {
+   "centre": {
+    "rgb": [
+     151,
+     228,
+     232
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.49447
+   },
+   "rim": {
+    "rgb": [
+     153,
+     29,
+     248
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.69572
+   },
+   "number": 3,
+   "rimSetting": [
+    50,
+    0,
+    190
+   ],
+   "hubSetting": [
+    0,
+    114,
+    103
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 32.0925,
+   "rimScore": 21.2947
+  },
+  {
+   "centre": {
+    "rgb": [
+     135,
+     220,
+     230
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.48904
+   },
+   "rim": {
+    "rgb": [
+     130,
+     35,
+     226
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.76523
+   },
+   "number": 4,
+   "rimSetting": [
+    65,
+    0,
+    200
+   ],
+   "hubSetting": [
+    0,
+    101,
+    95
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 30.2011,
+   "rimScore": 21.0182
+  },
+  {
+   "centre": {
+    "rgb": [
+     124,
+     216,
+     226
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.48454
+   },
+   "rim": {
+    "rgb": [
+     146,
+     3,
+     248
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.4634
+   },
+   "number": 5,
+   "rimSetting": [
+    41,
+    0,
+    132
+   ],
+   "hubSetting": [
+    0,
+    95,
+    90
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 29.2911,
+   "rimScore": 9.6851
+  },
+  {
+   "centre": {
+    "rgb": [
+     102,
+     204,
+     221
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.46917
+   },
+   "rim": {
+    "rgb": [
+     182,
+     4,
+     251
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.51829
+   },
+   "number": 6,
+   "rimSetting": [
+    61,
+    0,
+    149
+   ],
+   "hubSetting": [
+    0,
+    80,
+    76
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 32.5985,
+   "rimScore": 21.4127
+  },
+  {
+   "centre": {
+    "rgb": [
+     187,
+     240,
+     241
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.51003
+   },
+   "rim": {
+    "rgb": [
+     151,
+     24,
+     251
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.6231
+   },
+   "number": 7,
+   "rimSetting": [
+    38,
+    0,
+    177
+   ],
+   "hubSetting": [
+    0,
+    146,
+    135
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 36.7813,
+   "rimScore": 18.5089
+  },
+  {
+   "centre": {
+    "rgb": [
+     202,
+     245,
+     242
+    ],
+    "nearWhite": 0.00141,
+    "colourFraction": 0.45643
+   },
+   "rim": {
+    "rgb": [
+     160,
+     44,
+     252
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.60751
+   },
+   "number": 8,
+   "rimSetting": [
+    28,
+    0,
+    199
+   ],
+   "hubSetting": [
+    0,
+    175,
+    149
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 40.9717,
+   "rimScore": 28.1971
+  },
+  {
+   "centre": {
+    "rgb": [
+     165,
+     232,
+     237
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.50328
+   },
+   "rim": {
+    "rgb": [
+     161,
+     14,
+     250
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.61845
+   },
+   "number": 9,
+   "rimSetting": [
+    49,
+    0,
+    169
+   ],
+   "hubSetting": [
+    0,
+    123,
+    121
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 33.5829,
+   "rimScore": 18.0826
+  },
+  {
+   "centre": {
+    "rgb": [
+     138,
+     224,
+     223
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.48988
+   },
+   "rim": {
+    "rgb": [
+     132,
+     4,
+     248
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.46188
+   },
+   "number": 10,
+   "rimSetting": [
+    32,
+    0,
+    132
+   ],
+   "hubSetting": [
+    0,
+    107,
+    84
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 32.1843,
+   "rimScore": 4.7155
+  },
+  {
+   "centre": {
+    "rgb": [
+     132,
+     221,
+     221
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.48819
+   },
+   "rim": {
+    "rgb": [
+     125,
+     4,
+     247
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.45391
+   },
+   "number": 11,
+   "rimSetting": [
+    28,
+    0,
+    128
+   ],
+   "hubSetting": [
+    0,
+    103,
+    80
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 31.8847,
+   "rimScore": 4.2082
+  },
+  {
+   "centre": {
+    "rgb": [
+     129,
+     220,
+     224
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.48688
+   },
+   "rim": {
+    "rgb": [
+     117,
+     3,
+     247
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.45044
+   },
+   "number": 12,
+   "rimSetting": [
+    22,
+    0,
+    126
+   ],
+   "hubSetting": [
+    0,
+    100,
+    85
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 30.2443,
+   "rimScore": 7.2776
+  },
+  {
+   "centre": {
+    "rgb": [
+     119,
+     215,
+     220
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.48098
+   },
+   "rim": {
+    "rgb": [
+     117,
+     4,
+     249
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.46238
+   },
+   "number": 13,
+   "rimSetting": [
+    19,
+    0,
+    133
+   ],
+   "hubSetting": [
+    0,
+    94,
+    75
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 30.0289,
+   "rimScore": 7.3721
+  },
+  {
+   "centre": {
+    "rgb": [
+     122,
+     216,
+     223
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.48295
+   },
+   "rim": {
+    "rgb": [
+     125,
+     4,
+     250
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.48061
+   },
+   "number": 14,
+   "rimSetting": [
+    24,
+    0,
+    140
+   ],
+   "hubSetting": [
+    0,
+    95,
+    83
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 29.6562,
+   "rimScore": 4.6742
+  },
+  {
+   "centre": {
+    "rgb": [
+     114,
+     212,
+     221
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.47732
+   },
+   "rim": {
+    "rgb": [
+     125,
+     4,
+     251
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.49194
+   },
+   "number": 15,
+   "rimSetting": [
+    22,
+    0,
+    145
+   ],
+   "hubSetting": [
+    0,
+    90,
+    78
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 29.1021,
+   "rimScore": 4.7809
+  },
+  {
+   "centre": {
+    "rgb": [
+     126,
+     218,
+     226
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.48566
+   },
+   "rim": {
+    "rgb": [
+     126,
+     4,
+     250
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.47722
+   },
+   "number": 16,
+   "rimSetting": [
+    26,
+    0,
+    138
+   ],
+   "hubSetting": [
+    0,
+    97,
+    89
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 29.2687,
+   "rimScore": 4.4087
+  },
+  {
+   "centre": {
+    "rgb": [
+     119,
+     213,
+     228
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.47967
+   },
+   "rim": {
+    "rgb": [
+     137,
+     3,
+     249
+    ],
+    "nearWhite": 0,
+    "colourFraction": 0.47146
+   },
+   "number": 17,
+   "rimSetting": [
+    35,
+    0,
+    135
+   ],
+   "hubSetting": [
+    0,
+    90,
+    92
+   ],
+   "redGreenBlue": "8-bit sRGB swatches",
+   "hubScore": 28.0551,
+   "rimScore": 6.8572
+  }
+ ],
+ "lowestHubThenRim": [
+  17,
+  11
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "unique_images": 36,
+ "mean_absolute_rgb_difference_8bit": {
+  "bankreg": 10.13,
+  "gerreg": 7.26,
+  "lowcut": 2.208,
+  "braking": 4.362,
+  "gerexit": 3.408,
+  "heli": 2.292,
+  "huein": 2.661,
+  "hueband": 4.932,
+  "highrail": 10.274,
+  "insider": 8.337,
+  "hueout": 1.886,
+  "climb": 0.708,
+  "bowlwide": 4.796,
+  "crestdip": 0.265,
+  "gerhigh": 7.507,
+  "gerphoto": 4.402,
+  "bkclose": 6.636,
+  "banklate": 4.707
+ },
+ "roi_description": "Fixed gates on the two low signs in the e005 view. Midpoint between 1st and 99th percentile edges, then width and height, expressed in original photo pixels. The near gate uses green levels at least 17 above the local yellow wall. Occlusions or wall advertising can interrupt the targets. For the bank, median RGB on a fixed strip near the inner rail.",
+ "gerlach": {
+  "B": [
+   null,
+   null
+  ],
+  "C": [
+   [
+    675.69,
+    288.41,
+    95.18,
+    44.31
+   ],
+   [
+    1095.38,
+    451.69,
+    118.97,
+    47.59
+   ]
+  ],
+  "e005": [
+   [
+    676.5,
+    296.5,
+    80.0,
+    38.0
+   ],
+   [
+    1092.0,
+    453.5,
+    107.0,
+    52.0
+   ]
+  ]
+ },
+ "bank": {
+  "B": [
+   124.0,
+   129.0,
+   81.0
+  ],
+  "C": [
+   80.0,
+   73.0,
+   73.0
+  ],
+  "n087": [
+   79.0,
+   67.0,
+   66.0
+  ]
+ },
+ "centre_error_pixels": [
+  8.13,
+  3.83
+ ]
+}

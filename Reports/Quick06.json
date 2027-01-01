@@ -1,0 +1,119 @@
+{
+ "mode": "All files before the garage. Held one real master GLB block, then disconnected the browser.",
+ "held": "/masters/16-s0-847b1177f5.bin",
+ "expected": 100,
+ "progress": {
+  "menuLocked": true,
+  "amount": "228.5 / 234.4 MB  ·  96 / 97 files"
+ },
+ "startup": {
+  "requests": 100,
+  "bytes": 235616619,
+  "payload": 234368614,
+  "packets": 97
+ },
+ "hashChecks": 97,
+ "earlySignals": [
+  [
+   "HEAD",
+   "/index.html",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/assets/packed/6.glb.ar",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/assets/packed/4.glb.ar",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/assets/packed/8.glb.ar",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/assets/packed/9.glb.ar",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/masters/3-s0-c7203a6144.bin",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/masters/0-s0-932932844e.bin",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/masters/1-s0-db629e941b.bin",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/masters/4-s0-eb7871b115.bin",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/masters/6-s0-b89f7bb2f3.bin",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/masters/11-s0-63d6cc9642.bin",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/masters/12-s0-fe67749cf6.bin",
+   "net::ERR_ABORTED"
+  ],
+  [
+   "GET",
+   "/masters/15-s0-7d49535c19.bin",
+   "net::ERR_ABORTED"
+  ]
+ ],
+ "standard": [
+  15,
+  16
+ ],
+ "original": [],
+ "hours": [
+  0,
+  1,
+  3,
+  2
+ ],
+ "sky": true,
+ "race": {
+  "grid": [
+   16,
+   1,
+   8,
+   2,
+   9,
+   3,
+   10,
+   4
+  ],
+  "ticks": 21964,
+  "seconds": [
+   152.939,
+   143.237,
+   167.609,
+   147.97,
+   165.669,
+   142.531,
+   183.029,
+   146.562
+  ]
+ },
+ "requests_after_garage": 0
+}

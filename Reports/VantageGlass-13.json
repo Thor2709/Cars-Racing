@@ -1,0 +1,142 @@
+{
+ "note": "Mask-only projection hypothesis in camera space, frozen body and lens. Changes cannot be applied as a free translation to the car. The door, seals, mirrors, roof and pillars must be rebuilt together. Train on three views. Withhold the other seven angles, including a second independent profile. The fit sees one car per generation. See observations for specification and lens limitations. No vehicle geometry changed.",
+ "parameters": {
+  "forward_m": -0.051490418260356684,
+  "up_m": -0.02022580661990364,
+  "longitudinalScale": 1.02032428248621,
+  "verticalScale": 0.9416076258821965,
+  "slope": 0.0057085824105625625
+ },
+ "samples": [
+  {
+   "photo": "bm24-013.jpg",
+   "fit": true,
+   "body04": 0.91759,
+   "body05": 0.94314,
+   "glass04": 0.83365,
+   "glass05": 0.71641,
+   "trial": 0.89001,
+   "hubError": [
+    0.32,
+    0.45
+   ]
+  },
+  {
+   "photo": "bm24-003.jpg",
+   "fit": true,
+   "body04": 0.9292,
+   "body05": 0.94521,
+   "glass04": 0.76322,
+   "glass05": 0.80542,
+   "trial": 0.86177,
+   "hubError": [
+    1.01,
+    3.84
+   ]
+  },
+  {
+   "photo": "bm24-008.jpg",
+   "fit": true,
+   "body04": 0.92658,
+   "body05": 0.95047,
+   "glass04": 0.81208,
+   "glass05": 0.70765,
+   "trial": 0.86951,
+   "hubError": [
+    3.42,
+    0.26
+   ]
+  },
+  {
+   "photo": "bm24-010.jpg",
+   "fit": false,
+   "body04": 0.91527,
+   "body05": 0.92412,
+   "glass04": 0.73077,
+   "glass05": 0.60155,
+   "trial": 0.75022,
+   "hubError": [
+    0.46,
+    2.13
+   ]
+  },
+  {
+   "photo": "bm24-011.jpg",
+   "fit": false,
+   "body04": 0.90897,
+   "body05": 0.91975,
+   "glass04": 0.65092,
+   "glass05": 0.8276,
+   "trial": 0.64346,
+   "hubError": [
+    0.24,
+    0.82
+   ]
+  },
+  {
+   "photo": "bm24-005.jpg",
+   "fit": false,
+   "body04": 0.92009,
+   "body05": 0.93915,
+   "glass04": 0.73297,
+   "glass05": 0.75726,
+   "trial": 0.85731,
+   "hubError": [
+    1.32,
+    4.2
+   ]
+  },
+  {
+   "photo": "avpress3-009.jpg",
+   "fit": false,
+   "body04": 0.91804,
+   "body05": 0.93303,
+   "glass04": 0.62486,
+   "glass05": 0.78563,
+   "trial": 0.69368,
+   "hubError": [
+    0.27,
+    1.35
+   ]
+  },
+  {
+   "photo": "bm24-012.jpg",
+   "fit": false,
+   "body04": 0.92889,
+   "body05": 0.93794,
+   "glass04": 0.8017,
+   "glass05": 0.77484,
+   "trial": 0.80552,
+   "hubError": [
+    2.76,
+    0.66
+   ]
+  },
+  {
+   "photo": "avpress2-009.jpg",
+   "fit": false,
+   "body04": 0.93854,
+   "body05": 0.94683,
+   "glass04": 0.79043,
+   "glass05": 0.77428,
+   "trial": 0.80512,
+   "hubError": [
+    0.3,
+    4.02
+   ]
+  },
+  {
+   "photo": "dubai25-003.jpg",
+   "fit": false,
+   "body04": 0.92601,
+   "body05": 0.94651,
+   "glass04": 0.80432,
+   "glass05": 0.67563,
+   "trial": 0.84852,
+   "hubError": [
+    0.69,
+    0.42
+   ]
+  }
+ ]
+}

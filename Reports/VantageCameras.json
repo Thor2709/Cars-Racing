@@ -1,0 +1,3219 @@
+{
+ "note": "The first study is the primary. The second constrains both centre caps exactly. Both use the same optics, trace and lighting. A fitted centre is not evidence of accuracy. The exact pose can change the implied camera height or the silhouette score. Camera uncertainty affects both results.",
+ "views": [
+  {
+   "slot": 12,
+   "study": "vta",
+   "photo": "av2005-011.jpg",
+   "primary": {
+    "camera": [
+     -85.47330792517468,
+     -0.5639421380184234,
+     0.09347257246741722,
+     14.835076009845064,
+     127.68053339061255,
+     477.8066293903767,
+     329.2130238520333,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.19221,
+    "hubErrorPx": [
+     0.58,
+     7.83
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.92487,
+     "meanPx": 3.98,
+     "p95Px": 8.65,
+     "glass": 0.88621,
+     "depth": {
+      "minimumM": 13.72509,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94188,
+     "meanPx": 3.0,
+     "p95Px": 6.55,
+     "glass": 0.60464,
+     "depth": {
+      "minimumM": 13.79652,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -85.66819006583017,
+     -1.9395092868718653,
+     0.19946797370054103,
+     14.530990802279387,
+     130.35246141165916,
+     481.3657505499711,
+     330.6272431376547,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.84821,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.92003,
+     "meanPx": 4.28,
+     "p95Px": 9.0,
+     "glass": 0.92739,
+     "depth": {
+      "minimumM": 13.42606,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93277,
+     "meanPx": 3.51,
+     "p95Px": 9.22,
+     "glass": 0.56212,
+     "depth": {
+      "minimumM": 13.4894,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtb",
+   "photo": "av2005-021.jpg",
+   "primary": {
+    "camera": [
+     85.85556189933851,
+     -3.5302063494510434,
+     -0.33465582812893224,
+     16.411419074552764,
+     115.41661383593159,
+     426.43966861857075,
+     339.1722609488876,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.46226,
+    "hubErrorPx": [
+     1.24,
+     5.9
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.94392,
+     "meanPx": 2.57,
+     "p95Px": 7.7,
+     "glass": 0.83767,
+     "depth": {
+      "minimumM": 15.31378,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.95522,
+     "meanPx": 2.02,
+     "p95Px": 6.67,
+     "glass": 0.60701,
+     "depth": {
+      "minimumM": 15.35726,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     85.61254051527948,
+     -4.883677342482617,
+     -0.5180328907389606,
+     16.089132670207523,
+     117.72855980824396,
+     424.44961307605513,
+     340.42953632383814,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.09984,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.93339,
+     "meanPx": 3.1,
+     "p95Px": 9.08,
+     "glass": 0.85877,
+     "depth": {
+      "minimumM": 14.99493,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94167,
+     "meanPx": 2.7,
+     "p95Px": 8.0,
+     "glass": 0.56845,
+     "depth": {
+      "minimumM": 15.0141,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtc",
+   "photo": "av2005-006.jpg",
+   "primary": {
+    "camera": [
+     -38.765303225835886,
+     0.9453681259867446,
+     0.125404163010458,
+     14.375917866063277,
+     131.75857259860618,
+     413.5451629257314,
+     308.904888142604,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.40541,
+    "hubErrorPx": [
+     0.33,
+     9.88
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.9354,
+     "meanPx": 3.57,
+     "p95Px": 7.33,
+     "glass": 0.79956,
+     "depth": {
+      "minimumM": 12.42268,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.95855,
+     "meanPx": 2.35,
+     "p95Px": 5.5,
+     "glass": 0.65372,
+     "depth": {
+      "minimumM": 12.39707,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -40.378907160181555,
+     1.033600704986449,
+     -0.006849287919589019,
+     14.22181962959512,
+     133.18622139502008,
+     419.23912426344543,
+     307.91856657938763,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.4137,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.9231,
+     "meanPx": 4.4,
+     "p95Px": 14.38,
+     "glass": 0.76891,
+     "depth": {
+      "minimumM": 12.28807,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93776,
+     "meanPx": 3.63,
+     "p95Px": 13.0,
+     "glass": 0.58741,
+     "depth": {
+      "minimumM": 12.2606,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtd",
+   "photo": "av2005-014.jpg",
+   "primary": {
+    "camera": [
+     -138.00088266552007,
+     -2.5674761266243835,
+     0.2582444646882577,
+     14.002227391754126,
+     135.27493625355336,
+     365.3281251339663,
+     320.34376226095355,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.61554,
+    "hubErrorPx": [
+     3.88,
+     0.42
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.91445,
+     "meanPx": 5.21,
+     "p95Px": 11.55,
+     "glass": 0.64949,
+     "depth": {
+      "minimumM": 11.85067,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.9328,
+     "meanPx": 4.21,
+     "p95Px": 9.76,
+     "glass": 0.74203,
+     "depth": {
+      "minimumM": 11.94096,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -137.29789703149203,
+     -2.2982838194852295,
+     0.32787660561839155,
+     13.96919288012059,
+     135.5948360139578,
+     362.99263294768514,
+     319.41581224251195,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.67449,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.90872,
+     "meanPx": 5.59,
+     "p95Px": 14.19,
+     "glass": 0.69093,
+     "depth": {
+      "minimumM": 11.83129,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.92434,
+     "meanPx": 4.71,
+     "p95Px": 12.66,
+     "glass": 0.73612,
+     "depth": {
+      "minimumM": 11.9202,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vte",
+   "photo": "av2005-001.jpg",
+   "primary": {
+    "camera": [
+     48.22842951871804,
+     2.7303062810319036,
+     1.103368482958178,
+     14.317223748524912,
+     132.2987229296078,
+     289.7604099915141,
+     315.58214571485877,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.8827,
+    "hubErrorPx": [
+     0.34,
+     8.07
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.92726,
+     "meanPx": 4.39,
+     "p95Px": 10.67,
+     "glass": 0.82982,
+     "depth": {
+      "minimumM": 12.48969,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94911,
+     "meanPx": 3.23,
+     "p95Px": 8.83,
+     "glass": 0.67642,
+     "depth": {
+      "minimumM": 12.46806,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     49.48402179784128,
+     2.698432090623317,
+     1.2481471904914512,
+     14.160816659148855,
+     133.75997044658772,
+     285.3027723039887,
+     314.67077804475576,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.85393,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.9247,
+     "meanPx": 4.64,
+     "p95Px": 12.45,
+     "glass": 0.84379,
+     "depth": {
+      "minimumM": 12.35154,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93819,
+     "meanPx": 3.91,
+     "p95Px": 10.68,
+     "glass": 0.63048,
+     "depth": {
+      "minimumM": 12.33085,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtf",
+   "photo": "av2005-003.jpg",
+   "primary": {
+    "camera": [
+     1.3180109993498499,
+     2.217056902610211,
+     -0.04412440868515981,
+     11.357931055507937,
+     166.76896598247487,
+     390.8961728265283,
+     247.06838486897217,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.17,
+    "hubErrorPx": [],
+    "centres": [],
+    "before": {
+     "overlap": 0.9087,
+     "meanPx": 5.14,
+     "p95Px": 10.02,
+     "glass": 0.73221,
+     "depth": {
+      "minimumM": 9.27119,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94508,
+     "meanPx": 3.19,
+     "p95Px": 9.36,
+     "glass": 0.75608,
+     "depth": {
+      "minimumM": 9.26951,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtg",
+   "photo": "av2005-018.jpg",
+   "primary": {
+    "camera": [
+     180.7206898753304,
+     0.933607474711612,
+     0.7263833514879299,
+     12.928671836603066,
+     146.50773426429356,
+     392.59257323341143,
+     250.87831825263478,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.95,
+    "hubErrorPx": [],
+    "centres": [],
+    "before": {
+     "overlap": 0.93418,
+     "meanPx": 3.02,
+     "p95Px": 10.0,
+     "glass": 0.66004,
+     "depth": {
+      "minimumM": 10.65909,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.92453,
+     "meanPx": 3.79,
+     "p95Px": 13.4,
+     "glass": 0.80382,
+     "depth": {
+      "minimumM": 10.65515,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vth",
+   "photo": "av2005-019.jpg",
+   "primary": {
+    "camera": [
+     134.79016333744656,
+     2.5104643033899987,
+     0.7572559628863734,
+     17.831967639870687,
+     106.22217671549306,
+     439.00914205757124,
+     321.96194178114644,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 2.1528,
+    "hubErrorPx": [
+     3.03,
+     0.21
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.9189,
+     "meanPx": 3.8,
+     "p95Px": 8.65,
+     "glass": 0.58664,
+     "depth": {
+      "minimumM": 15.76345,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93971,
+     "meanPx": 2.87,
+     "p95Px": 7.92,
+     "glass": 0.68927,
+     "depth": {
+      "minimumM": 15.84719,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     134.1175246225766,
+     2.6745925426634316,
+     0.7245860917141055,
+     17.761706677681484,
+     106.64236563524592,
+     440.8574086793205,
+     321.3271302799279,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 2.1925,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.9174,
+     "meanPx": 3.9,
+     "p95Px": 8.98,
+     "glass": 0.58879,
+     "depth": {
+      "minimumM": 15.70501,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93418,
+     "meanPx": 3.14,
+     "p95Px": 8.36,
+     "glass": 0.6581,
+     "depth": {
+      "minimumM": 15.78878,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vti",
+   "photo": "av2005-007.jpg",
+   "primary": {
+    "camera": [
+     -41.798681001042354,
+     -4.53330217286832,
+     -0.503550219673072,
+     14.6337251595961,
+     129.43733718992286,
+     508.0974152435021,
+     359.62410380356954,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.39938,
+    "hubErrorPx": [
+     0.35,
+     7.43
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.93002,
+     "meanPx": 3.72,
+     "p95Px": 7.57,
+     "glass": 0.69799,
+     "depth": {
+      "minimumM": 12.65931,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.9461,
+     "meanPx": 2.94,
+     "p95Px": 6.41,
+     "glass": 0.7217,
+     "depth": {
+      "minimumM": 12.65911,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -43.067175491198334,
+     -4.486239409399304,
+     -0.5364689648311759,
+     14.521506862648529,
+     130.43759409702406,
+     512.4269718236798,
+     359.0054067476176,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.40925,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.92119,
+     "meanPx": 4.27,
+     "p95Px": 11.74,
+     "glass": 0.72197,
+     "depth": {
+      "minimumM": 12.56433,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.92838,
+     "meanPx": 3.94,
+     "p95Px": 10.69,
+     "glass": 0.66251,
+     "depth": {
+      "minimumM": 12.5626,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtj",
+   "photo": "a66pc-025.jpg",
+   "primary": {
+    "camera": [
+     131.03012477708344,
+     19.928277965539536,
+     -1.3679338877441842,
+     4.22876981202938,
+     168.1602789275139,
+     487.8180071703345,
+     136.59170009812462,
+     400.0,
+     235.0
+    ],
+    "eyeHeightM": 1.72962,
+    "hubErrorPx": [
+     5.52,
+     0.54
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.89611,
+     "meanPx": 10.72,
+     "p95Px": 30.83,
+     "glass": 0.65274,
+     "depth": {
+      "minimumM": 2.35664,
+      "oldNearM": 2.5641,
+      "nearM": 0.88219,
+      "oldClippedVertices": 4037,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.913,
+     "meanPx": 8.7,
+     "p95Px": 26.97,
+     "glass": 0.71545,
+     "depth": {
+      "minimumM": 2.39955,
+      "oldNearM": 2.5641,
+      "nearM": 0.88219,
+      "oldClippedVertices": 15761,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     130.68217297991447,
+     20.66481825634749,
+     -1.8657460002897213,
+     4.211357263035663,
+     168.85556524798906,
+     487.8781930643102,
+     133.23276848917436,
+     400.0,
+     235.0
+    ],
+    "eyeHeightM": 1.75672,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.89752,
+     "meanPx": 10.61,
+     "p95Px": 32.95,
+     "glass": 0.70098,
+     "depth": {
+      "minimumM": 2.35487,
+      "oldNearM": 2.5641,
+      "nearM": 0.86969,
+      "oldClippedVertices": 4073,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.91391,
+     "meanPx": 8.58,
+     "p95Px": 28.77,
+     "glass": 0.67024,
+     "depth": {
+      "minimumM": 2.39558,
+      "oldNearM": 2.5641,
+      "nearM": 0.86969,
+      "oldClippedVertices": 15784,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtk",
+   "photo": "a66pc-021.jpg",
+   "primary": {
+    "camera": [
+     -41.65566441474502,
+     18.41995985405682,
+     -4.999999999999999,
+     3.561103399803677,
+     199.6884199291474,
+     480.2890802849303,
+     149.01053660448935,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 1.38589,
+    "hubErrorPx": [
+     0.7,
+     5.7
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.91984,
+     "meanPx": 9.96,
+     "p95Px": 26.27,
+     "glass": 0.70383,
+     "depth": {
+      "minimumM": 1.80777,
+      "oldNearM": 2.5641,
+      "nearM": 0.40284,
+      "oldClippedVertices": 43552,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.92204,
+     "meanPx": 9.9,
+     "p95Px": 26.64,
+     "glass": 0.54899,
+     "depth": {
+      "minimumM": 1.79365,
+      "oldNearM": 2.5641,
+      "nearM": 0.40284,
+      "oldClippedVertices": 95182,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -42.421291353024394,
+     17.64185272088289,
+     -5.8740780410833855,
+     3.547259575549841,
+     200.46774022757714,
+     481.483020859639,
+     151.0730930220422,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 1.33958,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.91168,
+     "meanPx": 11.16,
+     "p95Px": 29.85,
+     "glass": 0.68935,
+     "depth": {
+      "minimumM": 1.79102,
+      "oldNearM": 2.5641,
+      "nearM": 0.3929,
+      "oldClippedVertices": 44195,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.90891,
+     "meanPx": 11.69,
+     "p95Px": 29.83,
+     "glass": 0.53804,
+     "depth": {
+      "minimumM": 1.77675,
+      "oldNearM": 2.5641,
+      "nearM": 0.3929,
+      "oldClippedVertices": 96256,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtl",
+   "photo": "avnsw-011.jpg",
+   "primary": {
+    "camera": [
+     86.1915702100236,
+     5.889667287573023,
+     -0.06250992100924022,
+     10.741262218680012,
+     152.35868350467797,
+     416.9487784658615,
+     239.53639041675524,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 1.77603,
+    "hubErrorPx": [
+     0.46,
+     8.71
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.93722,
+     "meanPx": 4.08,
+     "p95Px": 9.87,
+     "glass": 0.83269,
+     "depth": {
+      "minimumM": 9.62781,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.95164,
+     "meanPx": 3.02,
+     "p95Px": 8.14,
+     "glass": 0.5427,
+     "depth": {
+      "minimumM": 9.6947,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     86.17315312431147,
+     4.843338790683874,
+     -0.3644967795608718,
+     10.55243654443146,
+     155.08499519764655,
+     412.8818208812134,
+     240.99424995205607,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 1.57656,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.871925,
+      0.3353,
+      1.3
+     ],
+     [
+      -0.887125,
+      0.33754999999999996,
+      -1.3
+     ]
+    ],
+    "before": {
+     "overlap": 0.93079,
+     "meanPx": 4.57,
+     "p95Px": 10.52,
+     "glass": 0.83948,
+     "depth": {
+      "minimumM": 9.43938,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94278,
+     "meanPx": 3.65,
+     "p95Px": 10.03,
+     "glass": 0.53267,
+     "depth": {
+      "minimumM": 9.50664,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtm",
+   "photo": "avnsw-005.jpg",
+   "primary": {
+    "camera": [
+     179.99872679241577,
+     -0.030913168406648935,
+     -0.0021244058102163187,
+     10.400170231578574,
+     196.47213533548364,
+     398.91008640702705,
+     245.99048027656363,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 0.74,
+    "hubErrorPx": [],
+    "centres": [],
+    "before": {
+     "overlap": 0.91687,
+     "meanPx": 6.14,
+     "p95Px": 15.32,
+     "glass": 0.51975,
+     "depth": {
+      "minimumM": 8.125,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.91627,
+     "meanPx": 6.13,
+     "p95Px": 17.59,
+     "glass": 0.80503,
+     "depth": {
+      "minimumM": 8.12508,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 12,
+   "study": "vtn",
+   "photo": "avnsw-001.jpg",
+   "primary": {
+    "camera": [
+     0.00013338779304402477,
+     0.8926919913654756,
+     0.002350289738817357,
+     11.776349109136476,
+     203.69221636285644,
+     399.62425287798305,
+     241.34647816837108,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 0.91,
+    "hubErrorPx": [],
+    "centres": [],
+    "before": {
+     "overlap": 0.87247,
+     "meanPx": 10.71,
+     "p95Px": 23.16,
+     "glass": 0.58385,
+     "depth": {
+      "minimumM": 9.67896,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.88056,
+     "meanPx": 9.37,
+     "p95Px": 19.36,
+     "glass": 0.56545,
+     "depth": {
+      "minimumM": 9.67781,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vta",
+   "photo": "bm24-013.jpg",
+   "primary": {
+    "camera": [
+     88.6663623542914,
+     3.911610924916801,
+     0.09225929564711116,
+     6.7354991467907785,
+     122.07294579110463,
+     394.8783875101231,
+     246.4831881010576,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.14173,
+    "hubErrorPx": [
+     0.32,
+     0.45
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.91759,
+     "meanPx": 4.29,
+     "p95Px": 8.33,
+     "glass": 0.83365,
+     "depth": {
+      "minimumM": 5.63501,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94314,
+     "meanPx": 2.88,
+     "p95Px": 7.28,
+     "glass": 0.71641,
+     "depth": {
+      "minimumM": 5.62997,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     88.57770337566042,
+     3.7297351833987875,
+     0.13617309966963242,
+     6.726644459868055,
+     122.23363775619416,
+     395.02202664436254,
+     246.678786838757,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.12158,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.91827,
+     "meanPx": 4.25,
+     "p95Px": 8.33,
+     "glass": 0.83145,
+     "depth": {
+      "minimumM": 5.62571,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94459,
+     "meanPx": 2.79,
+     "p95Px": 7.06,
+     "glass": 0.70726,
+     "depth": {
+      "minimumM": 5.62103,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtb",
+   "photo": "bm24-010.jpg",
+   "primary": {
+    "camera": [
+     -81.04865264150064,
+     3.1566329096931782,
+     0.8252241882512069,
+     8.256826182312036,
+     80.74127418290763,
+     381.9141843894192,
+     339.64942832342854,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 2.19977,
+    "hubErrorPx": [
+     0.46,
+     2.13
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.91527,
+     "meanPx": 3.33,
+     "p95Px": 6.74,
+     "glass": 0.73077,
+     "depth": {
+      "minimumM": 7.05764,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.92412,
+     "meanPx": 2.95,
+     "p95Px": 6.3,
+     "glass": 0.60155,
+     "depth": {
+      "minimumM": 7.06152,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -80.66866798234143,
+     2.466594068514362,
+     0.7869096926404104,
+     8.17960361073843,
+     81.50354202879055,
+     382.2520886262572,
+     340.08664631401746,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 2.09485,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.91849,
+     "meanPx": 3.18,
+     "p95Px": 7.38,
+     "glass": 0.72122,
+     "depth": {
+      "minimumM": 6.96912,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.92781,
+     "meanPx": 2.79,
+     "p95Px": 6.87,
+     "glass": 0.58615,
+     "depth": {
+      "minimumM": 6.96965,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtc",
+   "photo": "bm24-003.jpg",
+   "primary": {
+    "camera": [
+     53.87282841921725,
+     2.5251457899965177,
+     0.5331780006270083,
+     5.207617675521593,
+     149.35385549398572,
+     353.2413808803328,
+     278.4176441930454,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.1529,
+    "hubErrorPx": [
+     1.01,
+     3.84
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.9292,
+     "meanPx": 5.17,
+     "p95Px": 10.35,
+     "glass": 0.76322,
+     "depth": {
+      "minimumM": 3.32385,
+      "oldNearM": 2.5641,
+      "nearM": 1.58496,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94521,
+     "meanPx": 4.11,
+     "p95Px": 12.67,
+     "glass": 0.80542,
+     "depth": {
+      "minimumM": 3.34005,
+      "oldNearM": 2.5641,
+      "nearM": 1.58496,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     54.302325055516256,
+     2.7647395509886774,
+     0.6602764786618115,
+     5.1824912072734,
+     150.0779734437756,
+     351.4286025322376,
+     277.5527124704331,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.16648,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92857,
+     "meanPx": 5.24,
+     "p95Px": 12.22,
+     "glass": 0.78985,
+     "depth": {
+      "minimumM": 3.30944,
+      "oldNearM": 2.5641,
+      "nearM": 1.56692,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94006,
+     "meanPx": 4.52,
+     "p95Px": 14.88,
+     "glass": 0.76845,
+     "depth": {
+      "minimumM": 3.32492,
+      "oldNearM": 2.5641,
+      "nearM": 1.56692,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtd",
+   "photo": "bm24-008.jpg",
+   "primary": {
+    "camera": [
+     129.5727030319607,
+     2.66180134574274,
+     -0.22863989617743935,
+     4.823419008351034,
+     152.03600020310813,
+     462.841124358192,
+     267.53877963392557,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.07589,
+    "hubErrorPx": [
+     3.42,
+     0.26
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92658,
+     "meanPx": 5.39,
+     "p95Px": 11.18,
+     "glass": 0.81208,
+     "depth": {
+      "minimumM": 2.87134,
+      "oldNearM": 2.5641,
+      "nearM": 1.30912,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.95047,
+     "meanPx": 3.73,
+     "p95Px": 7.78,
+     "glass": 0.70765,
+     "depth": {
+      "minimumM": 2.85072,
+      "oldNearM": 2.5641,
+      "nearM": 1.30912,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     129.19420321402788,
+     2.5852965591872095,
+     -0.3953007404515441,
+     4.805062232587536,
+     152.6168232244584,
+     464.35923160692334,
+     267.39443391087957,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.06642,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92579,
+     "meanPx": 5.44,
+     "p95Px": 11.33,
+     "glass": 0.81451,
+     "depth": {
+      "minimumM": 2.85924,
+      "oldNearM": 2.5641,
+      "nearM": 1.29594,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.9463,
+     "meanPx": 4.07,
+     "p95Px": 8.0,
+     "glass": 0.67834,
+     "depth": {
+      "minimumM": 2.83861,
+      "oldNearM": 2.5641,
+      "nearM": 1.29594,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vte",
+   "photo": "bm24-011.jpg",
+   "primary": {
+    "camera": [
+     41.06064502694749,
+     2.654516272573822,
+     0.16460928953140452,
+     7.0479035205659155,
+     113.50893179306227,
+     421.0449772796341,
+     278.69799158166285,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.27989,
+    "hubErrorPx": [
+     0.24,
+     0.82
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.90897,
+     "meanPx": 5.12,
+     "p95Px": 13.54,
+     "glass": 0.65092,
+     "depth": {
+      "minimumM": 4.94569,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.91975,
+     "meanPx": 4.56,
+     "p95Px": 11.34,
+     "glass": 0.8276,
+     "depth": {
+      "minimumM": 4.96403,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     41.16740111158947,
+     2.787157715876109,
+     0.20569937135188998,
+     7.04298973464802,
+     113.58812523386146,
+     420.8895949572579,
+     278.12397956560005,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.29095,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.90956,
+     "meanPx": 5.09,
+     "p95Px": 13.0,
+     "glass": 0.67867,
+     "depth": {
+      "minimumM": 4.94349,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.91942,
+     "meanPx": 4.58,
+     "p95Px": 11.04,
+     "glass": 0.84873,
+     "depth": {
+      "minimumM": 4.96249,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtf",
+   "photo": "bm24-004.jpg",
+   "primary": {
+    "camera": [
+     -0.004330010410217568,
+     8.86366696742638,
+     -0.26647770635719786,
+     3.795180859937993,
+     140.52909545450416,
+     400.5899630437702,
+     183.83053550798473,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.85,
+    "hubErrorPx": [],
+    "centres": [],
+    "before": {
+     "overlap": 0.91888,
+     "meanPx": 6.91,
+     "p95Px": 15.45,
+     "glass": 0.67446,
+     "depth": {
+      "minimumM": 1.6118,
+      "oldNearM": 2.5641,
+      "nearM": 0.5709,
+      "oldClippedVertices": 57692,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93169,
+     "meanPx": 5.54,
+     "p95Px": 13.67,
+     "glass": 0.72291,
+     "depth": {
+      "minimumM": 1.6538,
+      "oldNearM": 2.5641,
+      "nearM": 0.5709,
+      "oldClippedVertices": 140123,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtg",
+   "photo": "bm24-007.jpg",
+   "primary": {
+    "camera": [
+     180.00164965254038,
+     5.233692417297831,
+     -0.0004810884399274751,
+     4.456415937607799,
+     164.55675224224834,
+     403.64282366910004,
+     211.3938393334861,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 0.92,
+    "hubErrorPx": [],
+    "centres": [],
+    "before": {
+     "overlap": 0.85467,
+     "meanPx": 14.01,
+     "p95Px": 26.88,
+     "glass": 0.37866,
+     "depth": {
+      "minimumM": 2.2741,
+      "oldNearM": 2.5641,
+      "nearM": 1.04563,
+      "oldClippedVertices": 16196,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.87254,
+     "meanPx": 12.69,
+     "p95Px": 26.0,
+     "glass": 0.38702,
+     "depth": {
+      "minimumM": 2.2426,
+      "oldNearM": 2.5641,
+      "nearM": 1.04563,
+      "oldClippedVertices": 70120,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vth",
+   "photo": "bm24-005.jpg",
+   "primary": {
+    "camera": [
+     -56.09429895803639,
+     2.073870062297632,
+     -0.8101259063720346,
+     4.960826872613446,
+     152.30435872024623,
+     447.22244349845965,
+     273.72408022478805,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.06926,
+    "hubErrorPx": [
+     1.32,
+     4.2
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92009,
+     "meanPx": 5.88,
+     "p95Px": 10.78,
+     "glass": 0.73297,
+     "depth": {
+      "minimumM": 3.11936,
+      "oldNearM": 2.5641,
+      "nearM": 1.40777,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93915,
+     "meanPx": 4.56,
+     "p95Px": 11.67,
+     "glass": 0.75726,
+     "depth": {
+      "minimumM": 3.1357,
+      "oldNearM": 2.5641,
+      "nearM": 1.40777,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -56.53159896493644,
+     2.3152265354549177,
+     -0.9507063405474292,
+     4.93379712328997,
+     153.13875635237582,
+     449.1519794427576,
+     272.9242638584659,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.08264,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92138,
+     "meanPx": 5.79,
+     "p95Px": 12.04,
+     "glass": 0.75837,
+     "depth": {
+      "minimumM": 3.1037,
+      "oldNearM": 2.5641,
+      "nearM": 1.38837,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93797,
+     "meanPx": 4.68,
+     "p95Px": 13.67,
+     "glass": 0.71776,
+     "depth": {
+      "minimumM": 3.11931,
+      "oldNearM": 2.5641,
+      "nearM": 1.38837,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vti",
+   "photo": "avpress3-009.jpg",
+   "primary": {
+    "camera": [
+     -35.42752496052852,
+     -3.3350039510900205,
+     -1.6866833835485435,
+     14.386692655251416,
+     103.77897460360202,
+     492.2049014302492,
+     305.80772526306856,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 0.36492,
+    "hubErrorPx": [
+     0.27,
+     1.35
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.91804,
+     "meanPx": 3.48,
+     "p95Px": 8.72,
+     "glass": 0.62486,
+     "depth": {
+      "minimumM": 12.15124,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93303,
+     "meanPx": 2.86,
+     "p95Px": 6.71,
+     "glass": 0.78563,
+     "depth": {
+      "minimumM": 12.15989,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -35.74292040756025,
+     -3.2076484227820563,
+     -1.7440944634796245,
+     14.37763159658161,
+     103.84437810008603,
+     492.89240799801973,
+     305.49801873367363,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 0.3931,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.91651,
+     "meanPx": 3.55,
+     "p95Px": 8.65,
+     "glass": 0.65303,
+     "depth": {
+      "minimumM": 12.14696,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.92918,
+     "meanPx": 3.04,
+     "p95Px": 7.4,
+     "glass": 0.78247,
+     "depth": {
+      "minimumM": 12.15559,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtj",
+   "photo": "bm24-012.jpg",
+   "primary": {
+    "camera": [
+     130.0237327667796,
+     18.97557152537577,
+     -1.769030050087694,
+     3.7222426863716582,
+     167.16326006909227,
+     468.87667433045175,
+     155.45227624570194,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.41758,
+    "hubErrorPx": [
+     2.76,
+     0.66
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92889,
+     "meanPx": 6.82,
+     "p95Px": 14.31,
+     "glass": 0.8017,
+     "depth": {
+      "minimumM": 1.88945,
+      "oldNearM": 2.5641,
+      "nearM": 0.51853,
+      "oldClippedVertices": 37156,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93794,
+     "meanPx": 6.05,
+     "p95Px": 20.15,
+     "glass": 0.77484,
+     "depth": {
+      "minimumM": 1.86944,
+      "oldNearM": 2.5641,
+      "nearM": 0.51853,
+      "oldClippedVertices": 93916,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     129.69963313497027,
+     18.926621278848593,
+     -2.035894430333435,
+     3.7110078206363863,
+     167.66933735955308,
+     469.74120766752674,
+     155.26783609483073,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.40976,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      -0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      -0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92702,
+     "meanPx": 7.01,
+     "p95Px": 14.93,
+     "glass": 0.80759,
+     "depth": {
+      "minimumM": 1.88276,
+      "oldNearM": 2.5641,
+      "nearM": 0.51047,
+      "oldClippedVertices": 37554,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.9362,
+     "meanPx": 6.22,
+     "p95Px": 21.35,
+     "glass": 0.76108,
+     "depth": {
+      "minimumM": 1.86289,
+      "oldNearM": 2.5641,
+      "nearM": 0.51047,
+      "oldClippedVertices": 95062,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtk",
+   "photo": "avpress2-009.jpg",
+   "primary": {
+    "camera": [
+     -33.11587158057243,
+     -0.22830452073467192,
+     0.423434383743266,
+     12.768990910960962,
+     111.6911942342209,
+     504.17200681927824,
+     342.71063767049094,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 1.48832,
+    "hubErrorPx": [
+     0.3,
+     4.02
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.93854,
+     "meanPx": 2.98,
+     "p95Px": 7.13,
+     "glass": 0.79043,
+     "depth": {
+      "minimumM": 10.54084,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94683,
+     "meanPx": 2.6,
+     "p95Px": 6.74,
+     "glass": 0.77428,
+     "depth": {
+      "minimumM": 10.55216,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -33.91674454427568,
+     0.007835271633401971,
+     0.43634713342102616,
+     12.73955734966201,
+     111.94924634088483,
+     506.6345052431968,
+     342.05621044012355,
+     400.0,
+     266.5
+    ],
+    "eyeHeightM": 1.53389,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92977,
+     "meanPx": 3.4,
+     "p95Px": 7.98,
+     "glass": 0.82156,
+     "depth": {
+      "minimumM": 10.52218,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.93346,
+     "meanPx": 3.26,
+     "p95Px": 9.01,
+     "glass": 0.752,
+     "depth": {
+      "minimumM": 10.53359,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtl",
+   "photo": "dubai25-003.jpg",
+   "primary": {
+    "camera": [
+     -90.90767389529641,
+     2.4679798343067096,
+     -0.019129144023402603,
+     18.801821672199647,
+     130.37319067431488,
+     398.88303999387716,
+     263.65825995857347,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.63402,
+    "hubErrorPx": [
+     0.69,
+     0.42
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92601,
+     "meanPx": 3.91,
+     "p95Px": 8.67,
+     "glass": 0.80432,
+     "depth": {
+      "minimumM": 17.72314,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94651,
+     "meanPx": 2.75,
+     "p95Px": 7.61,
+     "glass": 0.67563,
+     "depth": {
+      "minimumM": 17.70635,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   },
+   "anchored": {
+    "camera": [
+     -90.74430953192865,
+     2.5394803502821617,
+     -0.05472846063319155,
+     18.753780434190784,
+     130.70716544303622,
+     398.4433629002953,
+     263.5160398203955,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.65432,
+    "hubErrorPx": [
+     0.0,
+     0.0
+    ],
+    "centres": [
+     [
+      0.946625,
+      0.36295,
+      1.3525
+     ],
+     [
+      0.964375,
+      0.3642,
+      -1.3525
+     ]
+    ],
+    "before": {
+     "overlap": 0.92423,
+     "meanPx": 4.0,
+     "p95Px": 8.89,
+     "glass": 0.80322,
+     "depth": {
+      "minimumM": 17.67345,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.94537,
+     "meanPx": 2.8,
+     "p95Px": 7.78,
+     "glass": 0.66882,
+     "depth": {
+      "minimumM": 17.65759,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtm",
+   "photo": "dubai25-005.jpg",
+   "primary": {
+    "camera": [
+     180.00103705855378,
+     2.531501336972527,
+     0.0030746159594337314,
+     15.33355157838606,
+     247.05958148629617,
+     401.70324044633304,
+     213.2707113589065,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.31,
+    "hubErrorPx": [],
+    "centres": [],
+    "before": {
+     "overlap": 0.90559,
+     "meanPx": 9.41,
+     "p95Px": 25.87,
+     "glass": 0.57574,
+     "depth": {
+      "minimumM": 13.13131,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.92114,
+     "meanPx": 8.18,
+     "p95Px": 23.0,
+     "glass": 0.6333,
+     "depth": {
+      "minimumM": 13.11552,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  },
+  {
+   "slot": 13,
+   "study": "vtn",
+   "photo": "dubai25-001.jpg",
+   "primary": {
+    "camera": [
+     -0.00047930300061047775,
+     1.0982242437635283,
+     0.0029785408366719878,
+     15.306362201112682,
+     240.21907848057708,
+     404.3897326543933,
+     237.3588097837555,
+     400.0,
+     267.0
+    ],
+    "eyeHeightM": 1.02,
+    "hubErrorPx": [],
+    "centres": [],
+    "before": {
+     "overlap": 0.85079,
+     "meanPx": 15.06,
+     "p95Px": 38.25,
+     "glass": 0.47555,
+     "depth": {
+      "minimumM": 13.04186,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    },
+    "after": {
+     "overlap": 0.87212,
+     "meanPx": 12.62,
+     "p95Px": 36.0,
+     "glass": 0.59713,
+     "depth": {
+      "minimumM": 13.04284,
+      "oldNearM": 2.5641,
+      "nearM": 2.5641,
+      "oldClippedVertices": 0,
+      "nowClippedVertices": 0
+     }
+    }
+   }
+  }
+ ],
+ "clip": [
+  {
+   "study": "assessment",
+   "slot": 8,
+   "photo": "p1988b-008.jpg",
+   "camera": [
+    -88.96554428480871,
+    3.5834291491364962,
+    0.45685406243561927,
+    4.000000000000001,
+    155.9890729438722,
+    383.2213690552298,
+    228.14071302990442
+   ],
+   "tests": [
+    {
+     "minimumM": 2.98568,
+     "oldNearM": 2.5641,
+     "nearM": 0.71795,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 3.0405,
+     "oldNearM": 2.5641,
+     "nearM": 0.71795,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "assessment",
+   "slot": 9,
+   "photo": "p1989-010.jpg",
+   "camera": [
+    91.46038488788311,
+    0.7170106357729453,
+    -0.12529370367449535,
+    4.0000000066054,
+    140.70948066593837,
+    413.54511192519493,
+    273.26214100573316
+   ],
+   "tests": [
+    {
+     "minimumM": 3.04291,
+     "oldNearM": 2.5641,
+     "nearM": 0.71795,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 3.08517,
+     "oldNearM": 2.5641,
+     "nearM": 0.71795,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "pga",
+   "slot": 9,
+   "photo": "pr89r-009.jpg",
+   "camera": [
+    88.8916041627762,
+    -2.6500531093644546,
+    0.5267529034810351,
+    4.000000000000003,
+    105.76748343995656,
+    411.8390200946814,
+    278.66423362843466
+   ],
+   "tests": [
+    {
+     "minimumM": 3.03598,
+     "oldNearM": 2.5641,
+     "nearM": 0.71795,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 3.07939,
+     "oldNearM": 2.5641,
+     "nearM": 0.71795,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "pgb",
+   "slot": 9,
+   "photo": "le89-002.jpg",
+   "camera": [
+    -90.2182409359607,
+    -0.22053901506899237,
+    0.21513849083960704,
+    4.461663237101442,
+    119.63255410233248,
+    399.92482064893954,
+    318.5850492253707
+   ],
+   "tests": [
+    {
+     "minimumM": 3.49871,
+     "oldNearM": 2.5641,
+     "nearM": 1.0494,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 3.54285,
+     "oldNearM": 2.5641,
+     "nearM": 1.0494,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "am06a",
+   "slot": 12,
+   "photo": "a66pc-017.jpg",
+   "camera": [
+    -88.0000000240304,
+    0.011633809663668773,
+    0.9240680346498746,
+    4.000000012111062,
+    137.74642395421347,
+    388.88215123458826,
+    266.15201162975234
+   ],
+   "tests": [
+    {
+     "minimumM": 2.90628,
+     "oldNearM": 2.5641,
+     "nearM": 0.71795,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 2.9635,
+     "oldNearM": 2.5641,
+     "nearM": 0.71795,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "am06b",
+   "slot": 12,
+   "photo": "a66pc-014.jpg",
+   "camera": [
+    -119.64220986242584,
+    0.15739659056587657,
+    -1.774217923654917,
+    5.4975543010971615,
+    161.1789916542066,
+    349.3470868482257,
+    229.87384869947854
+   ],
+   "tests": [
+    {
+     "minimumM": 3.749,
+     "oldNearM": 2.5641,
+     "nearM": 1.79312,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 3.80282,
+     "oldNearM": 2.5641,
+     "nearM": 1.79312,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "am06c",
+   "slot": 12,
+   "photo": "a66pc-005.jpg",
+   "camera": [
+    86.1848933342483,
+    0.455486946628223,
+    -0.43838914289656866,
+    4.040838841602999,
+    147.99812545337068,
+    413.2993851743126,
+    228.82171472086986
+   ],
+   "tests": [
+    {
+     "minimumM": 2.93411,
+     "oldNearM": 2.5641,
+     "nearM": 0.74727,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 3.00175,
+     "oldNearM": 2.5641,
+     "nearM": 0.74727,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "am06d",
+   "slot": 12,
+   "photo": "a66pc-018.jpg",
+   "camera": [
+    -95.67939513011852,
+    17.952135410902756,
+    -1.6265095341489544,
+    4.002433200985455,
+    145.43654859257126,
+    366.0484252903254,
+    254.05477364218441
+   ],
+   "tests": [
+    {
+     "minimumM": 2.97252,
+     "oldNearM": 2.5641,
+     "nearM": 0.7197,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 2.98042,
+     "oldNearM": 2.5641,
+     "nearM": 0.7197,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "vtj",
+   "slot": 12,
+   "photo": "a66pc-025.jpg",
+   "camera": [
+    131.03012477708344,
+    19.928277965539536,
+    -1.3679338877441842,
+    4.22876981202938,
+    168.1602789275139,
+    487.8180071703345,
+    136.59170009812462,
+    400.0,
+    235.0
+   ],
+   "tests": [
+    {
+     "minimumM": 2.35664,
+     "oldNearM": 2.5641,
+     "nearM": 0.88219,
+     "oldClippedVertices": 4037,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 2.39955,
+     "oldNearM": 2.5641,
+     "nearM": 0.88219,
+     "oldClippedVertices": 15761,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "vtk",
+   "slot": 12,
+   "photo": "a66pc-021.jpg",
+   "camera": [
+    -41.65566441474502,
+    18.41995985405682,
+    -4.999999999999999,
+    3.561103399803677,
+    199.6884199291474,
+    480.2890802849303,
+    149.01053660448935,
+    400.0,
+    266.5
+   ],
+   "tests": [
+    {
+     "minimumM": 1.80777,
+     "oldNearM": 2.5641,
+     "nearM": 0.40284,
+     "oldClippedVertices": 43552,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 1.79365,
+     "oldNearM": 2.5641,
+     "nearM": 0.40284,
+     "oldClippedVertices": 95182,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "vtc",
+   "slot": 13,
+   "photo": "bm24-003.jpg",
+   "camera": [
+    53.87282841921725,
+    2.5251457899965177,
+    0.5331780006270083,
+    5.207617675521593,
+    149.35385549398572,
+    353.2413808803328,
+    278.4176441930454,
+    400.0,
+    267.0
+   ],
+   "tests": [
+    {
+     "minimumM": 3.32385,
+     "oldNearM": 2.5641,
+     "nearM": 1.58496,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 3.34005,
+     "oldNearM": 2.5641,
+     "nearM": 1.58496,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "vtd",
+   "slot": 13,
+   "photo": "bm24-008.jpg",
+   "camera": [
+    129.5727030319607,
+    2.66180134574274,
+    -0.22863989617743935,
+    4.823419008351034,
+    152.03600020310813,
+    462.841124358192,
+    267.53877963392557,
+    400.0,
+    267.0
+   ],
+   "tests": [
+    {
+     "minimumM": 2.87134,
+     "oldNearM": 2.5641,
+     "nearM": 1.30912,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 2.85072,
+     "oldNearM": 2.5641,
+     "nearM": 1.30912,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "vtf",
+   "slot": 13,
+   "photo": "bm24-004.jpg",
+   "camera": [
+    -0.004330010410217568,
+    8.86366696742638,
+    -0.26647770635719786,
+    3.795180859937993,
+    140.52909545450416,
+    400.5899630437702,
+    183.83053550798473,
+    400.0,
+    267.0
+   ],
+   "tests": [
+    {
+     "minimumM": 1.6118,
+     "oldNearM": 2.5641,
+     "nearM": 0.5709,
+     "oldClippedVertices": 57692,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 1.6538,
+     "oldNearM": 2.5641,
+     "nearM": 0.5709,
+     "oldClippedVertices": 140123,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "vtg",
+   "slot": 13,
+   "photo": "bm24-007.jpg",
+   "camera": [
+    180.00164965254038,
+    5.233692417297831,
+    -0.0004810884399274751,
+    4.456415937607799,
+    164.55675224224834,
+    403.64282366910004,
+    211.3938393334861,
+    400.0,
+    267.0
+   ],
+   "tests": [
+    {
+     "minimumM": 2.2741,
+     "oldNearM": 2.5641,
+     "nearM": 1.04563,
+     "oldClippedVertices": 16196,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 2.2426,
+     "oldNearM": 2.5641,
+     "nearM": 1.04563,
+     "oldClippedVertices": 70120,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "vth",
+   "slot": 13,
+   "photo": "bm24-005.jpg",
+   "camera": [
+    -56.09429895803639,
+    2.073870062297632,
+    -0.8101259063720346,
+    4.960826872613446,
+    152.30435872024623,
+    447.22244349845965,
+    273.72408022478805,
+    400.0,
+    267.0
+   ],
+   "tests": [
+    {
+     "minimumM": 3.11936,
+     "oldNearM": 2.5641,
+     "nearM": 1.40777,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 3.1357,
+     "oldNearM": 2.5641,
+     "nearM": 1.40777,
+     "oldClippedVertices": 0,
+     "nowClippedVertices": 0
+    }
+   ]
+  },
+  {
+   "study": "vtj",
+   "slot": 13,
+   "photo": "bm24-012.jpg",
+   "camera": [
+    130.0237327667796,
+    18.97557152537577,
+    -1.769030050087694,
+    3.7222426863716582,
+    167.16326006909227,
+    468.87667433045175,
+    155.45227624570194,
+    400.0,
+    267.0
+   ],
+   "tests": [
+    {
+     "minimumM": 1.88945,
+     "oldNearM": 2.5641,
+     "nearM": 0.51853,
+     "oldClippedVertices": 37156,
+     "nowClippedVertices": 0
+    },
+    {
+     "minimumM": 1.86944,
+     "oldNearM": 2.5641,
+     "nearM": 0.51853,
+     "oldClippedVertices": 93916,
+     "nowClippedVertices": 0
+    }
+   ]
+  }
+ ]
+}

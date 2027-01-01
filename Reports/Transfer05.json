@@ -1,0 +1,385 @@
+{
+ "label": "05night",
+ "phases": [
+  {
+   "label": "grid",
+   "bytes": 39126632,
+   "amount": 39126632,
+   "requests": 60,
+   "total": 38368059,
+   "entries": [
+    {
+     "uri": "/index.html",
+     "bytes": 46843,
+     "encoded": 12709
+    },
+    {
+     "uri": "/launch.js",
+     "bytes": 35446,
+     "encoded": 15366
+    },
+    {
+     "uri": "/title.woff2",
+     "bytes": 23688,
+     "encoded": 23688
+    },
+    {
+     "uri": "/body.woff2",
+     "bytes": 22724,
+     "encoded": 22724
+    },
+    {
+     "uri": "/transport.wasm.gz.bin",
+     "bytes": 115673,
+     "encoded": 115673
+    },
+    {
+     "uri": "/assets/env/plants.bin.ar",
+     "bytes": 4237842,
+     "encoded": 4237842
+    },
+    {
+     "uri": "/assets/packed/distance.bin.ar",
+     "bytes": 2416674,
+     "encoded": 2416674
+    },
+    {
+     "uri": "/assets/env/land.bin.ar",
+     "bytes": 929842,
+     "encoded": 929842
+    },
+    {
+     "uri": "/assets/env/coast.bin.ar",
+     "bytes": 488906,
+     "encoded": 488906
+    },
+    {
+     "uri": "/assets/env/ga.bin.ar",
+     "bytes": 304115,
+     "encoded": 304115
+    },
+    {
+     "uri": "/assets/engine.wasm.ar",
+     "bytes": 294354,
+     "encoded": 294354
+    },
+    {
+     "uri": "/decode-worker.js",
+     "bytes": 26714,
+     "encoded": 11331
+    },
+    {
+     "uri": "/assets/circuit.json.ar",
+     "bytes": 123964,
+     "encoded": 123964
+    },
+    {
+     "uri": "/assets/env/city.bin.ar",
+     "bytes": 92128,
+     "encoded": 92128
+    },
+    {
+     "uri": "/assets/env/rails.bin.ar",
+     "bytes": 86529,
+     "encoded": 86529
+    },
+    {
+     "uri": "/assets/env/town.bin.ar",
+     "bytes": 82148,
+     "encoded": 82148
+    },
+    {
+     "uri": "/assets/env/hip.bin.ar",
+     "bytes": 43440,
+     "encoded": 43440
+    },
+    {
+     "uri": "/assets/env/shore.bin.ar",
+     "bytes": 4391,
+     "encoded": 4391
+    },
+    {
+     "uri": "/game.js",
+     "bytes": 994815,
+     "encoded": 305839
+    },
+    {
+     "uri": "/assets/swarf.webp",
+     "bytes": 380116,
+     "encoded": 380116
+    },
+    {
+     "uri": "/assets/env/gaia.webp",
+     "bytes": 4593506,
+     "encoded": 4593506
+    },
+    {
+     "uri": "/assets/env/lroc.webp",
+     "bytes": 2397968,
+     "encoded": 2397968
+    },
+    {
+     "uri": "/assets/env/lola.webp",
+     "bytes": 117448,
+     "encoded": 117448
+    },
+    {
+     "uri": "/assets/env/m31.webp",
+     "bytes": 1073560,
+     "encoded": 1073560
+    },
+    {
+     "uri": "/assets/env/m42.webp",
+     "bytes": 128646,
+     "encoded": 128646
+    },
+    {
+     "uri": "/assets/env/m33.webp",
+     "bytes": 578104,
+     "encoded": 578104
+    },
+    {
+     "uri": "/assets/env/m1.webp",
+     "bytes": 466034,
+     "encoded": 466034
+    },
+    {
+     "uri": "/assets/env/sun0.webp",
+     "bytes": 291404,
+     "encoded": 291404
+    },
+    {
+     "uri": "/assets/env/sun1.webp",
+     "bytes": 272430,
+     "encoded": 272430
+    },
+    {
+     "uri": "/assets/env/sun2.webp",
+     "bytes": 260614,
+     "encoded": 260614
+    },
+    {
+     "uri": "/assets/env/horizon.webp",
+     "bytes": 717062,
+     "encoded": 717062
+    },
+    {
+     "uri": "/assets/env/track.webp",
+     "bytes": 1717186,
+     "encoded": 1717186
+    },
+    {
+     "uri": "/assets/env/access.webp",
+     "bytes": 701488,
+     "encoded": 701488
+    },
+    {
+     "uri": "/assets/env/lineage.webp",
+     "bytes": 703802,
+     "encoded": 703802
+    },
+    {
+     "uri": "/assets/env/surface.webp",
+     "bytes": 1777742,
+     "encoded": 1777742
+    },
+    {
+     "uri": "/assets/env/grass.webp",
+     "bytes": 649366,
+     "encoded": 649366
+    },
+    {
+     "uri": "/assets/env/aggregate.webp",
+     "bytes": 698856,
+     "encoded": 698856
+    },
+    {
+     "uri": "/assets/env/beach.webp",
+     "bytes": 303662,
+     "encoded": 303662
+    },
+    {
+     "uri": "/assets/env/heath.webp",
+     "bytes": 805060,
+     "encoded": 805060
+    },
+    {
+     "uri": "/assets/env/reserve.webp",
+     "bytes": 3702838,
+     "encoded": 3702838
+    },
+    {
+     "uri": "/assets/env/supporters.webp",
+     "bytes": 707104,
+     "encoded": 707104
+    },
+    {
+     "uri": "/assets/env/canopy.webp",
+     "bytes": 778778,
+     "encoded": 778778
+    },
+    {
+     "uri": "/assets/env/shelter.webp",
+     "bytes": 1296972,
+     "encoded": 1296972
+    },
+    {
+     "uri": "/assets/env/first-light.webp",
+     "bytes": 252028,
+     "encoded": 252028
+    },
+    {
+     "uri": "/assets/packed/0.webp",
+     "bytes": 24968,
+     "encoded": 24968
+    },
+    {
+     "uri": "/assets/packed/1.webp",
+     "bytes": 34318,
+     "encoded": 34318
+    },
+    {
+     "uri": "/assets/packed/2.webp",
+     "bytes": 28518,
+     "encoded": 28518
+    },
+    {
+     "uri": "/assets/packed/3.webp",
+     "bytes": 32366,
+     "encoded": 32366
+    },
+    {
+     "uri": "/assets/packed/4.webp",
+     "bytes": 33470,
+     "encoded": 33470
+    },
+    {
+     "uri": "/assets/packed/5.webp",
+     "bytes": 26034,
+     "encoded": 26034
+    },
+    {
+     "uri": "/assets/packed/14.webp",
+     "bytes": 33142,
+     "encoded": 33142
+    },
+    {
+     "uri": "/assets/packed/7.webp",
+     "bytes": 29548,
+     "encoded": 29548
+    },
+    {
+     "uri": "/assets/packed/13.webp",
+     "bytes": 34196,
+     "encoded": 34196
+    },
+    {
+     "uri": "/assets/packed/11.webp",
+     "bytes": 32172,
+     "encoded": 32172
+    },
+    {
+     "uri": "/assets/packed/9.webp",
+     "bytes": 35376,
+     "encoded": 35376
+    },
+    {
+     "uri": "/assets/packed/12.webp",
+     "bytes": 32898,
+     "encoded": 32898
+    },
+    {
+     "uri": "/assets/packed/6.webp",
+     "bytes": 29882,
+     "encoded": 29882
+    },
+    {
+     "uri": "/assets/packed/10.webp",
+     "bytes": 31908,
+     "encoded": 31908
+    },
+    {
+     "uri": "/assets/packed/8.webp",
+     "bytes": 36188,
+     "encoded": 36188
+    },
+    {
+     "uri": "/assets/packed/0.glb.ar",
+     "bytes": 2909638,
+     "encoded": 2909638
+    }
+   ]
+  },
+  {
+   "label": "first race",
+   "bytes": 18304663,
+   "amount": 57431295,
+   "requests": 67,
+   "total": 56672722,
+   "entries": [
+    {
+     "uri": "/assets/packed/1.glb.ar",
+     "bytes": 3880890,
+     "encoded": 3880890
+    },
+    {
+     "uri": "/assets/packed/2.glb.ar",
+     "bytes": 2446081,
+     "encoded": 2446081
+    },
+    {
+     "uri": "/assets/packed/3.glb.ar",
+     "bytes": 1706085,
+     "encoded": 1706085
+    },
+    {
+     "uri": "/assets/packed/4.glb.ar",
+     "bytes": 3470363,
+     "encoded": 3470363
+    },
+    {
+     "uri": "/assets/packed/5.glb.ar",
+     "bytes": 2196048,
+     "encoded": 2196048
+    },
+    {
+     "uri": "/assets/packed/6.glb.ar",
+     "bytes": 2675630,
+     "encoded": 2675630
+    },
+    {
+     "uri": "/assets/packed/7.glb.ar",
+     "bytes": 1929566,
+     "encoded": 1929566
+    }
+   ]
+  },
+  {
+   "label": "night",
+   "bytes": 0,
+   "amount": 57431295,
+   "requests": 67,
+   "total": 56672722,
+   "entries": []
+  },
+  {
+   "label": "telescope",
+   "bytes": 0,
+   "amount": 57431295,
+   "requests": 67,
+   "total": 56672722,
+   "entries": []
+  }
+ ],
+ "checkpoint": "05",
+ "siteCommit": "27b2ecf12e6fa538e26f43c08cde6dc8500e8233",
+ "runtime": "Three.js 0.188.0",
+ "source": "tests/download.cjs \u00b7 clean browser in offline loopback test. Response bodies in bytes. total estimates textual gzip bodies. The installed site provider can apply additional HTTP compression.",
+ "offline": {
+  "play.html": 47944080,
+  "vehicles.js": 47499690
+ },
+ "hosted": 201762196,
+ "masterCount": 15,
+ "restoredMasterBytes": 345324572
+}

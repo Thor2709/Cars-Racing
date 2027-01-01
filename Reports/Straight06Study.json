@@ -1,0 +1,76 @@
+{
+ "units": "Pixels at 965 x 639. Photo e003, centred crop, corresponding station camera.",
+ "old_wheel_px": [
+  1102.29,
+  62.56
+ ],
+ "old_centre_error_px": 454.68,
+ "wheel_distance_m": 1057.72,
+ "wheel": {
+  "x": 95.22,
+  "y": 7.43,
+  "z": 1420.77,
+  "axis": 18.24,
+  "radius": 14.96,
+  "cabins": 28
+ },
+ "ties": [
+  {
+   "point": "mid",
+   "photo": [
+    649.11,
+    99.47
+   ],
+   "render": [
+    649.62,
+    98.6
+   ],
+   "offset_px": 1
+  },
+  {
+   "point": "top",
+   "photo": [
+    649.11,
+    61.79
+   ],
+   "render": [
+    649.78,
+    63.08
+   ],
+   "offset_px": 1.45
+  },
+  {
+   "point": "left",
+   "photo": [
+    617.45,
+    99.47
+   ],
+   "render": [
+    619.35,
+    98.52
+   ],
+   "offset_px": 2.12
+  },
+  {
+   "point": "right",
+   "photo": [
+    682.29,
+    99.47
+   ],
+   "render": [
+    679.49,
+    98.68
+   ],
+   "offset_px": 2.9
+  }
+ ],
+ "canopy_interfaces": 5,
+ "upright_gondola_checks": 7000,
+ "max_radius_deviation_mm": 0.01,
+ "max_joint_deviation_mm": 0.06,
+ "geometry": {
+  "pieces": 158,
+  "triangles": 152276,
+  "vertices": 304552
+ }
+}

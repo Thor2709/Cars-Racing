@@ -1,0 +1,618 @@
+{
+ "scope": "Repeat screening within subjects in the fresh reference library. Similar cameras, shared backgrounds or lighting changes can trigger a match. Less overlap, a changed aspect ratio or a flat panel can evade detection. No photographs are deleted.",
+ "method": "SHA-256, then SIFT descriptor ratio below 0.72, RANSAC with 2.5 px threshold at 512 by 296. A likely repeat also needs 22 aligned marks and 0.95 luminance correlation after registration. Review each pair before relying on it.",
+ "subjects": [
+  "DB5",
+  "V8 Vantage 1977"
+ ],
+ "photos": 489,
+ "missing": [],
+ "comparedPairs": 68278,
+ "candidates": [
+  {
+   "a": "archive10-012.jpg",
+   "b": "archive10-013.jpg",
+   "status": "similar projection, verify",
+   "matches": 97,
+   "inliers": 78,
+   "coverage": 0.427,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9461
+  },
+  {
+   "a": "db65-004.jpg",
+   "b": "db65-055.jpg",
+   "status": "similar projection, verify",
+   "matches": 39,
+   "inliers": 30,
+   "coverage": 0.136,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7955
+  },
+  {
+   "a": "db65-011.jpg",
+   "b": "db65-062.jpg",
+   "status": "similar projection, verify",
+   "matches": 36,
+   "inliers": 24,
+   "coverage": 0.113,
+   "overlap": 0.916,
+   "luminanceCorrelation": 0.8189
+  },
+  {
+   "a": "db65-210.jpg",
+   "b": "db65-211.jpg",
+   "status": "likely repeat",
+   "matches": 154,
+   "inliers": 133,
+   "coverage": 0.625,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9776
+  },
+  {
+   "a": "db64-090.jpg",
+   "b": "db64-118.jpg",
+   "status": "similar projection, verify",
+   "matches": 43,
+   "inliers": 24,
+   "coverage": 0.146,
+   "overlap": 0.805,
+   "luminanceCorrelation": 0.8997
+  },
+  {
+   "a": "db63-000.jpg",
+   "b": "db63-004.jpg",
+   "status": "similar projection, verify",
+   "matches": 134,
+   "inliers": 103,
+   "coverage": 0.482,
+   "overlap": 0.924,
+   "luminanceCorrelation": 0.8491
+  },
+  {
+   "a": "db63-001.jpg",
+   "b": "db63-003.jpg",
+   "status": "similar projection, verify",
+   "matches": 57,
+   "inliers": 39,
+   "coverage": 0.154,
+   "overlap": 0.995,
+   "luminanceCorrelation": 0.7876
+  },
+  {
+   "a": "db63-001.jpg",
+   "b": "db63-005.jpg",
+   "status": "similar projection, verify",
+   "matches": 101,
+   "inliers": 87,
+   "coverage": 0.447,
+   "overlap": 0.902,
+   "luminanceCorrelation": 0.8103
+  },
+  {
+   "a": "db63-001.jpg",
+   "b": "db63-002.jpg",
+   "status": "similar projection, verify",
+   "matches": 74,
+   "inliers": 50,
+   "coverage": 0.349,
+   "overlap": 0.949,
+   "luminanceCorrelation": 0.7815
+  },
+  {
+   "a": "db63-001.jpg",
+   "b": "db63-006.jpg",
+   "status": "similar projection, verify",
+   "matches": 49,
+   "inliers": 33,
+   "coverage": 0.292,
+   "overlap": 0.834,
+   "luminanceCorrelation": 0.7339
+  },
+  {
+   "a": "db63-003.jpg",
+   "b": "db63-005.jpg",
+   "status": "similar projection, verify",
+   "matches": 76,
+   "inliers": 46,
+   "coverage": 0.178,
+   "overlap": 0.921,
+   "luminanceCorrelation": 0.7547
+  },
+  {
+   "a": "db63-003.jpg",
+   "b": "db63-002.jpg",
+   "status": "similar projection, verify",
+   "matches": 120,
+   "inliers": 105,
+   "coverage": 0.386,
+   "overlap": 0.915,
+   "luminanceCorrelation": 0.7817
+  },
+  {
+   "a": "db63-005.jpg",
+   "b": "db63-007.jpg",
+   "status": "similar projection, verify",
+   "matches": 64,
+   "inliers": 39,
+   "coverage": 0.35,
+   "overlap": 0.863,
+   "luminanceCorrelation": 0.7338
+  },
+  {
+   "a": "db63-005.jpg",
+   "b": "db63-002.jpg",
+   "status": "similar projection, verify",
+   "matches": 62,
+   "inliers": 49,
+   "coverage": 0.33,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7209
+  },
+  {
+   "a": "db63-007.jpg",
+   "b": "db63-006.jpg",
+   "status": "similar projection, verify",
+   "matches": 65,
+   "inliers": 53,
+   "coverage": 0.353,
+   "overlap": 0.974,
+   "luminanceCorrelation": 0.7498
+  },
+  {
+   "a": "rdb64-000.jpg",
+   "b": "rdb64-014.jpg",
+   "status": "similar projection, verify",
+   "matches": 47,
+   "inliers": 30,
+   "coverage": 0.622,
+   "overlap": 0.918,
+   "luminanceCorrelation": 0.8508
+  },
+  {
+   "a": "rdb64-000.jpg",
+   "b": "rdb65-000.jpg",
+   "status": "similar projection, verify",
+   "matches": 18,
+   "inliers": 15,
+   "coverage": 0.133,
+   "overlap": 0.912,
+   "luminanceCorrelation": 0.7872
+  },
+  {
+   "a": "rdb64-013.jpg",
+   "b": "rdb64-015.jpg",
+   "status": "similar projection, verify",
+   "matches": 36,
+   "inliers": 20,
+   "coverage": 0.146,
+   "overlap": 0.88,
+   "luminanceCorrelation": 0.8116
+  },
+  {
+   "a": "rdb64-016.jpg",
+   "b": "rdb64-017.jpg",
+   "status": "similar projection, verify",
+   "matches": 80,
+   "inliers": 62,
+   "coverage": 0.673,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8556
+  },
+  {
+   "a": "rdb64-023.jpg",
+   "b": "rdb65-022.jpg",
+   "status": "similar projection, verify",
+   "matches": 71,
+   "inliers": 56,
+   "coverage": 0.264,
+   "overlap": 0.765,
+   "luminanceCorrelation": 0.7873
+  },
+  {
+   "a": "rdb65-013.jpg",
+   "b": "rdb65-016.jpg",
+   "status": "similar projection, verify",
+   "matches": 57,
+   "inliers": 41,
+   "coverage": 0.529,
+   "overlap": 0.947,
+   "luminanceCorrelation": 0.8485
+  },
+  {
+   "a": "rdb65-014.jpg",
+   "b": "rdb65-015.jpg",
+   "status": "similar projection, verify",
+   "matches": 78,
+   "inliers": 47,
+   "coverage": 0.297,
+   "overlap": 0.955,
+   "luminanceCorrelation": 0.8629
+  },
+  {
+   "a": "rdb65-018.jpg",
+   "b": "rdb65-019.jpg",
+   "status": "similar projection, verify",
+   "matches": 35,
+   "inliers": 22,
+   "coverage": 0.204,
+   "overlap": 0.98,
+   "luminanceCorrelation": 0.7578
+  },
+  {
+   "a": "rdb65-018.jpg",
+   "b": "rdb65-020.jpg",
+   "status": "similar projection, verify",
+   "matches": 64,
+   "inliers": 51,
+   "coverage": 0.246,
+   "overlap": 0.778,
+   "luminanceCorrelation": 0.7244
+  },
+  {
+   "a": "db65-197.jpg",
+   "b": "db65-205.jpg",
+   "status": "similar projection, verify",
+   "matches": 43,
+   "inliers": 25,
+   "coverage": 0.292,
+   "overlap": 0.863,
+   "luminanceCorrelation": 0.7218
+  },
+  {
+   "a": "db60th-000.jpg",
+   "b": "db60th-001.jpg",
+   "status": "likely repeat",
+   "matches": 205,
+   "inliers": 203,
+   "coverage": 0.321,
+   "overlap": 0.993,
+   "luminanceCorrelation": 0.9987
+  },
+  {
+   "a": "db60th-000.jpg",
+   "b": "db60th-009.jpg",
+   "status": "likely repeat",
+   "matches": 210,
+   "inliers": 210,
+   "coverage": 0.326,
+   "overlap": 0.991,
+   "luminanceCorrelation": 0.9991
+  },
+  {
+   "a": "db60th-001.jpg",
+   "b": "db60th-009.jpg",
+   "status": "likely repeat",
+   "matches": 198,
+   "inliers": 195,
+   "coverage": 0.316,
+   "overlap": 0.997,
+   "luminanceCorrelation": 0.9968
+  },
+  {
+   "a": "dbrest-000.jpg",
+   "b": "dbrest-001.jpg",
+   "status": "likely repeat",
+   "matches": 187,
+   "inliers": 185,
+   "coverage": 0.477,
+   "overlap": 0.997,
+   "luminanceCorrelation": 0.9992
+  },
+  {
+   "a": "dbrest-000.jpg",
+   "b": "dbrest-009.jpg",
+   "status": "likely repeat",
+   "matches": 183,
+   "inliers": 179,
+   "coverage": 0.482,
+   "overlap": 0.995,
+   "luminanceCorrelation": 0.9983
+  },
+  {
+   "a": "dbrest-001.jpg",
+   "b": "dbrest-009.jpg",
+   "status": "likely repeat",
+   "matches": 181,
+   "inliers": 179,
+   "coverage": 0.477,
+   "overlap": 0.995,
+   "luminanceCorrelation": 0.999
+  },
+  {
+   "a": "dbrest-016.jpg",
+   "b": "dbrest-017.jpg",
+   "status": "similar projection, verify",
+   "matches": 40,
+   "inliers": 30,
+   "coverage": 0.384,
+   "overlap": 0.166,
+   "luminanceCorrelation": 0.8668
+  },
+  {
+   "a": "dbpress-000.jpg",
+   "b": "dbpress-001.jpg",
+   "status": "likely repeat",
+   "matches": 440,
+   "inliers": 440,
+   "coverage": 0.853,
+   "overlap": 1.0,
+   "luminanceCorrelation": 1.0
+  },
+  {
+   "a": "dbpress-000.jpg",
+   "b": "dbpress-013.jpg",
+   "status": "likely repeat",
+   "matches": 440,
+   "inliers": 440,
+   "coverage": 0.853,
+   "overlap": 1.0,
+   "luminanceCorrelation": 1.0
+  },
+  {
+   "a": "dbpress-001.jpg",
+   "b": "dbpress-013.jpg",
+   "status": "identical bytes"
+  },
+  {
+   "a": "dbbolt-000.jpg",
+   "b": "dbbolt-019.jpg",
+   "status": "likely repeat",
+   "matches": 221,
+   "inliers": 217,
+   "coverage": 0.645,
+   "overlap": 0.956,
+   "luminanceCorrelation": 0.9799
+  },
+  {
+   "a": "dbbolt-004.jpg",
+   "b": "dbbolt-012.jpg",
+   "status": "likely repeat",
+   "matches": 200,
+   "inliers": 192,
+   "coverage": 0.769,
+   "overlap": 0.955,
+   "luminanceCorrelation": 0.9875
+  },
+  {
+   "a": "dbbolt-005.jpg",
+   "b": "dbbolt-014.jpg",
+   "status": "likely repeat",
+   "matches": 160,
+   "inliers": 151,
+   "coverage": 0.686,
+   "overlap": 0.99,
+   "luminanceCorrelation": 0.9652
+  },
+  {
+   "a": "dbbolt-006.jpg",
+   "b": "dbbolt-015.jpg",
+   "status": "likely repeat",
+   "matches": 259,
+   "inliers": 256,
+   "coverage": 0.596,
+   "overlap": 0.985,
+   "luminanceCorrelation": 0.9783
+  },
+  {
+   "a": "dbbolt-006.jpg",
+   "b": "dbbolt-022.jpg",
+   "status": "similar projection, verify",
+   "matches": 133,
+   "inliers": 90,
+   "coverage": 0.474,
+   "overlap": 0.904,
+   "luminanceCorrelation": 0.7285
+  },
+  {
+   "a": "dbbolt-010.jpg",
+   "b": "dbbolt-023.jpg",
+   "status": "similar projection, verify",
+   "matches": 64,
+   "inliers": 41,
+   "coverage": 0.281,
+   "overlap": 0.623,
+   "luminanceCorrelation": 0.7214
+  },
+  {
+   "a": "dbbolt-050.jpg",
+   "b": "dbbolt-052.jpg",
+   "status": "similar projection, verify",
+   "matches": 44,
+   "inliers": 31,
+   "coverage": 0.193,
+   "overlap": 0.758,
+   "luminanceCorrelation": 0.7626
+  },
+  {
+   "a": "dbbolt-050.jpg",
+   "b": "dbbolt-053.jpg",
+   "status": "similar projection, verify",
+   "matches": 89,
+   "inliers": 56,
+   "coverage": 0.254,
+   "overlap": 0.774,
+   "luminanceCorrelation": 0.7932
+  },
+  {
+   "a": "dbbolt-070.jpg",
+   "b": "dbbolt-068.jpg",
+   "status": "similar projection, verify",
+   "matches": 102,
+   "inliers": 57,
+   "coverage": 0.467,
+   "overlap": 0.956,
+   "luminanceCorrelation": 0.747
+  },
+  {
+   "a": "dbbolt-080.jpg",
+   "b": "dbbolt-085.jpg",
+   "status": "similar projection, verify",
+   "matches": 80,
+   "inliers": 59,
+   "coverage": 0.199,
+   "overlap": 0.682,
+   "luminanceCorrelation": 0.7714
+  },
+  {
+   "a": "dbbolt-024.jpg",
+   "b": "dbbolt-025.jpg",
+   "status": "similar projection, verify",
+   "matches": 155,
+   "inliers": 92,
+   "coverage": 0.335,
+   "overlap": 0.846,
+   "luminanceCorrelation": 0.8678
+  },
+  {
+   "a": "dbbolt-041.jpg",
+   "b": "dbbolt-042.jpg",
+   "status": "likely repeat",
+   "matches": 303,
+   "inliers": 294,
+   "coverage": 0.734,
+   "overlap": 0.873,
+   "luminanceCorrelation": 0.9916
+  },
+  {
+   "a": "dbbolt-044.jpg",
+   "b": "dbbolt-045.jpg",
+   "status": "similar projection, verify",
+   "matches": 175,
+   "inliers": 161,
+   "coverage": 0.782,
+   "overlap": 0.748,
+   "luminanceCorrelation": 0.9184
+  },
+  {
+   "a": "dbbolt-044.jpg",
+   "b": "dbbolt-046.jpg",
+   "status": "similar projection, verify",
+   "matches": 196,
+   "inliers": 163,
+   "coverage": 0.672,
+   "overlap": 0.936,
+   "luminanceCorrelation": 0.9487
+  },
+  {
+   "a": "dbbolt-045.jpg",
+   "b": "dbbolt-046.jpg",
+   "status": "similar projection, verify",
+   "matches": 125,
+   "inliers": 99,
+   "coverage": 0.668,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8536
+  },
+  {
+   "a": "dbbolt-047.jpg",
+   "b": "dbbolt-048.jpg",
+   "status": "similar projection, verify",
+   "matches": 76,
+   "inliers": 53,
+   "coverage": 0.387,
+   "overlap": 0.803,
+   "luminanceCorrelation": 0.8111
+  },
+  {
+   "a": "dbbolt-052.jpg",
+   "b": "dbbolt-053.jpg",
+   "status": "similar projection, verify",
+   "matches": 96,
+   "inliers": 82,
+   "coverage": 0.59,
+   "overlap": 0.938,
+   "luminanceCorrelation": 0.8745
+  },
+  {
+   "a": "dbbolt-053.jpg",
+   "b": "dbbolt-056.jpg",
+   "status": "similar projection, verify",
+   "matches": 40,
+   "inliers": 27,
+   "coverage": 0.239,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7443
+  },
+  {
+   "a": "dbbolt-054.jpg",
+   "b": "dbbolt-055.jpg",
+   "status": "similar projection, verify",
+   "matches": 151,
+   "inliers": 124,
+   "coverage": 0.638,
+   "overlap": 0.951,
+   "luminanceCorrelation": 0.9288
+  },
+  {
+   "a": "dbbolt-057.jpg",
+   "b": "dbbolt-058.jpg",
+   "status": "similar projection, verify",
+   "matches": 133,
+   "inliers": 114,
+   "coverage": 0.506,
+   "overlap": 0.901,
+   "luminanceCorrelation": 0.9415
+  },
+  {
+   "a": "dbbolt-062.jpg",
+   "b": "dbbolt-063.jpg",
+   "status": "similar projection, verify",
+   "matches": 90,
+   "inliers": 81,
+   "coverage": 0.453,
+   "overlap": 0.923,
+   "luminanceCorrelation": 0.845
+  },
+  {
+   "a": "dbbolt-062.jpg",
+   "b": "dbbolt-064.jpg",
+   "status": "similar projection, verify",
+   "matches": 63,
+   "inliers": 52,
+   "coverage": 0.395,
+   "overlap": 0.959,
+   "luminanceCorrelation": 0.8247
+  },
+  {
+   "a": "dbbolt-063.jpg",
+   "b": "dbbolt-064.jpg",
+   "status": "similar projection, verify",
+   "matches": 123,
+   "inliers": 110,
+   "coverage": 0.492,
+   "overlap": 0.896,
+   "luminanceCorrelation": 0.8463
+  },
+  {
+   "a": "dbbolt-068.jpg",
+   "b": "dbbolt-069.jpg",
+   "status": "similar projection, verify",
+   "matches": 142,
+   "inliers": 102,
+   "coverage": 0.538,
+   "overlap": 0.749,
+   "luminanceCorrelation": 0.8083
+  },
+  {
+   "a": "dbbolt-071.jpg",
+   "b": "dbbolt-072.jpg",
+   "status": "similar projection, verify",
+   "matches": 112,
+   "inliers": 89,
+   "coverage": 0.526,
+   "overlap": 0.943,
+   "luminanceCorrelation": 0.8142
+  },
+  {
+   "a": "dbbolt-073.jpg",
+   "b": "dbbolt-074.jpg",
+   "status": "likely repeat",
+   "matches": 52,
+   "inliers": 48,
+   "coverage": 0.561,
+   "overlap": 0.241,
+   "luminanceCorrelation": 0.9836
+  }
+ ]
+}

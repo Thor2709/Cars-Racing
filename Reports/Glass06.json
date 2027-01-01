@@ -1,0 +1,77 @@
+{
+ "note": "Mask-only projection hypothesis in camera space, frozen body and lens. Changes cannot be applied as a free translation to the car. The door, seals, mirrors, roof and pillars must be rebuilt together. Train on two related gallery images, check on two more from that gallery and one independent press view. No vehicle geometry changed.",
+ "parameters": {
+  "forward_m": 0.17337533714709605,
+  "up_m": -0.05662479203438376,
+  "longitudinalScale": 1.0669598558482916,
+  "verticalScale": 0.9852172352095869,
+  "slope": 0.006903223012346917
+ },
+ "samples": [
+  {
+   "photo": "a66pc-017.jpg",
+   "fit": true,
+   "body04": 0.9298,
+   "body05": 0.94814,
+   "glass04": 0.79342,
+   "glass05": 0.53796,
+   "trial": 0.79048,
+   "hubError": [
+    0.58,
+    2.67
+   ]
+  },
+  {
+   "photo": "a66pc-014.jpg",
+   "fit": true,
+   "body04": 0.93214,
+   "body05": 0.94941,
+   "glass04": 0.76643,
+   "glass05": 0.49398,
+   "trial": 0.78556,
+   "hubError": [
+    6.39,
+    0.89
+   ]
+  },
+  {
+   "photo": "a66pc-005.jpg",
+   "fit": false,
+   "body04": 0.92875,
+   "body05": 0.95619,
+   "glass04": 0.71607,
+   "glass05": 0.45933,
+   "trial": 0.73798,
+   "hubError": [
+    1.12,
+    0.73
+   ]
+  },
+  {
+   "photo": "a66pc-018.jpg",
+   "fit": false,
+   "body04": 0.93435,
+   "body05": 0.95307,
+   "glass04": 0.77851,
+   "glass05": 0.6679,
+   "trial": 0.78161,
+   "hubError": [
+    1.34,
+    20.45
+   ]
+  },
+  {
+   "photo": "press43-008.jpg",
+   "fit": false,
+   "body04": 0.94869,
+   "body05": 0.96573,
+   "glass04": 0.83119,
+   "glass05": 0.53337,
+   "trial": 0.80866,
+   "hubError": [
+    1.14,
+    1.21
+   ]
+  }
+ ]
+}

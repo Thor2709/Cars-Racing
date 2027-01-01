@@ -1,0 +1,212 @@
+{
+ "reading": "All measurements in a 955 pixel wide view. Each mask gives left, top, right, bottom and an area in working pixels, clipped to the selected region. An absent reading means a mask found too few pixels. Local contrasts include different lighting and crowd levels.",
+ "difference": {
+  "slotroof": 25.7935,
+  "slotreg": 26.734,
+  "slotdeck": 70.4669,
+  "cresthigh": 8.4848,
+  "crestnear": 6.0331,
+  "slotair": 37.201,
+  "slottest": 28.8298,
+  "sunshade": 16.6258,
+  "booth": 20.5568,
+  "slope": 19.031,
+  "wires": 16.1342,
+  "slotline": 6.9441,
+  "slotrail": 12.3651,
+  "cutout": 5.7504,
+  "centregap": 3.2376,
+  "service": 2.7238,
+  "lsummit": 1.1764,
+  "crossing": 10.5959,
+  "slotdusk": 18.9774
+ },
+ "distinct_files": 38,
+ "Slotemaker": {
+  "d": {
+   "canopy": [
+    96.59,
+    30.49,
+    275.65,
+    67.71,
+    682.94
+   ],
+   "frontage": {
+    "median": [
+     168.0,
+     172.0,
+     184.0
+    ],
+    "luma_sigma": 11.3
+   },
+   "earth": {
+    "median": [
+     157.0,
+     145.0,
+     97.0
+    ],
+    "luma_sigma": 9.39
+   },
+   "wall": {
+    "median": [
+     99.0,
+     104.0,
+     118.0
+    ],
+    "luma_sigma": 23.48
+   },
+   "marshals": null
+  },
+  "e": {
+   "canopy": [
+    0.96,
+    30.49,
+    375.77,
+    124.19,
+    9411.29
+   ],
+   "frontage": {
+    "median": [
+     51.0,
+     46.0,
+     54.0
+    ],
+    "luma_sigma": 48.39
+   },
+   "earth": {
+    "median": [
+     146.0,
+     134.0,
+     93.0
+    ],
+    "luma_sigma": 13.22
+   },
+   "wall": {
+    "median": [
+     25.0,
+     32.0,
+     50.0
+    ],
+    "luma_sigma": 50.42
+   },
+   "marshals": [
+    466.27,
+    234.58,
+    486.89,
+    251.27,
+    236.44
+   ]
+  },
+  "reference": {
+   "canopy": [
+    1.12,
+    42.9,
+    380.88,
+    99.6,
+    12888.81
+   ],
+   "frontage": {
+    "median": [
+     59.0,
+     52.0,
+     39.0
+    ],
+    "luma_sigma": 42.92
+   },
+   "earth": {
+    "median": [
+     80.0,
+     59.0,
+     35.0
+    ],
+    "luma_sigma": 9.5
+   },
+   "wall": {
+    "median": [
+     40.0,
+     41.0,
+     49.0
+    ],
+    "luma_sigma": 19.31
+   },
+   "marshals": [
+    468.92,
+    239.12,
+    502.49,
+    277.92,
+    435.86
+   ]
+  }
+ },
+ "rise": {
+  "d": {
+   "low_board": null,
+   "outside_wall": {
+    "median": [
+     139.0,
+     142.0,
+     137.0
+    ],
+    "luma_sigma": 14.28
+   },
+   "kerb": {
+    "median": [
+     137.0,
+     138.0,
+     141.0
+    ],
+    "luma_sigma": 35.09
+   }
+  },
+  "e": {
+   "low_board": [
+    588.85,
+    297.47,
+    807.06,
+    343.04,
+    8816.08
+   ],
+   "outside_wall": {
+    "median": [
+     139.0,
+     142.0,
+     137.0
+    ],
+    "luma_sigma": 14.28
+   },
+   "kerb": {
+    "median": [
+     128.0,
+     130.0,
+     135.0
+    ],
+    "luma_sigma": 33.67
+   }
+  },
+  "reference": {
+   "low_board": [
+    586.06,
+    298.81,
+    833.01,
+    346.56,
+    8707.77
+   ],
+   "outside_wall": {
+    "median": [
+     77.0,
+     78.0,
+     103.0
+    ],
+    "luma_sigma": 72.94
+   },
+   "kerb": {
+    "median": [
+     139.0,
+     137.0,
+     137.0
+    ],
+    "luma_sigma": 53.03
+   }
+  }
+ }
+}
