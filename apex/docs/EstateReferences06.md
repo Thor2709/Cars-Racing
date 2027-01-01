@@ -21,3 +21,7 @@ The owner has a separate review image for each car with the source photos, older
 ### Additional comparison · 23:41 UTC
 
 The extension now contains 64 files, including 55 feature-specific references. Twenty-three of the additional 26 Edinburgh photographs passed review. The [two-car comparison and first Volvo bodies](P2Body.md) retain the first camera test and each later outline revision. Use the two catalogs together. The Holden still needs a full stock wagon mesh.
+
+### Additional Holden images · 1 January 2027, 00:12 UTC
+
+Use the two catalogs together. The [extension](RoadReference06.json) holds 73 inspected files and 60 admitted for specific features. Of the latest nine views, vfad2-006, vfad2-007 and vfad2-008 repeat three other images. vfsv-087 misses the resolution criterion. vfsv-077, vfmy-026, vfad2-000, vfad2-005 and vfad2-009 are restricted to the comparable features. See the [body report](VFBody.md) for the two primary wagon photographs, 28 private comparisons and camera estimates.

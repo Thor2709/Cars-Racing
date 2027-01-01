@@ -4,8 +4,8 @@ rustc --edition 2024 -C opt-level=3 -C strip=symbols --crate-type cdylib contact
 """
 from forms import *
 import ctypes
+from pathlib import Path
 def measure(tris,v,n):
- from pathlib import Path
  lib=ctypes.CDLL(str(root.parent/'dev/road05/contact.so')).offset
  P=ctypes.c_void_p;S=ctypes.c_size_t
  lib.argtypes=[P,P,S,P,S,P];lib.restype=None
@@ -57,7 +57,7 @@ def fit(b,parts):
   assert np.max(abs(check-depth))<.01,(b.slot,label,np.max(abs(check-depth)))
 def audit(slot,stage):
  from audit import batches,decode
- doc,get=decode(root/stage/f'{slot}.glb')
+ doc,get=decode(stage if isinstance(stage,Path) and stage.suffix=='.glb' else root/stage/f'{slot}.glb')
  data={(a,m):(p,n,f)for a,m,p,n,f in batches(doc,get)}
  tests={};summary=[]
  for obj in doc['asset']['extras']['inlays']:

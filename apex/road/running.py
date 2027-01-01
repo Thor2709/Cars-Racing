@@ -25,7 +25,7 @@ class Rolling:
   # Room for the inner pad, the web and a path to the mounting face.
   self.width=self.spec['discWidth'][j]
   self.pcd=self.spec['pcd']*.5
-  self.offset=self.c-[60,56,68,79,66,71,76,55,65][i-8]
+  self.offset=self.c-[60,56,68,79,66,71,76,55,53][i-8]
   if i==9:self.offset-=6
   if i==14:self.offset=float(b.spec['installedOffset'][j])-12.4
   self.bell=min(self.disc*.58,93.)

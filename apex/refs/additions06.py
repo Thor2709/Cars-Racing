@@ -20,7 +20,10 @@ def entries():
  ('vfex',107,16,106,'vfat06_7','2016 VF II Redline sedan. Front and cabin only. No wagon tail data or paint calibration.',{0:'head-on grille',1:'low front corner',2:'front three-quarter',3:'console and wheel'}),
  ('vfr15',107,16,106,'vfat06_0','2015 VF sedan. Earlier equipment may differ from VF II. No rear or wheel fit.',{0:'earlier front',5:'-sedan rear',13:'wheel and instruments'}),
  ('vfr16',107,16,106,'vfat06_2','2016 Redline sedan. Shared front panels and hardware only. No rear sheet metal or glass fit.',{0:'front three-quarter',4:'side, front doors and wheel reference',10:'dashboard',16:'rear seat materials only',23:'LS3 engine bay'}),
- ('vfr17',107,16,106,'vfat06_1','2017 Redline sedan. Check for year-specific changes. Exclude the roof and rear.',{0:'side, front wheel and lower rocker',4:'front corner',10:'front wheel, brake and fender vent',17:'dashboard and passenger seat',25:'-manual cover'})]
+ ('vfr17',107,16,106,'vfat06_1','2017 Redline sedan. Check for year-specific changes. Exclude the roof and rear.',{0:'side, front wheel and lower rocker',4:'front corner',10:'front wheel, brake and fender vent',17:'dashboard and passenger seat',25:'-manual cover'}),
+ ('vfsv',110,16,109,'vfC6_II','SV6 wagon. Greenhouse, lamp housing and shared rear panels only. No ride height or trim.',{77:'rear three-quarter, side glass, tailgate window and wiper',87:'-1198px below threshold'}),
+ ('vfmy',110,16,109,'vfC_II','VF II Sportwagon with altered wheel and grille trim. Body and glass only.',{26:'front three-quarter body lines and side glazing'}),
+ ('vfad2',110,16,65,'vfV8spec','Other VF II wagons. Check the greenhouse, shared openings and hatch only. Never set SS V trim from these.',{0:'dark wagon, forward three-quarter',5:'tailgate and roof lines',6:'-repeat of VFbody-087',7:'-repeat of VFbody-089',8:'-repeat of vfsv-077',9:'rear three-quarter, side glazing and lamps'})]
 def make():
  old=json.loads(base.read_text())
  rows=[];sources={}
@@ -30,7 +33,9 @@ def make():
   for row in json.loads((root/f'parsed/photo{n}.json').read_text()):
    name=row['photo']
    if not name.startswith(prefix+'-'):continue
-   assert (row['url'],'')in [ (q,'')for q,_ in source['photos'] ]
+   links={q for q,_ in source['photos']}
+   if n==110:links.update({q.replace('thumb.wikimedia.org','upload.wikimedia.org').replace('commons/thumb/','commons/').replace('_thumb.','.') for q in links})
+   assert row['url']in links,(row['url'],index)
    view=views[int(P(name).stem.split('-')[1])]
    rows.append(dict(**row,subject=old['roster'][slot],group=prefix,restriction=limit,
      status='excluded' if view.startswith('-')else 'related',view=view.lstrip('-')))
@@ -44,6 +49,6 @@ if __name__=='__main__':
  q=combined();supp=json.loads(out.read_text())['photos']
  assert len(q)==len({i['photo']for i in q})
  for x in supp:
-  assert x['status'] in ('related','excluded') and x['width']>=1400
+  assert x['status'] in ('related','excluded') and (x['status']=='excluded' or x['width']>=1400)
   assert len(x['sha256'])==64 and x['url'].startswith('https://')
  print('Combined',len(q),'byte distinct',len(set(x['sha256'] for x in q)),'inspected additions',len(supp),'feature references',sum(x['status']=='related' for x in supp))

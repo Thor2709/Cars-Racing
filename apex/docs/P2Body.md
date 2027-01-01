@@ -59,3 +59,7 @@ PX=1800 python road/estate_view.py road/revision06/15-race.glb dev/estate06/repo
 ```
 
 The two vehicle galleries inform geometry and scale only. Original images are confined to the review copy. The public comparison contains renders and projected outlines.
+
+### Additional rolling checks · 1 January 2027
+
+The rotating castings at all four corners clear the rigid calipers by 4.030 mm. Minimum disc clearance is 0.909 mm on the race mesh and 0.819 mm on the master. No unpaired tyre edges were counted outside the bead on either. These are rigid geometry checks. No Volvo geometry changed in this test.

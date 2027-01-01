@@ -34,13 +34,14 @@ def inspect():
   compare=project3(xyz,to_studio(cam,pp))
   assert np.max(abs(compare-direct))<1.e-8,(k,compare,direct)
 def render(source,target,keys):
+ vf=source.stem.split('-')[0]=='16'
  same=Path(os.environ['APEX_MATCH_VIEW']).resolve()if os.getenv('APEX_MATCH_VIEW')else None
  os.chdir(base/'cars')
  sys.path.insert(0,str(base/'cars/src'))
  from proof import draw,load,project3
- inspect()
+ if not vf:inspect()
  os.environ['COACHWORK']=str(source)
- model,res,pts=load(15,True)
+ model,res,pts=load(16 if vf else 15,True)
  angles=projects()
  target.mkdir(exist_ok=True,parents=True)
  # Widths and centres refer to the measured reference frames.
@@ -49,18 +50,24 @@ def render(source,target,keys):
  'sideglass':(176,798,463,466),'mirror':(182,531,423,313),'skirt':(180,754,710,635),
  'main':(13,590,305,203),'grille2':(13,387,321,287),'back':(7,544,242,338),'wheelf':(4,188,348,176),
  'bumper':(69,745,683,730),'post':(175,1109,504,457),'driving':(182,890,465,1136)}
+ if vf:
+  data=json.loads((base/'docs/VFCameras.json').read_text()) if (base/'docs/VFCameras.json').is_file() else {}
+  angles={int(k):v['lens']for k,v in data.get('views',{}).items()}
+  details=data.get('details',{})
+ def lens_for(k):return angles[k]if vf else to_studio(*angles[k])
  for key in keys:
   if key in details:
    k,x,y,w=details[key]
-   c=crop(to_studio(*angles[k]),[x,y],w)
+   c=crop(lens_for(k),[x,y],w)
   elif key.startswith('orb'):
-   degrees=float(key[3:])
-   lens=[degrees,11.,0.,8.7,1.,250.,150.,250.,150.]
+   bearing,sep,elevation=key[3:].partition('p')
+   degrees=float(bearing);pitch=float(elevation) if sep else 11.
+   lens=[degrees,pitch,0.,8.7,1.,250.,150.,250.,150.]
    pix=project3(pts,lens);l=pix.min(0);r=pix.max(0)
    c=crop(lens,.5*(l+r),max((r-l)/[.908,.544]))
   else:
    k=int(key)
-   lens=to_studio(*angles[k])
+   lens=lens_for(k)
    pix=project3(pts,lens)
    l=pix.min(0);r=pix.max(0);mid=.5*(l+r);wid=max((r-l)/[.9,.54])
    if same:

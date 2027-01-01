@@ -1,10 +1,10 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 31 December, 23:41 UTC
+## Development build 05 · 1 January, 00:12 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
-**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [Sally](SallyStudy.md) · [Doc Hudson](DocStudy.md) · [The King](KingStudy.md) · [BMW](BMWStudy.md) · [Volvo model](P2Body.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
+**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [Sally](SallyStudy.md) · [Doc Hudson](DocStudy.md) · [The King](KingStudy.md) · [BMW](BMWStudy.md) · [Holden Sportwagon](VFBody.md) · [Volvo model](P2Body.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
 
 ### 22:38 UTC · Passing, braking and stopped-car tests
 
@@ -302,6 +302,14 @@ The [three transfer trials](Transfer06First.md) cut model transfers from 175.16 
 The dark blue 2004 UK car now has race and inspection models. Both pass the glTF validator. They are outside the 05 selector. The first render exposed a left rear opening and a floating mirror. Both were corrected. Subsequent work covered raised lettering, the 4K material artwork, wheel hardware, head and tail lamps, glass positions, front wings and the rear bumper. Four body outlines, ten lamp contours and sixteen of seventeen glass outlines improved. Frame 059's right cargo pane got slightly worse, from 2.24 to 2.45 pixels. I retained the miss and the earlier photographs in the study.
 
 The private comparison contains 15 exterior views and 11 details with source photographs between matching perspectives. The public version contains only renders and measurements. Next steps include cockpit, engine, clearances, gearbox, tyre and AI calibration, then full field tests. The Holden needs its own stock-wagon geometry. Every numbered release still requires the complete ThreeJS archive, tests, site link and reports. This review is a development update.
+
+### 1 January 2027 · 00:12 UTC · Holden SS V Redline Sportwagon
+
+The first [Red Hot Sportwagon](VFBody.md) uses a dedicated wagon profile and eight window openings. The [comparison](../media/updates/2027-01-01-0016-16.jpg) follows 28 views and details. Six raised badges, the bonnet vents, side gills, guide strips, five black spokes and four exhaust tips are now in the mesh. Both glTF exports passed validation. Three duplicates and one small view were excluded from nine further reference candidates.
+
+Across ten fixed camera estimates, 25 of 36 window outlines and 7 of 10 lamp outlines improved. The two body outlines averaged 15.526 px initially and 15.806 px after revision. Fitting physical handle recesses restored tyre coverage at the rear. The [published measurements](VFContours.json) include all regressions, intermediate versions, tyre coverage and brake checks. Studio lighting and the estimated red paint differ from the photographs. The car still needs optical work, verified running specifications, the LS3, cabin controls, lighting and race testing.
+
+The private Drive review pairs the photographs with actual renders. The public version shows meshes and outlines. The online game is still checkpoint 05. The complete ThreeJS ZIP and site update remain release tasks for each numbered checkpoint.
 
 ## Checkpoint 01 · Historical record
 

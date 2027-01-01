@@ -22,8 +22,12 @@ def clearance(x,y):
    print('  bound',round(gap,4),j,'r',np.linalg.norm(t[:,1:],axis=1).round(3),'z',t[:,0].round(3),flush=True)
  return np.floor(gap*1000.)*.001
 def inspect(slot,stage):
- b=Trace(slot)
- d,att=decode(root/stage/f'{slot}.glb')
+ if slot in (15,16):
+  from estate_p2 import P2
+  from estate_vf import VF
+  b=(P2 if slot==15 else VF)()
+ else:b=Trace(slot)
+ d,att=decode(stage if isinstance(stage,Path) and stage.suffix=='.glb' else root/stage/f'{slot}.glb')
  origin={q['name']:np.asarray(q['translation'])*1000. for q in d['nodes']}
  groups=d['asset']['extras']['rollingAssembly']
  subset=list(batches(d,att))
@@ -86,4 +90,3 @@ if __name__=='__main__':
   out=root.parent/'dev/road05'/dst/str(i)
   out.mkdir(parents=True,exist_ok=True)
   (out/'wheelcheck.json').write_text(json.dumps(items,indent=2)+'\n')
-

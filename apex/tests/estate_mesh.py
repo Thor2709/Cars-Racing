@@ -8,6 +8,7 @@ base=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(base/'road'))
 from audit import decode,batches
 from estate_p2 import P2
+from estate_vf import VF
 def join_test(b):
  b.surface_setup()
  gap=[];sym=[]
@@ -59,7 +60,7 @@ def audit(path,b):
  assert np.isfinite(np.array(rig['jets'])).all()
  for label in e['inlays']:assert label['count']>2
  assert len(e['inlays'])>=5
- assert {k['name']for k in d['materials']}>=set(['Headlamps','Full beam','Brake','Dual','Fog lamp','Reverse','Plate lamp'])
+ assert {k['name']for k in d['materials']}>=set(['Headlamps','Full beam','Brake','Dual','Daylight'if b.slot==16 else 'Fog lamp','Reverse','Plate lamp'])
  return dict(triangles=sum(len(f)for nd,m,v,n,f in geom),vertices=sum(len(v)for nd,m,v,n,f in geom),bytes=path.stat().st_size,
   shellMm=np.round(measured,3).tolist(),targetsMm=b.spec['dimensions'],initialMm=e['originalDeviationsMm'],
   widthWithMirrorsMm=round(float(np.ptp(exterior[:,0])),2),heightWithRailsMm=round(float(exterior[:,1].max()),2),
@@ -67,12 +68,14 @@ def audit(path,b):
 if __name__=='__main__':
  parser=argparse.ArgumentParser()
  parser.add_argument('--source',type=Path)
+ parser.add_argument('--vf',action='store_true')
  parser.add_argument('--write',action='store_true')
  args=parser.parse_args()
- d=base/'road/revision06';body=P2()
+ d=base/'road/revision06';body=VF()if args.vf else P2()
+ tag='VF' if args.vf else 'P2'
  r=dict(scope='Sewn analytic outer boundaries checked at samples. Tessellation, internal gaps and occlusion require separate tests. Rounding reflects export precision, not accuracy against the real car.',surfaces=join_test(body))
- for path in ([args.source]if args.source else [d/'15-race.glb',d/'15-master.glb']):r[path.stem]=audit(path,body)
+ for path in ([args.source]if args.source else [d/f'{body.slot}-{v}.glb' for v in ['race','master']]):r[path.stem]=audit(path,body)
  print(json.dumps(r,indent=1))
  if args.write:
   assert not args.source
-  (base/'docs/P2Mesh.json').write_text(json.dumps(r,indent=1)+'\n')
+  (base/f'docs/{tag}Mesh.json').write_text(json.dumps(r,indent=1)+'\n')

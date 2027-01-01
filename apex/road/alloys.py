@@ -134,10 +134,28 @@ def gkn(q):
  q.ring('Alloy',[(C-3.,R-22.),(C+3.,R-21.),(C+6.,R-22.),(C+6.,R-26.),(C+4.,R-29.),(C-7.,R-31.)])
  q.ring('Bright',[(C+4.,R-26.),(C+6.,R-24.),(C+7.,R-21.),(z-5.,R-8.),(z-4.,R-4.)],inside=True)
  cup(q,C+7.,'Bright',64.)
+def redline(q):
+ # Five single black spokes. Each has a deeper centre valley from the
+ # middle of the shaft outward, with a bright reflection on each ridge.
+ z=q.lip;R=q.R;C=q.c
+ casting(q,'Gloss',[0.,34.,49.,65.,78.,86.],[C,C,C-2.,C+.81,C+3.5,C+5.1],pi/5.,lip=14.7)
+ for a in np.arange(5)*2*pi/5.+0.:
+  spoke(q,a,[50.,61.,78.,98.,129.,161.,185.,208.,R-7.],
+    [28.,31.,33.,32.,30.,29.,31.,33.,35.],
+    [C+1.7,C+4.,C+7.2,C+12.3,z-5.,z-3.8,z-3.2,z-3.9,z-6.],
+    thick=27.,metal='Gloss',channel=4.27,taper=1.04)
+  for sign in (-1.,1.):
+   path=q.point(a,sign*np.array([18.,18.,16.,16.,16.,17.]),np.array([78.,98.,129.,161.,185.,208.]),
+     np.array([C+7.1,C+12.4,z-5.,z-3.8,z-3.2,z-3.9]))
+   q.b.tube('Gloss',path,1.83,6)
+  q.pin('Satin',a+pi/5.,q.pcd,C-6.17,9.2,19.,6)
+  q.pin('Bright',a+pi/5.,q.pcd,C+3.,1.73,15.8,6)
+ q.ring('Gloss',[(z-44.,R-19.),(z-36.,R-21.),(z-16.,R-18.),(z-9.,R-13.),(z-4.7,R-6.)],inside=True)
+ cup(q,C+1.7,'Gloss',63.)
 def rim(q):
  b=q.b
  R=q.R;C=q.c;z=q.lip
- lip='Bright' if q.slot in (10,11)else 'Gloss' if q.slot==13 else 'Alloy'
+ lip='Bright' if q.slot in (10,11)else 'Gloss' if q.slot in (13,16) else 'Alloy'
  # Turn the rim back into the tyre at each bead seat. A rolled edge
  # stands away from the dish at the visible lip of the wheel.
  q.ring('Gunmetal' if q.slot in (9,13) else 'Steel',
@@ -156,6 +174,7 @@ def rim(q):
  if q.slot==13:am6(q)
  if q.slot==14:m647(q)
  if q.slot==15:pegasus(q)
+ if q.slot==16:redline(q)
  # Flanged rubber valve with a separate cap, seated in the barrel.
  a={8:.006,9:.48,10:.711,11:.425,12:.543,13:.324,14:.574,15:.656,16:.532}[q.slot]
  l=R-14.5

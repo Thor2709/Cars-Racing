@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 31 December 2026 at 23:41 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 00:12 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -12,7 +12,8 @@ Updated 31 December 2026 at 23:41 UTC. The milestones below can be checked indep
 - [x] Reproduce the repeated AI contact issue, retest the new traffic rules and record the results under [Passing and braking](Traffic.md).
 - [ ] Integrate the revised meshes in both the race and inspection editions. Preserve the separate 05 and 06 comparisons. Repeat road, wheel, control, camera, visual, performance, compression and offline checks before updating the private site.
 - [x] Build and validate the first [dark blue Volvo V70 R P2](P2Body.md) workshop models. Preserve the exposed rear corner in the first comparison.
-- [ ] Continue the seven production-car studies, complete Volvo systems and integration, build the red Holden VF SS V Redline Sportwagon, verify engine and sound behaviour, and match more of the circuit to photographs. Track unresolved details in the individual study reports.
+- [x] Construct and inspect the first [Holden SS V Redline Sportwagon models](VFBody.md) in Red Hot.
+- [ ] Continue the seven production-car studies, complete Volvo and Holden systems and integration, verify engine and sound behaviour, and match more of the circuit to photographs. Track unresolved details in the individual study reports.
 - [ ] Deliver one compact comparison per subject every half hour during active work. Recheck Drive for instructions, update GitHub and put the full verified Three.js ZIP set in Drive at each numbered checkpoint.
 
 The dated entries below preserve the requests as they arrived. Later results supersede earlier targets.
@@ -316,3 +317,9 @@ Complete The King’s registered views, side graphics, front numbers, wheels and
 - [x] Inspect 26 more Edinburgh photographs, reserve 126 points after aiming ten cameras, build the first V70 R body, repair the mirror and rear return, fit the clear lamps and cargo glass and compare 31 outlines.
 - [ ] Check frame 059 and both rear lamp stacks, complete the cabin, bonnet and underfloor, add a tested automatic, verify steering, lights and running clearance, then compare the car in a full race.
 - [ ] Give the Holden wagon an independent body and optical study. Continue the other fronts, Porsche lettering, circuit references, driving, audio and checkpoint size work. Retain the complete ThreeJS ZIP at every release.
+
+#### 1 January 2027 · 00:12 UTC · Holden SS V Redline Sportwagon
+
+- [x] Add five limited-use Holden wagon views after excluding three repeats and one small image. Finish and verify the two [workshop exports](VFBody.md) and 28 before-and-after comparisons. Preserve the full-body regressions.
+- [ ] Improve Holden end geometry, seals, steering travel and engine compartment. Validate the two estate powertrains. Keep the other seven road cars in the reference queue with priority for the Porsche red strip and lettering, lamp shape and detailed front hardware.
+- [ ] Continue circuit, driving, sound and deployment tasks. Maintain one review image for each road car or track changed in a review interval and one complete versioned ThreeJS archive per released checkpoint.

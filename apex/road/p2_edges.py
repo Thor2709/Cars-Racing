@@ -38,13 +38,13 @@ def traces():
   if 'lamps'in v:out[k]['lamps']=[read(p)for p in v['lamps']]
   if 'outline'in v:out[k]['body']=[read(v['outline'])]
  return out
-def model(source):
+def model(source,vf=False):
  d,get=decode(Path(source));body=[];windows={};lamps={'front':[],'rear':[]}
  vbag=[]
  for nd,mat,v,n,ff in batches(d,get):
   f=ff.astype('i4')
   vbag.append((nd,v))
-  if nd not in ('Shell','Fittings'):continue
+  if nd not in (('Shell',) if vf else ('Shell','Fittings')):continue
   if mat in ('Glass','Privacy'):
    adj=coo_matrix((np.ones(len(f)*3),(f.ravel(),np.roll(f,1,axis=1).ravel())),(len(v),len(v)))
    n,c=connected_components(adj,directed=False)
@@ -59,6 +59,9 @@ def model(source):
    a=v[f].mean(1)
    front=(a[:,2]<-1610)&(a[:,1]>513)&(a[:,1]<685)&(abs(a[:,0])>310)
    rear=(a[:,2]>1990)&(a[:,1]>672)&(abs(a[:,0])>403)
+   if vf:
+    front=(a[:,2]<-1690)&(a[:,1]>547)&(a[:,1]<820)&(abs(a[:,0])>416)
+    rear=(a[:,2]>1970)&(a[:,1]>693)&(abs(a[:,0])>463)
    for key,mask in [('front',front),('rear',rear)]:
     if np.any(mask):lamps[key].append((v,f[mask]))
   if mat not in ('Dash','Well','Hide','Leather','Suede','Steel','Silvered','Heater','Wood','Cognac','Gauges','Disc','Tyre'):

@@ -230,3 +230,7 @@ The latest BMW has eight glazing assemblies, 641,262 race triangles and 871,182 
 ### 23:41 UTC · Volvo V70 R · first model and four revisions
 
 The first Volvo body went through a corner repair, trim, new optics, a glass and wing fit and a tail refinement. The final race export has 572,702 triangles. The master has 758,550. Both have eight glazed openings, four rolling assemblies and five raised marks. Both glTF checks have zero errors and warnings. In nine matched views 30 of 31 measured contours improved. The private sheet covers both ends, profiles, corners and details. The [study](P2Body.md) records the remaining work. No change to the live roster.
+
+### 1 January 2027 · 00:12 UTC · Holden SS V Redline Sportwagon
+
+The Holden now has a [race mesh and master](VFBody.md). Their 645,220 and 832,574 triangles include four rotating wheels, fixed calipers, separate light clusters and the estate tailgate. Both pass the glTF validator. Wheel clearance is about 7 mm on the Holden and 4 mm on the Volvo. The [10-camera study](VFContours.json) still shows roof and end differences. Neither estate is on the live selection grid yet.
