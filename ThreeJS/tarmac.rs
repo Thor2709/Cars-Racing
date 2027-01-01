@@ -429,6 +429,25 @@ unsafe fn plan(
         let quick = ((v - 29.) / 12.).clamp(0., 1.);
         limit *= 1. - quick * ((5.35 - narrow) * 0.028).clamp(0., 0.031);
     }
+    // Preserve lateral authority while changing lanes on a bend. Braking
+    // at the edge cannot remove a transverse velocity instantly. Reserve
+    // room for the projected front corner, steering response and the
+    // distance needed to cancel the cross-track velocity. Modify only
+    // the requested path, never the measured pose or tyre forces.
+    if bypass.is_none() {
+        let side=lateral_speed.signum();
+        let speed=lateral_speed.abs();
+        let width=r[5].min(anticipation[5]).min(farther[5]);
+        let run=(width-0.5*rig[8]-0.58-side*c.lane).max(0.);
+        let demand=(k*0.42+anticipation[4]*0.58)*v*v;
+        let difficult=(-side*demand).max(0.);
+        let spare=(4.55-0.43*difficult-1.2*wet).clamp(1.45,4.55);
+        let need=0.49*speed+0.5*speed*speed/spare;
+        let steer_now=edge_fade((need+1.12-run)/1.46)*edge_fade(speed/1.0);
+        let goal=c.lane-side*(0.85+0.32*speed);
+        offset-=side*((offset-goal)*side).max(0.)*steer_now;
+        limit*=1.-0.035*steer_now*twist;
+    }
     offset = if let Some((aim, _, _)) = bypass {
         aim
     } else {

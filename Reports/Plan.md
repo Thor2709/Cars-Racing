@@ -1,6 +1,30 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 12:07 UTC. **08 A is live on the private site**, Sites version 9. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). [Play the private version](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [Download 08 A](https://drive.google.com/open?id=1mnODGyoe7tOF_bBh0FkuBO1dTCF4rdVh) · [Latest measured results](Dynamics08.md)
+<!-- release09 -->
+**1 January 2027 · 14.16 CET · 09 A**  
+
+- The release includes engine gas exchange, separate intake and exhaust wave paths, four tyre contact sources and a lower cost distant engine bank. Reproduced the web build, tested the complete download gate, disconnected for racing and checked the resulting wheel and sound signals. [Evidence](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving09.md)
+- Owner direction received at 12.55.23 UTC. Freeze all development at **14.55.23 UTC on 1 January 2027**. Finish the final Drive and GitHub delivery and verification, then end activity. This replaces the open-ended development schedule further down. Keep car and circuit artwork frozen. Do not initiate any recurring task. The existing site availability setting is separate.
+- Until the freeze, prioritize matched tyre, brake and pavement tests at the same speed, controlled thermal histories, and the remaining race matrix. Record the surface in every comparison. Leave unresolved real-world calibration gaps explicit.
+- Preserve a full project snapshot, sources, compiled assets, known issues, plan, report, diagrams and listening tests with each handoff.
+<!-- /release09 -->
+
+<!-- lab1346 -->
+## 09 A sound and steering trials · 1 January 2027 · 12:41 UTC
+
+[Study](Acoustics09.md) · [Source register](AcousticsSources09.json) · [Steering results](Candidate09.json) · [Audio samples](https://drive.google.com/open?id=1seye0vANyPhtOxNNutUy1WiNWtupXNHL) · [Illustrations](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80)
+ 
+- [x] Keep live driving code separate from the experimental sound and steering modules. Record the 08 A release, samples and engine comparison tables.
+- [x] Add single-zone cylinders, valve flow, two-way pressure waves, heat and charge balances, intake and exhaust paths, tread modes and the idle feedback fix.
+- [x] Reproduce five boundary problems. Retest with an earlier steering response and log the full car footprint.
+- [ ] Separate boost control from mechanical losses. Check the automatic Volvo torque limit, vintage engine filling, the two 4.3-litre compression claims and sensitivity to losses. Check more than the fitting points.
+- [ ] Send four actual tyre work and slip signals plus ignition cut, crank speed and boost into a browser worklet. Verify automatic muting, operation after one initial transfer, missed deadlines and lower-spec devices.
+- [ ] Complete the 08 A race campaign and compare the steering revision on matched runs. Continue the independent tyre, tarmac, brake, aero, chassis and suspension validation in Dynamics08.
+- [ ] At the next playable checkpoint, verify startup, private website, offline pair, release and SHA-256 checksums. Continue half-hour reports, full source, images, samples and Drive ZIP sets.
+- [ ] Keep earlier art assignments paused. Review owner instructions and stop requests in Drive before further releases.
+<!-- /lab1346 -->
+
+Updated 1 January 2027 at 12:41 UTC. **08 A is live on the private site**, Sites version 9. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). [Play the private version](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [Download 08 A](https://drive.google.com/open?id=1mnODGyoe7tOF_bBh0FkuBO1dTCF4rdVh) · [Latest measured results](Dynamics08.md)
 
 ## Physics and sound take priority
 
@@ -9,7 +33,7 @@ The owner’s latest instruction pauses improvements to car and circuit visuals,
 - [x] Fit an additional tyre construction response, check 30,240 family samples and assess the limit imposed by the combined force envelope.
 - [x] Advance the coupled suspension at 600 Hz. Test dissipation, pressure and flow, body motion, pitch and roll, and add three V70 R damper modes.
 - [x] Couple wheel and pavement histories, drainage, gusts, hydraulic braking and recovery control. Repair reverse and sideways motion. Rebuild and verify the upfront package.
-- [ ] Complete the 1,632-race matrix including the earlier dry Rookie incident. The one-lap campaign has completed **170 of 1,632 races**. So far there are 1,360 finishes and 3,634 passes, 0 car contacts, 0 barrier contacts, 91 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples.
+- [ ] Complete the 1,632-race matrix including the earlier dry Rookie incident. The one-lap campaign has completed **748 of 1,632 races**. So far there are 5,984 finishes and 14,710 passes, 0 car contacts, 0 barrier contacts, 542 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples.
 - [ ] Compare professional simulator inputs to each car and record provenance per parameter. Separate stock, modified and fictional configurations. Identify tyre fitments, carcass data, front/rear loads, motion ratios, spring and damper rates, torsional stiffness, inertias and power curves.
 - [ ] Extend combined slip, road contact, wrap over short bumps, thermal, pressure and structural compliance. Preserve energy, frame, symmetry and numerical convergence checks. Compare controller-on and controller-off slides with measured independent data.
 - [ ] Model intake, charge, valve timing, burning, work and exhaust waves. Map bank order, gas speed and reflections to audio. Couple tyre noise to dissipated sliding work and road texture. Avoid extra network fetches. Profile CPU time, silence, clipping, pitch, phase and response to RPM and load.

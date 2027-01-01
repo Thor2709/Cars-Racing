@@ -1,5 +1,25 @@
 # Progress log
 
+<!-- release09 -->
+## Checkpoint 09 A · 1 January 2027 · 14.16 CET review
+
+**09 A has passed local release tests.** The Rust sound engine is connected to the driving model. Listen for the power cut on a shift, the pitch after lifting and four tyres under braking. A revised steering controller passed 442 completed one-lap trials with 0 sampled road-edge excursions and 0 vehicle contact starts. These are automated trials on a subset of conditions. The first eight vehicles use hypothetical engine designs.
+
+[Private game](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [All 17 driving recordings and traces](https://drive.google.com/open?id=1gUoEumA3bnRRaD1hJQWOLBBe9A-yoeLi) · [Comparison sheets](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80) · [Sources](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/AcousticsSources09.json) · [Read the test results](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving09.md)
+<!-- /release09 -->
+
+<!-- lab1346 -->
+## 09 A sound and steering trials · 1 January 2027 · 12:41 UTC
+
+[Study](Acoustics09.md) · [Source register](AcousticsSources09.json) · [Steering results](Candidate09.json) · [Audio samples](https://drive.google.com/open?id=1seye0vANyPhtOxNNutUy1WiNWtupXNHL) · [Illustrations](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80)
+
+**08 A is live.** The new Rust sound and steering modules are being tested separately. The review covers 17 engines, 136 thermal tests, two sets of 75 audio tests, 18 comparisons at rated engine operating points and five matched steering replays. Car and circuit artwork stays on hold.
+
+The 08 A test has completed 748 of 1,632 races, with 5,984 finishes and 542 individual samples across the edge. The separate steering candidate has completed 238 of 544 races, with 1,904 finishes, 4,032 passes, 0 samples across the edge, 0 vehicle contacts and 0 barrier contacts. Tests count each 120 Hz frame outside the line. One excursion can account for many samples. The illustration was captured earlier, after 170 candidate races.
+
+The first 09 A power comparison found a 14.3% mean absolute error across the 18 points. Leave the measured and estimated driving curves in control. Continue with flow and pressure checks before any change in how power reaches the wheels.
+<!-- /lab1346 -->
+
 All times are UTC. Related entries appear in [the development report](Development.md) and [the active plan](Plan.md).
 
 ## 30 December 2026
@@ -321,9 +341,9 @@ Published the full 07 A GitHub release, verified 2,483 files in the downloaded c
 
 ## 08 A rolling status
 
-1 January 2027 · 12:07 UTC. **08 A is live on the private site**, Sites version 9. [Study](Dynamics08.md) · [Test results](Fleet08.json)
+1 January 2027 · 12:41 UTC. **08 A is live on the private site**, Sites version 9. [Study](Dynamics08.md) · [Test results](Fleet08.json)
 
 - Followed the request for a second, extensive dynamics comparison covering tyres, tarmac, braking, aero, springs and control. Recorded 182 public references. Captured tyre rigs, four-post inputs, hydraulic sweeps, crosswind tests, split surfaces, tracking and steering reversals.
 - Fixed the false parking transition and unintended reverse braking after a 72 km/h sideways test. Retained the unassisted results and road-data uncertainties. All 59 native tests passed. All 17 cars loaded offline in both detail options.
 - Received the new direction to pause car and track visuals and work on car-specific physics, engine and tyre sound in Rust. Reviewed both linked code projects. The 30-minute report and whole-game update now includes Drive and GitHub. The source audit distinguishes extrapolated data from measurements.
-- The one-lap campaign has completed **170 of 1,632 races**. So far there are 1,360 finishes and 3,634 passes, 0 car contacts, 0 barrier contacts, 91 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples.
+- The one-lap campaign has completed **748 of 1,632 races**. So far there are 5,984 finishes and 14,710 passes, 0 car contacts, 0 barrier contacts, 542 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples.

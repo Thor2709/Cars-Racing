@@ -10,7 +10,15 @@ def git(*args,data=None):
 repo=git('rev-parse','--absolute-git-dir')
 assert git('remote','get-url','origin')=='https://github.com/Thor2709/Cars-Racing.git'
 with zipfile.ZipFile(archive) as z,tempfile.TemporaryDirectory() as tmp:
- meta=json.loads(z.read('CHECKPOINT.json'))
+ if 'SNAPSHOT.json'in z.namelist():
+  meta=json.loads(z.read('SNAPSHOT.json'))
+  record=json.loads(Path(sys.argv[2]).read_bytes())
+  assert record['snapshot']==meta
+  meta['checkpoint']=meta['version']
+  meta['sha256'].update(record['extra'])
+  meta['files']=len(meta['sha256'])-2
+  assert record['files']==len(meta['sha256']) and set(meta['sha256'])==set(z.namelist())
+ else:meta=json.loads(z.read('CHECKPOINT.json'))
  tag='checkpoint-'+meta['checkpoint']
  assert re.fullmatch('[a-zA-Z0-9_-]+',tag)
  idx=Path(tmp)/'.idx'
@@ -24,9 +32,9 @@ with zipfile.ZipFile(archive) as z,tempfile.TemporaryDirectory() as tmp:
  for item in z.infolist():
   src=Path(item.filename)
   assert not src.is_absolute() and '..' not in src.parts and '.git' not in src.parts
-  assert src.parts[0] in {'ThreeJS','Reports','Hosted','CHECKPOINT.json','START-HERE.txt'}
+  assert src.parts[0] in {'ThreeJS','Reports','Hosted','Engineering','SNAPSHOT.json','CHECKPOINT.json','START-HERE.txt'}
   raw=z.read(item)
-  if len(src.parts)>1:assert hashlib.sha256(raw).hexdigest()==meta['sha256'][item.filename]
+  if len(src.parts)>1 or item.filename in meta['sha256']:assert hashlib.sha256(raw).hexdigest()==meta['sha256'][item.filename]
   assert len(raw)<100*1024**2
   name=item.filename
   assert not set('\r\n\t\0').intersection(name) and name not in files

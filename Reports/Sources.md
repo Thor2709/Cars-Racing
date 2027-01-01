@@ -1,5 +1,19 @@
 # Source register and reuse
 
+<!-- release09 -->
+**14.16 CET · 09 A**  
+
+[Engine, exhaust, tyre and sound references](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/AcousticsSources09.json) contains 56 retrieved entries. [Application and remaining measurement gaps](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving09.md) and [earlier code review](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Acoustics09.md) separate live code from experiments. The cited Engine Simulator repositories were read for comparison. The linked YouTube clip could not be played in this workspace. The sounds here were synthesized from the local Rust model. Independent direct recordings would be needed to compare timbre.
+<!-- /release09 -->
+
+<!-- lab1346 -->
+## 09 A sound and steering trials · 1 January 2027 · 12:41 UTC
+
+[Study](Acoustics09.md) · [Source register](AcousticsSources09.json) · [Steering results](Candidate09.json) · [Audio samples](https://drive.google.com/open?id=1seye0vANyPhtOxNNutUy1WiNWtupXNHL) · [Illustrations](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80)
+
+46 retrieved entries support this review, covering cylinder physics, pressure waves, tyre squeal, browser audio and specifications. Some overlap with the earlier register. Model constants are labelled estimates in the study. The linked engine demonstration could not be viewed. There are no imported commercial sound samples.
+<!-- /lab1346 -->
+
 ## Physics, professional simulation and engine sound · 08 A
 
 [References and purposes](DynamicsSources08.json) · [Engineering analysis](Dynamics08.md) · [Input details](Fleet08.json). This index records 182 checked public responses, their SHA-256 digests and the scope of use. It includes earlier driving references. A software product page documents capabilities, not independent validation. Parameter examples can test an equation without identifying a specific vehicle. Papers and proprietary libraries are not bundled.

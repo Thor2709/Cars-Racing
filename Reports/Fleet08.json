@@ -18,6 +18,8 @@
   "ellipse": "TyreEnvelope08.json",
   "speed": "Bench08.json",
   "motion": "Damper08.json",
+  "launch": "Launch08.json",
+  "soak": "Thermal08.json",
   "weather": "Airflow08.json",
   "swd-metrics": "Recovery08.json",
   "slide-summary": "Sliding08.json",

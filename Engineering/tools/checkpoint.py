@@ -40,10 +40,11 @@ def fromdir(base,groups,skip=()):
    if f.name in skip or '__pycache__' in f.parts or f.name.startswith('.') or f.name.endswith('.tmp.cjs'):continue
    install(f)
 if 'app' in parts:
+ fromdir(app/'lab','**/*.rs **/*.wasm **/*.js **/*.cjs **/*.py **/*.sh **/*.json **/*.csv **/*.md **/*.wav **/*.diff **/*.psv')
  install(app/'docs/README.md','README.md')
  (out/'.gitignore').write_text('node_modules/\n__pycache__/\n*.pyc\n*.so\n*.pending.jpg\napex/build/play.html\napex/build/vehicles.js\napex/build/dist/\napex/cars/tmp/\napex/track/cache/\napex/release/\n.env*\n.DS_Store\n')
  fromdir(app/'docs','*.md *.csv *.json DynamicsSources*.txt')
- fromdir(app/'build','*.js *.cjs *.sh *.rs engine.wasm transport.wasm transport/Cargo.toml transport/Cargo.lock transport/src/*.rs *.json *.woff2 *-LICENSE index.html survey.txt swarf.webp models/credits.json env/* packed/*',{'vehicles.js'})
+ fromdir(app/'build','*.js *.cjs *.sh *.rs engine.wasm acoustics.wasm voice-bank.bin transport.wasm transport/Cargo.toml transport/Cargo.lock transport/src/*.rs *.json *.woff2 *-LICENSE index.html survey.txt swarf.webp models/credits.json env/* packed/*',{'vehicles.js'})
  fromdir(app/'tests','*.cjs *.js *.py *.rs')
  fromdir(app/'show','*.cjs *.in *.md report/*.json report/*.jpg')
  fromdir(app/'track','*.rs *.py *.cjs *.md *.cpp')
@@ -57,6 +58,7 @@ if 'candidates' in parts:
  fromdir(app/'road','revision06/*.glb textures/*r6.png textures/15.png textures/16.png')
  fromdir(app/'cars','revision06/*.glb textures/7-0-*.base textures/7-0-*.metal')
 if 'updates' in parts:
+ fromdir(app/'media/audio','**/*.mp3 **/*.json **/*.csv **/*.md')
  fromdir(app/'docs','*.md')
  fromdir(app/'tools','interval.cjs checkpoint.py')
  fromdir(app/'media/updates','*.jpg *.pdf')
