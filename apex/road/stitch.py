@@ -89,7 +89,8 @@ def stitch(b):
  b.add('Paint',v[used],n[used],index[f])
 def report(slot,stage):
  from audit import decode,batches
- doc,att=decode(root/stage/f'{slot}.glb')
+ from pathlib import Path
+ doc,att=decode(stage if isinstance(stage,Path) and stage.suffix=='.glb' else root/stage/f'{slot}.glb')
  rails=doc['asset']['extras']['roofRailJoin']
  paint=[(v,n,f)for k,m,v,n,f in batches(doc,att)if k=='Shell' and m=='Pearl base and lacquer']
  assert len(paint)==1
@@ -115,4 +116,3 @@ if __name__=='__main__':
   where=root.parent/'dev/road05'/dst/str(i)
   where.mkdir(exist_ok=True,parents=True)
   (where/'welded.json').write_text(json.dumps(inf,indent=2)+'\n')
-

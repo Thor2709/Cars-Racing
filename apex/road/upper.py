@@ -60,11 +60,21 @@ lights={
 def init(b):
  slot=b.slot
  x,y=np.asarray(crowns[slot],dtype='d').T
+ if slot==9 and b.revision>=6:
+  # Measure the base of the backlight jointly with the intercooler.
+  # The previous continuation of the roof cut through the upper grille.
+  x,y=np.float64([p for p in crowns[slot] if p[0]<=2709]+[
+   (2852.,1228.),(2970.,1197.),(3170.,1114.),(3360.,1028.),
+   (3500.,950.),(3560.,914.),(3620.,868.),(3707.,772.)]).T
  b.roofStart,b.roofEnd=x[0],x[-1]
  b.roof=CubicSpline(x,y,bc_type='natural')
  b.rail0,b.rail1,b.crown_drop,b.waist,b.bow,b.tuck,b.forward,b.aft,b.pivot=profile[slot]
  b.screens=openings[slot]
  layout=lights[slot]
+ if slot==9 and b.revision>=6:
+  b.screens=(b.screens[0],(2931.,3547.,.784,.721,58.,-17.,76.))
+  layout=[layout[0],[(2780.,1168.),(2915.,1141.),(3063.,1094.),(3261.,1014.),
+    (3310.,976.),(3292.,931.),(3173.,902.),(2922.,890.),(2691.,888.)]]
  if slot==14 and b.revision>=6:
   from bmw06 import daylight
   b.screens,layout=daylight(b.screens[0])

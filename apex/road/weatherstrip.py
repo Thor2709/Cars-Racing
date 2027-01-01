@@ -4,6 +4,7 @@ edge cycles by arc length on the same drawing. Connect successive events on
 those two lists, without replacing the original positions on either edge.
 """
 import shapely,json,sys
+from pathlib import Path
 from forms import *
 from collections import Counter
 def cycle(patch,line):
@@ -56,7 +57,7 @@ def close(b,skin,pane,boundary,label,name):
  b.windowJoints.append(dict(name=name,material=label,frame=a,pane=c,batch=coord))
 def inspect(slot,stage):
  from audit import batches,decode
- doc,get=decode(root/stage/f'{slot}.glb')
+ doc,get=decode(stage if isinstance(stage,Path) and stage.suffix=='.glb' else root/stage/f'{slot}.glb')
  pieces={mat:(v,f.astype(int)) for nm,mat,v,n,f in batches(doc,get) if nm=='Shell'}
  edges=doc['asset']['extras']['windowJoints']
  ids={}
@@ -94,4 +95,3 @@ if __name__=='__main__':
   folder.mkdir(parents=True,exist_ok=True)
   (folder/'windowJoints.json').write_text(json.dumps(rows,indent=1)+'\n')
   print(i,len(rows)//2,sum(q['count']for q in rows),[(q['name'],q['boundary'],len(q['unpaired']))for q in rows if q['unpaired']],flush=True)
-

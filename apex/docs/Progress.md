@@ -234,3 +234,7 @@ The first Volvo body went through a corner repair, trim, new optics, a glass and
 ### 1 January 2027 · 00:12 UTC · Holden SS V Redline Sportwagon
 
 The Holden now has a [race mesh and master](VFBody.md). Their 645,220 and 832,574 triangles include four rotating wheels, fixed calipers, separate light clusters and the estate tailgate. Both pass the glTF validator. Wheel clearance is about 7 mm on the Holden and 4 mm on the Volvo. The [10-camera study](VFContours.json) still shows roof and end differences. Neither estate is on the live selection grid yet.
+
+### 1 January 2027 · 00:39 UTC · Type 930 reflector, rear glass and lid
+
+The [930 rear comparison](Type930.md) now covers two exports and 34 studio pairs. The 4K master passed 196 lighting checks, with no reversed upper rear quarter triangles or unpaired window edges. The centre reflector error fell from 13.78 to 2.78 pixels. The quarter-view plate and spoiler regressed on the old camera. Keep both projections. Verify the headlights and upper body before integration.

@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 00:12 UTC
+## Development build 05 · 1 January, 00:39 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -310,6 +310,14 @@ The first [Red Hot Sportwagon](VFBody.md) uses a dedicated wagon profile and eig
 Across ten fixed camera estimates, 25 of 36 window outlines and 7 of 10 lamp outlines improved. The two body outlines averaged 15.526 px initially and 15.806 px after revision. Fitting physical handle recesses restored tyre coverage at the rear. The [published measurements](VFContours.json) include all regressions, intermediate versions, tyre coverage and brake checks. Studio lighting and the estimated red paint differ from the photographs. The car still needs optical work, verified running specifications, the LS3, cabin controls, lighting and race testing.
 
 The private Drive review pairs the photographs with actual renders. The public version shows meshes and outlines. The online game is still checkpoint 05. The complete ThreeJS ZIP and site update remain release tasks for each numbered checkpoint.
+
+### 1 January 2027 · 00:39 UTC · Type 930 reflector, rear glass and lid
+
+[Rear study](Type930.md) · [34 before and after views](../media/updates/2027-01-01-0046-09.jpg)
+
+The upright WLS now has the late red-on-red reflector, independently wired corner lamps, revised rear quarter panels, a lower backlight, rear wiper, narrow rubber spoiler, cooling grille, impact strip, lamp fasteners, shorter outlets and fictional UK-style plate. The first draft covered the grille. The later turn of the bodywork folded near the corners. Both faults have been addressed and the final exports passed the local geometry and light checks.
+
+With the cameras fixed, 30 of 34 master outlines and 31 of 34 race outlines improved. The master’s average edge distance fell from 14.56 to 4.13 pixels. All four remaining master regressions appear in one early oblique fit. The second fit remains separate. The [reference supplement](RoadReference06.json) adds 115 restricted-use Porsche views and records 26 exclusions. The front lamps and side trim still need work. Rear fog inserts remain passive. The site is still on 05.
 
 ## Checkpoint 01 · Historical record
 

@@ -8,6 +8,12 @@ from forms import *
 from scipy.sparse import csr_matrix
 from PIL import Image
 MATS={
+'Moulded letters':('ee1722',.151,.273,.98),
+'Fog well':('460207',.18,.52,.88),
+'Ruby':('8a030d',.196,.413,.83),
+'Ruby facets':('ec0d19',.189,.397,.8),
+'Anodized':('302d2c',.493,.82,.143),
+'Charcoal':('141415',.698,.09,.094),
 'Cobalt':('0c378b',.244,.42,.36),'Plate yellow':('ebac20',.38,.16,.24),
 'Red calliper':('bf2417',.313,.233,.413),
 'Gloss':('14171b',.204,.34,.48),
@@ -124,6 +130,13 @@ def export(b,path):
            15:(.282,.588,.964),16:(.287,.015,.951)}
    val=(b.spec['colour'],*finish[b.slot])
    name="Pearl base and lacquer"
+  elif b.slot==9 and b.revision>=6 and mat=='Lens':val=('ba0512',.172,.391,.94)
+  elif b.slot==9 and b.revision>=6 and mat=='Red glass':val=('c70a12',.105,.212,.97,.201)
+  elif b.slot==9 and b.revision>=6 and mat=='Amber glass':val=('f68a09',.12,.259,.91,.227)
+  elif b.slot==9 and b.revision>=6 and mat=='Clear':val=('becacf',.103,.149,.927,.138)
+  elif b.slot==9 and b.revision>=6 and mat=='Amber':val=('ef7912',.215,.524,.77)
+  elif b.slot==9 and b.revision>=6 and mat=='Dual':val=('a9000e',.18,.312,.95)
+  elif b.slot==9 and b.revision>=6 and mat=='Reverse':val=('d9dfdf',.173,.513,.676)
   elif mat in ('Lamp','Full beam') and b.slot==13:val=('131528',.114,.58,.51)
   elif mat=='Glass' and b.slot in (10,11):val=('496469',.126,.19,.85,.445)
   elif b.slot==16 and mat=='Bead':val=('d2cfca',.135,.64,.52)
@@ -156,7 +169,7 @@ def export(b,path):
    ex['KHR_materials_clearcoat']=dict(clearcoatFactor=extra[0],clearcoatRoughnessFactor=coat)
   if alpha<1:m.update(alphaMode='BLEND')
   if mat in ('Art','Letters','Gauges'):
-   p.update(baseColorTexture=texture(root/'textures'/f'{b.slot}.png',4096 if b.detail>1 else 2048))
+   p.update(baseColorTexture=texture(root/'textures'/f'{getattr(b,"atlas",b.slot)}.png',4096 if b.detail>1 else 2048))
    m.update(alphaMode='MASK',alphaCutoff=.43)
   if mat=='Gauges':
    m.update(emissiveFactor=[1.,.98,.89],emissiveTexture=p['baseColorTexture'])
@@ -193,6 +206,7 @@ def export(b,path):
    from contact import fit
    fit(b,parts)
   d['asset']['extras']['originalDeviationsMm']=b.before_mm
+  if hasattr(b,'quarterPatches'):d['asset']['extras']['quarterPatches']=b.quarterPatches
   if hasattr(b,'fittings'):d['asset']['extras']['fittingsMM']=b.fittings
   if hasattr(b,'press') or hasattr(b,'sideCuts'):
    def opening(info):

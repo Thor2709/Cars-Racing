@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 00:12 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 00:39 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -323,3 +323,8 @@ Complete The King’s registered views, side graphics, front numbers, wheels and
 - [x] Add five limited-use Holden wagon views after excluding three repeats and one small image. Finish and verify the two [workshop exports](VFBody.md) and 28 before-and-after comparisons. Preserve the full-body regressions.
 - [ ] Improve Holden end geometry, seals, steering travel and engine compartment. Validate the two estate powertrains. Keep the other seven road cars in the reference queue with priority for the Porsche red strip and lettering, lamp shape and detailed front hardware.
 - [ ] Continue circuit, driving, sound and deployment tasks. Maintain one review image for each road car or track changed in a review interval and one complete versioned ThreeJS archive per released checkpoint.
+
+#### 1 January 2027 · 00:39 UTC · Type 930 reflector, rear glass and lid
+
+- [x] Rebuild and inspect the 930 reflector and lamp bar, shortened tips, rear lid, spoiler, wiper and rear glass. Keep the [residuals](Type930.md).
+- [ ] Check the 930 upright headlights, fender crowns, front valance, glass, side inlets, mirrors and wheel faces. Retain passive rear fog elements until an independent switch is implemented. Continue with the 944 and Aston lamps and the track study.

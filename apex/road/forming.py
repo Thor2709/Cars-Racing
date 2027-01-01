@@ -95,6 +95,11 @@ tooling={
 def sections(b):
  x,centre,wing,width,ground=np.float64(stations[b.slot]).T
  x[0],x[-1]=b.nose,b.tail
+ if b.slot==9 and b.revision>=6:
+  centre[-5:]=[857.,823.,739.,642.,559.5]
+  wing[-5:]=[824.,777.,717.,630.,557.5]
+  width[-5:]=[1751.,1722.,1590.,1416.,1359.]
+  ground[-5:]=[217.,219.,226.,233.,244.]
  def fair(y,length):
   # The curvature penalty suppresses dents from round-off on pixel traces.
   # Convert once so evaluation is cheap at all subsequent tessellation rates.
@@ -131,6 +136,10 @@ def overhang(b,x,y,z):
  if b.slot==11:
   # The four light bowls and painted centre blank occupy the overhang.
   return x+f*(curl(a)+109.+28.*(1.-soften((y-531.)/141.)))-r*curl(c)
+ if b.slot==9 and b.revision>=6:
+  from type930 import setback,turn
+  span=clamp(np.abs(z)/np.maximum(radius,1.))
+  return x+f*curl(a)-turn(b,x)*setback(span)
  face={12:65.,13:63.,14:92.}.get(b.slot,0.)
  return x+f*(curl(a)+face)-r*(curl(c)+(34.+54.*q*q if b.slot==12 else 0.))
 
@@ -175,7 +184,14 @@ def bonnet(b,x,t):
   y-=tail*valley*7.
  u=clamp((a-b.spinewidth)/(1.-b.spinewidth))
  # The rolling shoulder joins the side panel at a vertical tangent.
- return y-b.shoulder_drop*(1.-np.sqrt(np.maximum(0.,1.-u*u)))
+ ys=y-b.shoulder_drop*(1.-np.sqrt(np.maximum(0.,1.-u*u)))
+ if b.slot==9 and b.revision>=6:
+  # The rear cut folds over the top of the corner lenses. The taper
+  # fades the conventional vertical shoulder as the fender turns in.
+  end=soften((x-3672.)/(b.tail-3672.))
+  flat=r-1.74*a*a+9.4*a**8-1.5*a**24
+  ys=lerp(ys,flat,end)
+ return ys
 
 def flank(b,x,y):
  x=clamp(x,b.nose,b.tail)
@@ -281,6 +297,10 @@ def top_sheet(b,X,T,side):
   grad=b.half(x[shoulder],1)
   sign=np.sign((got[:,2]*side).sum())
   n[shoulder]=P(-grad,0.,side)*sign
+ if b.slot==9 and b.revision>=6 and T[0]>=.54:
+  if not hasattr(b,'quarterPatches'):b.quarterPatches=[]
+  b.quarterPatches.append(dict(first=sum(len(p[0])for p in b.geo['Shell','Paint']),
+    start=int(np.searchsorted(X,3580.)),side=int(side),rows=len(T),columns=len(X)))
  b.sheet('Paint',g,[0,1,0],norm=n)
 
 
@@ -340,4 +360,3 @@ def bulkhead(b):
  b.sheet('Leather',p,[-1,0,0])
  b.tube('Suede',p[-1],7,7,axis=[1,0,0])
  b.sheet('Suede',np.stack([p[-1],p[-1]+[92,-9,0]]),[0,1,0])
-

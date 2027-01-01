@@ -120,5 +120,4 @@ def exterior(b):
   t-=.09*(1.-soften((x-b.nose)/(b.fa-b.nose)))
   m.seam('Shadow',np.c_[x,b.half(x)*t],1.92,1,17)
   u=np.linspace(b.wind[-1]+16,b.tail-19,24)
-  if idx!=8 and u[-1]>u[0]:m.seam('Shadow',np.c_[u,b.half(u)*(.675-.09*(u-u[0])/np.ptp(u))],1.91,1.4,16)
-
+  if idx!=8 and not (idx==9 and b.revision>=6) and u[-1]>u[0]:m.seam('Shadow',np.c_[u,b.half(u)*(.675-.09*(u-u[0])/np.ptp(u))],1.91,1.4,16)

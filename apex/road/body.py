@@ -7,6 +7,7 @@ from scipy.interpolate import PchipInterpolator,CubicSpline
 class Body(Forms):
  def __init__(self,slot,detail=1,revision=5):
   self.revision=revision
+  if slot==9 and revision>=6:self.atlas='9r6'
   super().__init__(slot,detail)
   self.a=slot-8
   self.spinewidth=[.817,.729,.789,.828,.77,.776,.824][self.a]
@@ -42,7 +43,9 @@ class Body(Forms):
   k=clamp((a-self.spinewidth)/(1-self.spinewidth))
   y-=self.shoulder_drop*(1.-np.sqrt(np.maximum(0.,1.-k*k)))
   return y
- def crown(self,x):return self.sash(clamp(x,self.nose,self.tail))-self.shoulder_drop
+ def crown(self,x):
+  if self.slot==9 and self.revision>=6:return self.hood(x,1.)
+  return self.sash(clamp(x,self.nose,self.tail))-self.shoulder_drop
  def underside(self,x):
   base=self.rock(clamp(x,self.nose,self.tail))
   for r,b,k in zip(self.arch,self.axles,self.rad):

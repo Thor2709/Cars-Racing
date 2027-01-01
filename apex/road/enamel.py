@@ -33,9 +33,11 @@ def trim(b,tag,surface,rect):
  if tag=='mBadge':return 55.,21.,2.7,'Bright'
  if tag=='mark':return 45.,16.,2.03,'Bright'
  if tag=='script':
+  if i==9 and b.revision>=6:return 129.,31.3,3.8,'Gloss'
   w,h,d={8:(183.,33.,4.3),9:(189.,34.,4.1),10:(83.,28.,3.),11:(97.,11.,.89),12:(110.,17.,2.6),14:(162.,28.,3.)}[i]
   return w,h,d,'Gloss' if i<10 else 'Bright'
  side=abs(surface[...,2].mean())>720
+ if i==9 and b.revision>=6:return 434.,26.5,.78,'Moulded letters'
  if i==9:return 593.,44.,.68,'Gloss'
  if i==14:return 135.,22.,2.72,'Bright'
  return (111.,6.7,.83,'Bright')if side else (418.,23.,3.,'Bright')
@@ -65,7 +67,7 @@ def contours(mask,extent,width,height):
 
 def fit(b,tag,g,rect):
  x,y,w,h=rect
- mask=np.uint8(sheet(b.slot)[y:y+h,x:x+w]>110)
+ mask=np.uint8(sheet(getattr(b,'atlas',b.slot))[y:y+h,x:x+w]>110)
  area=cv2.boundingRect(mask)
  l,t,sx,sy=area
  width,height,deep,trimMat=trim(b,tag,g,rect)

@@ -1,5 +1,13 @@
 # Source register and reuse
 
+## Late 930 and related Porsche galleries
+
+[Study and limitations](Type930.md) · [Exact measurements](Type930Study.json) · [Supplement](RoadReference06.json) · [Original catalogue](ReferenceLibrary.json)
+
+The main views are from the existing Collecting Cars series le89 and pr89r. The later independent checks include the [1987 blue 930](https://richmonds.com.au/portfolio/1987-porsche-930-turbo/), a [white 1985 example](https://richmonds.com.au/portfolio/1985-porsche-930-turbo/) and [a converted car](https://richmonds.com.au/portfolio/1987-porsche-930-turbo-coupe-manual/) for selected interior and fan details. Exclude the changed lights and bumpers. The additional 944 leads include a [1988 MY89](https://richmonds.com.au/portfolio/1988-porsche-944-turbo-2/) and [two](https://richmonds.com.au/portfolio/1989-porsche-944-turbo-2/) [1989 cars](https://richmonds.com.au/portfolio/1989-porsche-944-turbo/). Forty-seven 930 and 68 related 944 views passed feature review. The supplement records the limits for each image. See manifests 111, 112 and 113.
+
+The public package includes the hand measurements, geometry, new artwork, references and comparisons of the 3D models. Private comparison sheets include third-party reference photography. The project makes no grant of rights over those photographs.
+
 ## Models
 
 The game uses eight source files supplied for this project. Each source model carries an attribution in [credits.json](../build/models/credits.json) with its exact name, creator profile, original URL and stated CC BY 4.0 licence. Most are by DinseyPixarCarsModels. The King is credited to zairiq-123. The licence covers the contributions its author can grant. The fictional characters, liveries, likenesses, brands and film images remain subject to their respective rights. This report does not grant permission to reuse third-party characters or trademarks. The project is unofficial.

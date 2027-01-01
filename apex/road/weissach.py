@@ -379,7 +379,8 @@ def flat_six(b):
   b.ball('Gloss',p,[24,14,33],12,7)
   f.plaque('Shadow',rect(514*sg,278,196,85,12),10.5,2.,5.,'Paint')
   chamber(b,f,'Fog lamp',512*sg,279,157,64,14.,8,14,'Steel')
-  bellows(b,sg,True);bellows(b,sg,False)
+  bellows(b,sg,True)
+  if b.revision<6:bellows(b,sg,False)
   # Curved metal returns behind the strip.
   b.box('Paint',[375,424,sg*693],[202,145,92],31.,cuts=3)
   b.box('Rubber',[349,413,sg*692],[63,31,113],8.)
@@ -391,8 +392,12 @@ def flat_six(b):
  for sg in [-1,1]:
   b.box('Rubber',P(32.,337.,sg*187.),[52.,113.,93.],6.)
   b.box('Steel',P(57.,337.,sg*187.),[52.,71.,19.],6.)
- turbo_rear(b)
- tea_tray(b)
+ if b.revision>=6:
+  from type930 import rear
+  rear(b)
+ else:
+  turbo_rear(b)
+  tea_tray(b)
 def turbo_rear(b):
  # Upper and lower faces of the light cassettes wrap round to the
  # rear quarter seam. The outer lens is visible in a strict side view.

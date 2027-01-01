@@ -54,7 +54,7 @@ if 'app' in parts:
  fromdir(app/'road','*.cjs *.mjs *.py *.js *.json *.rs *.csv *.md p2-cameras.txt p2-cross.txt *.glsl src/* matches/*.json')
  fromdir(root/'Zandvoort','*.txt')
 if 'candidates' in parts:
- fromdir(app/'road','revision06/*.glb textures/15.png textures/16.png')
+ fromdir(app/'road','revision06/*.glb textures/9r6.png textures/15.png textures/16.png')
  fromdir(app/'cars','revision06/*.glb textures/7-0-*.base textures/7-0-*.metal')
 if 'updates' in parts:
  fromdir(app/'docs','*.md')

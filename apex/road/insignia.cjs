@@ -23,7 +23,7 @@ function patch(key,content,w,h){
 }
 function plate(key,name,x){
  const uk=x>=2&&x<=5,black=x===2;
- const bg=black?K:uk&&key==='back'?'#ffc428':W,fg=black?S:K;
+ const bg=black?K:(uk||x===1&&process.env.APEX_COACHWORK==='6')&&key==='back'?'#ffc428':W,fg=black?S:K;
  let s=rect(1,1,518,106,fg,9)+rect(3,3,514,102,bg,8);
  if(x===6){
    s+=rect(4,4,42,100,"#0b4491",5)+title(26,91,"D",28,W);
@@ -76,6 +76,21 @@ function turbo(){
  // Joined, sloped strokes on the 944 and 930 lids.
  const p='M99 145H277M212 69L114 265Q100 302 155 302H194Q224 301 262 252L319 144L254 269Q244 300 281 302H330Q366 300 398 268L461 144L397 264Q376 307 443 301L494 299L574 145L543 209Q604 143 678 145H722 M854 53L742 262Q719 303 784 302H848C942 300 992 146 908 146H860Q834 147 797 176M1196 207Q1216 145 1149 145H1124C1036 144 965 302 1060 302H1096C1162 302 1193 236 1196 207ZM1610 88Q1560 56 1464 84C1367 112 1401 160 1468 183C1610 232 1483 343 1305 282';
  return '<g transform="translate(250 11) scale(1.18 1)"><path d="'+p+'" fill="none" stroke="#131516" stroke-width="43" stroke-linejoin="round" stroke-linecap="round"/></g>';
+}
+// Late impact bumper reflector. The seven characters share a wide
+// rectangular construction and the end stroke is part of the small R.
+// Coordinates follow the red-on-red panel visible in pr89r-028.
+function reflectorLegend(){
+ const g=[
+  'M0 40V0H70Q79 0 79 9V18Q79 27 70 27H9V40ZM9 9V18H68Q70 18 70 16V11Q70 9 68 9Z',
+  'M10 0H68Q78 0 78 10V30Q78 40 68 40H10Q0 40 0 30V10Q0 0 10 0ZM11 9Q9 9 9 11V29Q9 31 11 31H67Q69 31 69 29V11Q69 9 67 9Z',
+  'M0 40V0H68Q78 0 78 10V17Q78 24 72 25Q78 29 78 40H69Q69 27 59 27H9V40ZM9 9V18H67Q69 18 69 16V11Q69 9 67 9Z',
+  'M78 0V9H11Q9 9 9 11V14Q9 16 11 16H68Q78 16 78 26V30Q78 40 68 40H0V31H67Q69 31 69 29V26Q69 24 67 24H10Q0 24 0 14V10Q0 0 10 0Z',
+  'M78 0V9H12Q9 9 9 12V28Q9 31 12 31H78V40H10Q0 40 0 30V10Q0 0 10 0Z',
+  'M0 0H9V15.5H69V0H78V40H69V24.5H9V40H0Z',
+  'M0 0H78V9H9V16H78V24H9V31H78V40H0Z'
+ ];
+ return '<g transform="translate(36 16) scale(6.513 6.5)">'+g.map((p,i)=>'<path transform="translate('+(i*88.3)+' 0)" fill-rule="evenodd" fill="#dc1322" d="'+p+'"/>').join('')+'</g>';
 }
 function roundel(){
  let s=circ(256,256,239,K,W,11)+circ(256,256,147,W,W,4);
@@ -144,16 +159,21 @@ function dial(i,r){
  return patch(r?'rotor':'dial',s,1000,1000);
 }
 async function one(i){
+ const late=i===1&&process.env.APEX_COACHWORK==='6';
  let car=cars[i],tyre=car.tyres,px=['944 TURBO S','930 TURBO S','DB 5','V8 1977','V8 2005','VANTAGE','M 730 D'][i],script=['turbo S','turbo S','DB5','V8 Vantage','V8 VANTAGE','V A N T A G E','730d'][i];
  let letters=['P O R S C H E','P O R S C H E','ASTON MARTIN','ASTON MARTIN','ASTON MARTIN','ASTON MARTIN','xDrive'][i];
  let a=plate('front',px,i)+plate('back',px,i)+stamp('hub',i,true)+stamp('crest',i)+dial(i,false)+dial(i,true);
  let font=i===2?serif:sans;
  let size=[227,227,253,202,183,185,246][i],ital=i<4;
  let o=i<2?turbo():title(1200,300,script,size,W,i===6?600:700,font,2,ital||i===6?'italic':'normal');
+ if(late){
+   // The LE photographed rear lid carries the joined turbo script alone.
+   o=o.replace(/M1610 88[^"]*/,'');
+ }
  a+=patch('script',o,2400,412);
  a+=patch('mark',title(600,262,i===6?'M':i<2?'S':'V8',238,W,700,sans,4,'italic'),1200,340);
  let clr=i===1?K:W;
- a+=patch('lettering',title(2016,213,letters,220,clr,i===5?500:700,sans,i===6?5:58,i===6?'italic':'normal'),4032,292);
+ a+=patch('lettering',late?reflectorLegend():title(2016,213,letters,220,clr,i===5?500:700,sans,i===6?5:58,i===6?'italic':'normal'),4032,292);
  for(const [k,key] of [[0,'frontTyre'],[3,'rearTyre']]){
    const rubber=tyre[k]+' / '+tyre[k+1]+' R '+tyre[k+2];
    a+=patch(key,title(998,228,rubber,196,'#4a4846',700,sans,19),1996,306);
@@ -177,9 +197,8 @@ async function one(i){
  } else diagram=title(756,244,'P  R  N  D',163,W,500,sans,2);
  a+=patch('hand',diagram,1512,392);
  let buf=Buffer.from('<svg width="4096" height="4096" xmlns="http://www.w3.org/2000/svg">'+a+'</svg>');
- const file='textures/'+car.id+'.png';
+ const file='textures/'+car.id+(late?'r6':'')+'.png';
  await sharp(buf).png().toFile(file+'.writing');
  fs.renameSync(file+'.writing',file);
 }
 (async()=>{fs.mkdirSync('textures',{recursive:true});fs.writeFileSync('uv.json.writing',JSON.stringify(slots,null,1)+'\n');fs.renameSync('uv.json.writing','uv.json');for(let i=0;i<7;i++)if(process.argv.length<3||process.argv.slice(2).includes(String(i+8)))await one(i)})().catch(e=>{console.error(e);process.exitCode=1})
-
