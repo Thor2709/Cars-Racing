@@ -47,7 +47,7 @@
     "cgHeight": 0.472,
     "freqF": 1.63,
     "freqR": 1.79,
-    "grip": 1.09,
+    "grip": 1.081,
     "rolling": 0.015,
     "torqueSamples": [
       [
@@ -83,7 +83,7 @@
         0
       ]
     ],
-    "traction": 0.912,
+    "traction": 0.955,
     "converter": false
   },
   {
@@ -485,7 +485,7 @@
     "cgHeight": 0.467,
     "freqF": 1.87,
     "freqR": 1.98,
-    "grip": 1.231,
+    "grip": 1.135,
     "rolling": 0.013,
     "torqueSamples": [
       [
@@ -525,7 +525,7 @@
         0
       ]
     ],
-    "traction": 1.16,
+    "traction": 1.073,
     "converter": true
   },
   {
@@ -579,7 +579,7 @@
     "cgHeight": 0.562,
     "freqF": 1.32,
     "freqR": 1.46,
-    "grip": 1.03,
+    "grip": 1.137,
     "rolling": 0.013,
     "torqueSamples": [
       [
@@ -619,7 +619,7 @@
         0
       ]
     ],
-    "traction": 0.889,
+    "traction": 1.091,
     "converter": true
   },
   {
@@ -783,7 +783,7 @@
     "cgHeight": 0.538,
     "freqF": 1.62,
     "freqR": 1.68,
-    "grip": 1.133,
+    "grip": 1.121,
     "rolling": 0.013,
     "torqueSamples": [
       [
@@ -835,6 +835,6 @@
         0
       ]
     ],
-    "traction": 0.946
+    "traction": 0.98
   }
 ]

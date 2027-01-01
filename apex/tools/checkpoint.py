@@ -62,6 +62,7 @@ if 'updates' in parts:
  fromdir(app/'media/updates','*.jpg *.pdf')
  fromdir(app/'media/road/06','*.jpg *.svg *.md')
  fromdir(app/'media/race/06','*.jpg *.png *.json *.md')
+ fromdir(app/'media/race/07','*.jpg *.png *.json *.md')
  fromdir(app/'media/film/06','**/*.jpg **/*.json **/*.md')
  fromdir(app/'media/track/06','**/*.jpg **/*.png **/*.json **/*.md')
 if 'details' in parts:

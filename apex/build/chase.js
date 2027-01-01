@@ -4,8 +4,7 @@ import * as T from "three";
 
 const V=T.Vector3,{clamp,damp,smoothstep,lerp,degToRad,radToDeg}=T.MathUtils;
 const up=new V(0,1,0),unit=new V(),axis=new V(),binormal=new V(),centre=new V(),focus=new V(),eye=new V(),forward=new V(),reverse=new V(),u=new V(),offset=new V();
-const deck=[1.06,1.52,1.29,1.38,1.12,1.04,1.35,1.08,1.01,1.01,1.12,1.08,1.01,.99,1.16];
-const nose=[2.35,2.02,2.21,2.3,2.31,2.24,2.32,2.43,2.04,2.05,2.12,2.31,2.17,2.25,2.44];
+import {cameras} from "./views";
 export const angles=["Chase","Close","Bonnet","Bumper","Front","Aerial","Driver"];
 // Exact step of a critically damped spring, stable across refresh rates.
 class Spring{
@@ -80,8 +79,8 @@ export function chase(w){
       requested=conf.fov+4+(conf.dynamic?fast*4.5:0);
    }else if(low&&!back){
       const bonnet=mode===2;
-      const cameraH=bonnet?deck[id]-.64*jounce+.51*tilt:.475;
-      const longitudinal=bonnet?Math.min(nose[id]-0.45,id===3?1.64:1.12):nose[id]+.38;
+      const cameraH=bonnet?cameras[id].deck-.64*jounce+.51*tilt:.475;
+      const longitudinal=bonnet?Math.min(cameras[id].nose-0.45,id===3?1.64:1.12):cameras[id].nose+.38;
       eye.copy(centre).addScaledVector(axis,longitudinal).addScaledVector(f.u,cameraH+.025*inertia);
       focus.copy(eye).addScaledVector(forward,19).addScaledVector(f.u,-.67+inertia*(tilt*6.2-.14*lon));
       u.lerp(f.u,bonnet?.69:.44).addScaledVector(binormal,-inertia*.23*s[9]).normalize();
@@ -94,7 +93,7 @@ export function chase(w){
       const sign=front&&!back?-1:1;
       const chaseScale=close?.776:1.;
       const radius=(conf.distance/100)*chaseScale;
-      const boom=(6.73+(nose[id]-2.25)*.66+fast*.68+.31*lon*inertia)*radius;
+      const boom=(6.73+(cameras[id].nose-2.25)*.66+fast*.68+.31*lon*inertia)*radius;
       const extra=id===2?.6:id===1?.34:id===3?.13:0;
       const lift=(close?1.93:2.5)+extra+.13*fast+conf.lift/100-.09*lon*inertia;
       offset.copy(reverse).multiplyScalar(sign*boom).addScaledVector(binormal,-inertia*.22*g);

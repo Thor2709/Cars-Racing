@@ -1,7 +1,9 @@
+import {validateCameras} from "./views";
 import * as T from "three";
 import {indicator} from "./lamps";
 import {engineSound} from "./engine-sound";
-import {setup,pace} from "./setup";
+import {applySurface,conditions} from "./surface";
+import {setup,pace,wheelPages} from "./setup";
 import {chase,angles} from "./chase";
 import {instrumentsInRace,fmt,gamepad} from "./inrace";
 import {reflectionsOnCircuit} from "./reflection";
@@ -65,14 +67,16 @@ async function run() {
     last = performance.now(),
     sound = false,
     audio;
+  validateCameras(w.catalogue_len());
   const camera=chase(w),driveHUD=instrumentsInRace(w,state,drives,specs);
   const padState=new Array(20).fill(false);
   let cameraDt=0,lookBack=false,look=0,gas=0,stop=0,steer=0,boost=0,hand=false,reversing=false;
   let adaptive=1,frameSeconds=0,frameCount=0,framesShown=0;
   const settings=setup(w,{
-    racing:()=>mode==="race",before(){releaseControls();},after(){dirty=true;last=performance.now();},
+    vehicle:()=>chosen,racing:()=>mode==="race",before(){releaseControls();},after(){dirty=true;last=performance.now();},
     changed(key,val){
       if(key==="time")setHour(val);
+      if(mode==="menu"&&["surface","frontKpa","rearKpa"].includes(key))applySurface(w,prefs);
       if(key==="lamps")inspect.lights=val-1;
       if(key==="audio"&&sound!==val)toggleSound();
       if(key==="angle")view=val;
@@ -83,6 +87,20 @@ async function run() {
     }
   });
   const {prefs}=settings;
+  const trackSwitch=()=>{
+    if(mode==="menu"&&!staging)settings.set("surface",(prefs.surface+1)%conditions.length);
+  };
+  $("surface").onclick=trackSwitch;
+  function cycleWheel(hide=true){
+    if(mode!=="race")return;
+    if(!prefs.telemetry)settings.set("telemetry",true);
+    else if(hide&&prefs.channel+1===wheelPages.length){
+      settings.set("channel",0);
+      settings.set("telemetry",false);
+    }else settings.set("channel",(prefs.channel+1)%wheelPages.length);
+    if(prefs.telemetry)driveHUD.announce(wheelPages[prefs.channel]);
+  }
+  $("wheelPage").onclick=e=>{e.currentTarget.blur();cycleWheel(false)};
   high=prefs.quality!==2;
   if(reviewMode&&location.search.includes("quick")){prefs.quality=2;high=false;}
   const m = $("map").getContext("2d");
@@ -121,6 +139,7 @@ async function run() {
   });
   w.reset(L);
   const updateWorld=await courseTask;
+  applySurface(w,prefs);
   const cast=contact(scene);
   const shades=widerShadows(renderer,grounds,weather);
   const mirrors=reflectionsOnCircuit(renderer,scene,grounds);
@@ -170,7 +189,7 @@ async function run() {
       (el, i) => (el.hidden = group.groupId(i) !== group.groupId(chosen)),
     );
     $("switch").title="Next group · "+group.next(chosen)[0];
-    w.reset(L);
+    w.reset(L);applySurface(w,prefs);
     state[0][0] = -40;
     state[0][1] = -2.13;
     anim = 0;
@@ -392,7 +411,7 @@ async function run() {
     time = acc = 0;
     paused = false;
     w.distance_laps(prefs.laps,pace[prefs.strength]);
-    w.reset(L);last=performance.now();
+    w.reset(L);applySurface(w,prefs);last=performance.now();
     $("menu").hidden = $("overlay").hidden = true;
     $("hud").hidden = false;
     hud();
@@ -508,6 +527,7 @@ async function run() {
     }
     if (mode === "menu") {
       if(k==="KeyI")inspect.enter();
+      if(k==="KeyB"&&!e.repeat)trackSwitch();
       if(k==="KeyD"&&!e.ctrlKey&&!e.metaKey)group.show();
       if(k==="KeyX")$("mixed").click();
       if (k === "ArrowLeft" || k === "ArrowRight")
@@ -516,6 +536,7 @@ async function run() {
     } else {
       if (k === "Escape" || k === "KeyP") modal();
       if(k==="KeyC")nextView();
+      if(k==="KeyY"&&!e.repeat)cycleWheel();
       if(k==="KeyF")recover();
       if(k==="Space")changeAuto();
       if (k === "KeyR") race(auto);

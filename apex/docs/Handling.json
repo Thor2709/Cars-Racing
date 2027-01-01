@@ -1,361 +1,361 @@
 [
   {
     "id": 0,
-    "reverse": -32.97,
+    "reverse": -32.84,
     "msToPoint02RadAt90": 108.33,
     "responseG": 0.5,
     "abs": {
-      "metres": 26.96,
-      "modulations": 820,
+      "metres": 25.83,
+      "modulations": 846,
       "locked": 0
     },
     "unassisted": {
-      "metres": 30.96,
+      "metres": 30.81,
       "modulations": 0,
-      "locked": 886
+      "locked": 890
     },
     "tractionControl": {
-      "peakSlip": 0.07,
-      "trims": 0
+      "peakSlip": 0.055,
+      "trims": 6
     },
     "fullPower": {
-      "peakSlip": 0.07,
+      "peakSlip": 0.055,
       "trims": 0
     }
   },
   {
     "id": 1,
-    "reverse": -33.06,
+    "reverse": -32.92,
     "msToPoint02RadAt90": 116.67,
-    "responseG": 0.4,
+    "responseG": 0.37,
     "abs": {
-      "metres": 28.41,
-      "modulations": 650,
+      "metres": 26.94,
+      "modulations": 885,
       "locked": 0
     },
     "unassisted": {
-      "metres": 31.49,
+      "metres": 31.61,
       "modulations": 0,
-      "locked": 891
+      "locked": 924
     },
     "tractionControl": {
-      "peakSlip": 0.068,
+      "peakSlip": 0.049,
       "trims": 0
     },
     "fullPower": {
-      "peakSlip": 0.068,
+      "peakSlip": 0.049,
       "trims": 0
     }
   },
   {
     "id": 2,
-    "reverse": -32.91,
+    "reverse": -32.81,
     "msToPoint02RadAt90": 108.33,
     "responseG": 0.5,
     "abs": {
-      "metres": 26.76,
-      "modulations": 807,
+      "metres": 25.69,
+      "modulations": 842,
       "locked": 0
     },
     "unassisted": {
-      "metres": 30.62,
+      "metres": 30.5,
       "modulations": 0,
-      "locked": 874
+      "locked": 880
     },
     "tractionControl": {
-      "peakSlip": 0.069,
-      "trims": 0
+      "peakSlip": 0.056,
+      "trims": 6
     },
     "fullPower": {
-      "peakSlip": 0.069,
+      "peakSlip": 0.056,
       "trims": 0
     }
   },
   {
     "id": 3,
-    "reverse": -33.16,
+    "reverse": -32.89,
     "msToPoint02RadAt90": 100,
-    "responseG": 0.49,
+    "responseG": 0.46,
     "abs": {
-      "metres": 27.72,
-      "modulations": 831,
+      "metres": 26.46,
+      "modulations": 868,
       "locked": 0
     },
     "unassisted": {
-      "metres": 31.69,
+      "metres": 31.55,
       "modulations": 0,
       "locked": 912
     },
     "tractionControl": {
-      "peakSlip": 0.073,
-      "trims": 0
+      "peakSlip": 0.056,
+      "trims": 8
     },
     "fullPower": {
-      "peakSlip": 0.073,
+      "peakSlip": 0.056,
       "trims": 0
     }
   },
   {
     "id": 4,
-    "reverse": -33.18,
+    "reverse": -32.91,
     "msToPoint02RadAt90": 100,
-    "responseG": 0.52,
+    "responseG": 0.54,
     "abs": {
-      "metres": 26.97,
-      "modulations": 850,
+      "metres": 25.75,
+      "modulations": 840,
       "locked": 0
     },
     "unassisted": {
-      "metres": 31.25,
+      "metres": 31.24,
       "modulations": 0,
-      "locked": 899
+      "locked": 904
     },
     "tractionControl": {
-      "peakSlip": 0.073,
-      "trims": 0
+      "peakSlip": 0.055,
+      "trims": 8
     },
     "fullPower": {
-      "peakSlip": 0.073,
+      "peakSlip": 0.055,
       "trims": 0
     }
   },
   {
     "id": 5,
-    "reverse": -33,
+    "reverse": -32.98,
     "msToPoint02RadAt90": 108.33,
-    "responseG": 0.48,
+    "responseG": 0.45,
     "abs": {
-      "metres": 27.29,
-      "modulations": 818,
+      "metres": 26.12,
+      "modulations": 859,
       "locked": 0
     },
     "unassisted": {
-      "metres": 31.24,
+      "metres": 31.21,
       "modulations": 0,
-      "locked": 899
+      "locked": 912
     },
     "tractionControl": {
-      "peakSlip": 0.07,
+      "peakSlip": 0.052,
       "trims": 0
     },
     "fullPower": {
-      "peakSlip": 0.07,
+      "peakSlip": 0.052,
       "trims": 0
     }
   },
   {
     "id": 6,
-    "reverse": -33.17,
+    "reverse": -33.18,
     "msToPoint02RadAt90": 91.67,
-    "responseG": 0.55,
+    "responseG": 0.44,
     "abs": {
-      "metres": 27.13,
-      "modulations": 850,
+      "metres": 25.89,
+      "modulations": 864,
       "locked": 0
     },
     "unassisted": {
-      "metres": 31.44,
+      "metres": 31.09,
       "modulations": 0,
-      "locked": 905
+      "locked": 910
     },
     "tractionControl": {
-      "peakSlip": 0.08,
+      "peakSlip": 0.056,
       "trims": 0
     },
     "fullPower": {
-      "peakSlip": 0.08,
+      "peakSlip": 0.056,
       "trims": 0
     }
   },
   {
     "id": 7,
-    "reverse": -33.17,
+    "reverse": -33.05,
     "msToPoint02RadAt90": 100,
     "responseG": 0.51,
     "abs": {
-      "metres": 27,
-      "modulations": 841,
+      "metres": 25.84,
+      "modulations": 850,
       "locked": 0
     },
     "unassisted": {
-      "metres": 31.24,
+      "metres": 31.36,
       "modulations": 0,
-      "locked": 902
+      "locked": 912
     },
     "tractionControl": {
-      "peakSlip": 0.073,
-      "trims": 0
+      "peakSlip": 0.054,
+      "trims": 8
     },
     "fullPower": {
-      "peakSlip": 0.073,
+      "peakSlip": 0.054,
       "trims": 0
     }
   },
   {
     "id": 8,
-    "reverse": -27.58,
+    "reverse": -29.64,
     "msToPoint02RadAt90": 116.67,
-    "responseG": 0.35,
+    "responseG": 0.34,
     "abs": {
-      "metres": 33.06,
-      "modulations": 1161,
+      "metres": 30.72,
+      "modulations": 1044,
       "locked": 0
     },
     "unassisted": {
-      "metres": 38.19,
+      "metres": 41.85,
       "modulations": 0,
-      "locked": 1137
+      "locked": 1272
     },
     "tractionControl": {
-      "peakSlip": 0.11,
-      "trims": 516
+      "peakSlip": 0.434,
+      "trims": 478
     },
     "fullPower": {
-      "peakSlip": 9.331,
+      "peakSlip": 10.579,
       "trims": 0
     }
   },
   {
     "id": 9,
-    "reverse": -31.8,
+    "reverse": -31.89,
     "msToPoint02RadAt90": 125,
-    "responseG": 0.32,
+    "responseG": 0.29,
     "abs": {
-      "metres": 30.32,
-      "modulations": 978,
+      "metres": 29.36,
+      "modulations": 979,
       "locked": 0
     },
     "unassisted": {
-      "metres": 34.11,
+      "metres": 36.31,
       "modulations": 0,
-      "locked": 1003
+      "locked": 1080
     },
     "tractionControl": {
-      "peakSlip": 0.109,
-      "trims": 4
+      "peakSlip": 0.067,
+      "trims": 0
     },
     "fullPower": {
-      "peakSlip": 0.112,
+      "peakSlip": 0.067,
       "trims": 0
     }
   },
   {
     "id": 10,
-    "reverse": -24.89,
+    "reverse": -25.62,
     "msToPoint02RadAt90": 125,
-    "responseG": 0.27,
+    "responseG": 0.21,
     "abs": {
-      "metres": 34.78,
-      "modulations": 1224,
+      "metres": 34.11,
+      "modulations": 1176,
       "locked": 0
     },
     "unassisted": {
-      "metres": 40.32,
+      "metres": 47.18,
       "modulations": 0,
-      "locked": 1214
+      "locked": 1457
     },
     "tractionControl": {
-      "peakSlip": 0.111,
-      "trims": 530
+      "peakSlip": 0.386,
+      "trims": 508
     },
     "fullPower": {
-      "peakSlip": 9.808,
+      "peakSlip": 13.084,
       "trims": 0
     }
   },
   {
     "id": 11,
-    "reverse": -29.01,
+    "reverse": -29.7,
     "msToPoint02RadAt90": 116.67,
-    "responseG": 0.33,
+    "responseG": 0.26,
     "abs": {
       "metres": 29.29,
-      "modulations": 998,
+      "modulations": 988,
       "locked": 0
     },
     "unassisted": {
-      "metres": 33.91,
+      "metres": 38.39,
       "modulations": 0,
-      "locked": 1000
+      "locked": 1155
     },
     "tractionControl": {
-      "peakSlip": 0.111,
-      "trims": 486
+      "peakSlip": 0.204,
+      "trims": 431
     },
     "fullPower": {
-      "peakSlip": 11.056,
+      "peakSlip": 14.774,
       "trims": 0
     }
   },
   {
     "id": 12,
-    "reverse": -32.23,
+    "reverse": -32.71,
     "msToPoint02RadAt90": 108.33,
-    "responseG": 0.41,
+    "responseG": 0.4,
     "abs": {
-      "metres": 29.19,
-      "modulations": 1012,
+      "metres": 28.56,
+      "modulations": 972,
       "locked": 0
     },
     "unassisted": {
-      "metres": 34.94,
+      "metres": 36.98,
       "modulations": 0,
-      "locked": 1038
+      "locked": 1116
     },
     "tractionControl": {
-      "peakSlip": 0.111,
-      "trims": 255
+      "peakSlip": 0.125,
+      "trims": 42
     },
     "fullPower": {
-      "peakSlip": 1.432,
+      "peakSlip": 0.159,
       "trims": 0
     }
   },
   {
     "id": 13,
-    "reverse": -33.36,
-    "msToPoint02RadAt90": 100,
-    "responseG": 0.45,
+    "reverse": -33.19,
+    "msToPoint02RadAt90": 108.33,
+    "responseG": 0.41,
     "abs": {
-      "metres": 25.05,
-      "modulations": 557,
+      "metres": 28.54,
+      "modulations": 964,
       "locked": 0
     },
     "unassisted": {
-      "metres": 29.14,
+      "metres": 36.63,
       "modulations": 0,
-      "locked": 837
+      "locked": 1102
     },
     "tractionControl": {
-      "peakSlip": 0.112,
-      "trims": 522
+      "peakSlip": 0.458,
+      "trims": 536
     },
     "fullPower": {
-      "peakSlip": 8.982,
+      "peakSlip": 13.015,
       "trims": 0
     }
   },
   {
     "id": 14,
-    "reverse": -32.84,
-    "msToPoint02RadAt90": 108.33,
-    "responseG": 0.35,
+    "reverse": -33.03,
+    "msToPoint02RadAt90": 100,
+    "responseG": 0.37,
     "abs": {
-      "metres": 36.47,
-      "modulations": 1287,
+      "metres": 27.4,
+      "modulations": 920,
       "locked": 0
     },
     "unassisted": {
-      "metres": 42.31,
+      "metres": 34.56,
       "modulations": 0,
-      "locked": 1286
+      "locked": 1024
     },
     "tractionControl": {
-      "peakSlip": 0.11,
-      "trims": 375
+      "peakSlip": 0.344,
+      "trims": 76
     },
     "fullPower": {
-      "peakSlip": 4.213,
+      "peakSlip": 1.462,
       "trims": 0
     }
   }

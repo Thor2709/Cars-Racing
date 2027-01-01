@@ -1,3 +1,4 @@
+import {wetRoad} from "./surface";
 import {signage,sampleInk} from './signage';
 import {landTone,seabed,beach} from "./coast";
 import {apronCode,pitGround,serviceCourt} from "./apron";
@@ -401,7 +402,7 @@ const shader=/*glsl*/`
  float beachDistance=xyzShore;
  beyond=mix(beyond,vec3(.51,.452,.335),.755*(1.-smoothstep(24.,116.,beachDistance)));
  tint=mix(tint,beyond,fadeOut);
- diffuseColor.rgb=tint;
+ diffuseColor.rgb=tint*mix(vec3(1.),vec3(.59,.65,.72),wetApron*mix(.31,1.,sealed)*(1.-shore));
 `;
 function groundMaterial(cover,thatch,shingle,roughSoil,paving,ecology,ortho,summerPhoto,signs){
  const m=new T.MeshStandardMaterial({color:0xffffff});
@@ -409,11 +410,11 @@ function groundMaterial(cover,thatch,shingle,roughSoil,paving,ecology,ortho,summ
  m.userData.road=true;
  m.customProgramCacheKey=()=>"dune";
  m.onBeforeCompile=s=>{
-   Object.assign(s.uniforms,{fascia:{value:signs},photo:{value:summerPhoto},ortho:{value:ortho},cover:{value:cover},ecology:{value:ecology},thatch:{value:thatch},shingle:{value:shingle},roughSoil:{value:roughSoil},paving:{value:paving}});
+   Object.assign(s.uniforms,{wetApron:wetRoad,fascia:{value:signs},photo:{value:summerPhoto},ortho:{value:ortho},cover:{value:cover},ecology:{value:ecology},thatch:{value:thatch},shingle:{value:shingle},roughSoil:{value:roughSoil},paving:{value:paving}});
    s.vertexShader=vary+"attribute float shoreDist;attribute float margin;attribute vec4 laneStation;\n"+s.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nxyzShore=shoreDist;fieldXZ=vec3(position.xz,margin);localGround=laneStation;");
-   s.fragmentShader=vary+sampleInk+apronCode+"uniform sampler2D photo,ortho,cover,ecology,thatch,shingle,roughSoil,paving;\n"+landTone+s.fragmentShader
+   s.fragmentShader=vary+sampleInk+apronCode+"uniform float wetApron;uniform sampler2D photo,ortho,cover,ecology,thatch,shingle,roughSoil,paving;\n"+landTone+s.fragmentShader
     .replace("#include <map_fragment>",shader)
-    .replace("#include <roughnessmap_fragment>","float roughnessFactor=mix(.936-.156*sealed,.181+.35*highcover,shore);")
+    .replace("#include <roughnessmap_fragment>","float roughnessFactor=mix(.936-(.156+.431*wetApron)*sealed,.181+.35*highcover,shore);")
     .replace("#include <normal_fragment_maps>",`
      vec3 rippleN=mat3(viewMatrix)*vec3(detail.x,0.,detail.y);
      normal=normalize(normal+rippleN);

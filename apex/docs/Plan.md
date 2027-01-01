@@ -1,18 +1,21 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 07:40 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 09:24 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
-[Checkpoint 06 G](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 17 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
+[Checkpoint 07 A](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 17 cars, seven opponents, one to 72 laps and three surface presets and four lighting choices. **B** changes tarmac before the start. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
 
-## Next priority · Driving physics
+## Current priority · Driving physics and validation
 
-- [ ] Audit the 06 G Rust forces, units, integration, aids and telemetry against published models and available vehicle data. Keep the evidence, assumptions and test conditions.
-- [ ] Run identical tests before and after. Start with tyres, tarmac, combined slip, load sensitivity, temperature, surface texture, kerbs, grip changes and very low speeds.
-- [ ] Validate brake balance, ABS, transients and stopping. Check pitch, roll, wheel loads, dampers, bumps, airborne recovery and road banking.
-- [ ] Review speed-dependent drag, balance, lift and ride-height response. Recheck acceleration, steering, yaw, two-axle traction, driving without assistance, AI and all 17 grids before publishing.
-- [ ] Keep the archive for 06 G intact. Compare the next revision against this fixed reference.
+- [x] Compare the previous Rust force path and control signals with published equations, component documentation and available test data. Record provenance and limits in [the engineering study](Dynamics07.md).
+- [x] Keep 06 G for comparison and run controlled before and after tests. Cover tyres, surfaces, transient steering, temperature, brake heat and fade, kerbs, ride motion, coasting and low speed.
+- [x] Implement and publish the first pass on coupling, suspension, load-sensitive forces, pressure, wet asphalt, split-surface controls, rolling load and aerodynamic balance. Recheck all camera entries and the complete upfront download.
+- [ ] Recheck the 255/55 reference, load and camber effects and combined demand on additional tyres. Separate sliding work from recoverable deformation. Compare on a held-out construction family.
+- [ ] Recover useful pressure on uneven grip while constraining heading and edge margin. Check the straight steering case as well as both signs of a driver correction. Test yaw damping and hydraulic calibration.
+- [ ] Review the dry Rookie incident at 1,589 m. Replay the same mixed grid, then all 408 one-lap cases with changed closing-time estimates. Keep failed cases and extend the endurance and disruption checks.
+- [ ] Improve wet reflections and spray, then resume the road and film body comparisons, circuit surroundings, remaining course sectors and the audio and engine work below.
+- [ ] Preserve one complete Three.js archive for each numbered checkpoint, the private site link and photo comparisons. Retain evidence for the latest test and distinguish it from the deployed version.
 
 ## Released in 06 G and continuing work
 

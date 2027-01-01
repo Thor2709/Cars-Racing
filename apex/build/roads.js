@@ -1,3 +1,4 @@
+import {wetRoad,filmField} from "./surface";
 import * as T from "three";
 import {L,control} from "./coords";
 import {add,texture} from "./tiles";
@@ -15,6 +16,8 @@ const vary=`
 const source=/*glsl*/`
  uniform sampler2D chips, binder, deposits, takeoff;
  uniform vec2 lap;
+ uniform sampler2D filmField;
+ uniform float wetRoad;
  float secHash(vec2 x){
    vec3 q=fract(vec3(x.xyx)*vec3(.1031,.1030,.0973));
    q+=dot(q,q.yzx+33.33);
@@ -350,6 +353,21 @@ const street=/*glsl*/`
    pigment*=mix(1.,coat*(1.-.776*tracks),max(ink,paint.b));
    grain*=1.-.46*ink;
  }
+ float sheen=0.;
+ if(wetRoad>0.){
+    vec2 uvFilm=vec2((clamp(.5+x*.05,0.,1.)*64.+.5)/65.,s/lap.x+.5/4096.);
+    float film=texture2D(filmField,uvFilm).r*2.;
+    // Water fills the deeper gaps first. Retain rough patches and
+    // the existing texture at driving distance. Low sections of the
+    // road carry a wider sheen at shallow viewing angles.
+    float d=film+.137*tide-.064*grit-.059*speck;
+    float soaked=smoothstep(.08,.86,d);
+    sheen=mix(.212*soaked,.88, smoothstep(.26,1.48,d));
+    if(isCurb)sheen=mix(sheen,.84*soaked,.35);
+    pigment*=mix(vec3(1.),isCurb?vec3(.76,.80,.84):vec3(.43,.495,.566),soaked);
+    grain*=1.-.69*sheen;
+    chipsV=mix(chipsV,1.,.49*sheen);
+ }
  diffuseColor.rgb=pigment*mix(1.,chipsV,.62+.38*close);
 `;
 function material(chips,binder,deposits,kerb,grid){
@@ -358,11 +376,11 @@ function material(chips,binder,deposits,kerb,grid){
  m.userData.road=true;
  m.customProgramCacheKey=()=>kerb?"curb":"circuit";
  m.onBeforeCompile=shader=>{
-   Object.assign(shader.uniforms,{chips:{value:chips},binder:{value:binder},deposits:{value:deposits},takeoff:{value:grid},lap:{value:new T.Vector2(L,control)}});
+   Object.assign(shader.uniforms,{wetRoad,filmField,chips:{value:chips},binder:{value:binder},deposits:{value:deposits},takeoff:{value:grid},lap:{value:new T.Vector2(L,control)}});
    shader.vertexShader=vary+"attribute vec4 visit; attribute vec3 kerb;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nlane=uv;course=visit;border=kerb;");
    shader.fragmentShader=vary+source+"const bool isCurb="+kerb+";\n"+shader.fragmentShader
       .replace("#include <map_fragment>",street)
-      .replace("#include <roughnessmap_fragment>","float roughnessFactor=clamp(finish+.094*speck,.365,.947);")
+      .replace("#include <roughnessmap_fragment>","float roughnessFactor=mix(clamp(finish+.094*speck,.365,.947),.125+.075*abs(tide),sheen);")
       .replace("#include <normal_fragment_maps>",`
          vec2 dx=dFdx(lane),dy=dFdy(lane);
          vec3 across=normalize((dFdy(vViewPosition)*dx.y-dFdx(vViewPosition)*dy.y)*sign(dx.x*dy.y-dx.y*dy.x));

@@ -42,6 +42,7 @@ pub unsafe extern "C" fn pavement(s: f32, x: f32) -> u8 {
 // A terrain triangle can cut underneath the kerb. Match the substrate
 // used by level(), the body reference plane and all four tyre samples.
 unsafe fn ground_at(s: f32, q: &Section, x: f32) -> f32 {
+    if PAD.is_some(){return surface(q,x);}
     let base=terrain_at(s,q,x);
     if !gerlach_kerb(s,x){return base}
     kerb_bed(s,x,q,shoulder(s,q,x).2,base)
@@ -70,6 +71,7 @@ pub unsafe extern "C" fn level(s: f32, x: f32) -> f32 {
     ground_at(s, &road_at(s), x)
 }
 unsafe fn local_bank(s: f32, q: &Section, x: f32) -> f32 {
+    if PAD.is_some(){return bank_at(q,x);}
     if x.abs() <= q[5] {
         surveyed_bank(s, q, x)
     } else {
@@ -80,6 +82,7 @@ unsafe fn local_bank(s: f32, q: &Section, x: f32) -> f32 {
     }
 }
 unsafe fn collision(c: &mut State, rig: &[f32; 9],manual:bool) {
+    if PAD.is_some(){return;}
     if c.lane.abs() < 3.18 {
         return;
     }

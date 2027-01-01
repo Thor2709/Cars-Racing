@@ -129,6 +129,7 @@ pub extern "C" fn full_load(id: usize, rev: f32) -> f32 {
 impl Shaft {
     fn transmit(
         &mut self,
+        id: usize,
         v: &Variant,
         s: &mut State,
         d: &mut Drive,
@@ -136,11 +137,13 @@ impl Shaft {
         gas: f32,
         tow: f32,
     ) -> f32 {
-        let input = gas.clamp(0., 1.);
+        let p2=id==15;
+        let input=gas.clamp(0.,1.);
+        let old_rpm=self.rpm.max(v.idle);
         d.wake = tow;
         d.pedal += clamp(
             input - d.pedal,
-            DT * if input > d.pedal { 9.5 } else { 15. },
+            DT * if input > d.pedal {if p2{4.7}else{9.5}} else { 15. },
         );
         let gas = d.pedal;
         let f = 0.5 * (s.spin[0] * rig[3] + s.spin[1] * rig[4]);
@@ -150,17 +153,20 @@ impl Shaft {
         if v.split > 0. {
             let base = v.split - (s.ax * v.h_cg / (9.81 * rig[0])).clamp(-0.12, 0.19);
             let slip = (r - f) / s.v.max(4.);
-            let target = if v.split > 0.75 {
-                // Front-driven P2. Reduce front share under power or when
-                // the front wheels spin faster, modelling the rear coupling.
-                (base - 0.166 * gas + 1.71 * slip).clamp(0.5, 1.)
+            let target = if p2 {
+                // The P2 rear coupling vents under braking. It is front
+                // biased at cruise and reacts to wheel-speed imbalance
+                // and launch torque before reaching a near-even split.
+                if s.brake>0.013 {1.}else{
+                    (base-0.104*gas + 2.38*slip.min(0.) + 0.43*slip.max(0.)).clamp(0.50,1.)
+                }
             } else {
                 (base + 1.41 * slip).clamp(0.14, 0.67)
             };
             if self.rpm == 0. {
                 self.front = v.split;
             }
-            self.front += clamp(target - self.front, DT * 6.);
+            self.front += clamp(target-self.front,DT*if p2&&s.brake>0.013{16.}else{6.});
         } else {
             self.front = 0.
         }
@@ -188,7 +194,8 @@ impl Shaft {
             let next = v.gears[gear + 1];
             let crossover = driven > v.rated
                 && v.tq(selector * next) * next > v.tq(driven) * v.gears[gear] * 1.008;
-            if driven >= v.upshift - lift || crossover {
+            let pump_limit=p2 && gas>0.05 && self.rpm>v.upshift-32. && driven>v.upshift*0.76;
+            if driven >= v.upshift - lift || crossover || pump_limit {
                 gear += 1;
                 shift_up = true;
                 d.shift = v.duration;
@@ -199,7 +206,7 @@ impl Shaft {
             let floor = (v.onset * 0.77).max(v.rated * 0.39);
             let kickdown = gas > 0.74
                 && v.tq(prior) * v.gears[gear - 1] > v.tq(driven) * v.gears[gear] * 1.105;
-            if prior < (v.upshift - lift) * 0.897 && (driven < floor || kickdown || s.brake > 0.2) {
+            if prior < (v.upshift - lift) * if p2 {0.816} else {0.897} && (driven < floor || kickdown || s.brake > 0.2) {
                 gear -= 1;
                 d.shift = v.duration * 0.63;
             }
@@ -212,7 +219,14 @@ impl Shaft {
         } else {
             v.idle
         };
-        let target = coupled.max(launch).clamp(v.idle, v.cut + 270.);
+        // The five-speed carries hydrodynamic slip in first and second.
+        // Partial/full lock is permitted only in 3–5. Pressure, torque
+        // ratio and throttle schedules are estimates, not a factory map.
+        let flow_speed=if p2{
+            let open=if gear<2{1.}else{edge_fade((gas-0.60)/0.40)*0.24};
+            coupled*(1.+open*gas*(0.152-0.055*edge_fade((coupled-2300.)/2800.)))
+        }else{coupled};
+        let target = flow_speed.max(launch).clamp(v.idle, v.cut + 270.);
         if self.rpm == 0. {
             self.rpm = v.idle;
         }
@@ -267,7 +281,21 @@ impl Shaft {
         } else {
             1.
         };
-        let torque = self.nm * mult;
+        // Only accelerating shaft components absorb power. Engine
+        // braking is handled in the coast branch. Never create energy
+        // by returning flywheel speed during an automatic gear change.
+        let crank_inertia=match id{
+            8=>0.170,9=>0.171,10=>0.215,11=>0.224,12=>0.152,13=>0.160,
+            14=>0.245,15=>0.235,_=>0.209
+        };
+        let accel=((self.rpm-old_rpm)/(DT*RPM_PER_RAD)).clamp(0.,440.);
+        let coupling=edge_fade((coupled/v.launch-0.48)/0.55);
+        let inertial=(crank_inertia*accel*coupling).min(self.nm*0.27);
+        let torque_ratio=if p2{
+            let ratio=(coupled/self.rpm.max(1.)).clamp(0.,1.);
+            (1.+0.86*(1.-ratio).powf(2.17)).min(mult)
+        }else{mult};
+        let torque=(self.nm-inertial)*torque_ratio;
         let work_limit = self.power * 1000. / mean_speed.max(0.01);
         (torque * self.ratio / radius).min(work_limit) * v.eff * cut
     }

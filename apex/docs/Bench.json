@@ -1,270 +1,342 @@
 [
   {
     "id": 8,
-    "topRpm": 6286,
+    "topRpm": 6267,
     "governor": 0,
     "name": "944 Turbo S",
     "kg": 1360,
     "front": 50.7,
-    "peakNm": 346.96,
+    "peakNm": 347.03,
     "peakKw": 183.87,
-    "to60mph": 5.72,
-    "to100": 5.98,
+    "to60mph": 5.48,
+    "to100": 5.74,
     "target100": 6,
-    "to160": 13.36,
-    "quarter": 14.28,
-    "top": 260.73,
+    "to160": 13.15,
+    "quarter": 14.07,
+    "top": 261.7,
     "nominalTop": 261,
     "gearEvents": [
       [
         2,
-        60.9
+        62
       ],
       [
         3,
-        106.2
+        108
       ],
       [
         4,
-        158.2
+        159.8
       ],
       [
         5,
-        215.5
+        217.1
       ]
     ],
-    "stopFrom100": 40.52
+    "stopFrom100": 37.84
   },
   {
     "id": 9,
-    "topRpm": 6126,
+    "topRpm": 6114,
     "governor": 0,
     "name": "911 Turbo S",
-    "kg": 1336,
+    "kg": 1335,
     "front": 40,
-    "peakNm": 423.95,
+    "peakNm": 424.27,
     "peakKw": 242.71,
-    "to60mph": 4.9,
-    "to100": 5.12,
+    "to60mph": 5.01,
+    "to100": 5.23,
     "target100": 5,
-    "to160": 10.74,
-    "quarter": 13.25,
-    "top": 269.6,
+    "to160": 10.9,
+    "quarter": 13.32,
+    "top": 270.65,
     "nominalTop": 270,
     "gearEvents": [
       [
         2,
-        75.4
+        77.2
       ],
       [
         3,
-        133.4
+        134.8
       ],
       [
         4,
-        196.4
+        197.8
       ]
     ],
-    "stopFrom100": 37.02
+    "stopFrom100": 36.08
   },
   {
     "id": 10,
-    "topRpm": 6053,
+    "topRpm": 6052,
     "governor": 0,
     "name": "DB5",
     "kg": 1468,
-    "front": 52.6,
+    "front": 52.5,
     "peakNm": 379.63,
     "peakKw": 210.29,
-    "to60mph": 6.38,
-    "to100": 6.64,
+    "to60mph": 6.35,
+    "to100": 6.61,
     "target100": 6.6,
-    "to160": 14.85,
-    "quarter": 14.91,
-    "top": 238.61,
+    "to160": 14.8,
+    "quarter": 14.84,
+    "top": 240.53,
     "nominalTop": 238,
     "gearEvents": [
       [
         2,
-        62.1
+        62.3
       ],
       [
         3,
-        104.5
+        106.5
       ],
       [
         4,
-        152.3
+        154.2
       ],
       [
         5,
-        187.8
+        189.8
       ]
     ],
-    "stopFrom100": 42.66
+    "stopFrom100": 42.28
   },
   {
     "id": 11,
-    "topRpm": 6090,
+    "topRpm": 6087,
     "governor": 0,
     "name": "V8 Vantage ’77",
-    "kg": 1728,
-    "front": 54.1,
-    "peakNm": 515.1,
+    "kg": 1727,
+    "front": 54,
+    "peakNm": 515.19,
     "peakKw": 279.64,
-    "to60mph": 5.15,
-    "to100": 5.38,
+    "to60mph": 5.07,
+    "to100": 5.3,
     "target100": 5.3,
     "to160": 11.27,
-    "quarter": 13.55,
-    "top": 273.12,
+    "quarter": 13.48,
+    "top": 274.32,
     "nominalTop": 274,
     "gearEvents": [
       [
         2,
-        72.3
+        73.6
       ],
       [
         3,
-        119.8
+        121.1
       ],
       [
         4,
-        167.4
+        168.7
       ],
       [
         5,
-        224.1
+        225.2
       ]
     ],
-    "stopFrom100": 35.86
+    "stopFrom100": 36.08
   },
   {
     "id": 12,
-    "topRpm": 6681,
+    "topRpm": 6652,
     "governor": 0,
     "name": "V8 Vantage ’05",
     "kg": 1570,
     "front": 49,
-    "peakNm": 409.4,
+    "peakNm": 409.44,
     "peakKw": 283.36,
-    "to60mph": 4.83,
-    "to100": 5.04,
+    "to60mph": 4.81,
+    "to100": 5.03,
     "target100": 5,
-    "to160": 10.51,
-    "quarter": 13.18,
-    "top": 281.94,
+    "to160": 10.3,
+    "quarter": 13.17,
+    "top": 282.4,
     "nominalTop": 282,
     "gearEvents": [
       [
         2,
-        70
+        70.8
       ],
       [
         3,
-        114.5
+        116.3
       ],
       [
         4,
-        159.7
+        161.2
       ],
       [
         5,
-        200.3
+        201.8
       ],
       [
         6,
-        247.3
+        248.9
       ]
     ],
-    "stopFrom100": 35.83
+    "stopFrom100": 35.2
   },
   {
     "id": 13,
-    "topRpm": 6131,
+    "topRpm": 6117,
     "governor": 0,
     "name": "Vantage",
     "kg": 1745,
     "front": 50,
     "peakNm": 800,
-    "peakKw": 500.13,
-    "to60mph": 3.42,
-    "to100": 3.56,
+    "peakKw": 500.14,
+    "to60mph": 3.6,
+    "to100": 3.74,
     "target100": 3.5,
-    "to160": 6.53,
-    "quarter": 11.15,
-    "top": 325.03,
+    "to160": 6.76,
+    "quarter": 11.32,
+    "top": 325.63,
     "nominalTop": 325,
     "gearEvents": [
       [
         2,
-        56.1
+        56.3
       ],
       [
         3,
-        87.8
+        87.9
       ],
       [
         4,
-        132.2
+        133.1
       ],
       [
         5,
-        168.5
+        169.5
       ],
       [
         6,
-        222.3
+        223.3
       ],
       [
         7,
-        286.3
+        287.5
       ]
     ],
-    "stopFrom100": 30.79
+    "stopFrom100": 35.34
   },
   {
     "id": 14,
-    "topRpm": 4016,
-    "governor": 0.09,
+    "topRpm": 4003,
+    "governor": 0.1,
     "name": "730d xDrive",
-    "kg": 1826,
-    "front": 52.1,
-    "peakNm": 608.23,
+    "kg": 1825,
+    "front": 52,
+    "peakNm": 604.15,
     "peakKw": 195,
-    "to60mph": 5.43,
-    "to100": 5.76,
+    "to60mph": 5.38,
+    "to100": 5.72,
     "target100": 5.8,
-    "to160": 14.59,
-    "quarter": 14.16,
-    "top": 249.93,
+    "to160": 14.57,
+    "quarter": 14.08,
+    "top": 249.95,
     "nominalTop": 250,
     "gearEvents": [
       [
         2,
-        45
+        46.2
       ],
       [
         3,
-        71.4
+        72.3
       ],
       [
         4,
-        101.6
+        102.4
       ],
       [
         5,
-        128.8
+        129.7
       ],
       [
         6,
-        169.5
+        170.2
       ],
       [
         7,
-        217.7
+        218.6
       ]
     ],
-    "stopFrom100": 44.67
+    "stopFrom100": 33.65
+  },
+  {
+    "id": 15,
+    "topRpm": 5672,
+    "governor": 0,
+    "name": "V70 R",
+    "kg": 1713,
+    "front": 54,
+    "peakNm": 350,
+    "peakKw": 219.91,
+    "to60mph": 7.19,
+    "to100": 7.61,
+    "target100": 7.7,
+    "to160": 17.67,
+    "quarter": 15.41,
+    "top": 247.45,
+    "nominalTop": 250,
+    "gearEvents": [
+      [
+        2,
+        55.5
+      ],
+      [
+        3,
+        85.3
+      ],
+      [
+        4,
+        140.1
+      ],
+      [
+        5,
+        207.3
+      ]
+    ],
+    "stopFrom100": 36
+  },
+  {
+    "id": 16,
+    "topRpm": 5316,
+    "governor": 0.36,
+    "name": "SS V Redline",
+    "kg": 1867,
+    "front": 51,
+    "peakNm": 570,
+    "peakKw": 304,
+    "to60mph": 4.89,
+    "to100": 5.24,
+    "target100": 5.3,
+    "to160": 11.01,
+    "quarter": 13.41,
+    "top": 240.39,
+    "nominalTop": 240,
+    "gearEvents": [
+      [
+        2,
+        56.3
+      ],
+      [
+        3,
+        99.2
+      ],
+      [
+        4,
+        154.7
+      ],
+      [
+        5,
+        206.5
+      ]
+    ],
+    "stopFrom100": 36.87
   }
 ]

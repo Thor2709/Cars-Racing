@@ -1,5 +1,11 @@
 # Source register and reuse
 
+## Vehicle dynamics and road surfaces · 07 A
+
+[Scope and tests](Dynamics07.md) · [97 references and response digests](DynamicsSources07.json) · [Reproduction URL list](../refs/vehicle07.psv)
+
+Source equations and example tyre coefficients are scoped to their test conditions. The Chrono attribution and redistribution notice is preserved in the project. The research cache containing articles, manuals and photographs stays outside the game and repository. A source URL documents its use and does not grant permission to redistribute third-party media or brands.
+
 ## Porsche 944 pop-up lights
 
 The [951 front report](Type951.md) maps twenty distinct frames from the approved photo registers to [the studio cameras](Type951Cameras.json). The six UK angles show a 1989 Turbo with M030. Those pictures determine shared European sheet metal and the combination lights. The 1988 US Turbo S supplies raised and closed checks without transferring its plate, US impact pads, side markers or ride height. Three Richmonds cars provide secondary checks of the common lights. See [individual URLs and checksums](ReferenceLibrary.json) and [the additional records](RoadReference06.json). The images in the public comparison and motion study are original renders of the game geometry. No donor image forms part of the car.

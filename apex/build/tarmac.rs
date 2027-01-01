@@ -88,13 +88,19 @@ pub unsafe extern "C" fn deck(s: f32, x: f32) -> f32 {
 }
 // Prepare brake-limited corner speeds. Each bank is evaluated at the preferred lane.
 unsafe fn speeds(len: f32) {
+    // Allow the computer drivers to plan earlier braking and lower peak
+    // lateral acceleration on slippery surfaces. Only the advisory profile
+    // changes. A human driver retains full control of steering and pedals.
+    let wet=ATMOSPHERE.moisture;
+    let cold=((25.-ATMOSPHERE.road)/28.).clamp(0.,1.);
+    let traction=(1.-wet*(0.369+0.032*cold)-0.029*cold).max(0.55);
     let mut vel = 0f32;
     for j in (0..2 * N).rev() {
         let i = j % N;
         let r = &ROAD[i];
         let k = r[4] * 0.71 + r[12] * 0.29;
         let b = surveyed_bank(i as f32*len/N as f32, r, r[11] * 0.6);
-        let accel = (9.68 - 9.81 * b * k.signum()).max(5.7);
+        let accel = (9.68*traction - 9.81 * b * k.signum()).max(3.9);
         // A crest unloads the outside tyre just when it has to turn the car.
         // Estimate vertical curvature over the next wheel-load transition,
         // well above the scale of the LiDAR noise and individual bumps.
@@ -102,10 +108,10 @@ unsafe fn speeds(len: f32) {
         let rise = 2. * r[2] - ROAD[(i + N - d) % N][2] - ROAD[(i + d) % N][2];
         let crest = (rise / (d as f32 * len / N as f32).powi(2)).clamp(0., 0.0026);
         let apex = (accel / (k.abs() + 0.00014 + crest * 1.39)).sqrt();
-        vel = (vel * vel + 15.3 * len / N as f32)
+        vel = (vel * vel + 15.3 * traction * len / N as f32)
             .sqrt()
             .min(apex)
-            .min(79.);
+            .min(79.*traction.sqrt());
         LIMIT[i] = vel;
     }
 }
@@ -300,7 +306,7 @@ unsafe fn plan(
         * margin;
     let mut tow = 0f32;
     let intent = PASS[i];
-    let lane = intent.side * 2.08;
+    let lane = intent.side * 2.13;
     offset += (lane - offset) * intent.mix;
     let lateral_speed = lane_speed(c);
     let obstacle = obstruction(c, &prev[0], i > 0 && manual);
@@ -377,17 +383,38 @@ unsafe fn plan(
     if !ai {
         return (0., 0., 0., tow, limit);
     }
-    limit *= 1. - intent.mix * (k.abs() * 2.5).min(0.047);
+    let wet=ATMOSPHERE.moisture;
+    limit *= 1. - intent.mix * (k.abs() * (2.67+0.94*wet)).min(0.050);
+    // Preview the available width before turn-in. The projected corner
+    // of a yawed car can be significantly wider than its straight track.
+    // Keep extra speed margin through narrow reversals when overtaking.
+    let farther=road_at(c.s+v*1.16);
+    let narrowest=r[5].min(anticipation[5]).min(farther[5]);
+    let pinch=edge_fade((5.73-narrowest)/1.19);
+    let twist=edge_fade((k.abs().max(anticipation[4].abs()).max(farther[4].abs())-0.0014)/0.0044);
+    let rush=edge_fade((v-17.)/10.);
+    limit*=1.-pinch*twist*rush*(0.022+0.013*intent.mix+0.018*wet);
+    if wet>0.{
+        // Estimate the expected loss of the actual steer tyres on the
+        // rubbered line and carry some reserve for braking and yaw. The
+        // road profile above already contains a generic wet correction.
+        let profile=Footprint{clean:0.74,drain:0.30,..Default::default()};
+        let estimate=profile.wet(fitment(grid_id(selected,i),0),&CORNER[i][0],v,ATMOSPHERE);
+        let climate=wet*(0.364+0.021*wet);
+        let deficit=((estimate.loss-climate)/(1.-climate)).clamp(0.,0.22);
+        limit*=(1.-0.85*deficit).sqrt();
+    }
     {
         // Reduce passing speed and smooth out the lateral request before
         // a narrow shoulder. Never apply this guard to the human controls.
-        let projected = c.lane + (v * c.heading.sin() + c.side) * 0.47;
+        let projected = c.lane + lateral_speed * (0.48 + 0.113 * wet);
         let narrow = r[5].min(anticipation[5]);
-        let spare = narrow - (projected.abs() + 0.5 * rig[8]);
+        let sweep=0.5*(rig[8]*c.heading.cos().abs()+rig[7]*c.heading.sin().abs());
+        let spare = narrow - (projected.abs() + sweep);
         if spare < 1.75 {
             let concern = ((1.75 - spare) / 1.75).clamp(0., 1.);
             offset -= (offset * 0.55 + projected.signum() * 0.55) * concern;
-            limit *= 1. - 0.084 * concern;
+            limit *= 1. - (0.092 + 0.06*wet) * concern;
         }
         let quick = ((v - 29.) / 12.).clamp(0., 1.);
         limit *= 1. - quick * ((5.35 - narrow) * 0.028).clamp(0., 0.031);

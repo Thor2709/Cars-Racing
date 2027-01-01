@@ -1,3 +1,4 @@
+import {wetRoad} from "./surface";
 import * as T from "three";
 // Illuminate the actual banked road in each car's reference frame. This keeps the
 // footprint attached to the wheels through Hugenholtz and Arie Luyendyk.
@@ -9,6 +10,7 @@ uniform vec4 accents[8];
 uniform vec4 bulbs[8];
 uniform vec4 axles[8],ends[8],ports[8];
 uniform int carCount;
+uniform float wetGlare;
 float pulse(vec2 a){return exp(-dot(a,a));}
 vec4 footprint(){
  vec3 scatter=vec3(0.);
@@ -55,6 +57,18 @@ vec4 footprint(){
         scatter+=plasma*pulse(spot)*lamp.w*(.5+.23*source.z+.11*float(side));
       }
     }
+    if(wetGlare>.0 && local.z>edges.w && lamp.z>.0){
+       vec3 eye=(carSpace[j]*vec4(cameraPosition,1.)).xyz;
+       float l=local.z-edges.w;
+       // Reflected tail-light streaks point towards the viewer. Limit
+       // the lobe along the local road normal to protect distant glints.
+       float facing=smoothstep(.1,2.4,eye.z-local.z);
+       float along=clamp(l/max(eye.z-edges.w,.2),0.,1.);
+       float a=abs(local.x-eye.x*along)-edges.z*(1.-along);
+       float spread=.135+.049*l;
+       float glint=exp(-a*a/(spread*spread)-.31*l);
+       scatter+=vec3(.838,.036,.008)*wetGlare*lamp.z*facing*glint;
+    }
     float z=edges.y-local.z;
     if(lamp.y>.001 && z>0.){
        // A soft asymmetric dipped pattern for right-hand traffic. Both
@@ -68,7 +82,8 @@ vec4 footprint(){
        float fade=1.-smoothstep(.61*reach,reach,z);
        float close=pulse(vec2(t.x*.74,(z-1.9)*.72))*.11;
        if(bulbs[j].w<.5)close+=.176*pulse(vec2((t.x-.96)*.55,(z-3.32)*.49));
-       scatter+=bulbs[j].rgb*lamp.y*(cone*(.37+.123*wide)*fade+close);
+       float glint=wetGlare*.26*exp(-abs(t.x-edges.x)*2.4-z*.134);
+       scatter+=bulbs[j].rgb*lamp.y*(cone*(.37+.123*wide)*fade+close+glint);
     }
  }
  return vec4(scatter,shade);
@@ -89,7 +104,7 @@ export function contact(scene){
     m.customProgramCacheKey=()=>oldKey+"-contact";
     m.onBeforeCompile=(s,r)=>{
       compile(s,r);
-      Object.assign(s.uniforms,{carSpace:{value:carSpace},circuits:{value:circuits},accents:{value:accents},bulbs:{value:bulbs},axles:{value:axles},ends:{value:ends},ports:{value:ports},carCount});
+      Object.assign(s.uniforms,{wetGlare:wetRoad,carSpace:{value:carSpace},circuits:{value:circuits},accents:{value:accents},bulbs:{value:bulbs},axles:{value:axles},ends:{value:ends},ports:{value:ports},carCount});
       s.vertexShader="varying vec3 contactP;\n"+s.vertexShader.replace("#include <project_vertex>","#include <project_vertex>\ncontactP=(modelMatrix*vec4(transformed,1.)).xyz;");
       s.fragmentShader=shader+s.fragmentShader.replace("#include <opaque_fragment>",`
         vec4 localLight=footprint();
@@ -123,4 +138,3 @@ export function contact(scene){
     });
  };
 }
-

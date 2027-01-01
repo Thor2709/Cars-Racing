@@ -306,3 +306,11 @@ Verified 17 standard models and 17 full-detail models after disconnecting the br
 ### 1 January 2027 · 07:40 UTC · Downloads verified and collision test repeated
 
 All seven ordinary project ZIPs and restoration notes verified on Drive. Checked the single ZIP from the published GitHub tag. Preserved the pre-upgrade 06 G engine as a control. A second 34-race pass measured the car contacts directly and confirmed zero for these runs.
+
+### 1 January 2027 · 09:24 UTC · Checkpoint 07 A
+
+The request was to investigate the engine against real tyre, road, suspension, brake and aerodynamic modelling practice, then improve the driving experience broadly. The resulting 07 A is on the private website as version 8. The 97-entry reference index records how each source was used. Added four corner states with tyre deformation, thermal and hydraulic feedback, a coupled vertical model, axle coupling, road-load fits, yaw and platform aerodynamics, water, paint, wear, and HUD access to the measurements. Repaired two missing vehicle camera definitions, expanded the numerical view test and restored the truncated development record.
+
+All 37 native tests passed. All 17 standard and detailed models loaded from the upfront transfer. A replay after disconnect used 22,138 ticks with zero subsequent requests. All 408 eight-car test races finished with one car contact and no track exits. The dry Rookie incident and a weak tall-tyre comparison remain recorded. The split-grip controller sacrifices too much straight-ahead deceleration. No new body shape or circuit structure is claimed for this build.
+
+The Drive progress sheets cover component work and measured results at the time of each set. The 10:16 local set shows 204 completed test races. The final count incorporates the 204 additional runs, including the incident. The next development trial cleared that specific replay. Its fleet rerun is separate from 07 A. Keep updates to the code, reports, comparison images, complete checkpoint ZIPs and private site synchronized. Keep the January 30 Amsterdam site cutoff and monitor owner stop and instruction files during work.

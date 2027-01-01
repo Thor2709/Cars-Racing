@@ -8,6 +8,9 @@ export const fmt=t=>{
 export function instrumentsInRace(w,state,drives,specs){
  const rows=(id,n)=>Array.from({length:8},(_,i)=>new Float32Array(w.memory.buffer,w[id]()+4*n*i,n));
  const patches=rows("patch_data",64),score=rows("score_data",8),sectors=rows("timing",4);
+ const stride=w.corner_stride();
+ const corner=new Float32Array(w.memory.buffer,w.corner_data(),4*stride);
+ const terrain=new Float32Array(w.memory.buffer,w.surface_data(),32);
  const units=["FL","FR","RL","RR"].map(name=>{
     const v=document.createElement("div");v.title=name;$("tyres").append(v);return v;
  });
@@ -55,9 +58,45 @@ export function instrumentsInRace(w,state,drives,specs){
     if(performance.now()<info&&step!==0)return;
     info=performance.now()+120;
     units.forEach((el,i)=>{
-       const temp=Math.round(d[20+i]),load=p[i*16+8]/1000;
-       el.style.setProperty("--c",temp<48?"#6bbfff":temp>108?"#ff7547":"#85e0a1");
-       el.textContent=el.title+"   "+temp+"°\n"+load.toFixed(1)+" kN";
+       const n=i*stride,q=i*16,wetDepth=terrain[8*i],wear=corner[n+8],stroke=1000*(v[18+i]+d[12+i]);
+       const pressure=corner[n+1],disc=corner[n+3],fade=corner[n+5];
+       const slip=p[q+5],usage=p[q+12],grit=corner[n+9],grooves=terrain[8*i+2];
+       const load=p[q+8]*.001,temperature=d[20+i];
+       const percentage=f=>Math.round(f*100)+"%";
+       const warn="#ff7547",ok="#85e0a1",cold="#78ceff",neutral="#c5d8e9";
+       const name=el.title;
+       let a,b,c;
+       switch (prefs.channel) {
+        case 1:
+         a=Math.round(pressure);b="kPa  "+Math.round(corner[n])+"°";
+         c=pressure>w.reference_pressure(id,i)+70?warn:pressure<w.reference_pressure(id,i)+10?cold:ok;
+         break;
+        case 2:
+         a=Math.round(disc)+"°";b=corner[n+6].toFixed(1)+" MPa";
+         c=fade<.97?warn:disc>360?"#ffb177":neutral;
+         break;
+        case 3:
+         a=percentage(usage);b="Slip "+percentage(slip);
+         c=usage>.96?warn:usage>.81?"#ffbf64":ok;
+         break;
+        case 4:
+         a=(stroke>0?"+":"")+Math.round(stroke);b="mm";
+         c=Math.abs(stroke)>65?warn:stroke<0?cold:ok;
+         break;
+        case 5:
+         a=grooves.toFixed(1);b="mm tread";
+         c=wear>.79?warn:grit>.18?"#ffbf64":ok;
+         break;
+        case 6:
+         a=wetDepth.toFixed(2);b="mm film";
+         c=wetDepth>.85?cold:neutral;
+         break;
+        default:
+         a=Math.round(temperature)+"°";b=load.toFixed(1)+" kN";
+         c=temperature<48?cold:temperature>108?warn:ok;
+       }
+       el.style.setProperty("--c",c);
+       el.textContent=name+" "+a+"\n"+b;
     });
  }
  function board(grid,laps,ended){

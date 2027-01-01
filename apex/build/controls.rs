@@ -154,6 +154,12 @@ pub unsafe extern "C" fn recover_player() {
     FILM[0] = dust;
     SHAFT[0] = Shaft::default();
     PATCH[0] = [Contact::default(); 4];
+    for q in &mut CORNER[0] { q.recover(); }
+    CORNER_LOG[0]=[[0.;CORNER_SIZE];4];
+    STABILITY_BRAKE[0]=0.;
+    MODULATOR[0]=YawControl::default();
+    VECTOR_DATA[0]=[0.;8];
+    AXLES[0]=[0.;8];
     HANDBRAKE = false;
     INPUT = Human::default();
 }

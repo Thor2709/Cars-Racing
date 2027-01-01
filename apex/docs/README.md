@@ -2,11 +2,15 @@
 
 Drive a surveyed reconstruction of Circuit Zandvoort in a browser. Three.js draws the track, vehicles and lighting. A Rust/WebAssembly simulation runs the race at 120 fixed steps per second.
 
-![Evening at Scheivlak](apex/media/track/06/dunes/scgold-g.jpg)
+![Volvo V70 R at the start of a wet race](apex/media/race/07/q8f-running.jpg)
 
 ## Play
 
-Checkpoint **06 G** has 17 cars, including two new wagons. The web build fetches all models, circuit data and sky imagery before you can drive. Allow about **236 MB** on a cold start. Press **T** to change lighting, or **N** on the grid to open Sky. [See the tests and remaining work](apex/docs/Development.md).
+[Open checkpoint 07 A on the private site](https://apex-run-zandvoort.givingsun2048.chatgpt.site). Allow **236 MB** for a cold start. All 17 standard and detailed cars, track and sky are downloaded upfront. Press **B** on the grid to select dry, damp or wet tarmac, **T** for the four times of day and **N** for Sky. Axle pressures and assists are under Settings. Click the wheel panel heading during a race to change telemetry.
+
+[Tyres, brakes and vehicle dynamics](apex/docs/Dynamics07.md) · [Reference index](apex/docs/DynamicsSources07.json) · [Wet and dry photos](apex/media/race/07) · [Offline test](apex/docs/Startup07Check.json) · [All 408 race tests](apex/docs/Grid07.json) · [Remaining work](apex/docs/Plan.md)
+
+The revised suspension, combined tyre response and brake controls are live. All 3,264 AI entries finished in testing. One dry Rookie grid produced a car contact. The wet surface, component temperatures and control laws use estimates. The body and circuit reference work continues.
 
 [Illustrated review with 51 paired car views and nine circuit comparisons](apex/media/updates/Apex-Run-06-G.pdf) · [All 17 cars](apex/media/updates/Apex-Run-17-cars.jpg) · [Full browser test](apex/docs/Full06.json)
 

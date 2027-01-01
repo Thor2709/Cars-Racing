@@ -1,3 +1,4 @@
+import {conditions} from "./surface";
 import {modes} from "./lamps";
 import {angles} from "./chase";
 
@@ -8,17 +9,20 @@ const n=(x,lo,hi)=>Math.max(lo,Math.min(x,hi));
 const buttons=(title,items,def=0,desc)=>({title,items,def,desc});
 const range=(title,def,min,max,step=1,unit="%",desc)=>({title,def,min,max,step,unit,desc});
 const toggle=(title,def,desc)=>({title,def,desc});
+export const wheelPages=["Load","Pressure","Brakes","Grip","Travel","Tread","Water"];
 const race={
  laps:range("Race distance",1,1,72,1," laps","One to 72 laps. The grid starts behind the timing line."),
  strength:buttons("Opponent pace",["Rookie","Club","Pro","Expert"],1,"Changing the pace affects your opponents only."),
  time:buttons("Time of day",["Midday","Sunset","Night","Dawn"],0,"Press T to cycle. Sunset gives warm golden-hour light. The sky viewer opens with N from the grid."),
+ surface:buttons("Track surface",conditions.map(q=>q[0]),0,"B cycles the surface on the grid. Damp and wet asphalt also lower the road and air temperatures. Light is set independently."),
  lamps:buttons("Headlights",modes,0,"Press L to switch. Automatic uses low beam at sunset, night and dawn."),
  fog:toggle("Front fog lamps",false,"With low beam on the 944, 930, 1977 Vantage and BMW."),
  hints:toggle("Brake hints",true,"Shows a suggested entry speed. Steering stays manual."),
  imperial:toggle("Show mph",false),
  map:toggle("Track map",true),
  splits:toggle("Live splits",true),
- telemetry:toggle("Wheel telemetry",false,"Tyre load, temperature, pedals and intervention lights."),
+ telemetry:toggle("Wheel telemetry",false,"Press Y while driving to turn the wheel panel on, cycle views and hide it."),
+ channel:buttons("Wheel data",wheelPages,0,"Select a view or tap the panel heading while driving. FL, FR, RL and RR identify the four wheels."),
 };
 const drive={
  steering:range("Steering sensitivity",100,50,160,5,"%","Set the amount of lock available at speed."),
@@ -27,6 +31,8 @@ const drive={
  touch:buttons("Touch steering",["Slide","Arrows"],0,"On a touchscreen, drag horizontally or hold the arrows."),
  dead:range("Stick dead zone",10,0,35),
  brakes:range("Brake pressure",100,50,125,5),
+ frontKpa:range("Front pressure",0,-30,30,1," kPa","Cold gauge pressure at 20°C. The slider adjusts this car’s reference value. Air inside the tyre warms as you drive."),
+ rearKpa:range("Rear pressure",0,-30,30,1," kPa","The setting applies to both rear tyres. Each corner heats independently."),
  bias:range("Brake bias",0,-10,10,1," pts","Positive values move braking effort to the front."),
  abs:toggle("ABS",true,"Reduces pressure as a wheel approaches lock-up."),
  tc:toggle("Traction control",true,"Limits wheelspin under power."),
@@ -86,6 +92,7 @@ export function setup(w, handlers){
     $("speedUnit").textContent=prefs.imperial?"mph":"km/h";
     $("map").hidden=!prefs.map;
     $("carTelemetry").hidden=!prefs.telemetry;
+    $("wheelPage").textContent=wheelPages[prefs.channel];
     $("fps").hidden=!prefs.fps;
     $("graphics").textContent=["Adaptive","Fine","Fast"][prefs.quality];
     $("graphics").title="Graphics · "+display.quality.items[prefs.quality]+" (G)";
@@ -96,6 +103,7 @@ export function setup(w, handlers){
    if(def.items)val=n(Math.round(val),0,def.items.length-1);
    else if(def.min!=null)val=n(Math.round(val),def.min,def.max);
    else val=Boolean(val);
+   if(name==="channel"&&notify&&document.activeElement?.id==="opt-channel")prefs.telemetry=true;
    prefs[name]=val;engine();
    try{localStorage.setItem(key,JSON.stringify(prefs));$("settingsSaved").textContent="Saved on this device";}catch{$("settingsSaved").textContent="For this session";}
    if(notify)handlers.changed(name,val);
@@ -108,7 +116,7 @@ export function setup(w, handlers){
    for(const [name,s] of Object.entries(panels[i])){
      const id="opt-"+name;
      const tile=document.createElement("div");
-     const locked=handlers.racing()&&["laps","strength"].includes(name);
+     const locked=handlers.racing()&&["laps","strength","surface","frontKpa","rearKpa"].includes(name);
      tile.className="setting"+(locked?" locked":"");
      const label=document.createElement("label");label.htmlFor=id;
      label.append(s.title);tile.append(label);
@@ -131,7 +139,9 @@ export function setup(w, handlers){
        control.oninput=()=>set(name,+control.value);
        bindings.set(name,v=>{
         control.value=v;
-        output.textContent=v===1&&name==="laps"?"1 lap":(s.min<0&&v>0?"+":"")+v+s.unit;
+        const pressure=name==="frontKpa"||name==="rearKpa";
+        const reference=pressure?w.reference_pressure(handlers.vehicle(),name==="frontKpa"?0:2):0;
+        output.textContent=pressure?Math.round(reference+v)+" kPa":v===1&&name==="laps"?"1 lap":(s.min<0&&v>0?"+":"")+v+s.unit;
         control.style.setProperty("--fraction",((v-s.min)/(s.max-s.min)*100)+"%");
        });
      }else{

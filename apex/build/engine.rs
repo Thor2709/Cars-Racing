@@ -3,6 +3,16 @@
 include!("impulse.rs");
 include!("patch.rs");
 include!("suspension.rs");
+include!("fitment.rs");
+include!("pavement.rs");
+include!("water.rs");
+include!("testpad.rs");
+include!("roadload.rs");
+include!("driveline.rs");
+include!("brakes.rs");
+include!("stability.rs");
+include!("ride.rs");
+include!("tread.rs");
 include!("controls.rs");
 include!("roadcars.rs");
 include!("powertrain.rs");
@@ -53,16 +63,24 @@ pub unsafe extern "C" fn reset(len: f32) {
     LEN = len;
     CLOCK = 0.;
     DRIVER_MARGIN = 1.;
+    ATMOSPHERE=BASE_AIR;
+    PAD=None;
     reset_officials();
     PASS.fill(Passing::default());
     INPUT = Human::default();
     HANDBRAKE=false;
     for i in 0..8 {
         STABILITY_BRAKE[i]=0.;
+        MODULATOR[i]=YawControl::default();
+        VECTOR_DATA[i]=[0.;8];
+        SURFACE_DATA[i]=[[0.;8];4];
+        CORNER[i]=[CornerState::start();4];
+        CORNER_LOG[i]=[[0.;CORNER_SIZE];4];
         DRIVE[i] = Drive::fresh();
         PATCH[i] = [Contact::default(); 4];
         SHAFT[i] = Shaft::default();
         AIR[i] = [0.; 4];
+        FLOW[i] = [0.; 8];
         FILM[i] = [0.; 4];
         LIDS[i] = Aero::default();
         CARS[i] = State {
@@ -128,6 +146,9 @@ pub unsafe extern "C" fn tick(
         );
         let reversing = !ai && INPUT.reverse;
         let oppose = if reversing { v > 0.25 } else { v < -0.22 };
+        let hand=!ai&&HANDBRAKE;
+        let aids=if ai{7}else{CONFIG.aids};
+        let throttle_scale=MODULATOR[i].trim(c,aids,hand,rig[0]);
         let gas = if oppose {
             0.
         } else if ai {
@@ -135,7 +156,7 @@ pub unsafe extern "C" fn tick(
         } else {
             throttle.clamp(0., 1.)
         };
-        let hand = !ai && HANDBRAKE;
+        let gas=gas*throttle_scale;
         let stop = if ai {
             ai_brake
         } else {
@@ -155,14 +176,14 @@ pub unsafe extern "C" fn tick(
         let g = (9.81 - bank * k * v * v) / (1. + bank * bank).sqrt() + hill;
 
         let mass = vehicle_mass(model);
-        AIR[i] = LIDS[i].sample(model, c, tow);
+        (AIR[i],FLOW[i]) = LIDS[i].map(model,c,tow,ATMOSPHERE);
         let [_, drag, front_aero, rear_aero] = AIR[i];
         let shaft = &mut SHAFT[i];
         if c.gear < 1. {
             c.gear = 1.
         }
         let (mut drive, drive_front, static_front, cg) = if let Some(car) = spec {
-            let force = shaft.transmit(car, c, dyno, &rig, gas, tow);
+            let force = shaft.transmit(model,car, c, dyno, &rig, gas, tow);
             (force, shaft.front, car.balance, car.h_cg)
         } else {
             let power = [
@@ -196,31 +217,23 @@ pub unsafe extern "C" fn tick(
         }
         // Axle load transfer from longitudinal and lateral acceleration.
         // Aero load is distributed over all four corners.
-        let aids = if ai { 7 } else { CONFIG.aids };
+        let coast=spec.map_or(0.,|spec|engine_overrun(spec,shaft,c,dyno));
+        let diff=driveline(model,c,drive,drive_front,coast);
+        let [fl,fr,rl,rr]=diff.road;
+        AXLES[i]=[fl,fr,rl,rr,diff.motor_drag,diff.clutch,diff.dissipation,0.];
+        let controller=&mut MODULATOR[i];
+        let vector=controller.request(c,rig[0],&PATCH[i],aids,hand);
         let old_travel = c.travel;
         let old_hubs = PATCH[i].map(|p| p.z);
-        let sport = spec.is_none() || model == 13 || model == 12;
+        let mut point=[Running::default();4];
         let mut fx = 0.;
         let mut fy = 0.;
-        let mut moment = 0.;
+        let mut moment=FLOW[i][1];
         STABILITY_BRAKE[i]=0.;
         let mut slip = 0.;
         for w in 0..4 {
             let front = w < 2;
-            let share = if front {
-                static_front
-            } else {
-                1. - static_front
-            };
-            let x: f32 = if spec.is_some() {
-                (if front {
-                    1. - static_front
-                } else {
-                    -static_front
-                }) * rig[0]
-            } else {
-                (if front { 0.49 } else { -0.51 }) * rig[0]
-            };
+            let x=(if front{1.-static_front}else{-static_front})*rig[0];
             let nominal=sign_side(w)*0.5*rig[1+w/2];
             let delta=if front {ackermann(c.steer,nominal,rig[0])} else {0.};
             let radius = rig[3+w];
@@ -236,129 +249,59 @@ pub unsafe extern "C" fn tick(
             let track_x = c.lane + (y * cs + x * sn) / (1. + bank * bank).sqrt();
             let track_s = c.s + (x * cs - y * sn) / (1. - k * c.lane).max(0.64);
             let t = road_at(track_s);
-            let (kerb, dirt, rise) = shoulder(track_s, &t, track_x);
-            let material = if dirt { pavement(track_s, track_x) } else { 0 };
-            let corrugation = if kerb {
-                rise * 0.23 * (track_s * 5.6).sin()
-            } else if material > 0 {
-                (if material == 2 { 0.018 } else { 0.011 }) * (track_s * 3.1 + y).sin()
-                    + 0.003 * (track_s * 9.61).cos()
-            } else {
-                0.00072 * (track_s * 3.47 + y).sin()
-            };
-            let curvature = clamp(
-                ground_at(track_s, &t, track_x)
-                    - z
-                    - (track_s - c.s) * slope
-                    - (track_x - c.lane) * bank,
-                0.049,
-            );
-            let rough = rise + corrugation + curvature;
-            let wheel = &mut PATCH[i][w];
-            // The wheel centres are read from each GLB. The distances
-            // to the CG, static corner load and spring preload depend on
-            // that car's front/rear mass split.
-            let corner = mass * share * 0.5;
-            let weight = corner * g
-                - mass * cg * c.ax * x.signum() / (2. * rig[0])
-                - mass * share * cg * c.ay * y.signum() / rig[1 + w / 2]
-                + 0.5 * if front { front_aero } else { rear_aero };
-            let stiff = spec.map_or_else(
-                || {
-                    [
-                        50100., 43000., 48400., 36600., 56400., 41300., 31800., 52800.,
-                    ][model]
-                },
-                |q| q.rate(front),
-            );
-            let other = w ^ 1;
-            let bar = stiff
-                * (if front { 0.26 } else { 0.195 })
-                * (old_travel[w] + old_hubs[w] - old_travel[other] - old_hubs[other]);
-            let fz = wheel.vertical(
-                rough,
-                &mut c.travel[w],
-                &mut c.rate[w],
-                stiff,
-                spec.map_or(0.059, |q| q.damping(front, true)),
-                spec.map_or(0.085, |q| q.damping(front, false)),
-                bar,
-                corner,
-                weight,
-                g,
-                sport,
-            );
+            let fit=fitment(model,w);
+            let road=scan_patch(track_s,track_x,&t,fit,c.heading+delta,v);
+            let delta_h=road.height-z-(track_s-c.s)*slope-(track_x-c.lane)*bank;
+            let rough=clamp(delta_h,0.082)+road.rough;
+            point[w]=Running{x,y,delta,radius,gamma,road,rough};
+        }
+        let grade=slope*c.heading.cos()+bank*c.heading.sin();
+        ride_step(RideInput{mass,front:static_front,cg,g,model,down_f:front_aero,down_r:rear_aero,drag,grade},
+           c,&mut PATCH[i],&CORNER[i],&mut CORNER_LOG[i],&point);
+        for w in 0..4{
+            let Running{x,y,delta,radius,gamma,road,..}=point[w];
+            let front=w<2;
+            let fit=fitment(model,w);
+            let corner_state=&mut CORNER[i][w];
+            let channels=&mut CORNER_LOG[i][w];
+            let material=road.material();
+            let wheel=&mut PATCH[i][w];
+            let fz=wheel.fz;
             dyno.patch[w] = wheel.z;
             dyno.load[w] = fz;
-            let mu = if material == 2 {
-                0.495
-            } else if material == 1 {
-                0.57
-            } else if dirt {
-                0.97
-            } else if kerb {
-                0.96
-            } else {
-                let clean = (-0.15 * (track_x - t[11]).powi(2)).exp();
-                if let Some(car) = spec {
-                    let hot = (dyno.surface[w] - 73.).abs() * 0.0021;
-                    (car.friction + clean * 0.047 - hot).max(0.52)
-                } else {
-                    1.32 + clean * 0.071 - (dyno.surface[w] - 86.).abs() * 0.0025
-                }
-            };
-            let drive_share = 0.5 * if front { drive_front } else { 1. - drive_front };
-            let tractive = drive * drive_share;
-            let mu_ratio = if material == 0 && !dirt {
-                spec.map_or(1., |v| v.long_ratio)
-            } else {
-                1.
-            };
-            let stability = if aids & STABILITY != 0 && v > 5. {
-                let safe = clamp(v * c.steer / (rig[0] + 0.00049 * v * v), mu * 9.81 / v);
-                if front {
-                    ((c.yaw - safe) * -y.signum() - 0.103).clamp(0., 0.42)
-                } else {
-                    0.
-                }
-            } else {
-                0.
-            };
-            STABILITY_BRAKE[i]=STABILITY_BRAKE[i].max(stability);
-            // Nominal brake proportioning at the hydraulic circuit. ABS
-            // modulates individual corners, including a lightly loaded rear.
-            let bias = (static_front + 0.116 + if ai { 0. } else { CONFIG.bias }).clamp(0.47, 0.79);
-            let normal = 0.5 * mass * 9.81;
-            let braking = stop * normal * (if front { bias } else { 1. - bias }) * 1.64
-                + stability * fz
-                + if hand && !front { normal * 1.42 } else { 0. };
-            let (forward, across) = wheel.forces(
-                v - y * c.yaw,
-                c.side + x * c.yaw,
-                &mut c.spin[w],
-                radius,
-                mu,
-                mu_ratio,
-                tractive,
-                braking,
-                if hand && !front { aids & !ABS } else { aids },
-                if kerb { 3 } else { material },
-                fz,
-                delta,
-                gamma,
-                sport,
-            );
+            let water=road.wet(fit,corner_state,v,ATMOSPHERE);
+            let mu=road.friction(spec.map_or(1.32,|t|t.friction),fit.race,ATMOSPHERE,water);
+            SURFACE_DATA[i][w]=[water.depth,water.grains,water.tread,water.float,
+                water.loss,water.splash,road.paint,road.clean];
+            let tractive=diff.road[w];
+            let peak_ratio=spec.map_or(1.,|v|v.long_ratio);
+            // Staggered 275/325 Pilot Sport S 5 AML fit. Resolve one
+            // front/rear grip contrast against launch, stopping and
+            // steady-turn tests. Same curve on power and under braking.
+            // This is an inferred effective split, not Michelin data.
+            let tread_x=if model==13{if front{0.885}else{1.115}}else{1.};
+            let mu_ratio=1.+(peak_ratio*tread_x-1.)*(1.-road.loose());
+            let (demand,stability)=vector.brake(w,stop);
+            controller.effort=controller.effort.max((stop-demand).abs().max(stability));
+            STABILITY_BRAKE[i]=controller.effort.max(1.-throttle_scale);
+            let bias=(fit.brake_share+if ai{0.}else{CONFIG.bias}).clamp(0.47,0.79);
+            let normal=0.5*mass*9.81;
+            let bias_axle=if front{bias}else{1.-bias};
+            let circuit=if fit.sport{1.91}else{1.64};
+            let capacity=normal*bias_axle*circuit;
+            let braking=demand*capacity+stability*fz;
+            let parking=if hand&&!front{normal*1.42}else{0.};
+            let crr=rolling_drag(model,v);
+            let (forward,across,alignment)=wheel.coupled(corner_state,channels,fit,w,
+                v-y*c.yaw,c.side+x*c.yaw,&mut c.spin[w],radius,mu,mu_ratio,
+                tractive,braking,parking,capacity,aids,road,fz,delta,gamma,&mut dyno.surface[w],ATMOSPHERE,crr);
             c.angle[w] = (c.angle[w] + c.spin[w] * DT) % std::f32::consts::TAU;
             let use_ratio = wheel.use_grip;
             let road_speed = wheel.speed.abs();
-            let resistance = match material {
-                2 => 0.228 + v.abs().min(50.) * 0.0056,
-                1 => 0.064,
-                _ => 0.,
-            };
-            fx += forward - fz * resistance * clamp(wheel.speed * 0.63, 1.);
-            fy += across;
-            moment += x * across - y * forward;
+            AXLES[i][7]+=channels[22];
+            let spray=water.splash.min(0.21*fz)*v.signum();
+            fx+=forward-spray;fy+=across;
+            moment+=x*across-y*(forward-spray)+alignment;
             slip += use_ratio * 0.25;
             collect_mass(
                 &mut FILM[i],
@@ -369,25 +312,14 @@ pub unsafe extern "C" fn tick(
                 tow,
                 dyno.surface[w],
             );
-            dyno.surface[w] += DT
-                * (use_ratio * use_ratio * v.abs().min(60.) * 0.051 * (fz / 3500.).sqrt()
-                    - (dyno.surface[w] - 34.) * 0.012);
         }
-        plane(&mut c.travel, &rig, static_front);
-        plane(&mut c.rate, &rig, static_front);
+        VECTOR_DATA[i]=[controller.yaw_reference,vector.vent,controller.charge,vector.detect,
+           vector.correction,controller.diff,controller.effort,c.side.atan2(v.abs().max(2.2))];
         c.grip = slip;
         c.heat = dyno.surface.iter().sum::<f32>() * 0.25;
-        let resistance = if let Some(car) = spec {
-            let engine =
-                (1. - dyno.pedal) * car.coast * 9.81 * (shaft.ratio / 3.5).clamp(0.25, 2.5) * c.rev;
-            (car.roll * 9.81 * (1. + 0.000125 * v * v) + engine) * clamp(v / 1.45, 1.)
-        } else {
-            0.16 * clamp(v / 0.95, 1.)
-        };
         c.ax = (fx - drag * clamp(v, 1.)) / mass
-            - 9.81 * (slope * c.heading.cos() + bank * c.heading.sin())
-            - resistance;
-        c.ay = fy / mass;
+            - 9.81 * grade;
+        c.ay=(fy+FLOW[i][0])/mass;
         let vx = v + (c.ax + c.yaw * c.side) * DT;
         c.v = if reversing && !oppose || v < -0.22 {
             vx.max(-18.)
@@ -411,10 +343,11 @@ pub unsafe extern "C" fn tick(
             * (c.ay
                 - (c.yaw * v + 9.81 * (bank * c.heading.cos() - slope * c.heading.sin()))
                     / (1. + bank * bank).sqrt());
-        if c.v.abs() < 4. {
-            c.side *= 0.8;
-            c.yaw *= 0.8;
-        }
+        // Roll out continuously. The tyre relaxation law supplies the
+        // low-speed cornering response, with parking hysteresis at rest.
+        let still=1.-edge_fade((c.v.abs()-0.08)/1.04);
+        c.side*=1.-0.126*still;
+        c.yaw*=1.-0.157*still;
         if stop > 0. && c.v == 0. && c.side.abs() < 0.04 {
             c.side = 0.;
             c.yaw = 0.;
@@ -428,10 +361,6 @@ pub unsafe extern "C" fn tick(
         c.heading = shortest_arc(c.heading + DT * c.yaw - turn);
         c.lane += (v * c.heading.sin() + c.side * c.heading.cos()) * DT / (1. + bank * bank).sqrt();
         c.s += ds * DT;
-        let [a, b, d, e] = c.travel;
-        c.roll = (a + d - b - e) / (rig[1] + rig[2]);
-        c.pitch = (d + e - a - b) / (rig[0] * 2.);
-        c.heave = (a + b + d + e) * 0.25;
     }
     for i in 0..8 {
         for j in i + 1..8 {

@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
-  /><link rel="icon" href="data:," /><meta name="apex-checkpoint" content="06 G" /><title>Zandvoort · Apex Run 06 G</title>
+  /><link rel="icon" href="data:," /><meta name="apex-checkpoint" content="07 A" /><title>Zandvoort · Apex Run 07 A</title>
   <style>
     @font-face {
       font-family: Race;
@@ -754,8 +754,16 @@
     #cameraName{font:600 15px B;position:absolute;left:50%;top:14%;transform:translateX(-50%);pointer-events:none;background:#0d142497;backdrop-filter:blur(6px);padding:7px 13px;border-radius:6px;transition:opacity .3s}
     #cameraName:empty{display:none}
     #carTelemetry{position:absolute;right:3.8%;bottom:calc(6% + 187px);width:187px;background:#0a101d9f;backdrop-filter:blur(9px);border:1px solid #fff3;padding:12px 12px 8px;border-radius:9px;font-size:13px;font-weight:600;pointer-events:none}
+    .facts{align-items:center}
+    .facts #surface{display:inline-flex;align-items:center;gap:.36em;color:#ffb386;padding:2px 7px;border:1px solid #ffffff50;border-radius:5px;background:#07101dda;line-height:1.18;font:600 1em B;text-shadow:0 1px 4px #050d1caa}
+    .facts #surface[data-wet="true"]{color:#88e1ff}
+    #surface:before{content:"";width:.48em;height:.48em;display:inline-block;transform:rotate(-45deg);border-radius:70% 5% 70% 70%;border:.13em solid currentColor}
+    #surface:after{content:"";width:.285em;height:.285em;margin-bottom:.16em;transform:rotate(45deg);display:inline-block;border:solid currentColor;border-width:0 .1em .1em 0}
+    #surface:hover,#surface:focus-visible{color:#fff}
+    #carTelemetry #wheelPage{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;width:100%;font:600 .94em B;background:none;border:none;border-bottom:1px solid #ffffff4a;color:white;padding:0 0 .4em;margin:0 0 .6em;letter-spacing:.035em}
+    #wheelPage:after{content:"›";font:500 1.58em/.7 B;color:#ffab73}
     #tyres{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
-    #tyres div{border-left:3px solid var(--c);padding:1px 0 1px 7px;white-space:pre;font-variant-numeric:tabular-nums;text-shadow:0 2px 3px #000}
+    #tyres div{font-size:.95em;letter-spacing:-.012em;border-left:3px solid var(--c);padding:1px 0 1px 7px;white-space:pre;font-variant-numeric:tabular-nums;text-shadow:0 2px 3px #000}
     .bargraph,#aid{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:2px 0}
     .bargraph label{min-width:34px}
     .bargraph i{flex:auto;background:#ffffff30;border-radius:2px;overflow:hidden}
@@ -944,7 +952,7 @@
       <div class="line small"><i class="flag"></i>Dutch coast &nbsp; / &nbsp; Netherlands</div>
       <h1>ZANDVOORT</h1>
       <div class="facts">
-        <span id="km">4.259 km</span><span>14 turns</span><span id="lapText">1 lap</span>
+        <span id="km">4.259 km</span><span>14 turns</span><span id="lapText">1 lap</span><button type="button" id="surface" title="Track surface · B">Dry</button>
       </div>
       <div id="spec">
         <h2 id="name"></h2>
@@ -1044,6 +1052,7 @@
     </header>
     <div id="splits" hidden><span id="lastTime"></span><span id="bestTime"></span><span id="sectorTime"></span></div>
     <div id="carTelemetry" hidden>
+      <button id="wheelPage" type="button" title="Next wheel reading · Y" aria-label="Change wheel telemetry page">Load</button>
       <div id="tyres"></div>
       <div class="bargraph"><label>Gas</label><i><b id="gasBar"></b></i></div>
       <div class="bargraph"><label>Brake</label><i><b id="brakeBar"></b></i></div>
@@ -1073,7 +1082,7 @@
       "
       class="key"
     >
-      <kbd>WASD</kbd> Drive <kbd>C</kbd> Camera <kbd>F</kbd> Recover <kbd>Space</kbd> Auto
+      <kbd>WASD</kbd> Drive <kbd>C</kbd> Camera <kbd>F</kbd> Recover <kbd>Space</kbd> Auto <kbd>Y</kbd> Tyres
     </div>
     <div id="touch">
       <div>
