@@ -39,8 +39,8 @@ impl TyreSection {
         let base=touring+(road-touring)*self.short;
         base+(heavy-base)*self.reinforced
     }
-    fn stiffness(self,n:f32,p:f32,d:f32,df:f32)->(f32,f32){
-        let flex=reference_corner_stiffness(n/d.powf(0.52))*d.powf(0.48);
+    fn stiffness(self,n:f32,p:f32,d:&SectionData,df:f32)->(f32,f32){
+        let flex=reference_corner_stiffness(n/d.flex_den)*d.flex_scale;
         let stiff=21.75*self.knee*(2.*(n/(2.*self.knee)).atan()).sin();
         let dp=(p-1.).clamp(-0.3,0.3);
         let large=27.7*self.design*(1.+0.31*dp)*
@@ -64,9 +64,8 @@ impl TyreCurve {
     fn new(fit:Fitment,cs:&CornerState,temp:f32,fz:f32,speed:f32,mu:f32,ratio:f32,loose:f32)->Self{
         let pressure=cs.kpa(fit);
         let p=pressure/(fit.cold_kpa+40.);
-        let d=fit.width/0.205;
-        let profile=0.13325/fit.sidewall;
-        let s=TyreSection::of(fit);
+        let d=fit.axle();
+        let s=d.section;
         let n=fz.max(0.);
         let df=(n/s.design-1.).clamp(-0.98,1.47);
         // Peak normal load sensitivity is different on the two axes.
@@ -82,8 +81,8 @@ impl TyreCurve {
         let dp=(p-1.).clamp(-0.3,0.3);
         let peak_y=common*adhesion(ly)*(1.+s.reinforced*(0.077*dp+0.18*dp*dp));
         let peak_x=common*ratio*adhesion(lx)*(1.-s.reinforced*0.044*dp*dp);
-        let factor=fit.compound*d.powf(0.46)*profile.powf(0.48);
-        let (x,y)=s.stiffness(n,p,d,df);
+        let factor=d.response;
+        let (x,y)=s.stiffness(n,p,&d,df);
         let ky=y*fit.compound*(1.-0.46*loose)*(1.-0.21*cs.wear);
         let kx=x*fit.compound.sqrt()*(1.-0.52*loose);
         let foot=(n/(pressure*1000.*fit.width*0.82)).clamp(0.019,0.265);
@@ -119,9 +118,10 @@ impl TyreCurve {
         if co<=0. { return (0.,0.) }
         (co,-si*c*(1.-e*z*z/(1.+z*z))/(1.+u*u))
     }
-    fn response(self,x:f32,y:f32)->(f32,f32,f32){
-        let (a,da)=Self::pure(x,self.cx,self.ex);
-        if y==0. {return (a*self.peak_x,0.,da)}
+    // The implicit solve changes only wheel spin. All lateral and
+    // construction terms are invariant over its Newton iterations.
+    #[inline] fn prepared(self,y:f32)->CrossTerms{
+        if y==0. {return CrossTerms{zero:true,..Default::default()}}
         let b=Self::pure(y,self.cy,self.ey).0;
         let h=self.bias;
         // The offsets are estimated over moderate angles. Force should
@@ -139,15 +139,28 @@ impl TyreCurve {
         let narrow=tall-wide;
         let bx=(17.2+0.86*h)*ordinary+10.8*narrow+8.6*wide;
         let ax=bx*k;
-        let p=1.+(ax*x).powi(2);
         let sx=(14.6+3.24*h)*ordinary+14.7*narrow+6.6*wide;
-        let zx=sx*alpha/p.sqrt();
-        let (gx,gxp)=Self::cross(zx,0.966+0.149*narrow+0.12*wide,
-          (-0.40-h*(0.78+0.12*self.load))*ordinary+0.57*narrow+0.914*wide);
         let by=(19.1+6.25*h)*ordinary+5.9*tall;
         let ay=by*k/(1.+(((12.84+2.85*h)*ordinary+3.1*tall)*alpha).powi(2)).sqrt();
-        let (gy,gyp)=Self::cross(x*ay,(0.966-0.024*h)*ordinary+1.064*narrow+1.02*wide,
-          (0.274+h*(0.16+0.086*self.load))*ordinary+0.05*tall);
+        CrossTerms{zero:false,b,ax,ay,z:sx*alpha,
+            cx:0.966+0.149*narrow+0.12*wide,
+            ex:(-0.40-h*(0.78+0.12*self.load))*ordinary+0.57*narrow+0.914*wide,
+            cy:(0.966-0.024*h)*ordinary+1.064*narrow+1.02*wide,
+            ey:(0.274+h*(0.16+0.086*self.load))*ordinary+0.05*tall}
+    }
+    #[cfg(test)]
+    fn response(self,x:f32,y:f32)->(f32,f32,f32){
+        self.mixed(x,&self.prepared(y))
+    }
+    #[inline]
+    fn mixed(&self,x:f32,c:&CrossTerms)->(f32,f32,f32){
+        let (a,da)=Self::pure(x,self.cx,self.ex);
+        if c.zero{return (a*self.peak_x,0.,da)}
+        let CrossTerms{b,ax,ay,..}=*c;
+        let p=1.+(ax*x).powi(2);
+        let zx=c.z/p.sqrt();
+        let (gx,gxp)=Self::cross(zx,c.cx,c.ex);
+        let (gy,gyp)=Self::cross(x*ay,c.cy,c.ey);
         let fx=a*gx;let fy=b*gy;
         let dx=da*gx-a*gxp*zx*ax*ax*x/p;
         let dy=b*gyp*ay;
@@ -189,21 +202,31 @@ fn transient(length:f32,travel:f32)->(f32,f32){
     let a=(-DT*r/length.max(0.03)).exp();
     (a,(1.-a)/r)
 }
+#[derive(Clone, Copy,Default)]
+struct CrossTerms {
+    zero:bool,b:f32,ax:f32,ay:f32,z:f32,cx:f32,ex:f32,cy:f32,ey:f32
+}
 #[derive(Clone, Copy)]
 struct Tread {
     curve:TyreCurve, old:f32, scale:f32, y:f32, speed:f32
 }
 impl Tread {
-    fn evaluate(self,band:f32)->(f32,f32,f32) {
+    #[inline] fn evaluate(&self,band:f32,lat:&CrossTerms)->(f32,f32,f32) {
         let x=self.old+self.scale*(band-self.speed);
-        self.curve.response(x,self.y)
+        self.curve.mixed(x,lat)
     }
     // Balance wheel impulse against tyre reaction, respecting the
     // set-valued brake at zero rpm. Scalar solve is safeguarded by the
     // physical force bound. No slip state is clamped to the target peak.
     fn solve(self,free:f32,brake:f32,h:f32)->(f32,f32,f32) {
-        let rhs=if brake>0.{
-            let (at_stop,lat,_)=self.evaluate(0.);
+        let ab=self.curve.prepared(self.y);
+        // A rolling wheel cannot come to rest when its free speed is
+        // larger than the combined brake and tyre impulse bound. Use
+        // the full static branch near zero, with roundoff allowance.
+        let rhs=if brake>0. && free.abs()>h*(self.curve.peak_x+brake)*1.00001+0.0001{
+            free-(h*brake).copysign(free)
+        }else if brake>0.{
+            let (at_stop,lat,_)=self.evaluate(0.,&ab);
             let z=free-h*at_stop;
             if z.abs()<=h*brake{return (0.,at_stop,lat);}
             free-(h*brake).copysign(z)
@@ -214,7 +237,7 @@ impl Tread {
         let mut u=(rhs-c*(self.old/self.scale.max(1.0e-8)-self.speed))/(1.+c);
         u=u.clamp(lo,hi);
         for _ in 0..10{
-            let (fx,fy,grad)=self.evaluate(u);
+            let (fx,fy,grad)=self.evaluate(u,&ab);
             let error=(u-rhs)+h*fx;
             if error.abs()<=0.000017{return(u,fx,fy);}
             if error>0.{hi=u;}else{lo=u;}
@@ -222,7 +245,7 @@ impl Tread {
             let trial=u-error/derivative.max(0.2);
             u=if trial>lo&&trial<hi{trial}else{(lo+hi)*0.5};
         }
-        let(fx,fy,_)=self.evaluate(u);
+        let(fx,fy,_)=self.evaluate(u,&ab);
         (u,fx,fy)
     }
 }

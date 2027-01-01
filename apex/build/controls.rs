@@ -160,7 +160,16 @@ pub unsafe extern "C" fn recover_player() {
     SHOCK_LOG[0]=[[0.;SHOCK_STRIDE];4];
     WAKE[0]=Passage::default();GUST[0]=[0.;12];
     for q in &mut CORNER[0] { q.recover(); }
-    CORNER_LOG[0]=[[0.;CORNER_SIZE];4];
+    // Only transient force and speed channels clear on recovery.
+    // Keep the last measured pressure and temperatures until the
+    // first sample in the recovered position.
+    for i in 0..4{
+        let saved=CORNER_LOG[0][i];
+        CORNER_LOG[0][i]=[0.;CORNER_SIZE];
+        for k in [0,1,3,4,5,8,9,26]{CORNER_LOG[0][i][k]=saved[k];}
+        THERMAL[0][i][6..11].fill(0.);
+        THERMAL[0][i][14..].fill(0.);
+    }
     STABILITY_BRAKE[0]=0.;
     MODULATOR[0]=YawControl::default();
     VECTOR_DATA[0]=[0.;8];

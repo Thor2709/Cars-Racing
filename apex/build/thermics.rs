@@ -327,3 +327,47 @@ mod heat_checks{
     CARS[0].heat=profile[0] as f32;
     1
 }
+
+// Instrument values during the countdown precede the first contact
+// calculation. Fill only known state. Loads and work remain zero.
+#[no_mangle]
+pub unsafe extern "C" fn grid_readings(model:usize)->u32{
+    if model>=FLEET||STEPS!=0||CLOCK!=0.{return 0;}
+    for w in 0..4{
+        let slot=&mut CORNER_LOG[0][w];
+        let s=CORNER[0][w];
+        slot[0]=s.core;
+        slot[1]=s.kpa(fitment(model,w));
+        slot[3]=s.rotor;
+        slot[4]=s.hot_pad;
+        slot[5]=1.;
+        slot[8]=s.wear;
+        slot[9]=s.pickup;
+        TRACE_DATA[0][w][3]=ATMOSPHERE.road;
+    }
+    1
+}
+#[cfg(test)]
+mod grid_instruments{
+    use super::*;
+    #[test]fn sensors_before_first_contact(){
+        unsafe {
+            let state=(STEPS,CLOCK,CORNER[0],THERMAL[0],CORNER_LOG[0],TRACE_DATA[0],DRIVE[0],CARS[0],ATMOSPHERE);
+            STEPS=0;CLOCK=0.;CORNER[0]=[CornerState::start();4];ATMOSPHERE.air=13.;ATMOSPHERE.road=15.;
+            assert_eq!(tyre_preparation(1,0.9),1);
+            assert_eq!(grid_readings(FLEET),0);
+            for car in 0..FLEET{
+                assert_eq!(grid_readings(car),1);
+                for w in 0..4{
+                    let r=CORNER_LOG[0][w];
+                    assert_eq!((r[0],r[3],r[4],r[8]),(13.,74.,64.,0.9));
+                    assert_eq!(r[1],CORNER[0][w].kpa(fitment(car,w)));
+                    assert_eq!(TRACE_DATA[0][w][3],15.);
+                }
+            }
+            STEPS=1;
+            assert_eq!(grid_readings(0),0);
+            (STEPS,CLOCK,CORNER[0],THERMAL[0],CORNER_LOG[0],TRACE_DATA[0],DRIVE[0],CARS[0],ATMOSPHERE)=state;
+        }
+    }
+}

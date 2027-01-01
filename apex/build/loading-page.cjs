@@ -8,7 +8,7 @@ function loadingPage(code,boot,circuit,vehicles) {
  const rect=[a-50,c-50,b-a+100,d-c+100].join(' ');
  const lines='M'+points.map(p=>p.map(Math.round).join(' ')).join('L')+'Z';
  const screen=`<div id="launchcard">
-    <div class="loadrow"><span class="loadtag"><i></i> APEX RUN · 10 A</span><span id="loadpercent">0%</span></div>
+    <div class="loadrow"><span class="loadtag"><i></i> APEX RUN · 11 A</span><span id="loadpercent">0%</span></div>
     <svg viewBox="${rect}" aria-hidden="true">
       <path d="${lines}" fill="none" stroke="#384455" stroke-width="14" stroke-linejoin="round"/>
       <path id="loadroute" d="${lines}" fill="none" stroke="#ff672a" stroke-width="14" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" stroke-linejoin="round" stroke-linecap="round"/>

@@ -414,7 +414,7 @@ async function run() {
     time = acc = 0;
     paused = false;
     w.distance_laps(prefs.laps,pace[prefs.strength]);
-    w.reset(L);applySurface(w,prefs);last=performance.now();
+    w.reset(L);applySurface(w,prefs);w.grid_readings(chosen);last=performance.now();
     $("menu").hidden = $("overlay").hidden = true;
     $("hud").hidden = false;
     hud();
