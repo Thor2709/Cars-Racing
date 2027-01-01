@@ -75,4 +75,4 @@ python tests/porsche_lights.py 9
 PX=1800 python road/type930_view.py road/revision06/9-master.glb dev/road06/back06 L H S W Q pgf A D J E bar lamps
 ```
 
-Next work covers the upright front lights, leading edge of the fenders, front valance, window surrounds, side ducts, mirror backs, wheel finishes, engine compartment and lighting under track conditions. The engine cover is still fixed. The master is a workshop candidate with remaining shape and finish differences.
+This is the historical rear-only build. [The next study](Type930Front.md) adds a revised nose and sides to these parts. The engine cover remains fixed. Use the later build commands for the newest workshop export.

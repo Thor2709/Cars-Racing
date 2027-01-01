@@ -89,7 +89,10 @@ def exterior(b):
   u,v=b.axles
   ta=b.arch[0]+15;tb=b.arch[1]+15
   x=np.linspace(u+ta,v-tb,72);y=b.rock(x)
-  if idx in (9,11,12,13,14):
+  if getattr(b,'nose06',False):
+   from type930_nose import rocker
+   rocker(b,sg)
+  elif idx in (9,11,12,13,14):
    d=[0,81,0,97,66,58,78][slot];G=d if idx!=14 else 137
    k=11 if idx in (9,11) else 24
    h=np.linspace(.051,1.,8)[:,None]
@@ -112,7 +115,7 @@ def exterior(b):
   x=np.linspace(b.wind[0]+60,b.wind[-1]-119,60)
   b.tube(bright,b.wall(x,b.sash(x)-26,sg,2),4.9 if idx in (11,14) else 3.,7,axis=[0,0,1])
  # Bonnet panel divisions.
- if hasattr(b,'press'):return
+ if hasattr(b,'press') or getattr(b,'nose06',False):return
  for sg in (-1,1):
   m=hood(b,sg);x=np.linspace(b.nose+12,b.wind[0]+3,43)
   r=[.59,.61,.648,.65,.796,.82,.7][slot]

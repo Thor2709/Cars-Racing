@@ -20,8 +20,12 @@ def dress(b):
   from weissach import transaxle
   transaxle(b)
  if b.slot==9:
-  from weissach import flat_six
-  flat_six(b)
+  if getattr(b,'nose06',False):
+   from type930_nose import panels
+   panels(b)
+  else:
+   from weissach import flat_six
+   flat_six(b)
  if b.slot==10:
   from newport import classic
   classic(b)

@@ -60,6 +60,9 @@ def intakes(b,sg):
  F=flank(b,sg)
  i=b.slot
  if i==9:
+  if getattr(b,'nose06',False):
+   from type930_nose import side_inlet
+   return side_inlet(b,sg)
   # Factory power kit with a turned outer lip and three horizontal
   # black guides set directly into the flared haunch.
   opening=cv([(2595.,367.),(2645.,628.),(2664.,643.),(2756.,629.),(2858.,584.),(2848.,432.),(2785.,304.),(2682.,298.)],21.)
@@ -121,4 +124,3 @@ def intakes(b,sg):
   F.art('mBadge',1501.,757.,61.,26.,4.93)
   x,y=1414.,403.
  note(b,'vent',b.wall(x,y,sg,8.))
-

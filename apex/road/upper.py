@@ -130,6 +130,8 @@ def waist(b,x,y,side,off):
  tumble=(1.-b.bow)*level+b.bow*level**2
  squeeze=b.tuck*((x-b.pivot)*.00088)**2
  w=b.rail0-(b.rail0-b.rail1)*tumble-squeeze
+ if getattr(b,'nose06',False):
+  w=w+(15.6-6.7*tumble)*(1.-soften((x-1586.)/481.))
  return P(x,y,side*(flare(b,x,y,w)+off))
 def skin(b,x,t,rise=0):
  # Carry a shallow crown out into the post. The last station matches

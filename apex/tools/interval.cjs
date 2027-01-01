@@ -3,10 +3,16 @@
 const fs=require("node:fs"),path=require("node:path"),{chromium}=require("playwright");
 const app=path.resolve(__dirname,'..');
 process.chdir(app);
+// Avoid embedding large repeated crops in the markup. Restrict image loads to
+// the exact files resolved by layout, with no request sent to the network.
+const galleryFiles=new Map();
 function data(file,mime='image/jpeg'){
  const p=path.resolve(app,file);
  if(!p.startsWith(app+path.sep))throw Error(file);
- return 'data:'+mime+';base64,'+fs.readFileSync(p).toString('base64');
+ if(mime.startsWith('font/'))return 'data:'+mime+';base64,'+fs.readFileSync(p).toString('base64');
+ const url='https://review.invalid/'+encodeURIComponent(file);
+ galleryFiles.set(url,{path:p,contentType:mime});
+ return url;
 }
 function layout(d){
 const E=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -147,11 +153,17 @@ return body;
  const b=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   const p=await b.newPage({viewport:{width:1960,height:700}});
+  await p.route('**/*',route=>{
+   const entry=galleryFiles.get(route.request().url());
+   return entry?route.fulfill(entry):route.abort();
+  });
   for(const file of process.argv.slice(2)){
+  galleryFiles.clear();
   const d=JSON.parse(fs.readFileSync(file)),body=layout(d);
   await p.setContent(body,{timeout:120000});
   await p.evaluate(async()=>{
    await document.fonts.ready;
+   if(Array.from(document.fonts).some(font=>font.status==='error'))throw Error('Font did not load');
    await Promise.all(Array.from(document.images,i=>i.decode()));
    for(const label of document.querySelectorAll(".gallery .triple small")){
      if(label.scrollWidth>label.clientWidth)throw Error("Long caption "+label.textContent);

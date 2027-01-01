@@ -46,6 +46,8 @@ def mirror(b,sg):
   13:(2076.,1001.,988.,210.,112.,157.,.221,.724,1861.),
   14:(1896.,1064.,984.,196.,133.,159.,.265,.486,1718.)
  }[i]
+ if getattr(b,'nose06',False):
+  x,y,z,w,h,depth,tuck,expo,baseX=1808.,923.,836.,175.,111.,106.,.129,.339,1778.
  c=P(x,y,z*sg)
  note(b,'mirror',c)
  d=unit(P(1.,.064 if i>=12 else .027,-sg*tuck))
@@ -54,7 +56,10 @@ def mirror(b,sg):
  norm=P(0.,0.,sg)
  foot=b.wall(baseX,yy-28.,sg,-6.)
  mat='Bright' if i==11 else 'Paint' if i<10 else 'Gloss'
- if i<12:
+ if getattr(b,'nose06',False):
+  from type930_nose import pedestal
+  pedestal(b,foot,sg,c)
+ elif i<12:
   # Cast flag support or the separate polished hinge on the V8.
   base=foot+P(0.,0.,sg*7.)
   b.ball('Gloss',foot,[77.,51.,17.],14,9,pow=.519)
@@ -143,7 +148,7 @@ def handle(b,s,sg,j):
  if i in (8,9,11,14):
   shade='Shadow' if i<10 else 'Steel' if i==11 else 'Gunmetal'
   pocket=squircle(x-7.,y-2.,.826*w,56. if i!=9 else 79.,32,.811)
-  s.fill(shade,pocket,2.,-.4,6)
+  s.fill('Paint' if getattr(b,'nose06',False) else shade,pocket,2.,-.4,6)
   s.seam('Paint',pocket,1.51,2.11,8.)
   if i==8:
    s.plaque('Gloss',rect(x,y-1.,48.,78.,13.),3.,.81,1.12,'Gunmetal',3)
@@ -186,7 +191,9 @@ def fuel(b,sg):
  if (sg==1 and i not in (8,10,11,12,13,14)) or (sg==-1 and i not in (9,10)):return
  if i==9:
   H=hood(b,sg)
-  H.seam('Shadow',squircle(b.fa-105.,578.,181.,151.,36,.79),2.3,1.26,9.)
+  if getattr(b,'nose06',False):
+   H.seam('Shadow',squircle(b.fa+75.,660.,166.,132.,58,.78),1.5,1.32,7.)
+  else:H.seam('Shadow',squircle(b.fa-105.,578.,181.,151.,36,.79),2.3,1.26,9.)
   return
  if i==10:
   # DB5 fuel flaps sit in the painted taper beside the backlight.

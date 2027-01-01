@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 00:39 UTC
+## Development build 05 · 1 January, 01:08 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -318,6 +318,14 @@ The private Drive review pairs the photographs with actual renders. The public v
 The upright WLS now has the late red-on-red reflector, independently wired corner lamps, revised rear quarter panels, a lower backlight, rear wiper, narrow rubber spoiler, cooling grille, impact strip, lamp fasteners, shorter outlets and fictional UK-style plate. The first draft covered the grille. The later turn of the bodywork folded near the corners. Both faults have been addressed and the final exports passed the local geometry and light checks.
 
 With the cameras fixed, 30 of 34 master outlines and 31 of 34 race outlines improved. The master’s average edge distance fell from 14.56 to 4.13 pixels. All four remaining master regressions appear in one early oblique fit. The second fit remains separate. The [reference supplement](RoadReference06.json) adds 115 restricted-use Porsche views and records 26 exclusions. The front lamps and side trim still need work. Rear fog inserts remain passive. The site is still on 05.
+
+### 1 January 2027 · 01:08 UTC · 930 bonnet, lamps, wheels and sides
+
+[The front study](Type930Front.md) compares the rear-only 930 with new race and master models in 38 matched views, using 16 source photographs. Changes include reformed wings, inclined fluted lamps with painted rings and lower screws, two narrow oil cooler slots, amber and fog chambers, new mirrors and wiper supports, red wheels, sill trim and the side ducts. The British LE informs the styling. The driving target remains a left-hand-drive 330 PS four-speed WLS.
+
+The master improves on 56 of 62 front outlines and the race export on 57. The averages fall from 7.020 to 1.976 pixels and from 7.023 to 1.977 respectively. Six master lamp outlines regress. The shared glass in two additional Richmonds cars improves slightly overall, with two of four lamps worse. Across the older oblique controls the mean worsens. The measured front wheel-liner breakthrough is resolved and the 34 rear and side outlines improve slightly overall. Both exports pass the structural, glTF and light-state checks. [Data and limitations](Type930FrontStudy.json) include earlier drafts and the revised rail width.
+
+[The public comparison](../media/updates/2027-01-01-0116-09.jpg) uses studio renders. The private Drive review contains the photographic comparisons. The car remains a candidate. Further lighting and material checks, engine cover operation and running-cost checks are required before promotion. The 944 Turbo S is next. The live game and full checkpoint archive are still at 05.
 
 ## Checkpoint 01 · Historical record
 

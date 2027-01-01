@@ -137,6 +137,8 @@ class Body(Forms):
   xi=np.unique(np.r_[sl,lo,hi,self.opening(0),self.opening(1)])
   keep=~(((np.abs(xi-self.fa)<self.arch[0]+7)|(np.abs(xi-self.ra)<self.arch[1]+7))&np.isin(xi,sl))
   xi=xi[keep]
+  if getattr(self,'nose06',False):
+   xi=np.r_[np.linspace(self.nose,438.,46 if dense else 31),xi[xi>439.]]
   import pressing
   bounds=pressing.joints(self)
   if bounds:xi=np.unique(np.r_[bounds,xi[(xi>bounds[0]+.12)&(xi<bounds[1]-.12)]])

@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 00:39 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 01:08 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -13,6 +13,7 @@ Updated 1 January 2027 at 00:39 UTC. The milestones below can be checked indepen
 - [ ] Integrate the revised meshes in both the race and inspection editions. Preserve the separate 05 and 06 comparisons. Repeat road, wheel, control, camera, visual, performance, compression and offline checks before updating the private site.
 - [x] Build and validate the first [dark blue Volvo V70 R P2](P2Body.md) workshop models. Preserve the exposed rear corner in the first comparison.
 - [x] Construct and inspect the first [Holden SS V Redline Sportwagon models](VFBody.md) in Red Hot.
+- [x] Rework the 930 nose, wheels and side trim. Check both exports against earlier and additional photo angles. [Measurements and limitations](Type930Front.md)
 - [ ] Continue the seven production-car studies, complete Volvo and Holden systems and integration, verify engine and sound behaviour, and match more of the circuit to photographs. Track unresolved details in the individual study reports.
 - [ ] Deliver one compact comparison per subject every half hour during active work. Recheck Drive for instructions, update GitHub and put the full verified Three.js ZIP set in Drive at each numbered checkpoint.
 
@@ -328,3 +329,7 @@ Complete The King’s registered views, side graphics, front numbers, wheels and
 
 - [x] Rebuild and inspect the 930 reflector and lamp bar, shortened tips, rear lid, spoiler, wiper and rear glass. Keep the [residuals](Type930.md).
 - [ ] Check the 930 upright headlights, fender crowns, front valance, glass, side inlets, mirrors and wheel faces. Retain passive rear fog elements until an independent switch is implemented. Continue with the 944 and Aston lamps and the track study.
+
+#### 1 January 2027 · 01:08 UTC · 930 bonnet, lamps, wheels and sides
+
+The current [930 front and side changes](Type930Front.md) have 62 front and 34 rear checks per export. Continue with the 944 Turbo S using the raised and closed headlight views, related cars and current source markings. Retain the UK Limited Edition trim distinction and verify the broader angled light fit. Complete the three generations of Vantage and DB5, continue the other vehicles, engine and camera work, then the track and its surroundings. Keep the private comparison, repository and source record current. The full checkpoint ZIP accompanies each released checkpoint.

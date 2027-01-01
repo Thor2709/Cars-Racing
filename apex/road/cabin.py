@@ -13,6 +13,7 @@ def interior(b):
  contrast='Suede' if idx in (8,12,13,14) else 'Leather'
  mx=b.sides[0][-1,0]
  leather='Cognac' if idx==10 else 'Hide' if idx in (8,14) else 'Russet' if idx==9 else 'Leather'
+ if getattr(b,'nose06',False):leather=contrast='Hide'
  def seat(px,pz,ht,back=False):
   # Bucket side bolsters are stitched to the insert. DB5 front seats
   # have an uninterrupted rounded back without a separate head restraint.
@@ -26,6 +27,14 @@ def interior(b):
    if b.detail>1:
     b.tube('Suede',[P(px-131,ht-264,pz+sg*(sw-77)),P(px-115,ht-172,pz+sg*(sw-83)),P(px-91,ht-21,pz+sg*(sw-79))],2.7,5)
   if back and idx!=14:return
+  if getattr(b,'nose06',False):
+   b.ball(leather,P(px+18.,ht+46.,pz),[122.,272.,284.],22,14,r,.654)
+   for sign in (-1.,1.):
+    b.ball(leather,P(px-9.,ht-32.,pz+sign*107.),[97.,233.,102.],21,10,r,.639)
+   for c in np.linspace(-108.,108.,9):
+    b.tube('Suede',np.float64([[px-109.,ht-263.,pz+c],[px-107.,ht-208.,pz+c],
+      [px-87.,ht-119.,pz+c],[px-68.,ht-46.,pz+c]]),1.07,5)
+   return
   if idx==10:
    for dz in np.linspace(-136,136,8):
     b.ball(leather,P(px-69,ht-163,pz+dz),[44,315,40],9,6,r,.67)
@@ -59,6 +68,9 @@ def interior(b):
  from forming import bulkhead
  bulkhead(b)
 def wipes(b):
+ if getattr(b,'nose06',False):
+  from type930_nose import wipers
+  return wipers(b)
  a,h=b.front_lt,b.wind[1]
  old=b.slot in (10,11)
  for x in [-.14,.82]:
@@ -69,4 +81,3 @@ def wipes(b):
   arm=b.roof_skin(a+9,x,24)
   b.tube('Bright' if old else 'Gloss',[arm,lerp(arm,line[10],.63)+P(6,15,7),line[10]+P(0,4,0)],6,6)
   b.ball('Gloss',arm,[17,18,22],9,5)
-

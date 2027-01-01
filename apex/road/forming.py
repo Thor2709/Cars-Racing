@@ -139,6 +139,9 @@ def overhang(b,x,y,z):
  if b.slot==9 and b.revision>=6:
   from type930 import setback,turn
   span=clamp(np.abs(z)/np.maximum(radius,1.))
+  if getattr(b,'nose06',False):
+   from type930_nose import front_set
+   return x+front_set(x,clamp(np.abs(z)/b.half(x)))-turn(b,x)*setback(span)
   return x+f*curl(a)-turn(b,x)*setback(span)
  face={12:65.,13:63.,14:92.}.get(b.slot,0.)
  return x+f*(curl(a)+face)-r*(curl(c)+(34.+54.*q*q if b.slot==12 else 0.))
@@ -191,6 +194,9 @@ def bonnet(b,x,t):
   end=soften((x-3672.)/(b.tail-3672.))
   flat=r-1.74*a*a+9.4*a**8-1.5*a**24
   ys=lerp(ys,flat,end)
+  if getattr(b,'nose06',False):
+   from type930_nose import crown
+   ys=crown(b,x,a,ys)
  return ys
 
 def flank(b,x,y):

@@ -106,6 +106,9 @@ def clubsport(q):
   t=np.where(pad>.03)[0]
   if len(t):q.b.tube('Steel',q.cart(pts[t],C+1.641),.764,5)
 def fuchs(q):
+ if getattr(q.b,'nose06',False):
+  from type930_nose import forging
+  return forging(q)
  R=q.R;z=q.lip;C=q.c
  # The near cylindrical dish is deeper at the driven wheels.
  casting(q,'Gloss',[0,39.,53.,73.,83.],[C+1.,C,C-2.8,C-1.,C-3.],pi/5.,lip=14.)

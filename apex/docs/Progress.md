@@ -238,3 +238,7 @@ The Holden now has a [race mesh and master](VFBody.md). Their 645,220 and 832,57
 ### 1 January 2027 · 00:39 UTC · Type 930 reflector, rear glass and lid
 
 The [930 rear comparison](Type930.md) now covers two exports and 34 studio pairs. The 4K master passed 196 lighting checks, with no reversed upper rear quarter triangles or unpaired window edges. The centre reflector error fell from 13.78 to 2.78 pixels. The quarter-view plate and spoiler regressed on the old camera. Keep both projections. Verify the headlights and upper body before integration.
+
+### 1 January 2027 · 01:08 UTC · 930 bonnet, lamps, wheels and sides
+
+The late upright 930 now has new front, side and wheel geometry on top of the revised rear. See the [38-view report](Type930Front.md). The two GLBs pass validation, wheel, fitting, rail, glass and 196 lighting-state checks each. Traces from two independent front views of other 930s are mixed. The old oblique lamp error is still high. The wider windscreen treatment is confined to the front pillars after a regression in the backlight. The workshop car has 654,863 triangles in the race mesh and 865,207 in the master. Verify browser performance before release. Checkpoint 05 remains live.

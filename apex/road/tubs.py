@@ -21,6 +21,17 @@ def tub(b,j,side):
  shelf[:,2]=side*(inner+47.)
  shelf[:,0]+=s*5.6
  shelf[:,1]+=t*6.5
+ if j==0 and getattr(b,'nose06',False):
+  # Follow the underside of the trough along the entire inner return.
+  # A single chord here breaks through a low bonnet between stations.
+  crown0=q[-1]
+  for u in np.linspace(.04,.96,14):
+   t0=lerp(crown0,shelf,u)
+   q.append(t0)
+  for item in q[7:]+[shelf]:
+   x=item[:,0];z=item[:,2]
+   upper=b.hood(x,z/b.half(x))-14.6
+   item[:,1]=np.minimum(item[:,1],upper)
  q.append(shelf)
  shoulder=shelf.copy()
  shoulder[:,2]=side*(inner+9.)

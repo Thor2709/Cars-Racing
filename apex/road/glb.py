@@ -128,8 +128,12 @@ def export(b,path):
    finish={8:(.303,.012,.921),9:(.315,.018,.907),10:(.34,.612,.816),
            11:(.323,.573,.842),12:(.29,.634,.933),13:(.242,.697,.983),14:(.269,.669,.96),
            15:(.282,.588,.964),16:(.287,.015,.951)}
+   if getattr(b,'nose06',False):finish[9]=(.297,.008,.843)
    val=(b.spec['colour'],*finish[b.slot])
    name="Pearl base and lacquer"
+  elif getattr(b,'nose06',False) and mat=='Glass':val=('112831',.11,.151,.876,.692)
+  elif getattr(b,'nose06',False) and mat=='Lamp':val=('b9bdbe',.156,.72,.66)
+  elif getattr(b,'nose06',False) and mat=='Fog lamp':val=('a6a6a0',.205,.68,.61)
   elif b.slot==9 and b.revision>=6 and mat=='Lens':val=('ba0512',.172,.391,.94)
   elif b.slot==9 and b.revision>=6 and mat=='Red glass':val=('c70a12',.105,.212,.97,.201)
   elif b.slot==9 and b.revision>=6 and mat=='Amber glass':val=('f68a09',.12,.259,.91,.227)
