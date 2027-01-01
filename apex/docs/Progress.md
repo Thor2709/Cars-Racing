@@ -270,3 +270,7 @@ The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 mea
 ### 1 January 2027 · 04:20 UTC · Grid, main grandstand and Tarzanbocht
 
 [Zandvoort, straight and first turn](Straight06.md) · 123 selected references. Eight matched pairs plus detail crops. The wheel appears in the intended rear view. Added a lossless previous-event surface layer, six joined roof panels, terrace, grass and race hardware. Haze, seating and shadows remain open. Checkpoint 05 stays available.
+
+### 1 January 2027 · 04:48 UTC · Lighting and all fourteen turns
+
+[Lighting and lap comparison](Skylight06.md) · Added the Rust sky visibility bake for 257 batches and 87,997 spectator positions. Compared fourteen driving views and nine detail cameras. The two sky seams are resolved. Track cameras now omit car reflection draws on wholly empty views. The wheel, banks, signage, barriers and vegetation still need review. The 17-car release is in development.

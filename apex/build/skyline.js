@@ -59,7 +59,7 @@ export function wheel(scene,m){
     b.beam(at(j,radius,-1.32),at(j,radius,1.32),.108,.082,white);
  }
  const hub=b.finish(scene,m,false,false);
- const deck=platform.finish(scene,m,false,true);
+ const deck=platform.finish(scene,m,true,true);
  const car=new Builder(axis,"Cabins");
  car.box(0,-1.18,0,1.78,.631,1.869,blue);
  car.box(0,-.584,0,1.76,.683,1.864,0x5b8098,GLASS,3);
@@ -67,12 +67,20 @@ export function wheel(scene,m){
  car.box(0,-1.402,0,1.89,.081,1.976,0xffcd92,NEON,3.);
  const temp=car.finish(new T.Group(),m,false,true);
  const cabins=new T.InstancedMesh(temp.geometry,m,n);
+ // The moving wheel is excluded from the static light tracing.
+ for(let obj of [hub,deck,cabins]){
+   const g=obj.geometry;
+   g.setAttribute('skyReach',new T.BufferAttribute(new Uint8Array(g.attributes.position.count*4).fill(255),4,true));
+ }
  cabins.name="Fan zone · cabins";cabins.frustumCulled=false;
+ cabins.receiveShadow=true;hub.receiveShadow=true;
  scene.add(cabins);
  const local=new T.Matrix4();
  return(cam,high,t)=>{
    let d=cam.position.distanceTo(base);
    cabins.visible=deck.visible=hub.visible=d<(high?1360:1065);
+   hub.castShadow=cabins.castShadow=high&&d<113;
+   deck.castShadow=d<120;
    if(!hub.visible)return;
    let spin=.054*t;
    hub.matrix.makeRotationAxis(r,-spin).setPosition(center);hub.matrixWorldNeedsUpdate=true;

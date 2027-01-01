@@ -3,6 +3,7 @@
 import * as T from "three";
 const declaration=`
  #if defined(USE_SHADOWMAP) && (NUM_DIR_LIGHT_SHADOWS > 0)
+   #define WIDE_COVERAGE
    varying vec3 wideCoord;
  #endif
 `;
@@ -101,4 +102,3 @@ export function widerShadows(renderer,scene,weather){
  }
  return {install,update};
 }
-

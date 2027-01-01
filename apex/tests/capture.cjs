@@ -229,7 +229,7 @@ fs.mkdirSync(folder,{recursive:true});
         const info=await p.evaluate(([x,y,z,gx,gy,gz,fov=56,station=0,light=0,roll=0])=>{
           const a=review,v=a.inspect;
           v.enter();if(!v.hidden)v.toggle();a.hour=light;
-          a.state[0][0]=station;a.dt=4.151;a.position();
+          a.state[0][0]=station;a.dt=4.151;a.position(true);
           a.fleet.forEach(c=>c.root.visible=false);let p=a.frame(station).p;
           a.emit([],p,4.151,a.light);a.cast([],a.light);
           a.cam.clearViewOffset();a.cam.fov=fov;a.cam.near=y>=48?.83:y>15?.29:.072;
@@ -247,7 +247,7 @@ fs.mkdirSync(folder,{recursive:true});
           const a=review,v=a.inspect;
           a.select(sel);a.hour=light;v.enter();if(!v.hidden)v.toggle();v.demo=gas;
           a.state[0][0]=station;a.state[0][1]=offset;a.dt=4.151;
-          a.position();
+          a.position(sel<0);
           a.cam.clearViewOffset();a.cam.fov=fov;
           a.cam.up.set(0,1,0);
           a.cam.position.copy(a.frame(station-dist).at(x,y));
@@ -279,4 +279,3 @@ fs.mkdirSync(folder,{recursive:true});
    }
  }finally{host.close();await b.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
-

@@ -70,7 +70,7 @@ const street=/*glsl*/`
  float tide=texture2D(binder,vec2(x*.22,s*(47./lap.x))).g-.5;
  float speck=top.g-.5,grit=stone.g-.5;
  vec2 grain=(top.rb-top.gg)*1.16+(stone.rb-stone.gg).yx*vec2(.44,-.44);
- float chipsV=clamp(.983+speck*.92+grit*.48+tide*.35,.46,1.58);
+ float chipsV=clamp(.992+speck*1.12+grit*.59+tide*.37,.42,1.65);
  float worn=clamp(.941+speck*.27+grit*.14+tide*.22,0.,1.);
  float edge=course.x-abs(x);
  vec3 pigment=vec3(.084,.084,.085);
@@ -147,7 +147,11 @@ const street=/*glsl*/`
       // Bleed the pore texture through the deposit, including the locked wheels.
       tracks*=clamp(.984+.35*grit+.68*speck,.52,1.25);
    }
-   float rubber=min(.731,(heat+skids*(.816+speck*.592))*(1.-.295*first)+.834*tracks*(1.-.963*heat));
+   float lineTint=texture2D(chips,vec2(x*.072,s*(713./lap.x))).g-.5;
+   float textureLoss=grit*.661+lineTint*.516+.31*speck;
+   float puncture=clamp(.934+textureLoss,.42,1.163);
+   heat*=.863+puncture*.377;
+   float rubber=min(.731,(heat+skids*(.917+speck*.631))*(1.-.295*first)+.834*tracks*(1.-.963*heat));
    // Slightly different ages of asphalt, transverse patches, cold joints, and loose rubber near the margins.
    float batch=floor((s+57.)/109.);
    float batchTint=secHash(vec2(batch,10.))*.101+.916;

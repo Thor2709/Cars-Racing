@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 04:20 UTC
+## Development build 05 · 1 January, 04:48 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -392,6 +392,16 @@ Studied 309 source files, including alternate encodings, and retained 123 select
 The revised wheel fits the first photograph to one pixel at 965 pixels wide. A separate 2025 photo check gives 9.97 pixels at 1,274 pixels wide. The ride passed 7,000 cabin-to-rim checks. Thirty side-by-side comparisons cover eight matched game cameras. The Dutch GP event is an interpretation. Haze, repeated people, flags, upper-deck shadows, the ground around the club, the remaining turns and night lighting require further review.
 
 The workshop build has not replaced checkpoint 05. Continue checking Drive as work proceeds. Each numbered checkpoint gets a full Three.js ZIP, updated Drive report and images, GitHub source and the private site link.
+
+### 1 January 2027 · 04:48 UTC · Lighting and all fourteen turns
+
+[Thirty-three comparisons](../media/updates/2027-01-01-0516-17.jpg) · [Full before and after views](Skylight06.md) · [Sky access](Skylight06.json) · [Image tests](Skylight06Readings.json)
+
+Created a Rust ray tracer for the actual event structure and spectator positions. Its four-channel output covers 100,204 quads and 87,997 people, including hospitality and general admission. The table takes 245,049 bytes. It updates diffuse lighting, shade on the terraces and the response to morning and evening sunlight. Adjusted the haze, barriers, the base of the wheel, gravel, grass, worn road and paint response. The panorama now wraps correctly at due west.
+
+The sky seam above the Arena fell from 14.326 to 0.532 and from 11.596 to 0.539 in two views. The reverse-straight wheel contrast increased from 11.58 to 34.44, still below 62.89 in the selected photo. These values are distances in 8-bit image brightness. The 46 game screenshots are distinct and checked at both working sizes. The 14 driver-height views were taken at corresponding positions. The separate field photographs include other lenses, weather and event dates.
+
+Check the first infield corners and the trackside scenery next. The ground at the wheel, blocks on the skyline, temporary event hardware, vegetation and corner sequence need further passes. The website remains on checkpoint 05. Supply a full Three.js ZIP with each release.
 
 ## Checkpoint 01 · Historical record
 

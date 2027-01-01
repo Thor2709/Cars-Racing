@@ -174,7 +174,7 @@ async function run() {
     anim = 0;
     inspect.commit(chosen);
   }
-  function position() {
+  function position(emptyTrack = false) {
     for(const car of fleet)if(car)car.root.visible=false;
     if(lens.open){
       let f=frame(3830),p=f.p;
@@ -269,7 +269,9 @@ async function run() {
     updateWorld(cam,p,high,dark,t,mode,count);
     // Keep a stationary probe free of the player's own lighting and tyre shadow.
     if(high){emit([],p,t,dark);cast([],dark);}
-    mirrors.update(f,p,a[1],high,hour,mode==='menu',fleet);
+    // Only empty-track camera tests can skip the offscreen cubemap.
+    // The probe is sampled by cars, which are absent in those frames.
+    if(!(reviewMode && emptyTrack===true))mirrors.update(f,p,a[1],high,hour,mode==='menu',fleet);
     const lit=visible.filter(c=>c.root.visible);
     emit(lit,p,t,dark);cast(lit,dark);
   }

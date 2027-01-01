@@ -13,6 +13,7 @@ export async function supporters(scene,session){
   uniforms:{...T.UniformsUtils.clone(T.UniformsLib.fog),film:{value:atlas},session},
   vertexShader:/*glsl*/`
    uniform vec4 session;
+   attribute vec4 skyReach;
    attribute vec4 seat;
    attribute vec4 heading;
    varying vec2 coord;
@@ -42,7 +43,12 @@ export async function supporters(scene,session){
      vec4 mvPosition=modelViewMatrix*vec4(p,1.);
      gl_Position=projectionMatrix*mvPosition;
      tint=mix(vec3(1.09,1.054,1.),vec3(.29,.346,.493),session.y)*heading.w;
-     tint*=.61+.41*smoothstep(.112,.487,uv.y);
+     float natural=session.y<.16?skyReach.g:session.y<.39?skyReach.a:session.y<.78?skyReach.b:1.;
+     float diffuse=mix(.446+.554*skyReach.x,1.,.78*smoothstep(.7,1.,session.y));
+     float shade=1.-natural;
+     // Individual samples replace a single guessed shadow for a whole terrace.
+     tint*=diffuse*(1.18-.59*shade)*mix(vec3(1.),vec3(.826,.91,1.014),shade);
+     tint*=.46+.59*smoothstep(.093,.556,uv.y);
      lod=smoothstep(50.,238.,d);
      #include <fog_vertex>
    }
@@ -80,6 +86,9 @@ export async function supporters(scene,session){
    }
   `
  });
+ return population(scene,mat);
+}
+export function population(scene,mat){
  const rows=[];
  const plane=new T.PlaneGeometry(1,1);
  function put(entries,label){
@@ -121,9 +130,8 @@ export async function supporters(scene,session){
          if(rand()<.051)view=standing?39:29;
          pose.copy(base).addScaledVector(front,along).addScaledVector(right,d);
          const edge=T.MathUtils.smoothstep(i/rows,0,.9);
-         let shade=(roof?.445-.237*edge:.887)*(.555+.932*rand());
-         if(name==="Pit")shade*=.398+.602*T.MathUtils.smoothstep(along+i*.41,-83,-63);
-         if(name==="Ben Pon")shade*=1.-.648*T.MathUtils.smoothstep(along-i*.36,36,56);
+         let shade=(roof?.743-.174*edge:.831)*(.613+.796*rand());
+         if(main)shade*=.891+.109*Math.sin(j*7.742+i*.712);
          list.push(pose.x,level+(standing?0:.03),pose.z,.839+.218*rand(),dx,dz,view,shade);
        }
      }
@@ -136,5 +144,5 @@ export async function supporters(scene,session){
     mesh.visible=b.center.distanceTo(cam.position)-b.radius<(high?476:286);
   }
  }
- return {put,stand,update};
+ return {put,stand,update,rows};
 }

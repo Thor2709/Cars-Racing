@@ -48,7 +48,26 @@ function letters(){
    }
  });
 }
-const vary=`varying vec2 boardUV; varying vec2 typeID; varying vec3 landmark; uniform vec4 session;\n`;
+// Geometry-specific diffuse loss. Do not dim the TV, signals or
+// illuminants. Near the eye use the full-resolution moving shadows.
+const access=/*glsl*/`
+ #include <lights_fragment_end>
+ float loss=max(0.,1.-skyLightData.x);
+ float absorption=loss*(similarHour>.8?.58:.81);
+ reflectedLight.indirectDiffuse*=1.-absorption*vec3(1.02,.966,.869);
+ reflectedLight.indirectSpecular*=1.-absorption*.809;
+ float largeScale=1.;
+ #ifdef WIDE_COVERAGE
+   // Read the wide shadow cascade boundaries to avoid a dark seam.
+   largeScale=smoothstep(.397,.50,max(abs(wideCoord.x-.5),abs(wideCoord.y-.5)));
+ #endif
+ float skySun=similarHour<.15?skyLightData.y:similarHour<.389?skyLightData.w:
+              similarHour<.8?skyLightData.z:1.;
+ float gain=1.-.81*largeScale*(1.-skySun);
+ reflectedLight.directDiffuse*=gain;
+ reflectedLight.directSpecular*=gain;
+`;
+const vary=`varying vec4 skyLightData; varying vec2 boardUV; varying vec2 typeID; varying vec3 landmark; uniform vec4 session;\n`;
 const materialShader=/*glsl*/`
  vec2 uvP=boardUV;
  float id=typeID.x;
@@ -209,8 +228,9 @@ export async function architectural(session,signalState,telecast){
  m.customProgramCacheKey=()=>"structures";
  m.onBeforeCompile=s=>{
    Object.assign(s.uniforms,{fascia:{value:ink},markings:{value:tags},session,signalState:{value:signalState},telecast:telecast.source,liveSignal:telecast.live});
-   s.vertexShader=vary+"attribute vec2 style;\n"+s.vertexShader
+   s.vertexShader=vary+"attribute vec4 skyReach; attribute vec2 style;\n"+s.vertexShader
     .replace("#include <begin_vertex>",`#include <begin_vertex>
+     skyLightData=skyReach;
      landmark=position;
      boardUV=uv;
      typeID=style;
@@ -224,6 +244,7 @@ export async function architectural(session,signalState,telecast){
     .replace("#include <color_fragment>","#include <color_fragment>\n"+materialShader)
     .replace("#include <roughnessmap_fragment>","float roughnessFactor=shine;")
     .replace("#include <metalnessmap_fragment>","float metalnessFactor=metal;")
+    .replace("#include <lights_fragment_end>",access)
     .replace("#include <emissivemap_fragment>","totalEmissiveRadiance+=lit;");
  };
  return m;

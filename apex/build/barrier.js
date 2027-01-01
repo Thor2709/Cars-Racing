@@ -35,8 +35,8 @@ function guardMaterial(ink){
       float ridge=(.67+.278*stripe)*(1.-smoothstep(.035,.172,metalAA));
       float joint=smoothstep(.001,.014+metalAA,abs(rib.y-.155));
       float shade=mix(.731,ridge+.8*smoothstep(.049,.162,metalAA),.75-.56*profile.y);
-      base=vec3(.381,.426,.467)*var0*shade*(.67+.33*joint)+bolt*.36;
-      metal=.52;gloss=.435;
+      base=vec3(.285,.312,.327)*var0*shade*(.67+.33*joint)+bolt*.36;
+      metal=.584;gloss=.482;
     }else if(style<1.5){
       float joint=smoothstep(.001,.016+alongAA*.11,picket);
       float salt=sin(course*7.31+sin(course*6.45))*sin(course*29.);
@@ -78,6 +78,28 @@ function guardMaterial(ink){
       float grain=sin(course*3.+sin(v.y*6.28))*sin(course*4.328)*.021;
       base=base*(.923+grain)*(.851+.149*hem)+.18*grommet;
       gloss=.654;
+    }
+    // Dirt kicked off the shoulder, salt on joint edges and deflected
+    // steel. Use physical barrier distance, including at strip joins.
+    float onSurface=1.-smoothstep(.062,.391,alongAA);
+    float stain=sin(course*.63+.16)*.034+sin(course*1.54-.87)*.017;
+    float spray=1.-smoothstep(-.036,.321+stain,v.y);
+    float seamLight=1.-smoothstep(.0,.027+.42*alongAA,picket);
+    float weathered=fract(53.16*fract(dot(floor(vec2(course*62.,v.y*114.)),vec2(.06711056,.00583715))));
+    if(style<6.5){
+      float scuff=1.-smoothstep(.018,.077+metalAA,abs(v.y-.429-stain-.021*sin(course*1.21)));
+      float mark=smoothstep(.21,.916,sin(course*.367+stain*5.));
+      base*=.963+stain+.14*(weathered-.5)*onSurface-.096*seamLight*onSurface;
+      base*=vec3(1.)-spray*vec3(.241,.331,.439)-.243*mark*scuff;
+      gloss=clamp(gloss+.153*spray+stain+.073*(weathered-.5)*onSurface,.29,.976);
+    }else{
+      // Slack panels are pulled towards the eyelets and carry a dark
+      // bottom hem. Nearby colour still responds to the directional sun.
+      float pull=cos(11.*course+.7*sin(course*2.93)+.47*cos(6.28*v.y));
+      float fold=sin(2.67*course-3.4*v.y+.38*pull);
+      base*=.926+.044*fold+.037*pull*onSurface-.271*spray;
+      base*=1.-.211*seamLight*onSurface;
+      gloss+=.073*fold;
     }
     diffuseColor.rgb=base;
    `).replace("#include <roughnessmap_fragment>","float roughnessFactor=gloss;")
@@ -152,4 +174,3 @@ export async function barriers(scene,w){
    }
  };
 }
-

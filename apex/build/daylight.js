@@ -32,10 +32,10 @@ export async function skies(){
 }
 const presets=[
  // sun hue, power, x y z, sky, ground, hemi, environment, haze, density, exposure
- [0xffefd9,2.77,...rays[0],0xd8eeff,0xaa9680,.956,.84,0xc9d4e3,.000976,1.027],
- [0xffb56b,2.36,...rays[1],0xb6caff,0xb17c72,.579,.48,0xd19472,.001209,1.14],
+ [0xffefde,3.087,...rays[0],0xd8eeff,0xb29881,.878,.771,0xc3d1e1,.000657,1.014],
+ [0xffb56b,2.36,...rays[1],0xb6caff,0xb17c72,.579,.48,0xd19472,.000936,1.14],
  [0xcbdcff,.417,...astronomy.moon.direction,0x7487b8,0x53557f,.614,.343,0x231f38,.00271,1.198],
- [0xff9a6c,2.02,...rays[2],0xb2d0ff,0xb77a78,.756,.547,0xe0b1a0,.001692,1.189]
+ [0xff9a6c,2.02,...rays[2],0xb2d0ff,0xb77a78,.756,.547,0xe0b1a0,.001227,1.189]
 ];
 const grade=[0,.427,1,.353];
 const V=T.Vector3;
@@ -70,12 +70,17 @@ export function atmosphere(renderer,scene,envs){
     vec3 v=normalize(dir);
     vec2 uv=vec2(atan(v.z,v.x)*.159154943+.5,asin(clamp(v.y,-1.,1.))*.31830989+.5);
     float y=clamp(v.y,0.,1.);
-    vec3 c=texture2D(dome,uv).rgb;
+    // Longitude jumps from one edge of the photograph to the other in
+    // the west. Keep the filtering footprint on the short arc at this seam.
+    vec2 dx=dFdx(uv),dy=dFdy(uv);
+    dx.x-=floor(dx.x+.5);
+    dy.x-=floor(dy.x+.5);
+    vec3 c=textureGrad(dome,uv,dx,dy).rgb;
     float d=length(v-ray);
     if(stage<.2){
       c*=vec3(1.02,1.11,1.26);
       c+=vec3(3.,2.85,2.21)*exp(-32.*d);
-      c=mix(c,vec3(.65,.73,.856),.66*exp(-27.*y));
+      c=mix(c,vec3(.65,.73,.856),.52*exp(-36.*y));
     }else if(stage<.38){
       vec3 overcast=c*vec3(.99,1.09,1.33);
       float pearl=smoothstep(.06,.83,c.r);
@@ -95,7 +100,7 @@ export function atmosphere(renderer,scene,envs){
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
     // At the edge of the surveyed coast the distance fog reaches the same colour as the sky.
-    float horizon=1.-smoothstep(-.023,.103,v.y);
+    float horizon=1.-smoothstep(-.023,stage<.2?.078:.103,v.y);
     gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,horizon);
   }`
  }));
@@ -136,4 +141,3 @@ export function atmosphere(renderer,scene,envs){
  };
  light.ray=u.ray.value;return light;
 }
-

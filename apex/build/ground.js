@@ -63,6 +63,43 @@ const shader=/*glsl*/`
  float bare=exp(-15.*abs(dEdge-.183-.062*(herb.g-.5)));
  tint=mix(tint,vec3(.161,.121,.063)*(.25+herb.g*1.22),pasture*bare*.689);
  tint*=1.-.164*exp(-8.*abs(dEdge-.124));
+ // Across the site, track the grading machines in the gravel and mown
+ // shoulders next to the circuit. Use the road coordinate only where the
+ // triangulation stays inside a single part of the lap.
+ float dS=fwidth(localGround.x);
+ float bandWidth=fwidth(dEdge);
+ float amount=(1.-smoothstep(8.,48.,dS))*(1.-smoothstep(29.,53.,dEdge));
+ float edgeGrain=herb.g-.5;
+ vec2 infield=texture2D(thatch,xz*vec2(.0625,.0731)).rg-.5;
+ float hoarfrost=clamp(3.71*infield.y+1.738*moisture+.377*(heath.b-.5),-.82,.82);
+ float fresh=amount*pasture*smoothstep(.21,1.88,dEdge)*(1.-smoothstep(5.,16.,dEdge));
+ float startCut=cos(2.557*dEdge+.0026*localGround.x+.12*edgeGrain+.131*infield.x);
+ float mower=1.-smoothstep(.341,1.,bandWidth);
+ vec3 dryTint=vec3(.207,.136,.047)*clamp(.963+1.08*edgeGrain,.371,1.827);
+ float straw=smoothstep(.092,.81,hoarfrost)*(1.-.63*nearField);
+ tint=mix(tint,dryTint*mix(.739,1.204,heath.r),.57*pasture*straw);
+ tint*=1.+(.088*startCut*mower+.214*hoarfrost)*fresh;
+ tint*=1.-pasture*clamp(.48-heath.r,0.,.43);
+ // Broad, uneven lanes and much finer grooves left by the rake. Do not
+ // let the high frequencies survive into a distant pixel footprint.
+ float rippleU=dEdge+.0117*localGround.x+.048*moisture+.019*edgeGrain;
+ float rake=.045*sin(66.87*rippleU)*(1.-smoothstep(.026,.101,bandWidth));
+ float tread=abs(fract((rippleU+.087*hoarfrost)/2.796+.5)-.5)*2.796;
+ float machine=1.-smoothstep(.068,.174+.5*bandWidth,tread);
+ float shovel=.052*sin(3.13*rippleU+.61*hoarfrost)+.165*(grain.g-.5);
+ tint*=1.+amount*beach*(shovel+rake-.133*machine*mower);
+ tint=mix(tint,tint*vec3(.829,.849,.861),.67*beach*amount);
+ detail*=1.+amount*beach*.283;
+ // A shallow compacted patch connects the foot of the temporary
+ // grand wheel to the surveyed terrain. Feather out at its edges.
+ vec2 festival=xz-vec2(95.22,1420.77);
+ vec2 pad=mat2(.99481,.10147,-.10147,.99481)*festival;
+ vec2 corners=abs(pad)-vec2(10.49,4.86);
+ float contact=length(max(corners,0.));
+ float stage=1.-smoothstep(.0,1.267,contact);
+ float court=1.-smoothstep(5.4,11.67,contact+1.6*moisture);
+ tint=mix(tint,vec3(.081,.078,.071)*(.541+.886*tram.g),court*.898);
+ tint*=1.-stage*.537;
  // Race-straight grass is mown in long swathes. Distinguish the
  // thin, worn shoulders on both edges and interrupted brighter turf.
  float along=localGround.x;

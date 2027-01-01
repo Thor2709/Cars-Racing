@@ -1,12 +1,14 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 04:20 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 04:48 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
 [Checkpoint 05](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 15 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
 
 ## Current work for 06
+
+- [x] [Lighting around the lap](Skylight06.md) · Check the Rust lighting table and compare 14 turns plus nine detail cameras. Review the two horizon seams and the wheel contrast.
 
 - [x] [Starting straight and Tarzanbocht](Straight06.md) · Register the 06 wheel in two photos, remap the underside of the stand and test the new 640 m of tyre tracks. Continue the remaining corners next.
 
@@ -373,3 +375,8 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 
 - [x] Rebuild the straight and Tarzan scene in the 06 workshop and register the wheel against two photographs. Check all 7,000 cabin orientations, the five roof interfaces, the grid and sector timing. Keep 123 selected photographs indexed with dimensions, URLs and hashes.
 - [ ] Carry the photographic study to every corner and the off-track surroundings. Revise local materials, shading, banks, rails, vegetation and lighting. Keep the 17-car integration, camera, driving, audio, engine, performance and storage checks in progress. Include a complete Three.js ZIP and fresh comparisons at each numbered release.
+
+#### 1 January 2027 · 04:48 UTC · Lighting and all fourteen turns
+
+- [x] Rebuild event shadowing, capture every corner at driver height and test the two cases where the sky panorama wrapped. Compare the wheel against e003. Check 6,912 individual rays and one roof example.
+- [ ] Check Gerlach, Hugenholtz and the first rise against the selected views and survey. Keep banked road checks, night, vehicle work and compression on the list. Retain a complete Three.js ZIP in Drive with every numbered checkpoint.
