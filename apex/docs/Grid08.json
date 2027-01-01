@@ -2,11 +2,11 @@
  "engineSha256": "c7563762eb5fab09ac1db899a80705406239482798cbf62b7b3fdfc39f50f071",
  "procedure": "One lap. Four winds, three surfaces, four AI levels, two grids, seventeen car choices. Completed groups of 34 only. Full trial files can be regenerated using tests/scenario.py.",
  "summary": {
-  "races": 1020,
+  "races": 1428,
   "goal": 1632,
-  "finished": 8160,
+  "finished": 11424,
   "outside": 542,
-  "passes": 19772,
+  "passes": 27523,
   "pairStarts": 0,
   "railStarts": 0,
   "overlap": 0,
@@ -14,6 +14,21 @@
   "edge": -0.362
  },
  "groups": [
+  {
+   "id": "calm-damp-club",
+   "summary": {
+    "passes": 679,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 3145191,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.801,
+    "edge": 0.852
+   },
+   "incidents": []
+  },
   {
    "id": "calm-damp-expert",
    "summary": {
@@ -300,6 +315,21 @@
    ]
   },
   {
+   "id": "calm-dry-pro",
+   "summary": {
+    "passes": 546,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2080380,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.532,
+    "edge": 0.306
+   },
+   "incidents": []
+  },
+  {
    "id": "calm-dry-rookie",
    "summary": {
     "passes": 746,
@@ -356,6 +386,51 @@
     "finished": 272,
     "mingap": 0.902,
     "edge": 1.153
+   },
+   "incidents": []
+  },
+  {
+   "id": "calm-wet-rookie",
+   "summary": {
+    "passes": 804,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 5039053,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.919,
+    "edge": 1.23
+   },
+   "incidents": []
+  },
+  {
+   "id": "east-damp-expert",
+   "summary": {
+    "passes": 567,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2346552,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.794,
+    "edge": 1.022
+   },
+   "incidents": []
+  },
+  {
+   "id": "east-damp-pro",
+   "summary": {
+    "passes": 614,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2598429,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.862,
+    "edge": 1.028
    },
    "incidents": []
   },
@@ -656,6 +731,36 @@
     "finished": 272,
     "mingap": 0.912,
     "edge": 1.171
+   },
+   "incidents": []
+  },
+  {
+   "id": "east-wet-pro",
+   "summary": {
+    "passes": 665,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 3152893,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.925,
+    "edge": 1.164
+   },
+   "incidents": []
+  },
+  {
+   "id": "gusts-damp-club",
+   "summary": {
+    "passes": 682,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 3137159,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.856,
+    "edge": 0.793
    },
    "incidents": []
   },
@@ -1155,6 +1260,21 @@
    ]
   },
   {
+   "id": "gusts-dry-pro",
+   "summary": {
+    "passes": 562,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2078567,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.486,
+    "edge": 0.318
+   },
+   "incidents": []
+  },
+  {
    "id": "gusts-dry-rookie",
    "summary": {
     "passes": 747,
@@ -1200,6 +1320,36 @@
    "incidents": []
   },
   {
+   "id": "gusts-wet-pro",
+   "summary": {
+    "passes": 650,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 3092525,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.883,
+    "edge": 1.108
+   },
+   "incidents": []
+  },
+  {
+   "id": "west-damp-club",
+   "summary": {
+    "passes": 690,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 3153940,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.799,
+    "edge": 0.879
+   },
+   "incidents": []
+  },
+  {
    "id": "west-damp-expert",
    "summary": {
     "passes": 586,
@@ -1211,6 +1361,21 @@
     "finished": 272,
     "mingap": 0.746,
     "edge": 0.895
+   },
+   "incidents": []
+  },
+  {
+   "id": "west-damp-pro",
+   "summary": {
+    "passes": 639,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2568930,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.832,
+    "edge": 0.862
    },
    "incidents": []
   },
@@ -2138,6 +2303,21 @@
     "finished": 272,
     "mingap": 0.863,
     "edge": 1.092
+   },
+   "incidents": []
+  },
+  {
+   "id": "west-wet-pro",
+   "summary": {
+    "passes": 653,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 3113692,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.865,
+    "edge": 1.115
    },
    "incidents": []
   }

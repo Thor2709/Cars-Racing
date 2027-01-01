@@ -1,13 +1,13 @@
 {
  "releaseSha256": "4eda355c62aadb5b2c97c732c13ecd005820b71e28f04b9a9548e470321f27f5",
  "summary": {
-  "finished": 3536,
+  "finished": 4352,
   "outside": 0,
-  "passes": 8205,
+  "passes": 9844,
   "pairStarts": 0,
   "railStarts": 0,
   "overlap": 0,
-  "races": 442,
+  "races": 544,
   "goal": 544,
   "minimumClearance": 0.601
  },
@@ -88,6 +88,21 @@
    "episodes": []
   },
   {
+   "group": "east-dry-pro",
+   "summary": {
+    "passes": 537,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2051051,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.457,
+    "edge": 0.818
+   },
+   "episodes": []
+  },
+  {
    "group": "east-dry-rookie",
    "summary": {
     "passes": 749,
@@ -133,6 +148,21 @@
    "episodes": []
   },
   {
+   "group": "gusts-dry-pro",
+   "summary": {
+    "passes": 554,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2065210,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.494,
+    "edge": 0.607
+   },
+   "episodes": []
+  },
+  {
    "group": "gusts-dry-rookie",
    "summary": {
     "passes": 750,
@@ -174,6 +204,21 @@
     "finished": 272,
     "mingap": 0.3,
     "edge": 0.762
+   },
+   "episodes": []
+  },
+  {
+   "group": "west-dry-pro",
+   "summary": {
+    "passes": 548,
+    "outside": 0,
+    "pairStarts": 0,
+    "railStarts": 0,
+    "envelopes": 2081282,
+    "overlap": 0,
+    "finished": 272,
+    "mingap": 0.553,
+    "edge": 0.77
    },
    "episodes": []
   },

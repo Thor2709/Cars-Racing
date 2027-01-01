@@ -1,5 +1,13 @@
 # Source register and reuse
 
+<!-- tyres1446 -->
+**14.46 CET · Tyre heat**  
+
+[Source register](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/ThermalSources10.json) · [Reference data and modifications](https://github.com/Thor2709/Cars-Racing/tree/main/apex/lab/heat10) · [Method and error measurements](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Thermal10.md)
+
+Alcázar Vargas et al., [Modeling of the Influence of Operational Parameters on Tire Lateral Dynamics](https://doi.org/10.3390/s22176380), Sensors, 2022, figures 14 and 15. Lines digitized at one-second intervals and pooled into three transverse positions. Licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 185 data samples are approximate, derived from figures. Other technical references guided the structure and checks. No measured tyre data was available for each of the 17 cars.
+<!-- /tyres1446 -->
+
 <!-- release09 -->
 **14.16 CET · 09 A**  
 

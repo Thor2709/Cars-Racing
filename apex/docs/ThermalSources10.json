@@ -1,0 +1,77 @@
+{
+ "note": "Temperature, test methods, braking and tyre modelling. The two coloured line charts are the only data used for this temperature comparison. Sensor traces were digitized at 1 Hz under CC BY 4.0. The article is credited in the project and lab notes.",
+ "records": [
+  {
+   "title": "Modeling of the Influence of Operational Parameters on Tire Lateral Dynamics",
+   "source": "https://www.mdpi.com/1424-8220/22/17/6380",
+   "sha256": "208b394f46d31db99d5df6d5c73e17aceb3504a2b3aadaddeffd271cf9ec907e",
+   "bytes": 621830
+  },
+  {
+   "title": "Modeling of the Influence of Operational Parameters on Tire Lateral Dynamics, figure 14",
+   "source": "https://mdpi-res.com/sensors/sensors-22-06380/article_deploy/html/images/sensors-22-06380-g014.png",
+   "sha256": "1179762c166cf9abf760e896af70d4ab765a974a4be087b841b5c9b7903710b9",
+   "bytes": 168514
+  },
+  {
+   "title": "Modeling of the Influence of Operational Parameters on Tire Lateral Dynamics, figure 15",
+   "source": "https://mdpi-res.com/sensors/sensors-22-06380/article_deploy/html/images/sensors-22-06380-g015.png",
+   "sha256": "5d655c845a5a54e81f5263a2696ca620f6f13a76008a3c53516d127ac5e3d1a4",
+   "bytes": 87209
+  },
+  {
+   "title": "FTire - Flexible Structure Tire Model Modelization and Parameter Specification Docume",
+   "source": "https://www.cosin.eu/wp-content/uploads/ftire_model.pdf",
+   "sha256": "9561129fb43f6e7ca330ba60de3dbd2ca061a14f9e2eeb5547b187bbe5e2b8a3",
+   "bytes": 1003191
+  },
+  {
+   "title": "Introducing temperature and velocity dependent tire modeling - Simcenter",
+   "source": "https://blogs.sw.siemens.com/simcenter/mf-tyre-mf-swift-v2020-2-introduces-temperature-and-velocity-dependent-tire-modeling/",
+   "sha256": "3db3d86eb3eaa758e0722e9617c42abfe1152e77c1422cb2914eea084bc85b9f",
+   "bytes": 110719
+  },
+  {
+   "title": "Tire Model with Temperature Effects for Formula SAE Vehicle",
+   "source": "https://www.mdpi.com/2076-3417/9/24/5328",
+   "sha256": "bb5a789e7acf0d5e8ec16a6d809d3f2ca6fea8467a0704ab252c66e39c4a293c",
+   "bytes": 760110
+  },
+  {
+   "title": "The Unsteady-State Response of Tires to Slip Angle and Vertical Load Variations",
+   "source": "https://www.mdpi.com/2075-1702/10/7/527",
+   "sha256": "a45c3e36272ed870f7c51053212ea9359d9c59db865727a221f66a2105a8e19a",
+   "bytes": 1129311
+  },
+  {
+   "title": "A Procedure for Determining Tire-Road Friction Characteristics Using a Modification of the Magic Formula Based on Experimental Results",
+   "source": "https://www.mdpi.com/1424-8220/18/3/896",
+   "sha256": "ec03965927453d4a95dd50cb62730d68a6caf10fe927d6d44530e6e87b77a6d2",
+   "bytes": 630270
+  },
+  {
+   "title": "eCFR :: 49 CFR 575.104 -- Uniform tire quality grading standards.",
+   "source": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-V/part-575/subpart-B/section-575.104",
+   "sha256": "0146a5a87da5165895d20323267b1bd1fef63a1b137a78f39fbb91a1b08dee2c",
+   "bytes": 168012
+  },
+  {
+   "title": "thermoRIDE - MegaRide",
+   "source": "https://www.megaride.eu/products/thermoride/",
+   "sha256": "1844b9ac3927941216a3ff1d15a5ead6d2bd29d5a068e698d51e0a37fb8410a4",
+   "bytes": 105929
+  },
+  {
+   "title": "Disc Brake - Frictional brake with pressure-applying cylinder and pads - MATLAB",
+   "source": "https://www.mathworks.com/help/sdl/ref/discbrake.html",
+   "sha256": "333a45b83f5f71e754a92b584be88a466ee9f7582f1ac30fafbcf6350590f795",
+   "bytes": 101735
+  },
+  {
+   "title": "Combined Slip Wheel 2DOF - Combined slip 2DOF wheel with disc, drum, or mapped brake - Simulink",
+   "source": "https://www.mathworks.com/help/vdynblks/ref/combinedslipwheel2dof.html",
+   "sha256": "995dc1b81e47a935b278cee0a741badef6d90159de94f67e11ae30b349079094",
+   "bytes": 825045
+  }
+ ]
+}

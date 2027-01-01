@@ -1,0 +1,2077 @@
+{
+ "protocol": "Native instrumented reference test. Digitized chart, initial 90 seconds for parameter identification, seconds 91 through 184 as temporal comparison. Three width groups in the same order as figure 14, sensor pairs 3\u20134 and 6\u20137 with sensor 5 at the centre. Values rounded after simulation.",
+ "lastObserved": [
+  55.5645,
+  104.536,
+  111.761
+ ],
+ "lastGrip": 1.04222,
+ "rig": [
+  {
+   "version": "09 A",
+   "source": "Input from chart",
+   "lastT": [
+    132.8287,
+    132.8287,
+    132.8287
+   ],
+   "lastMu": 0.912496,
+   "early": {
+    "zones": 22.70124,
+    "mu": 0.08372,
+    "byZone": [
+     37.56001,
+     11.43718,
+     2.11537
+    ]
+   },
+   "late": {
+    "zones": 41.48259,
+    "mu": 0.10391,
+    "byZone": [
+     66.92495,
+     23.61378,
+     11.21859
+    ]
+   },
+   "full": {
+    "zones": 33.54383,
+    "mu": 0.0964,
+    "byZone": [
+     54.42566,
+     18.63554,
+     8.132
+    ]
+   }
+  },
+  {
+   "version": "09 A",
+   "source": "Simulated force",
+   "lastT": [
+    126.0722,
+    126.0722,
+    126.0722
+   ],
+   "lastMu": 0.931993,
+   "early": {
+    "zones": 23.14437,
+    "mu": 0.08393,
+    "byZone": [
+     38.26288,
+     11.87987,
+     1.34386
+    ]
+   },
+   "late": {
+    "zones": 37.75396,
+    "mu": 0.09239,
+    "byZone": [
+     62.2309,
+     18.90083,
+     6.79399
+    ]
+   },
+   "full": {
+    "zones": 31.38398,
+    "mu": 0.09033,
+    "byZone": [
+     51.76902,
+     15.82705,
+     4.93312
+    ]
+   }
+  },
+  {
+   "version": "First attempt",
+   "source": "Input from chart",
+   "lastT": [
+    116.6237,
+    155.5566,
+    180.2094
+   ],
+   "lastMu": 0.829371,
+   "early": {
+    "zones": 27.9255,
+    "mu": 0.11169,
+    "byZone": [
+     23.60352,
+     20.69545,
+     36.79772
+    ]
+   },
+   "late": {
+    "zones": 51.04841,
+    "mu": 0.18462,
+    "byZone": [
+     49.67356,
+     42.79233,
+     59.32264
+    ]
+   },
+   "full": {
+    "zones": 41.27321,
+    "mu": 0.15423,
+    "byZone": [
+     39.04833,
+     33.74614,
+     49.46574
+    ]
+   }
+  },
+  {
+   "version": "First attempt",
+   "source": "Simulated force",
+   "lastT": [
+    112.966,
+    141.4591,
+    159.6174
+   ],
+   "lastMu": 0.882536,
+   "early": {
+    "zones": 27.186,
+    "mu": 0.10501,
+    "byZone": [
+     24.09103,
+     20.00587,
+     35.16566
+    ]
+   },
+   "late": {
+    "zones": 41.33903,
+    "mu": 0.14393,
+    "byZone": [
+     47.93772,
+     32.38836,
+     42.18668
+    ]
+   },
+   "full": {
+    "zones": 35.04091,
+    "mu": 0.12763,
+    "byZone": [
+     38.07875,
+     26.97623,
+     38.80578
+    ]
+   }
+  },
+  {
+   "version": "Revised",
+   "source": "Input from chart",
+   "lastT": [
+    70.3351,
+    104.7166,
+    116.463
+   ],
+   "lastMu": 0.978952,
+   "early": {
+    "zones": 1.34295,
+    "mu": 0.08141,
+    "byZone": [
+     1.2636,
+     0.51286,
+     1.88438
+    ]
+   },
+   "late": {
+    "zones": 5.58989,
+    "mu": 0.06481,
+    "byZone": [
+     9.39881,
+     0.82549,
+     2.17288
+    ]
+   },
+   "full": {
+    "zones": 4.09319,
+    "mu": 0.0759,
+    "byZone": [
+     6.75736,
+     0.68863,
+     2.03136
+    ]
+   }
+  },
+  {
+   "version": "Revised",
+   "source": "Simulated force",
+   "lastT": [
+    70.7345,
+    101.8284,
+    111.9491
+   ],
+   "lastMu": 0.986311,
+   "early": {
+    "zones": 2.17585,
+    "mu": 0.08164,
+    "byZone": [
+     1.86938,
+     1.72286,
+     2.7821
+    ]
+   },
+   "late": {
+    "zones": 6.611,
+    "mu": 0.05903,
+    "byZone": [
+     10.12157,
+     2.59749,
+     4.68217
+    ]
+   },
+   "full": {
+    "zones": 4.95077,
+    "mu": 0.07359,
+    "byZone": [
+     7.3317,
+     2.2073,
+     3.86064
+    ]
+   }
+  }
+ ],
+ "thermalLedger": {
+  "maxUnbalancedJ": 0.01112,
+  "maxClippedJ": 0,
+  "inputRangeJ": [
+   309916.06265,
+   733405.85373
+  ]
+ },
+ "brakeRuns": {
+  "baseline": {
+   "sha256": "5716f9711a20e59201a138470ca832c2210c366dafa9449607686d549a28a160",
+   "cases": {
+    "normal": {},
+    "generated": {
+     "flat": false
+    },
+    "cold": {
+     "temp": 20
+    },
+    "coldWinter": {
+     "temp": 4,
+     "airC": 4,
+     "roadC": 4
+    },
+    "warm": {
+     "temp": 70
+    },
+    "hot": {
+     "temp": 112
+    },
+    "lowPressure": {
+     "pressure": -28
+    },
+    "highPressure": {
+     "pressure": 28
+    },
+    "damp": {
+     "wet": 0.38,
+     "film": 0.31
+    },
+    "wet": {
+     "wet": 1,
+     "film": 1
+    },
+    "wet80": {
+     "wet": 1,
+     "film": 1,
+     "speed": 80
+    },
+    "worn": {
+     "wear": 0.92
+    },
+    "wetWorn": {
+     "wet": 1,
+     "film": 1,
+     "wear": 0.92
+    },
+    "soaked": {
+     "wet": 1,
+     "film": 3.25
+    },
+    "soakedWorn": {
+     "wet": 1,
+     "film": 3.25,
+     "wear": 0.92
+    },
+    "noAbs": {
+     "aids": 6
+    },
+    "split": {
+     "left": 0.37
+    },
+    "turn": {
+     "rack": 0.065
+    },
+    "turnWet": {
+     "rack": 0.065,
+     "wet": 1,
+     "film": 1
+    }
+   },
+   "perCase": {
+    "normal": {
+     "metres": 34.32056,
+     "seconds": 2.40532,
+     "peakDisc": 110.42171,
+     "brakeKJ": 521.79071,
+     "rubberKJ": 67.56641,
+     "peakTread": 71.81039,
+     "pressureEnd": 268.78403,
+     "lockPercent": 0,
+     "mfdd": 11.64331,
+     "maxDrift": 0
+    },
+    "generated": {
+     "metres": 33.4026,
+     "seconds": 2.33787,
+     "peakDisc": 111.11497,
+     "brakeKJ": 524.70011,
+     "rubberKJ": 66.68173,
+     "peakTread": 71.8932,
+     "pressureEnd": 268.77669,
+     "lockPercent": 0,
+     "mfdd": 12.03383,
+     "maxDrift": 0.02215
+    },
+    "cold": {
+     "metres": 37.29874,
+     "seconds": 2.65512,
+     "peakDisc": 108.04328,
+     "brakeKJ": 519.86579,
+     "rubberKJ": 66.77161,
+     "peakTread": 24.59159,
+     "pressureEnd": 226.14792,
+     "lockPercent": 0,
+     "mfdd": 10.60057,
+     "maxDrift": 0
+    },
+    "coldWinter": {
+     "metres": 40.85097,
+     "seconds": 2.92104,
+     "peakDisc": 106.6097,
+     "brakeKJ": 517.96756,
+     "rubberKJ": 66.73303,
+     "peakTread": 8.258,
+     "pressureEnd": 208.29591,
+     "lockPercent": 0,
+     "mfdd": 9.59528,
+     "maxDrift": 0
+    },
+    "warm": {
+     "metres": 34.43492,
+     "seconds": 2.42178,
+     "peakDisc": 110.48402,
+     "brakeKJ": 524.08571,
+     "rubberKJ": 67.17772,
+     "peakTread": 73.89271,
+     "pressureEnd": 281.91476,
+     "lockPercent": 0,
+     "mfdd": 11.61422,
+     "maxDrift": 0
+    },
+    "hot": {
+     "metres": 37.76328,
+     "seconds": 2.68011,
+     "peakDisc": 109.61225,
+     "brakeKJ": 524.37671,
+     "rubberKJ": 66.71253,
+     "peakTread": 115.06297,
+     "pressureEnd": 328.77585,
+     "lockPercent": 0,
+     "mfdd": 10.46658,
+     "maxDrift": 0
+    },
+    "lowPressure": {
+     "metres": 34.35472,
+     "seconds": 2.41305,
+     "peakDisc": 110.25824,
+     "brakeKJ": 523.95972,
+     "rubberKJ": 66.54257,
+     "peakTread": 71.84188,
+     "pressureEnd": 237.1274,
+     "lockPercent": 0,
+     "mfdd": 11.63952,
+     "maxDrift": 0
+    },
+    "highPressure": {
+     "metres": 34.57738,
+     "seconds": 2.43029,
+     "peakDisc": 110.29913,
+     "brakeKJ": 524.78099,
+     "rubberKJ": 66.55974,
+     "peakTread": 71.78637,
+     "pressureEnd": 300.44464,
+     "lockPercent": 0,
+     "mfdd": 11.56339,
+     "maxDrift": 0
+    },
+    "damp": {
+     "metres": 37.54693,
+     "seconds": 2.6548,
+     "peakDisc": 108.4719,
+     "brakeKJ": 521.98311,
+     "rubberKJ": 66.85904,
+     "peakTread": 71.30766,
+     "pressureEnd": 268.80688,
+     "lockPercent": 0,
+     "mfdd": 10.58891,
+     "maxDrift": 0
+    },
+    "wet": {
+     "metres": 44.70476,
+     "seconds": 3.13805,
+     "peakDisc": 105.69063,
+     "brakeKJ": 517.24258,
+     "rubberKJ": 65.82407,
+     "peakTread": 69.91497,
+     "pressureEnd": 268.8407,
+     "lockPercent": 0,
+     "mfdd": 8.89963,
+     "maxDrift": 0
+    },
+    "wet80": {
+     "metres": 28.55258,
+     "seconds": 2.50455,
+     "peakDisc": 94.19886,
+     "brakeKJ": 332.23931,
+     "rubberKJ": 42.69594,
+     "peakTread": 68.9884,
+     "pressureEnd": 268.7533,
+     "lockPercent": 0,
+     "mfdd": 8.96264,
+     "maxDrift": 0
+    },
+    "worn": {
+     "metres": 38.78262,
+     "seconds": 2.77172,
+     "peakDisc": 107.22304,
+     "brakeKJ": 520.88079,
+     "rubberKJ": 66.95289,
+     "peakTread": 71.20327,
+     "pressureEnd": 268.84329,
+     "lockPercent": 0,
+     "mfdd": 10.13837,
+     "maxDrift": 0
+    },
+    "wetWorn": {
+     "metres": 58.6072,
+     "seconds": 4.15469,
+     "peakDisc": 101.68064,
+     "brakeKJ": 512.38961,
+     "rubberKJ": 60.32406,
+     "peakTread": 68.93601,
+     "pressureEnd": 268.94067,
+     "lockPercent": 0,
+     "mfdd": 6.6817,
+     "maxDrift": 0
+    },
+    "soaked": {
+     "metres": 50.67344,
+     "seconds": 3.40443,
+     "peakDisc": 103.76122,
+     "brakeKJ": 511.18683,
+     "rubberKJ": 61.64377,
+     "peakTread": 69.01545,
+     "pressureEnd": 268.86386,
+     "lockPercent": 0,
+     "mfdd": 8.4248,
+     "maxDrift": 0
+    },
+    "soakedWorn": {
+     "metres": 77.6878,
+     "seconds": 5.02949,
+     "peakDisc": 98.94716,
+     "brakeKJ": 493.69825,
+     "rubberKJ": 55.10003,
+     "peakTread": 68.28956,
+     "pressureEnd": 268.99069,
+     "lockPercent": 0,
+     "mfdd": 5.47441,
+     "maxDrift": 0
+    },
+    "noAbs": {
+     "metres": 44.71857,
+     "seconds": 3.21294,
+     "peakDisc": 77.07379,
+     "brakeKJ": 61.19872,
+     "rubberKJ": 520.90076,
+     "peakTread": 101.33703,
+     "pressureEnd": 269.44659,
+     "lockPercent": 92.79279,
+     "mfdd": 8.57084,
+     "maxDrift": 0
+    },
+    "split": {
+     "metres": 86.32475,
+     "seconds": 5.75466,
+     "peakDisc": 105.59092,
+     "brakeKJ": 530.00068,
+     "rubberKJ": 35.22072,
+     "peakTread": 68.92445,
+     "pressureEnd": 269.01096,
+     "lockPercent": 0,
+     "mfdd": 4.49962,
+     "maxDrift": 0.13439
+    },
+    "turn": {
+     "metres": 34.80844,
+     "seconds": 2.4462,
+     "peakDisc": 112.65887,
+     "brakeKJ": 525.38908,
+     "rubberKJ": 65.54864,
+     "peakTread": 71.87357,
+     "pressureEnd": 268.78558,
+     "lockPercent": 0,
+     "mfdd": 11.5041,
+     "maxDrift": 2.04533
+    },
+    "turnWet": {
+     "metres": 45.41345,
+     "seconds": 3.18791,
+     "peakDisc": 107.70428,
+     "brakeKJ": 516.82766,
+     "rubberKJ": 66.0309,
+     "peakTread": 70.08308,
+     "pressureEnd": 268.84595,
+     "lockPercent": 0,
+     "mfdd": 8.77567,
+     "maxDrift": 4.433
+    }
+   }
+  },
+  "initial": {
+   "sha256": "8c3ff0dda3c40303e7d2abcaaa00beb4cb6e7c7e309fd85399132f41c2abfd7f",
+   "cases": {
+    "normal": {},
+    "generated": {
+     "flat": false
+    },
+    "cold": {
+     "temp": 20
+    },
+    "coldWinter": {
+     "temp": 4,
+     "airC": 4,
+     "roadC": 4
+    },
+    "warm": {
+     "temp": 70
+    },
+    "hot": {
+     "temp": 112
+    },
+    "lowPressure": {
+     "pressure": -28
+    },
+    "highPressure": {
+     "pressure": 28
+    },
+    "damp": {
+     "wet": 0.38,
+     "film": 0.31
+    },
+    "wet": {
+     "wet": 1,
+     "film": 1
+    },
+    "wet80": {
+     "wet": 1,
+     "film": 1,
+     "speed": 80
+    },
+    "worn": {
+     "wear": 0.92
+    },
+    "wetWorn": {
+     "wet": 1,
+     "film": 1,
+     "wear": 0.92
+    },
+    "soaked": {
+     "wet": 1,
+     "film": 3.25
+    },
+    "soakedWorn": {
+     "wet": 1,
+     "film": 3.25,
+     "wear": 0.92
+    },
+    "noAbs": {
+     "aids": 6
+    },
+    "split": {
+     "left": 0.37
+    },
+    "turn": {
+     "rack": 0.065
+    },
+    "turnWet": {
+     "rack": 0.065,
+     "wet": 1,
+     "film": 1
+    }
+   },
+   "perCase": {
+    "normal": {
+     "metres": 34.33142,
+     "seconds": 2.41328,
+     "peakDisc": 110.29705,
+     "brakeKJ": 522.22696,
+     "rubberKJ": 67.17358,
+     "peakTread": 72.33919,
+     "pressureEnd": 268.34135,
+     "lockPercent": 0,
+     "mfdd": 11.64186,
+     "maxDrift": 0
+    },
+    "generated": {
+     "metres": 33.40189,
+     "seconds": 2.33782,
+     "peakDisc": 111.00377,
+     "brakeKJ": 524.3719,
+     "rubberKJ": 66.74482,
+     "peakTread": 72.48658,
+     "pressureEnd": 268.34274,
+     "lockPercent": 0,
+     "mfdd": 12.03295,
+     "maxDrift": 0.02135
+    },
+    "cold": {
+     "metres": 37.30748,
+     "seconds": 2.64687,
+     "peakDisc": 107.89745,
+     "brakeKJ": 519.81237,
+     "rubberKJ": 66.87445,
+     "peakTread": 24.92052,
+     "pressureEnd": 226.02301,
+     "lockPercent": 0,
+     "mfdd": 10.61288,
+     "maxDrift": 2e-05
+    },
+    "coldWinter": {
+     "metres": 40.85635,
+     "seconds": 2.92958,
+     "peakDisc": 106.47838,
+     "brakeKJ": 517.60431,
+     "rubberKJ": 66.00118,
+     "peakTread": 8.80428,
+     "pressureEnd": 208.16275,
+     "lockPercent": 0,
+     "mfdd": 9.60101,
+     "maxDrift": 0.0003
+    },
+    "warm": {
+     "metres": 34.43619,
+     "seconds": 2.42184,
+     "peakDisc": 110.4614,
+     "brakeKJ": 524.05536,
+     "rubberKJ": 67.16661,
+     "peakTread": 74.2874,
+     "pressureEnd": 281.83624,
+     "lockPercent": 0,
+     "mfdd": 11.61431,
+     "maxDrift": 0
+    },
+    "hot": {
+     "metres": 37.76653,
+     "seconds": 2.68007,
+     "peakDisc": 109.52305,
+     "brakeKJ": 523.86324,
+     "rubberKJ": 67.1499,
+     "peakTread": 115.9091,
+     "pressureEnd": 328.72418,
+     "lockPercent": 0,
+     "mfdd": 10.44977,
+     "maxDrift": 1e-05
+    },
+    "lowPressure": {
+     "metres": 34.38853,
+     "seconds": 2.42143,
+     "peakDisc": 110.22298,
+     "brakeKJ": 524.41751,
+     "rubberKJ": 66.17222,
+     "peakTread": 72.38326,
+     "pressureEnd": 236.71539,
+     "lockPercent": 0,
+     "mfdd": 11.62554,
+     "maxDrift": 0
+    },
+    "highPressure": {
+     "metres": 34.55636,
+     "seconds": 2.42199,
+     "peakDisc": 110.17317,
+     "brakeKJ": 525.12987,
+     "rubberKJ": 66.92416,
+     "peakTread": 72.49587,
+     "pressureEnd": 299.96716,
+     "lockPercent": 0,
+     "mfdd": 11.56479,
+     "maxDrift": 0
+    },
+    "damp": {
+     "metres": 37.5535,
+     "seconds": 2.65453,
+     "peakDisc": 108.445,
+     "brakeKJ": 521.60572,
+     "rubberKJ": 67.16459,
+     "peakTread": 71.47174,
+     "pressureEnd": 268.33807,
+     "lockPercent": 0,
+     "mfdd": 10.58581,
+     "maxDrift": 0.0001
+    },
+    "wet": {
+     "metres": 44.70153,
+     "seconds": 3.13804,
+     "peakDisc": 105.54494,
+     "brakeKJ": 516.4951,
+     "rubberKJ": 65.80295,
+     "peakTread": 70.10892,
+     "pressureEnd": 268.33231,
+     "lockPercent": 0,
+     "mfdd": 8.901,
+     "maxDrift": 0.00058
+    },
+    "wet80": {
+     "metres": 28.53692,
+     "seconds": 2.4965,
+     "peakDisc": 94.26302,
+     "brakeKJ": 332.9078,
+     "rubberKJ": 42.84176,
+     "peakTread": 69.35539,
+     "pressureEnd": 268.33926,
+     "lockPercent": 0,
+     "mfdd": 8.96868,
+     "maxDrift": 0.00013
+    },
+    "worn": {
+     "metres": 38.75513,
+     "seconds": 2.77149,
+     "peakDisc": 107.13821,
+     "brakeKJ": 521.30974,
+     "rubberKJ": 66.89521,
+     "peakTread": 73.2751,
+     "pressureEnd": 268.34011,
+     "lockPercent": 0,
+     "mfdd": 10.144,
+     "maxDrift": 2e-05
+    },
+    "wetWorn": {
+     "metres": 58.68061,
+     "seconds": 4.14633,
+     "peakDisc": 101.6778,
+     "brakeKJ": 513.30367,
+     "rubberKJ": 59.50445,
+     "peakTread": 69.28944,
+     "pressureEnd": 268.33414,
+     "lockPercent": 0,
+     "mfdd": 6.6728,
+     "maxDrift": 0.00191
+    },
+    "soaked": {
+     "metres": 50.67162,
+     "seconds": 3.40463,
+     "peakDisc": 103.70948,
+     "brakeKJ": 511.11661,
+     "rubberKJ": 61.48208,
+     "peakTread": 69.58146,
+     "pressureEnd": 268.32832,
+     "lockPercent": 0,
+     "mfdd": 8.42276,
+     "maxDrift": 0.00099
+    },
+    "soakedWorn": {
+     "metres": 78.25485,
+     "seconds": 5.06311,
+     "peakDisc": 98.74027,
+     "brakeKJ": 493.73568,
+     "rubberKJ": 55.07315,
+     "peakTread": 68.58232,
+     "pressureEnd": 268.33529,
+     "lockPercent": 0,
+     "mfdd": 5.46807,
+     "maxDrift": 0.00158
+    },
+    "noAbs": {
+     "metres": 44.68185,
+     "seconds": 3.20509,
+     "peakDisc": 77.05916,
+     "brakeKJ": 61.20202,
+     "rubberKJ": 520.89369,
+     "peakTread": 102.02574,
+     "pressureEnd": 268.37661,
+     "lockPercent": 92.81437,
+     "mfdd": 8.58112,
+     "maxDrift": 0
+    },
+    "split": {
+     "metres": 86.36279,
+     "seconds": 5.75477,
+     "peakDisc": 105.40335,
+     "brakeKJ": 528.43501,
+     "rubberKJ": 35.72554,
+     "peakTread": 69.66662,
+     "pressureEnd": 268.31478,
+     "lockPercent": 0,
+     "mfdd": 4.49497,
+     "maxDrift": 0.13395
+    },
+    "turn": {
+     "metres": 34.80699,
+     "seconds": 2.44606,
+     "peakDisc": 112.59161,
+     "brakeKJ": 525.21609,
+     "rubberKJ": 65.61671,
+     "peakTread": 72.45193,
+     "pressureEnd": 268.34077,
+     "lockPercent": 0,
+     "mfdd": 11.50458,
+     "maxDrift": 2.04403
+    },
+    "turnWet": {
+     "metres": 45.42459,
+     "seconds": 3.18836,
+     "peakDisc": 107.65801,
+     "brakeKJ": 516.79721,
+     "rubberKJ": 66.03288,
+     "peakTread": 70.36636,
+     "pressureEnd": 268.33198,
+     "lockPercent": 0,
+     "mfdd": 8.7739,
+     "maxDrift": 4.39194
+    }
+   }
+  },
+  "calibrated": {
+   "sha256": "7542318437265852e8635da0a5d1d362af48576793b11f2b99d916de07782277",
+   "cases": {
+    "normal": {},
+    "generated": {
+     "flat": false
+    },
+    "cold": {
+     "temp": 20
+    },
+    "coldWinter": {
+     "temp": 4,
+     "airC": 4,
+     "roadC": 4
+    },
+    "warm": {
+     "temp": 70
+    },
+    "hot": {
+     "temp": 112
+    },
+    "lowPressure": {
+     "pressure": -28
+    },
+    "highPressure": {
+     "pressure": 28
+    },
+    "damp": {
+     "wet": 0.38,
+     "film": 0.31
+    },
+    "wet": {
+     "wet": 1,
+     "film": 1
+    },
+    "wet80": {
+     "wet": 1,
+     "film": 1,
+     "speed": 80
+    },
+    "worn": {
+     "wear": 0.92
+    },
+    "wetWorn": {
+     "wet": 1,
+     "film": 1,
+     "wear": 0.92
+    },
+    "soaked": {
+     "wet": 1,
+     "film": 3.25
+    },
+    "soakedWorn": {
+     "wet": 1,
+     "film": 3.25,
+     "wear": 0.92
+    },
+    "noAbs": {
+     "aids": 6
+    },
+    "split": {
+     "left": 0.37
+    },
+    "turn": {
+     "rack": 0.065
+    },
+    "turnWet": {
+     "rack": 0.065,
+     "wet": 1,
+     "film": 1
+    }
+   },
+   "perCase": {
+    "normal": {
+     "metres": 34.30255,
+     "seconds": 2.41304,
+     "peakDisc": 110.25729,
+     "brakeKJ": 522.42619,
+     "rubberKJ": 66.68393,
+     "peakTread": 70.39708,
+     "pressureEnd": 268.33898,
+     "lockPercent": 0,
+     "mfdd": 11.65813,
+     "maxDrift": 0
+    },
+    "generated": {
+     "metres": 33.39958,
+     "seconds": 2.33772,
+     "peakDisc": 111.00857,
+     "brakeKJ": 525.45294,
+     "rubberKJ": 66.21022,
+     "peakTread": 70.49835,
+     "pressureEnd": 268.34064,
+     "lockPercent": 0,
+     "mfdd": 12.03391,
+     "maxDrift": 0.0231
+    },
+    "cold": {
+     "metres": 37.41379,
+     "seconds": 2.66335,
+     "peakDisc": 107.81304,
+     "brakeKJ": 520.817,
+     "rubberKJ": 66.51055,
+     "peakTread": 23.12031,
+     "pressureEnd": 226.02243,
+     "lockPercent": 0,
+     "mfdd": 10.56058,
+     "maxDrift": 0.00011
+    },
+    "coldWinter": {
+     "metres": 41.0385,
+     "seconds": 2.94623,
+     "peakDisc": 106.37369,
+     "brakeKJ": 518.75859,
+     "rubberKJ": 66.05836,
+     "peakTread": 6.90564,
+     "pressureEnd": 208.1622,
+     "lockPercent": 0,
+     "mfdd": 9.54204,
+     "maxDrift": 5e-05
+    },
+    "warm": {
+     "metres": 34.42854,
+     "seconds": 2.42161,
+     "peakDisc": 110.4334,
+     "brakeKJ": 521.8628,
+     "rubberKJ": 67.48077,
+     "peakTread": 72.40695,
+     "pressureEnd": 281.83563,
+     "lockPercent": 0,
+     "mfdd": 11.61788,
+     "maxDrift": 0
+    },
+    "hot": {
+     "metres": 37.71987,
+     "seconds": 2.67152,
+     "peakDisc": 109.6683,
+     "brakeKJ": 525.03604,
+     "rubberKJ": 66.04931,
+     "peakTread": 113.7496,
+     "pressureEnd": 328.72357,
+     "lockPercent": 0,
+     "mfdd": 10.50068,
+     "maxDrift": 3e-05
+    },
+    "lowPressure": {
+     "metres": 34.38203,
+     "seconds": 2.42101,
+     "peakDisc": 110.16569,
+     "brakeKJ": 524.55395,
+     "rubberKJ": 66.23956,
+     "peakTread": 70.26936,
+     "pressureEnd": 236.71307,
+     "lockPercent": 0,
+     "mfdd": 11.62942,
+     "maxDrift": 0
+    },
+    "highPressure": {
+     "metres": 34.56329,
+     "seconds": 2.43009,
+     "peakDisc": 110.20609,
+     "brakeKJ": 525.31788,
+     "rubberKJ": 66.79594,
+     "peakTread": 70.57157,
+     "pressureEnd": 299.96484,
+     "lockPercent": 0,
+     "mfdd": 11.56868,
+     "maxDrift": 0
+    },
+    "damp": {
+     "metres": 37.52688,
+     "seconds": 2.64672,
+     "peakDisc": 108.43244,
+     "brakeKJ": 523.36912,
+     "rubberKJ": 66.74507,
+     "peakTread": 69.59576,
+     "pressureEnd": 268.33537,
+     "lockPercent": 0,
+     "mfdd": 10.5939,
+     "maxDrift": 3e-05
+    },
+    "wet": {
+     "metres": 44.72372,
+     "seconds": 3.13805,
+     "peakDisc": 105.57763,
+     "brakeKJ": 516.51293,
+     "rubberKJ": 66.0268,
+     "peakTread": 68.60016,
+     "pressureEnd": 268.32882,
+     "lockPercent": 0,
+     "mfdd": 8.89301,
+     "maxDrift": 0.00018
+    },
+    "wet80": {
+     "metres": 28.54208,
+     "seconds": 2.50441,
+     "peakDisc": 94.12932,
+     "brakeKJ": 332.96846,
+     "rubberKJ": 42.81176,
+     "peakTread": 68.51035,
+     "pressureEnd": 268.337,
+     "lockPercent": 0,
+     "mfdd": 8.96975,
+     "maxDrift": 0.00013
+    },
+    "worn": {
+     "metres": 38.82813,
+     "seconds": 2.77101,
+     "peakDisc": 107.1441,
+     "brakeKJ": 520.02656,
+     "rubberKJ": 66.98416,
+     "peakTread": 70.46389,
+     "pressureEnd": 268.33576,
+     "lockPercent": 0,
+     "mfdd": 10.13377,
+     "maxDrift": 5e-05
+    },
+    "wetWorn": {
+     "metres": 58.82235,
+     "seconds": 4.15472,
+     "peakDisc": 101.69758,
+     "brakeKJ": 513.35405,
+     "rubberKJ": 59.79713,
+     "peakTread": 68.48964,
+     "pressureEnd": 268.32581,
+     "lockPercent": 0,
+     "mfdd": 6.65105,
+     "maxDrift": 0.00029
+    },
+    "soaked": {
+     "metres": 50.68897,
+     "seconds": 3.40481,
+     "peakDisc": 103.69068,
+     "brakeKJ": 510.56081,
+     "rubberKJ": 61.57408,
+     "peakTread": 68.50555,
+     "pressureEnd": 268.32439,
+     "lockPercent": 0,
+     "mfdd": 8.41669,
+     "maxDrift": 0.00024
+    },
+    "soakedWorn": {
+     "metres": 77.94865,
+     "seconds": 5.06308,
+     "peakDisc": 98.75281,
+     "brakeKJ": 493.34689,
+     "rubberKJ": 54.34785,
+     "peakTread": 68.48057,
+     "pressureEnd": 268.32418,
+     "lockPercent": 0,
+     "mfdd": 5.45657,
+     "maxDrift": 0.00158
+    },
+    "noAbs": {
+     "metres": 44.32632,
+     "seconds": 3.16348,
+     "peakDisc": 77.05911,
+     "brakeKJ": 61.18666,
+     "rubberKJ": 520.84095,
+     "peakTread": 88.80363,
+     "pressureEnd": 268.36745,
+     "lockPercent": 92.74924,
+     "mfdd": 8.68361,
+     "maxDrift": 0
+    },
+    "split": {
+     "metres": 86.59997,
+     "seconds": 5.77109,
+     "peakDisc": 105.40948,
+     "brakeKJ": 528.41833,
+     "rubberKJ": 35.71546,
+     "peakTread": 68.67916,
+     "pressureEnd": 268.30691,
+     "lockPercent": 0,
+     "mfdd": 4.47988,
+     "maxDrift": 0.13506
+    },
+    "turn": {
+     "metres": 34.80072,
+     "seconds": 2.4385,
+     "peakDisc": 112.57725,
+     "brakeKJ": 525.08125,
+     "rubberKJ": 65.77321,
+     "peakTread": 70.49133,
+     "pressureEnd": 268.33855,
+     "lockPercent": 0,
+     "mfdd": 11.50482,
+     "maxDrift": 2.04999
+    },
+    "turnWet": {
+     "metres": 45.40214,
+     "seconds": 3.1881,
+     "peakDisc": 107.59621,
+     "brakeKJ": 516.95108,
+     "rubberKJ": 65.8692,
+     "peakTread": 68.61601,
+     "pressureEnd": 268.32841,
+     "lockPercent": 0,
+     "mfdd": 8.78173,
+     "maxDrift": 4.399
+    }
+   }
+  }
+ },
+ "order": [
+  "baseline",
+  "initial",
+  "calibrated"
+ ],
+ "metres": [
+  {
+   "vehicle": "Boost",
+   "id": 0,
+   "normal": [
+    30.82791,
+    30.8759,
+    30.93211
+   ],
+   "cold": [
+    36.27088,
+    36.26943,
+    36.36492
+   ],
+   "hot": [
+    32.05327,
+    32.07922,
+    32.03298
+   ],
+   "noAbs": [
+    38.8884,
+    38.91096,
+    39.06337
+   ],
+   "wet80": [
+    26.1835,
+    26.1906,
+    26.19457
+   ],
+   "wet": [
+    40.92732,
+    40.9367,
+    40.96179
+   ],
+   "wetWorn": [
+    57.92704,
+    57.82299,
+    57.9515
+   ],
+   "generated": [
+    29.94219,
+    29.95998,
+    29.95312
+   ],
+   "turn": [
+    31.21904,
+    31.21344,
+    31.25574
+   ],
+   "turnWet": [
+    41.22846,
+    41.23181,
+    41.2701
+   ]
+  },
+  {
+   "vehicle": "DJ",
+   "id": 1,
+   "normal": [
+    30.99757,
+    31.10392,
+    31.1374
+   ],
+   "cold": [
+    36.73863,
+    36.81391,
+    36.90584
+   ],
+   "hot": [
+    32.3128,
+    32.30068,
+    32.24167
+   ],
+   "noAbs": [
+    39.43357,
+    39.45924,
+    39.58649
+   ],
+   "wet80": [
+    26.49187,
+    26.43365,
+    26.4642
+   ],
+   "wet": [
+    41.29214,
+    41.2962,
+    41.32205
+   ],
+   "wetWorn": [
+    58.6072,
+    58.7333,
+    59.01604
+   ],
+   "generated": [
+    30.0525,
+    30.02913,
+    30.07231
+   ],
+   "turn": [
+    31.29783,
+    31.31235,
+    31.32975
+   ],
+   "turnWet": [
+    41.62852,
+    41.60295,
+    41.64952
+   ]
+  },
+  {
+   "vehicle": "Wingo",
+   "id": 2,
+   "normal": [
+    30.69011,
+    30.66682,
+    30.65646
+   ],
+   "cold": [
+    35.94578,
+    35.96605,
+    36.08193
+   ],
+   "hot": [
+    31.86015,
+    31.87095,
+    31.83054
+   ],
+   "noAbs": [
+    38.5048,
+    38.5168,
+    38.66536
+   ],
+   "wet80": [
+    26.01041,
+    26.00961,
+    26.03287
+   ],
+   "wet": [
+    40.38889,
+    40.37019,
+    40.38938
+   ],
+   "wetWorn": [
+    57.10319,
+    57.15278,
+    57.29083
+   ],
+   "generated": [
+    29.73302,
+    29.72626,
+    29.74074
+   ],
+   "turn": [
+    31.00558,
+    30.99692,
+    31.02767
+   ],
+   "turnWet": [
+    40.82371,
+    40.80494,
+    40.85241
+   ]
+  },
+  {
+   "vehicle": "Snot Rod",
+   "id": 3,
+   "normal": [
+    31.65314,
+    31.65163,
+    31.70699
+   ],
+   "cold": [
+    37.29874,
+    37.30748,
+    37.41379
+   ],
+   "hot": [
+    32.92109,
+    32.95927,
+    32.89689
+   ],
+   "noAbs": [
+    39.8855,
+    39.92318,
+    40.01616
+   ],
+   "wet80": [
+    26.95784,
+    26.95894,
+    26.98126
+   ],
+   "wet": [
+    42.03361,
+    42.02107,
+    42.06554
+   ],
+   "wetWorn": [
+    59.72678,
+    59.62502,
+    59.78305
+   ],
+   "generated": [
+    30.6745,
+    30.66907,
+    30.68955
+   ],
+   "turn": [
+    31.98613,
+    31.97041,
+    31.99271
+   ],
+   "turnWet": [
+    42.4281,
+    42.43361,
+    42.4545
+   ]
+  },
+  {
+   "vehicle": "McQueen",
+   "id": 4,
+   "normal": [
+    30.70699,
+    30.67853,
+    30.70392
+   ],
+   "cold": [
+    36.19348,
+    36.24577,
+    36.31139
+   ],
+   "hot": [
+    31.87682,
+    31.87048,
+    31.85461
+   ],
+   "noAbs": [
+    39.02738,
+    39.09752,
+    39.24541
+   ],
+   "wet80": [
+    26.42298,
+    26.41416,
+    26.41913
+   ],
+   "wet": [
+    41.1366,
+    41.11317,
+    41.15303
+   ],
+   "wetWorn": [
+    58.78518,
+    58.68061,
+    58.82235
+   ],
+   "generated": [
+    29.7413,
+    29.73046,
+    29.73977
+   ],
+   "turn": [
+    30.91078,
+    30.90849,
+    30.92631
+   ],
+   "turnWet": [
+    41.71517,
+    41.6935,
+    41.74508
+   ]
+  },
+  {
+   "vehicle": "Sally",
+   "id": 5,
+   "normal": [
+    31.62668,
+    31.60092,
+    31.67029
+   ],
+   "cold": [
+    37.22889,
+    37.21068,
+    37.31316
+   ],
+   "hot": [
+    32.93854,
+    32.91121,
+    32.83388
+   ],
+   "noAbs": [
+    39.92346,
+    39.92601,
+    40.04842
+   ],
+   "wet80": [
+    26.77664,
+    26.75559,
+    26.79625
+   ],
+   "wet": [
+    41.63317,
+    41.62182,
+    41.65794
+   ],
+   "wetWorn": [
+    59.19929,
+    59.1381,
+    59.30961
+   ],
+   "generated": [
+    30.55725,
+    30.56921,
+    30.58986
+   ],
+   "turn": [
+    31.91362,
+    31.91614,
+    31.92627
+   ],
+   "turnWet": [
+    42.03155,
+    42.01731,
+    42.08738
+   ]
+  },
+  {
+   "vehicle": "Doc Hudson",
+   "id": 6,
+   "normal": [
+    31.26416,
+    31.26683,
+    31.29745
+   ],
+   "cold": [
+    37.23894,
+    37.19489,
+    37.349
+   ],
+   "hot": [
+    32.71641,
+    32.71179,
+    32.66882
+   ],
+   "noAbs": [
+    39.57046,
+    39.57036,
+    39.64132
+   ],
+   "wet80": [
+    26.8464,
+    26.83298,
+    26.86125
+   ],
+   "wet": [
+    41.98603,
+    41.95541,
+    41.9987
+   ],
+   "wetWorn": [
+    59.69201,
+    59.80088,
+    59.96446
+   ],
+   "generated": [
+    30.20511,
+    30.21035,
+    30.27359
+   ],
+   "turn": [
+    31.6384,
+    31.64091,
+    31.68909
+   ],
+   "turnWet": [
+    42.09251,
+    42.06339,
+    42.1534
+   ]
+  },
+  {
+   "vehicle": "The King",
+   "id": 7,
+   "normal": [
+    31.00576,
+    31.00747,
+    31.04279
+   ],
+   "cold": [
+    36.60528,
+    36.61783,
+    36.71504
+   ],
+   "hot": [
+    32.27971,
+    32.28771,
+    32.2758
+   ],
+   "noAbs": [
+    39.46326,
+    39.47729,
+    39.62759
+   ],
+   "wet80": [
+    26.56969,
+    26.54345,
+    26.54678
+   ],
+   "wet": [
+    41.31841,
+    41.33518,
+    41.36953
+   ],
+   "wetWorn": [
+    58.85494,
+    58.839,
+    58.98397
+   ],
+   "generated": [
+    30.07557,
+    30.07506,
+    30.14338
+   ],
+   "turn": [
+    31.31518,
+    31.29532,
+    31.32326
+   ],
+   "turnWet": [
+    41.86387,
+    41.85555,
+    41.90069
+   ]
+  },
+  {
+   "vehicle": "Porsche 944 Turbo S",
+   "id": 8,
+   "normal": [
+    38.38535,
+    38.38213,
+    38.37641
+   ],
+   "cold": [
+    41.98652,
+    41.9766,
+    42.07004
+   ],
+   "hot": [
+    42.57899,
+    42.64289,
+    42.5254
+   ],
+   "noAbs": [
+    51.86083,
+    51.93491,
+    51.6264
+   ],
+   "wet80": [
+    33.4972,
+    33.51034,
+    33.513
+   ],
+   "wet": [
+    52.46789,
+    52.48676,
+    52.44921
+   ],
+   "wetWorn": [
+    60.85442,
+    60.80305,
+    60.79888
+   ],
+   "generated": [
+    37.11893,
+    37.12122,
+    37.11157
+   ],
+   "turn": [
+    38.65982,
+    38.65743,
+    38.65618
+   ],
+   "turnWet": [
+    52.94315,
+    52.9114,
+    52.93018
+   ]
+  },
+  {
+   "vehicle": "Porsche 911 Turbo S",
+   "id": 9,
+   "normal": [
+    36.11109,
+    36.11129,
+    36.10953
+   ],
+   "cold": [
+    39.03066,
+    39.01202,
+    39.07513
+   ],
+   "hot": [
+    39.50649,
+    39.52799,
+    39.45804
+   ],
+   "noAbs": [
+    46.84579,
+    46.90642,
+    46.64187
+   ],
+   "wet80": [
+    31.64906,
+    31.64983,
+    31.63769
+   ],
+   "wet": [
+    49.40813,
+    49.41729,
+    49.40031
+   ],
+   "wetWorn": [
+    57.16871,
+    57.14251,
+    57.14321
+   ],
+   "generated": [
+    35.14082,
+    35.14237,
+    35.14184
+   ],
+   "turn": [
+    36.49947,
+    36.49296,
+    36.49313
+   ],
+   "turnWet": [
+    50.2321,
+    50.22933,
+    50.28737
+   ]
+  },
+  {
+   "vehicle": "Aston Martin DB5",
+   "id": 10,
+   "normal": [
+    42.96589,
+    42.9573,
+    42.9387
+   ],
+   "cold": [
+    47.21737,
+    47.19509,
+    47.34441
+   ],
+   "hot": [
+    47.73753,
+    47.81423,
+    47.63923
+   ],
+   "noAbs": [
+    57.10863,
+    57.11842,
+    56.58375
+   ],
+   "wet80": [
+    41.18829,
+    41.1965,
+    41.25635
+   ],
+   "wet": [
+    64.67252,
+    64.69759,
+    64.64755
+   ],
+   "wetWorn": [
+    75.72895,
+    75.70681,
+    75.74401
+   ],
+   "generated": [
+    41.44139,
+    41.46405,
+    41.42072
+   ],
+   "turn": [
+    44.34945,
+    44.32862,
+    44.36855
+   ],
+   "turnWet": [
+    65.98367,
+    65.98053,
+    65.96811
+   ]
+  },
+  {
+   "vehicle": "Aston Martin V8 Vantage \u201977",
+   "id": 11,
+   "normal": [
+    36.33652,
+    36.3341,
+    36.34106
+   ],
+   "cold": [
+    39.34579,
+    39.36521,
+    39.38574
+   ],
+   "hot": [
+    39.83352,
+    39.85378,
+    39.80628
+   ],
+   "noAbs": [
+    46.05617,
+    46.04356,
+    45.69622
+   ],
+   "wet80": [
+    33.9957,
+    34.0199,
+    33.98429
+   ],
+   "wet": [
+    53.36741,
+    53.33247,
+    53.37014
+   ],
+   "wetWorn": [
+    62.26015,
+    62.29757,
+    62.33434
+   ],
+   "generated": [
+    35.32579,
+    35.32444,
+    35.32514
+   ],
+   "turn": [
+    37.41389,
+    37.41225,
+    37.43182
+   ],
+   "turnWet": [
+    54.02102,
+    54.05411,
+    54.09566
+   ]
+  },
+  {
+   "vehicle": "Aston Martin V8 Vantage \u201905",
+   "id": 12,
+   "normal": [
+    35.83004,
+    35.83281,
+    35.81876
+   ],
+   "cold": [
+    40.48003,
+    40.48327,
+    40.54368
+   ],
+   "hot": [
+    38.3421,
+    38.4016,
+    38.31595
+   ],
+   "noAbs": [
+    47.59795,
+    47.60831,
+    47.53651
+   ],
+   "wet80": [
+    29.81685,
+    29.82298,
+    29.84995
+   ],
+   "wet": [
+    46.70225,
+    46.70173,
+    46.73445
+   ],
+   "wetWorn": [
+    53.66904,
+    53.67717,
+    53.74635
+   ],
+   "generated": [
+    34.90035,
+    34.89922,
+    34.88941
+   ],
+   "turn": [
+    36.21204,
+    36.22695,
+    36.2465
+   ],
+   "turnWet": [
+    47.34026,
+    47.33253,
+    47.34385
+   ]
+  },
+  {
+   "vehicle": "Aston Martin Vantage",
+   "id": 13,
+   "normal": [
+    35.53656,
+    35.52335,
+    35.53657
+   ],
+   "cold": [
+    39.59259,
+    39.66761,
+    39.66026
+   ],
+   "hot": [
+    37.76328,
+    37.76653,
+    37.71987
+   ],
+   "noAbs": [
+    45.71041,
+    45.70535,
+    45.70009
+   ],
+   "wet80": [
+    29.02203,
+    29.03951,
+    29.05466
+   ],
+   "wet": [
+    45.45081,
+    45.40559,
+    45.44952
+   ],
+   "wetWorn": [
+    52.05402,
+    52.06635,
+    52.02762
+   ],
+   "generated": [
+    34.56334,
+    34.55922,
+    34.61743
+   ],
+   "turn": [
+    35.72232,
+    35.72826,
+    35.75263
+   ],
+   "turnWet": [
+    45.93453,
+    45.89547,
+    45.96012
+   ]
+  },
+  {
+   "vehicle": "BMW 730d xDrive",
+   "id": 14,
+   "normal": [
+    34.32056,
+    34.33142,
+    34.30255
+   ],
+   "cold": [
+    37.19436,
+    37.20553,
+    37.29151
+   ],
+   "hot": [
+    37.83684,
+    37.8828,
+    37.74779
+   ],
+   "noAbs": [
+    44.71857,
+    44.68185,
+    44.32632
+   ],
+   "wet80": [
+    28.55258,
+    28.53692,
+    28.54208
+   ],
+   "wet": [
+    44.70476,
+    44.70153,
+    44.72372
+   ],
+   "wetWorn": [
+    51.23342,
+    51.2599,
+    51.25868
+   ],
+   "generated": [
+    33.4026,
+    33.40189,
+    33.39958
+   ],
+   "turn": [
+    34.80844,
+    34.80699,
+    34.80072
+   ],
+   "turnWet": [
+    45.41345,
+    45.42459,
+    45.40214
+   ]
+  },
+  {
+   "vehicle": "Volvo V70 R",
+   "id": 15,
+   "normal": [
+    37.44744,
+    37.44929,
+    37.42615
+   ],
+   "cold": [
+    40.76429,
+    40.7482,
+    40.84958
+   ],
+   "hot": [
+    41.32719,
+    41.4201,
+    41.27251
+   ],
+   "noAbs": [
+    49.57851,
+    49.65291,
+    49.16672
+   ],
+   "wet80": [
+    30.76165,
+    30.77199,
+    30.76249
+   ],
+   "wet": [
+    48.21788,
+    48.22793,
+    48.23161
+   ],
+   "wetWorn": [
+    55.24627,
+    55.33386,
+    55.23257
+   ],
+   "generated": [
+    36.30396,
+    36.31264,
+    36.32751
+   ],
+   "turn": [
+    37.83916,
+    37.83854,
+    37.85844
+   ],
+   "turnWet": [
+    48.91941,
+    48.91987,
+    48.92399
+   ]
+  },
+  {
+   "vehicle": "Holden SS V Redline",
+   "id": 16,
+   "normal": [
+    38.35882,
+    38.3847,
+    38.36899
+   ],
+   "cold": [
+    41.75329,
+    41.7632,
+    41.87864
+   ],
+   "hot": [
+    42.39883,
+    42.44911,
+    42.30769
+   ],
+   "noAbs": [
+    51.51524,
+    51.52611,
+    51.09364
+   ],
+   "wet80": [
+    31.82771,
+    31.78802,
+    31.78822
+   ],
+   "wet": [
+    49.74595,
+    49.73086,
+    49.75104
+   ],
+   "wetWorn": [
+    57.25569,
+    57.23191,
+    57.27442
+   ],
+   "generated": [
+    37.22428,
+    37.21682,
+    37.1982
+   ],
+   "turn": [
+    38.65766,
+    38.64002,
+    38.6303
+   ],
+   "turnWet": [
+    50.36659,
+    50.34295,
+    50.34637
+   ]
+  }
+ ]
+}

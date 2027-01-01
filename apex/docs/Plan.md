@@ -1,5 +1,21 @@
 # Cars Racing development plan
 
+<!-- tyres1446 -->
+## Physics review · 1 January 2027 · 14.46 CET · 10 A laboratory version
+
+**09 A is live on private Sites version 10.** [Play](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [Complete 09 A ZIP](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-09) · [Measured tyre comparison](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Thermal10.md) · [New code and traces](https://github.com/Thor2709/Cars-Racing/tree/main/apex/lab/heat10) · [All 18 comparison sheets](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80)
+
+The 10 A experiment tracks three tread zones, carcass, gas, rim, disc and pads at each wheel. On the later 94 seconds of a published cornering test, three-zone temperature error fell from 37.8 °C in the previous model to 6.6 °C. The first version of the new model was worse at 41.3 °C. The data covers one tyre. Estimated lateral force still has significant cold error. We ran 323 braking trials per version across 17 cars and 70 Rust checks on the revised candidate. Earlier car and circuit artwork remains unchanged.
+
+### Time remaining and freeze
+
+The owner set the development stop for **14.55.23 UTC on 1 January 2027**. The final action is to upload and verify the frozen project in Drive and GitHub, then stop. The site retains its separate access setting.
+
+- Completed the 09 A upload and verified every file in the GitHub download against the assembled Drive set. The full 09 A steering study completed with 4,352 finishers in 544 races and no sampled road-edge crossings.
+- Completed the measured heat study and 969 paired-condition brake runs across three solver revisions. The 10 A experiment is available under lab/heat10. The full game in this interval snapshot is the deployed 09 A release.
+- Continue with circuit tests of the revised solver, braking feedback, performance checks and startup validation. Promote a candidate only after review. Open gaps include cold grip, tyre-specific data, road friction measurements and sound calibration. Record unresolved work at the freeze.
+<!-- /tyres1446 -->
+
 <!-- release09 -->
 **1 January 2027 · 14.16 CET · 09 A**  
 
