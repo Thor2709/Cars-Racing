@@ -1,5 +1,15 @@
 # Cars Racing · Apex Run
 
+<!-- lab1346 -->
+## 09 A sound and steering trials · 1 January 2027 · 12:41 UTC
+
+**08 A is live.** The new Rust sound and steering modules are being tested separately. The review covers 17 engines, 136 thermal tests, two sets of 75 audio tests, 18 comparisons at rated engine operating points and five matched steering replays. Car and circuit artwork stays on hold.
+
+[Study](apex/docs/Acoustics09.md) · [Source register](apex/docs/AcousticsSources09.json) · [Steering results](apex/docs/Candidate09.json) · [Audio samples](https://drive.google.com/open?id=1seye0vANyPhtOxNNutUy1WiNWtupXNHL) · [Illustrations](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80)
+
+[Reproduce the audio tests](apex/lab/audio09) · [Run the steering experiment](apex/lab/steering09)
+<!-- /lab1346 -->
+
 Drive a surveyed reconstruction of Circuit Zandvoort with 17 vehicles, seven opponents, four lighting choices and three pavement conditions. Three.js draws the scene. Rust/WebAssembly advances the race at 120 Hz and suspension at 600 Hz in 08 A.
 
 ![An earlier 08 A test session at Zandvoort](apex/media/race/08/q14b-9-0-1630.jpg)
@@ -12,7 +22,7 @@ Extract the ZIP and open ThreeJS/play.html with vehicles.js beside it. The web b
 
 [Engineering study](apex/docs/Dynamics08.md) · [Reference index](apex/docs/DynamicsSources08.json) · [All 17 car tests](apex/docs/Fleet08.json) · [Circuit trials](apex/docs/Grid08.json) · [Upfront check](apex/docs/Startup08Check.json) · [Development report](apex/docs/Development.md) · [Next steps](apex/docs/Plan.md)
 
-The one-lap campaign has completed **170 of 1,632 races**. So far there are 1,360 finishes and 3,634 passes, 0 car contacts, 0 barrier contacts, 91 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples. This is a development simulation. Detailed model-specific calibration and combustion sound remain in progress.
+The one-lap campaign has completed **748 of 1,632 races**. So far there are 5,984 finishes and 14,710 passes, 0 car contacts, 0 barrier contacts, 542 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples. This is a development simulation. Detailed model-specific calibration and combustion sound remain in progress.
 
 [26-page illustrated driving study](apex/media/updates/Apex-Run-07-A.pdf) · [Complete 07 A download](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-07) · [Files and digests](apex/docs/Checkpoint07.json)
 

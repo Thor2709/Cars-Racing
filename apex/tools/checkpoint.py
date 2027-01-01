@@ -40,6 +40,7 @@ def fromdir(base,groups,skip=()):
    if f.name in skip or '__pycache__' in f.parts or f.name.startswith('.') or f.name.endswith('.tmp.cjs'):continue
    install(f)
 if 'app' in parts:
+ fromdir(app/'lab','**/*.rs **/*.wasm **/*.js **/*.cjs **/*.py **/*.sh **/*.json **/*.csv **/*.md **/*.wav **/*.diff **/*.psv')
  install(app/'docs/README.md','README.md')
  (out/'.gitignore').write_text('node_modules/\n__pycache__/\n*.pyc\n*.so\n*.pending.jpg\napex/build/play.html\napex/build/vehicles.js\napex/build/dist/\napex/cars/tmp/\napex/track/cache/\napex/release/\n.env*\n.DS_Store\n')
  fromdir(app/'docs','*.md *.csv *.json DynamicsSources*.txt')

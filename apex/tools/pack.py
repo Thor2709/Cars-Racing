@@ -32,6 +32,13 @@ def run(code,web,dest,mode='all'):
  roots={'project':'Apex Run','version':code,'three':json.loads(P('build/node_modules/three/package.json').read_bytes())['version'],'files':len(src),'sha256':sha256}
  src['SNAPSHOT.json']=(json.dumps(roots,indent=1)+'\n').encode()
  src['START-HERE.txt']=('Apex Run   /   Zandvoort   /   '+code+'\n\nExtract A to play offline. Open ThreeJS/play.html in a WebGL 2 browser and keep vehicles.js next to it.\nExtract A, B and all C archives together to restore every source, runtime asset, dependency, website file and report in the snapshot.\nThreeJS/ holds the complete project. Use sh build.sh then node bundle.cjs or node site.cjs dist. Dependencies were installed for Linux x86-64. Use npm ci on another system. Serve Hosted/ by HTTP to use the web edition. See Reports/ for findings and limitations.\n').encode()
+ # Keep research binaries distinct from the active build.
+ if P('lab').exists():
+  for k,f in safe_files(P('lab'),('*.rs','*.wasm','*.js','*.cjs','*.py','*.sh','*.json','*.csv','*.md','*.wav','*.diff','*.psv')):
+   src['Engineering/lab/'+k]=f
+ for k,f in safe_files(P('media/updates'),('*.jpg',)):
+  if '-' in code and code.split('-')[-1].isdigit() and '-'+code.split('-')[-1]+'-' in k and k.startswith('2027-01-01-'):
+   src['Engineering/Images/'+k]=f
  # Also include the research and test programs used to reproduce the analysis.
  for folder,patterns in [('tests',('*.cjs','*.js','*.py','*.rs')),('tools',('*.py','*.rs','*.cjs')),('refs',('*.psv','dynamics.py'))]:
   for k,f in safe_files(P(folder),patterns):

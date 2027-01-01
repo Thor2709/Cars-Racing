@@ -1,5 +1,13 @@
 # Source register and reuse
 
+<!-- lab1346 -->
+## 09 A sound and steering trials · 1 January 2027 · 12:41 UTC
+
+[Study](Acoustics09.md) · [Source register](AcousticsSources09.json) · [Steering results](Candidate09.json) · [Audio samples](https://drive.google.com/open?id=1seye0vANyPhtOxNNutUy1WiNWtupXNHL) · [Illustrations](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80)
+
+46 retrieved entries support this review, covering cylinder physics, pressure waves, tyre squeal, browser audio and specifications. Some overlap with the earlier register. Model constants are labelled estimates in the study. The linked engine demonstration could not be viewed. There are no imported commercial sound samples.
+<!-- /lab1346 -->
+
 ## Physics, professional simulation and engine sound · 08 A
 
 [References and purposes](DynamicsSources08.json) · [Engineering analysis](Dynamics08.md) · [Input details](Fleet08.json). This index records 182 checked public responses, their SHA-256 digests and the scope of use. It includes earlier driving references. A software product page documents capabilities, not independent validation. Parameter examples can test an equation without identifying a specific vehicle. Papers and proprietary libraries are not bundled.

@@ -1,12 +1,28 @@
 # Development report · 1 January 2027
 
-## Driving build 08 A · 1 January 2027 · 12:07 UTC
+<!-- lab1346 -->
+## 09 A sound and steering trials · 1 January 2027 · 12:41 UTC
+
+**08 A is live.** The new Rust sound and steering modules are being tested separately. The review covers 17 engines, 136 thermal tests, two sets of 75 audio tests, 18 comparisons at rated engine operating points and five matched steering replays. Car and circuit artwork stays on hold.
+
+[Study](Acoustics09.md) · [Source register](AcousticsSources09.json) · [Steering results](Candidate09.json) · [Audio samples](https://drive.google.com/open?id=1seye0vANyPhtOxNNutUy1WiNWtupXNHL) · [Illustrations](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80)
+
+Across the 17 idle tests, energy above 800 Hz fell from 70.15 to 99.68% in the first prototype to 0.15 to 6.14% in the revised one. The 75 revised renders had zero pressure resets, zero frames above 0.93 full scale and a maximum output of 0.817.
+
+Mean absolute error across 18 comparison points is **14.3%**. The mean is 12.8% at torque peaks and 15.7% at rated power. The Volvo misses the automatic version’s torque limit at low speed even though its rated power agrees to within 1 kW. The DB5 is about 65 kW low at rated speed. The results rule out letting this first sound model set wheel torque.
+
+The 08 A test has completed 748 of 1,632 races, with 5,984 finishes and 542 individual samples across the edge. The separate steering candidate has completed 238 of 544 races, with 1,904 finishes, 4,032 passes, 0 samples across the edge, 0 vehicle contacts and 0 barrier contacts. Tests count each 120 Hz frame outside the line. One excursion can account for many samples. The illustration was captured earlier, after 170 candidate races.
+
+The full 13.46 project contains the playable 08 A files and both laboratory modules. The game still uses the 08 A sound. In the comparison sheets, the car views identify the vehicle and the graphs show the new work.
+<!-- /lab1346 -->
+
+## Driving build 08 A · 1 January 2027 · 12:41 UTC
 
 **08 A is live on the private site**, Sites version 9. [Play](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [Offline ZIP](https://drive.google.com/open?id=1mnODGyoe7tOF_bBh0FkuBO1dTCF4rdVh) · [Physics study](Dynamics08.md) · [Fleet data](Fleet08.json) · [Race results](Grid08.json) · [Browser check](Startup08Check.json) · [Source index](DynamicsSources08.json)
 
 The physics update adds a choice of calm weather, a 5 m/s westerly or easterly, or gusts from the southwest. Try the V70 R with Comfort, Sport and Advanced damping. Compare the same turn on dry, damp and wet asphalt. Cars now disturb the water and leave rubber and grit. The surface responds to heat. Brake pedal and caliper geometry, tyre construction and the coupled 600 Hz suspension all affect the result. The former low-speed shortcut no longer traps cars sliding sideways. The race still runs at 120 Hz in Rust/WebAssembly.
 
-All **59 Rust tests** passed. In the new steering-reversal sweep, stability control gave zero flags out of 408, down from 58 in an early 08 trial. With assistance off there were 140 flags. The 340 separate slide cases returned no unwanted parking commands. The one-lap campaign has completed **170 of 1,632 races**. So far there are 1,360 finishes and 3,634 passes, 0 car contacts, 0 barrier contacts, 91 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples.
+All **59 Rust tests** passed. In the new steering-reversal sweep, stability control gave zero flags out of 408, down from 58 in an early 08 trial. With assistance off there were 140 flags. The 340 separate slide cases returned no unwanted parking commands. The one-lap campaign has completed **748 of 1,632 races**. So far there are 5,984 finishes and 14,710 passes, 0 car contacts, 0 barrier contacts, 542 vehicle samples across the nominal edge and 0 overlaps. Counts include completed groups of 34 only. A single edge excursion can span multiple samples.
 
 The cold start totalled 235,639,614 bytes in 100 requests. With one detailed car file withheld, the garage stayed locked at 96 of 97. After all 97 checks the disconnected browser selected every standard and detailed car, visited all four time settings, opened the sky and finished an eight-car race. No more requests followed.
 
