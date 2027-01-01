@@ -9,19 +9,23 @@ from panels import Field
 from scipy.interpolate import PchipInterpolator,RectBivariateSpline
 from scipy.optimize import least_squares
 from stampings import data
+def front_only(b):
+ return getattr(b,"db5press",None)
 def joints(b):
+ if getattr(b,"nose540",False):return [442.,4258.]
  if getattr(b,"db5press",False):return [398.,b.tail]
  if not b.detail or b.slot not in data:return None
  return [float(b.fa-b.arch[0]-54),max(float(b.ra+b.arch[1]+54),float(b.wind[-1]+32.))]
 def attach(b,t):
- b.press=[Press(b,0)] if getattr(b,"db5press",False)else [Press(b,j)for j in (0,1)]
+ b.press=[Press(b,0)] if front_only(b)else [Press(b,j)for j in (0,1)]
  for p in b.press:p.skin(t)
 class Press:
  def __init__(self,b,index):
   self.b=b;self.index=index;self.sign=-1 if not index else 1
   self.normal=[self.sign,0,0]
   seam=self.join=joints(b)[index]
-  grid,upper,rows=b.db5press if getattr(b,"db5press",False) else data[b.slot][index]
+  if getattr(b,"nose540",None):grid,upper,rows=(b.nose540,b.tail540)[index]
+  else:grid,upper,rows=front_only(b) or data[b.slot][index]
   S=self.max=grid[-1]
   grid=np.asarray(grid,dtype='d')
   controls=np.asarray(rows,dtype='d')
@@ -115,6 +119,11 @@ class Press:
   L=np.interp(sideY,self.sideH(a),a)
   count=3 if b.detail==1 else 4
   q=np.interp(np.linspace(0.,sideN-1,(sideN-1)*count+1),np.arange(sideN),L)
+  if getattr(b,'nose540',False) and self.index:
+   # The Vantage script sits on the narrow return above the lock. The
+   # normal run of wing stations skips this bevel in the race mesh.
+   extra=np.r_[np.arange(633.,673.,5.),np.arange(766.,850.,3.)]
+   q=np.sort(np.r_[q,extra[np.min(abs(extra[:,None]-q),axis=1)>.36]])
   if b.slot==14 and self.index:
    # The height parameter runs onto the nearly flat boot. Uniformly
    # stepping along the wing height misses the sharp return above the

@@ -178,6 +178,10 @@ def handle(b,s,sg,j):
 def marker(b,sg):
  from optics import chamber
  i=b.slot;F=flank(b,sg)
+ if getattr(b,'nose540',False):
+  from v540 import side_light
+  side_light(b,sg)
+  return
  if i not in (8,9,11,12):return
  x,y={8:(1366.,565.),9:(1357.,707.),11:(242.,653.),12:(1417.,531.)}[i]
  if getattr(b,'lift06',False):x,y=1334.,546.

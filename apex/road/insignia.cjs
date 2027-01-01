@@ -22,7 +22,7 @@ function patch(key,content,w,h){
  return '<g transform="translate('+(x+(a-sc*w)/2)+' '+(y+(b-sc*h)/2)+') scale('+sc+')">'+content+'</g>';
 }
 function plate(key,name,x){
- const uk=x>=2&&x<=5,black=x===2;
+ const uk=x>=2&&x<=5,black=x===2||x===3&&process.env.APEX_COACHWORK==='6';
  const bg=black?K:(uk||x<2&&process.env.APEX_COACHWORK==='6')&&key==='back'?'#ffc428':W,fg=black?S:K;
  let s=rect(1,1,518,106,fg,9)+rect(3,3,514,102,bg,8);
  if(x===6){
@@ -106,7 +106,10 @@ function stamp(key,i,circle=false){
  if(circle && (i===2||i===3)){
   const face=i===2?'#a6abae':'#bdbfc1';
   s=circ(600,600,576,face,'#f5f1df',35)+circ(600,600,475,face,'#343435',15)+circ(600,600,383,face,'#3d3735',16);
-  if(i===3)s+=line('M365 217 L752 219 926 545 720 904H399L230 553 346 327 725 326 787 428 412 429 328 553 445 793H670L784 552 724 495H365L414 614H637L609 682H521L472 629H358L461 759H658L729 586 643 491H414','#892515',13,'#a32525');
+  if(i===3&&process.env.APEX_COACHWORK==='6'){
+   s=circ(600,600,570,'#c9c9c4','#ffffff',24)+circ(600,600,467,'#d3d4d1','#333638',31);
+   for(const cx of [383,600,817])s+='<ellipse cx="'+cx+'" cy="600" rx="136" ry="302" fill="none" transform="rotate(5 '+cx+' 600)" stroke="#a51f21" stroke-width="54"/>';
+  } else if(i===3)s+=line('M365 217 L752 219 926 545 720 904H399L230 553 346 327 725 326 787 428 412 429 328 553 445 793H670L784 552 724 495H365L414 614H637L609 682H521L472 629H358L461 759H658L729 586 643 491H414','#892515',13,'#a32525');
   else s=circ(600,600,546,'#95999c','#ced1d2',16)+circ(600,600,437,'#a5a9ad','#464a4d',24)+circ(600,600,379,'#86898b','#eeeded',19);
   return patch(key,s,1200,1200)
  }
@@ -166,6 +169,12 @@ function touring(){
  const path='M120 85 C107 32 32 74 61 116 C74 136 120 133 107 174 C87 217 23 185 38 154 M109 174 Q136 160 149 128 Q103 221 183 176 L208 121 Q164 225 235 160 L256 120 L198 251 M240 147 Q321 78 295 158 Q281 189 235 183 C282 209 348 157 355 140 Q356 118 335 130 C307 140 302 208 354 183 L402 137 L393 121 L427 122 Q370 208 433 182 C492 144 535 35 490 69 Q476 86 451 164 C438 201 481 201 527 148 Q553 111 519 130 C482 157 482 212 550 176 L616 127 C561 108 535 229 603 172 L636 122 C609 184 609 274 575 246 C563 224 632 190 670 157 L703 127 C661 100 599 217 679 176 L723 122 Q683 284 663 246 C645 221 710 197 764 156 C799 126 767 105 748 145 Q709 231 809 162 L839 135 L832 116 L875 123 Q832 196 878 177 C900 163 903 119 958 126 C893 116 851 231 944 169 L977 122 Q930 212 1008 165';
  return '<g transform="translate(55 8) scale(1.06 1.17)"><path d="'+path+'" fill="none" stroke="#f6f4ea" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/></g>';
 }
+function earlyVantage(){
+ // Long right leg of the open V borders the other six characters.
+ // Square lettering inside a narrow, raised silver enclosure.
+ return '<g transform="translate(31 103) skewX(-8)"><path fill="#d3d5d2" fill-rule="evenodd" d="M21 12H188L327 79L454 12H1162V122H431L325 143ZM566 31L466 102H1138V31Z"/>'+
+ title(822,92,'antage',93,'#d3d5d2',600,sans,15)+'</g>';
+}
 function dbWings(){
  const outline="M65 106 L1128 106 L1086 166 L1053 166 L1019 211 L945 220 L919 252 L675 324 L634 314 L596 346 L560 314 L522 324 L276 253 L250 220 L177 211 L143 166 L105 166 Z";
  let q=line(outline,"#aca49b",16,"#e6dfc4");
@@ -193,7 +202,7 @@ async function one(i){
    o=o.replace(/M1610 88[^"]*/,'');
  }
  a+=patch('script',o,2400,412);
- a+=patch('mark',db?touring():series?'<g transform="translate(12 50) scale(.292 0.81)">'+reflectorLegend()+'</g>':title(600,262,i===6?'M':i<2?'S':'V8',238,W,700,sans,4,'italic'),1200,340);
+ a+=patch('mark',i===3&&process.env.APEX_COACHWORK==='6'?earlyVantage():db?touring():series?'<g transform="translate(12 50) scale(.292 0.81)">'+reflectorLegend()+'</g>':title(600,262,i===6?'M':i<2?'S':'V8',238,W,700,sans,4,'italic'),1200,340);
  let clr=i===1?K:W;
  a+=patch('lettering',series?reflectorLegend(true):late?reflectorLegend():title(2016,213,letters,220,clr,i===5?500:700,sans,i===6?5:58,i===6?'italic':'normal'),4032,292);
  for(const [k,key] of [[0,'frontTyre'],[3,'rearTyre']]){
@@ -219,7 +228,7 @@ async function one(i){
  } else diagram=title(756,244,'P  R  N  D',163,W,500,sans,2);
  a+=patch('hand',diagram,1512,392);
  let buf=Buffer.from('<svg width="4096" height="4096" xmlns="http://www.w3.org/2000/svg">'+a+'</svg>');
- const file='textures/'+car.id+(late||series||db?'r6':'')+'.png';
+ const file='textures/'+car.id+(late||series||db||i===3&&process.env.APEX_COACHWORK==='6'?'r6':'')+'.png';
  await sharp(buf).png().toFile(file+'.writing');
  fs.renameSync(file+'.writing',file);
 }

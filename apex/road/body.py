@@ -223,9 +223,9 @@ class Body(Forms):
   self.box('Well',[self.axis,259,0],[self.wb-self.rad.sum()-131,140,self.W*.699],21)
   if bounds:
    pressing.attach(self,t)
-   if not getattr(self,"db5press",False):return
+   if not pressing.front_only(self):return
   for front in [True,False]:
-   if front and getattr(self,"db5press",False):continue
+   if front and pressing.front_only(self):continue
    if front and getattr(self,'lift06',False):continue
    if not front and getattr(self,'tail951',False):continue
    xx=self.nose if front else self.tail;d=-1 if front else 1

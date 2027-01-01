@@ -42,10 +42,14 @@ for(let id=8;id<=14;++id){
  }
  assert.equal(pods.length,id===8?2:0);
  const driver=install({body,id,root,wheels:[]});
+ assert(!body.children.some(m=>m.name.startsWith("Plume ")));
  const count=out.states,lights=["Headlamps","Reverse",...([9,10].includes(id)?[]:["Full beam"])];
  const tail=({8:"Tail and brake",9:"Dual",10:"Tail and brake",11:"Tail and brake",12:"Rear guides",13:"Tail and brake",14:"Rear guides"})[id];
  const stop=id===9?"Dual":id===10?"Tail and brake":"Brake";
- const optional={"Daylight":[13,14],"Fog lamp":[8,9,11,14],"Position":[10,11,12]};
+ // The bolt-on production Vantage has open cooling ducts below the
+ // bumper. Earlier releases had a pair of rectangular fog lamps.
+ const ducts=id===11&&doc.asset.extras?.series==="V540-manual";
+ const optional={"Daylight":[13,14],"Fog lamp":ducts?[8,9,14]:[8,9,11,14],"Position":[10,11,12]};
  for(const [name,models] of Object.entries(optional)){
   assert.equal(slots(name).length>0,models.includes(id),id+" "+name);
   if(models.includes(id))lights.push(name);
@@ -67,7 +71,7 @@ for(let id=8;id<=14;++id){
  for(const h of hours)for(let sw=-1;sw<=2;sw++)for(const b of [0,.04,1])for(const r of [false,true])for(const fog of [false,true]){
   run(sw,h,b,r,fog);
   const dip=sw<0?h>0:sw>0;
-  const hasFog=[8,9,11,14].includes(id);
+  const hasFog=optional["Fog lamp"].includes(id);
   function check(n,q){assert.equal(visible(n),!!q,JSON.stringify({id,n,h,sw,b,r,fog}));}
   check("Headlamps",dip);check("Reverse",r);check("Full beam",sw===2&&id!==9&&id!==10);
   check("Daylight",sw!==0&&id>=13);check("Fog lamp",hasFog&&dip&&sw!==2&&fog);

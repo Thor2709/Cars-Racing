@@ -216,6 +216,7 @@ def export(b,path):
   if ex:m.update(extensions=ex)
   mats[mat]=add('materials',m);return mats[mat]
  parts=list(b.flatten())
+ if getattr(b,'nose540',False):d['asset']['extras']['series']='V540-manual'
  if hasattr(b,'glass_mm'):d['asset']['extras']['windows']=b.glass_mm
  if hasattr(b,'rolling'):d['asset']['extras']['rollingAssembly']=b.rolling
  if hasattr(b,'rig'):

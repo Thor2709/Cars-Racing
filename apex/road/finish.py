@@ -38,8 +38,12 @@ def dress(b):
    from newport import classic
    classic(b)
  if b.slot==11:
-  from newport import v540
-  v540(b)
+  if getattr(b,"nose540",False):
+   from v540 import panels
+   panels(b)
+  else:
+   from newport import v540
+   v540(b)
  if b.slot==12:
   from gaydon import vh
   vh(b)

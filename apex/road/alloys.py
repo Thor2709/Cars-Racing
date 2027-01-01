@@ -53,7 +53,8 @@ def casting(q,metal,radii,z,phase,windows=(),thickness=20.,bore=33.,lip=14.3):
   d=2.75 if j<5 else 3.48
   g=np.stack([p,q.cart(xy+dist*.83,depth-.43),q.cart(xy+dist*d,depth-3.2),
        q.cart(xy+dist*(d+.4),depth-thickness+2.8),p-q.axle*thickness])
-  b.sheet(metal if j>=5 else 'Gunmetal',g,q.cart(np.asarray(mid),depth)[None,:,:]-g,loop=[1])
+  finish='Shadow' if getattr(b,'nose540',False) and j>=5 else metal if j>=5 else 'Gunmetal'
+  b.sheet(finish,g,q.cart(np.asarray(mid),depth)[None,:,:]-g,loop=[1])
   if j<5:
    x=phase+j*2.*pi/5.;z=C-thickness
    q.pin('Gunmetal',x,q.pcd,z,thickness-10.,(lip-2.2)*2,14)
@@ -120,7 +121,34 @@ def fuchs(q):
  q.ring('Gloss',[(C-20.,164.),(C-18.,174.),(C,178.),(C+4.1,174.),(C+5.3,170.),(C+4.2,166.),(C-1.,162.),(C-14.,162.),(C-22.,164.)])
  q.ring('Alloy',[(C+3.,172.),(C+6.6,172.),(C+11.,175.),(C+17.,179.),(z-12.,R-13.),(z-7.,R-10.),(z-5.,R-6.)],inside=True)
  cup(q,C+5.,'Gunmetal',67.)
+def newport_gkn(q):
+ # 1977 casting. Broad webs, paired radial slots with a narrow rib,
+ # five recessed seats, and a proud aluminium hub. Wheel coordinates
+ # use the same offset and disc clearance as the released assembly.
+ C=q.c;R=q.R;z=q.lip
+ openings=[]
+ for a in np.arange(5)*2*pi/5.:
+  for side in [-1.,1.]:
+   rim=smooth_loop([[5.,127.],[21.,126.],[43.,121.],[51.,136.],
+      [46.,140.],[25.,146.],[5.,148.]],4 if q.full else 3,True,2.7)
+   openings.append(rotate(rim*[side,1.],a+pi/5.))
+ casting(q,'Alloy',[0.,39.,71.,96.,119.,153.,R-20.],[C+3.,C+3.,C-4.,C-14.,C-10.,C-10.,C-1.],
+   pi/5.,openings,16.,bore=29.,lip=15.)
+ for a in np.arange(5)*2*pi/5.:
+  spoke(q,a,[28.,43.,68.,95.,116.,139.,149.],[16.,23.,31.,36.,39.,34.,27.],
+     [C+8.,C+11.,C+9.,C+1.,C-5.,C-8.,C-11.],thick=16.,metal='Alloy',channel=-3.,taper=1.09)
+  ang=a+pi/5.
+  q.pin('Gloss',ang,q.pcd,C-14.,5.,28.,13)
+  q.pin('Gunmetal',ang,q.pcd,C-9.,4.,25.,14)
+  q.pin('Bright',ang,q.pcd,C-6.,13.,21.8,6)
+  q.pin('Steel',ang,q.pcd,C+7.,.95,15.,11)
+  q.b.ball('Bright',q.face(C+7.,q.pcd,ang),[8.1,8.1,4.15],10,4)
+ q.ring('Alloy',[(C-10.,R-40.),(C-7.,R-37.),(C-5.,R-33.),(C-2.,R-22.),(C-3.,R-21.)])
+ q.ring('Steel',[(C-7.,R-22.),(C-2.,R-20.),(C+4.,R-21.)])
+ q.ring('Bright',[(C-4.,R-23.),(C+5.,R-22.),(z-5.,R-9.),(z-4.,R-3.5)],inside=True)
+ cup(q,C+13.,'Bright',61.)
 def gkn(q):
+ if getattr(q.b,"nose540",False):return newport_gkn(q)
  C=q.c;z=q.lip;R=q.R
  holes=[]
  for k in range(5):

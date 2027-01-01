@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 02:30 UTC
+## Development build 05 · 1 January, 02:58 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -352,6 +352,16 @@ Rebuilt the front of the Silver Birch DB5 around a single formed surface and six
 On both exports 56 of 66 manual outlines improved. The detailed mesh averaged 9.34 px before and 2.43 px after at a working width of 1,070 px. Removing the emblem and windscreen leaves 55 outlines at 4.84 and 2.41 px. Six weaker fairing traces and four other small regressions remain visible in the results. The measured minimum gap between front and inner glass is 19.32 mm on the detailed model. This is a model measurement. Both exports passed the file, mounting, wheel, glazing and light checks. Neither the photographs nor the stored dimensions establish a perfect physical replica.
 
 Next are the 1977 and later Vantages. Continue the track reference, controls, engines, sound and race tests. Workshop 06 is in review. Checkpoint 05 remains live. The verified full Three.js ZIP and Drive site link are required at each full release.
+
+### 1 January 2027 · 02:58 UTC · 1977 V8 Vantage body, lighting and wheels
+
+[62 comparisons](../media/updates/2027-01-01-0316-11.jpg) · [Vantage body study](V540.md) · [Results and exact files](V540Study.json)
+
+Rebuilt both ends of the 1977 manual V8 Vantage. The production photographers show a closed radiator panel, a winged bonnet badge, separate projecting driving lamps, recessed main beams and open lower cooling ducts. The revised body has those features, paired indicators, rubber-faced guards, revised wing outlets, raised emblems, cast GKN wheels, a bolt-on rear spoiler, new rear lens assemblies and an exhaust through each side of the lower apron. The grey model combines period details from the blue and red cars. The silver automatic prototype supplies additional views of the exterior.
+
+Both exported meshes improved 156 of 161 traces. The five windscreen controls remain essentially unchanged. Mean error on the detailed mesh fell from 13.72 to 2.00 px. Front lamp and indicator error alone fell from 9.65 to 1.80 px. The model and camera replay reproduced both sets of results. Both GLBs passed format, wheel, window, mounting and lighting checks. Physical accuracy and photorealism remain open. The figures measure selected outlines at 1,070 px wide.
+
+Checkpoint 05 remains the deployed game while the candidate is reviewed. Continue both newer Vantages, all vehicles, controls, powertrain, sound, track and surroundings, transfer and browser tests. Every complete release must include a verified full Three.js ZIP in Drive, the live address and synchronized reports and GitHub source.
 
 ## Checkpoint 01 · Historical record
 

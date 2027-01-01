@@ -95,7 +95,9 @@ export function install({body,id,wheels,root}){
    wiring?.attach(m);
    if(m.transparent){m.depthWrite=false;m.forceSinglePass=true;}
  });
- const flames=rig.jets.map((o,j)=>flame(body,id,j,o));
+ // Ordinary road cars may carry exhaust positions for sound and thermal
+ // effects. Only the four tuners have an afterfire shader and colour set.
+ const flames=id<4?rig.jets.map((o,j)=>flame(body,id,j,o)):[];
  const lid=body.getObjectByName("Deck"),hinge=body.getObjectByName("Inlay");
  const air=body.getObjectByName("Butterflies"),pulley=body.getObjectByName("Blower_pulley");
  const pods=["PodL","PodR"].map(n=>body.getObjectByName(n)).filter(Boolean);

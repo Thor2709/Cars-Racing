@@ -94,7 +94,17 @@ def intakes(b,sg):
   F.seam('Steel',[(x-158.,y-6.),(x+167.,y-6.)],2.51,7.,12.)
   F.plaque('Gloss',rect(x+171,348.,38.,69.,4.),3.,1.,2.3,'Bright')
   for z in (-15.,0.,15.):F.bar('Steel',x+171,348.+z,26.,3.,.5,5.14)
- if i==11:
+ if getattr(b,'nose540',False):
+  # The early wing outlet is a simple canted slot crossed by one
+  # blade. The narrow tablet is inset into its polished face.
+  x,y=1425.,687.
+  opening=cv([(1272.,646.),(1309.,728.),(1586.,728.),(1549.,646.)],9.)
+  cut(b,sg,opening,49.,'wing gill','Shadow',.909)
+  F.seam('Paint',opening,1.66,.42,7.)
+  F.plaque('Bright',rect(x,y,385.,15.8,4.),14.,2.,1.,'Steel')
+  F.fill('Gloss',rect(x,y,128.,16.3,3.),19.52,.18,6,9.,9.)
+  F.art('script',x,y,120.,18.,21.24)
+ elif i==11:
   opening=cv([(1297.,626.),(1350.,719.),(1639.,719.),(1580.,626.)],12.)
   cut(b,sg,opening,38.,'wing gill','Shadow',.856)
   F.seam('Paint',opening,2.,.95)

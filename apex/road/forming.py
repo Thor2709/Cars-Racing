@@ -141,6 +141,7 @@ def overhang(b,x,y,z):
   ph=np.maximum(.0,1.-((np.abs(z)-642.)/170.)**4-((y-687.)/207.)**4)
   return xx+np.maximum(355.-xx,0.)*soften(ph)
  if b.slot==11:
+  if getattr(b,"nose540",False):return x-r*curl(c)
   # The four light bowls and painted centre blank occupy the overhang.
   return x+f*(curl(a)+109.+28.*(1.-soften((y-531.)/141.)))-r*curl(c)
  if b.slot==9 and b.revision>=6:
@@ -204,6 +205,9 @@ def bonnet(b,x,t):
   if getattr(b,'nose06',False):
    from type930_nose import crown
    ys=crown(b,x,a,ys)
+ if getattr(b,'nose540',False):
+  from v540 import deck
+  ys=deck(b,x,a,ys)
  if getattr(b,'db5press',False):
   from db5 import bonnet_height
   ys=bonnet_height(b,x,a,ys)
