@@ -10,17 +10,18 @@ from scipy.interpolate import PchipInterpolator,RectBivariateSpline
 from scipy.optimize import least_squares
 from stampings import data
 def joints(b):
+ if getattr(b,"db5press",False):return [398.,b.tail]
  if not b.detail or b.slot not in data:return None
  return [float(b.fa-b.arch[0]-54),max(float(b.ra+b.arch[1]+54),float(b.wind[-1]+32.))]
 def attach(b,t):
- b.press=[Press(b,j)for j in (0,1)]
+ b.press=[Press(b,0)] if getattr(b,"db5press",False)else [Press(b,j)for j in (0,1)]
  for p in b.press:p.skin(t)
 class Press:
  def __init__(self,b,index):
   self.b=b;self.index=index;self.sign=-1 if not index else 1
   self.normal=[self.sign,0,0]
   seam=self.join=joints(b)[index]
-  grid,upper,rows=data[b.slot][index]
+  grid,upper,rows=b.db5press if getattr(b,"db5press",False) else data[b.slot][index]
   S=self.max=grid[-1]
   grid=np.asarray(grid,dtype='d')
   controls=np.asarray(rows,dtype='d')
@@ -63,6 +64,7 @@ class Press:
   k=CubicSpline(H,np.stack(sections+[end]),bc_type=('natural',(1,tangent)))
   ys=np.unique(np.r_[np.linspace(H[0],H[-1],119),H])
   mesh=k(ys)
+  if not index and hasattr(b,"frontFair"):mesh=b.frontFair(mesh,xs,ys)
   # Anchor the wall at each elevation along the actual corner.
   wall=b.wall(seam,sideH(ys))
   alpha=soften((xs-grid[-3])/(S-grid[-3]))
@@ -225,5 +227,3 @@ class Press:
     from flanges import backing
     backing(b,base,bottom,floor,inner,normal.mean(0),22 if b.detail>1 else 27)
    self.inspection.append(dict(assembly=label or 'recess',floorMaterial=base,edges=int(len(j)-1),depthMM=depth,returnMaterial=wall,batch=wallbatch))
-
-

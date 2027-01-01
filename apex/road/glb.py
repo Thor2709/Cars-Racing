@@ -129,8 +129,14 @@ def export(b,path):
            11:(.323,.573,.842),12:(.29,.634,.933),13:(.242,.697,.983),14:(.269,.669,.96),
            15:(.282,.588,.964),16:(.287,.015,.951)}
    if getattr(b,'nose06',False):finish[9]=(.297,.008,.843)
+   if getattr(b,'db5press',False):finish[10]=(.285,.61,.915)
    val=(b.spec['colour'],*finish[b.slot])
    name="Pearl base and lacquer"
+  elif getattr(b,'db5press',False) and mat=='Glass':val=('21313a',.123,.111,.874,.61)
+  elif getattr(b,'db5press',False) and mat=='Clear':val=('c9d9e6',.089,.144,.889,.18)
+  elif getattr(b,'db5press',False) and mat=='Lamp':val=('bdbfc0',.198,.713,.489)
+  elif getattr(b,'db5press',False) and mat=='Bright':val=('ebedee',.128,.944,.282)
+  elif getattr(b,'db5press',False) and mat=='Position':val=('dbd8c6',.174,.57,.25)
   elif getattr(b,'lift06',False) and mat=='Bead':val=('d4d1cc',.233,.623,.351)
   elif getattr(b,'tail951',False) and mat=='Amber':val=('df6908',.219,.447,.84)
   elif getattr(b,'tail951',False) and mat=='Amber glass':val=('ee6e07',.129,.266,.89,.253)

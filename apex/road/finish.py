@@ -31,8 +31,12 @@ def dress(b):
    from weissach import flat_six
    flat_six(b)
  if b.slot==10:
-  from newport import classic
-  classic(b)
+  if getattr(b,"db5press",False):
+   from db5 import panels
+   panels(b)
+  else:
+   from newport import classic
+   classic(b)
  if b.slot==11:
   from newport import v540
   v540(b)

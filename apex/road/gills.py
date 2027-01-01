@@ -80,6 +80,9 @@ def intakes(b,sg):
  if i==8:return
  x,y={10:(1414.,704.),11:(1467.,675.),12:(1381.,682.),13:(1548.,687.),14:(1423.,448.)}[i]
  if i==10:
+  if getattr(b,'db5press',False):
+   from db5 import outlet
+   return outlet(b,sg)
   # Twin horizontal slots divided by a bright, narrow spear.
   opening=rect(x,y,278.,95.,25.,7)
   cut(b,sg,opening,30.,'front wing vent','Gloss')

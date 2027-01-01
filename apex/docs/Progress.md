@@ -250,3 +250,7 @@ The [1988 944 Turbo S front study](Type951.md) records a working pair of hinged 
 ### 1 January 2027 · 02:05 UTC · 944 liftback, European lighting and apron
 
 Compared the prior 06 front revision with the rebuilt European rear using 44 fixed-camera pairs and 105 rear outlines. [Rear measurements](Type951Tail.md) show a mean of 2.66 px on both the detailed and race versions. The tests retain the glass hidden under the spoiler and also measure the visible part separately. Both lights open without detected contact in 121 steps per side. The 66 front contours stayed unchanged. Verify the rear when packed and lit on track.
+
+### 1 January 2027 · 02:30 UTC · DB5 front, sealed beams and trim
+
+The [DB5 front study](DB5.md) includes 48 locked views across 17 cameras. The latest master and race exports each improve 56 of 66 traces. The master mean fell from 9.34 to 2.43 px. A second run reproduced the results directly from the files. The physical glass gap, mounting and wheel checks pass in model space. Continue with oblique lamp profiles, mirrors, glass, cabin, rear, opening bonnet and circuit lighting.

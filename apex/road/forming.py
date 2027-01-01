@@ -135,6 +135,7 @@ def overhang(b,x,y,z):
   return x+offset(b,x,np.abs(z))-r*(curl(c)+92.+16.*q*q)
  if b.slot==8:return x+f*(curl(a)+25.)-r*(curl(c)+92.+16.*q*q)
  if b.slot==10:
+  if getattr(b,"db5press",False):return x-r*curl(c)
   # Headlamp recess in the pressed wing and a very slight undercut at the rear.
   xx=x+f*(curl(a)+59.)-r*curl(c)
   ph=np.maximum(.0,1.-((np.abs(z)-642.)/170.)**4-((y-687.)/207.)**4)
@@ -203,6 +204,9 @@ def bonnet(b,x,t):
   if getattr(b,'nose06',False):
    from type930_nose import crown
    ys=crown(b,x,a,ys)
+ if getattr(b,'db5press',False):
+  from db5 import bonnet_height
+  ys=bonnet_height(b,x,a,ys)
  if getattr(b,'lift06',False):
   from type951 import surface
   ys=surface(b,x,a,ys)

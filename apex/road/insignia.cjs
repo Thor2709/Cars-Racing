@@ -114,7 +114,7 @@ function stamp(key,i,circle=false){
   let seal=shield().replaceAll(G,'#b4b5b6').replaceAll(K,'#696969').replaceAll('#9c1a20','#656565').replaceAll('#75542a','#58595b').replaceAll('#271f18','#555657');
   s=circ(600,600,590,'#bbbec1','#68686a',16)+'<g transform="translate(223 146) scale(1.23)">'+seal+'</g>'
  } else if(i<2)s+='<g transform="translate(201 98) scale(1.33)">'+shield()+'</g>';
- else if(i<6)s+='<g transform="translate(0 356)">'+wings(i)+'</g>';
+ else if(i<6)s+='<g transform="translate(0 356)">'+(i===2&&process.env.APEX_COACHWORK==='6'?dbWings():wings(i))+'</g>';
  else s+='<g transform="scale(2.344)">'+roundel()+'</g>';
  return patch(key,s,1200,1200);
 }
@@ -160,7 +160,26 @@ function dial(i,r){
  s+=circ(500,500,61,K,'#505251',6);
  return patch(r?'rotor':'dial',s,1000,1000);
 }
+function touring(){
+ // Connected coachbuilder script, traced as strokes. The pair is
+ // applied in local bonnet coordinates, with a cast edge.
+ const path='M120 85 C107 32 32 74 61 116 C74 136 120 133 107 174 C87 217 23 185 38 154 M109 174 Q136 160 149 128 Q103 221 183 176 L208 121 Q164 225 235 160 L256 120 L198 251 M240 147 Q321 78 295 158 Q281 189 235 183 C282 209 348 157 355 140 Q356 118 335 130 C307 140 302 208 354 183 L402 137 L393 121 L427 122 Q370 208 433 182 C492 144 535 35 490 69 Q476 86 451 164 C438 201 481 201 527 148 Q553 111 519 130 C482 157 482 212 550 176 L616 127 C561 108 535 229 603 172 L636 122 C609 184 609 274 575 246 C563 224 632 190 670 157 L703 127 C661 100 599 217 679 176 L723 122 Q683 284 663 246 C645 221 710 197 764 156 C799 126 767 105 748 145 Q709 231 809 162 L839 135 L832 116 L875 123 Q832 196 878 177 C900 163 903 119 958 126 C893 116 851 231 944 169 L977 122 Q930 212 1008 165';
+ return '<g transform="translate(55 8) scale(1.06 1.17)"><path d="'+path+'" fill="none" stroke="#f6f4ea" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/></g>';
+}
+function dbWings(){
+ const outline="M65 106 L1128 106 L1086 166 L1053 166 L1019 211 L945 220 L919 252 L675 324 L634 314 L596 346 L560 314 L522 324 L276 253 L250 220 L177 211 L143 166 L105 166 Z";
+ let q=line(outline,"#aca49b",16,"#e6dfc4");
+ for(const sign of [-1,1]){
+  let h="";
+  for(let j=0;j<6;j++)h+=line('M606 '+(149+j*25)+' L'+(1081-j*71)+' '+(121+j*31),'#ac894d',6);
+  q+='<g transform="translate(596 0) scale('+sign+' 1) translate(-596 0)">'+h+'</g>';
+ }
+ q+=rect(461,107,270,52,'#252536',3)+title(596,145,'DAVID BROWN',31,W,600,sans,1);
+ q+=rect(386,158,420,75,'#181c2a',4)+title(598,212,'ASTON MARTIN',48,W,600,sans,1);
+ return q;
+}
 async function one(i){
+ const db=i===2&&process.env.APEX_COACHWORK==='6';
  const series=i===0&&process.env.APEX_COACHWORK==='6';
  const late=i===1&&process.env.APEX_COACHWORK==='6';
  let car=cars[i],tyre=car.tyres,px=['944 TURBO S','930 TURBO S','DB 5','V8 1977','V8 2005','VANTAGE','M 730 D'][i],script=['turbo S','turbo S','DB5','V8 Vantage','V8 VANTAGE','V A N T A G E','730d'][i];
@@ -174,7 +193,7 @@ async function one(i){
    o=o.replace(/M1610 88[^"]*/,'');
  }
  a+=patch('script',o,2400,412);
- a+=patch('mark',series?'<g transform="translate(12 50) scale(.292 0.81)">'+reflectorLegend()+'</g>':title(600,262,i===6?'M':i<2?'S':'V8',238,W,700,sans,4,'italic'),1200,340);
+ a+=patch('mark',db?touring():series?'<g transform="translate(12 50) scale(.292 0.81)">'+reflectorLegend()+'</g>':title(600,262,i===6?'M':i<2?'S':'V8',238,W,700,sans,4,'italic'),1200,340);
  let clr=i===1?K:W;
  a+=patch('lettering',series?reflectorLegend(true):late?reflectorLegend():title(2016,213,letters,220,clr,i===5?500:700,sans,i===6?5:58,i===6?'italic':'normal'),4032,292);
  for(const [k,key] of [[0,'frontTyre'],[3,'rearTyre']]){
@@ -200,7 +219,7 @@ async function one(i){
  } else diagram=title(756,244,'P  R  N  D',163,W,500,sans,2);
  a+=patch('hand',diagram,1512,392);
  let buf=Buffer.from('<svg width="4096" height="4096" xmlns="http://www.w3.org/2000/svg">'+a+'</svg>');
- const file='textures/'+car.id+(late||series?'r6':'')+'.png';
+ const file='textures/'+car.id+(late||series||db?'r6':'')+'.png';
  await sharp(buf).png().toFile(file+'.writing');
  fs.renameSync(file+'.writing',file);
 }

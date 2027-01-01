@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 02:05 UTC
+## Development build 05 · 1 January, 02:30 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -342,6 +342,16 @@ The 1988 Porsche 944 Turbo S now has a wraparound hatch with the blade parked at
 With cameras fixed, mean error over 105 rear outlines fell from 14.13 to 2.66 px at a reference width of 1,072 px on the master. All 105 improved on both exports. The visible rear opening improved from 6.39 to 4.04 px across six photos. All 66 measured front outlines were unchanged. Both exports passed file, light, quarter, wheel, glazing, badge and 121-position hinge checks. The lighting harness checks the actual passive reflector layers. The diagram outputs now separate front and rear tests.
 
 Workshop 06 remains under test. Checkpoint 05 stays online with the four time settings and the sky viewer. Next up are the DB5 and the other Aston Martins, then additional in-game comparisons, controls, drivetrain, sound, performance and circuit work. A half-hour comparison is a workshop update. A full checkpoint still requires a verified Three.js ZIP and the site link in Drive.
+
+### 1 January 2027 · 02:30 UTC · DB5 front, sealed beams and trim
+
+[48 comparisons](../media/updates/2027-01-01-0246-10.jpg) · [Workshop study](DB5.md) · [Trace results](DB5Study.json)
+
+Rebuilt the front of the Silver Birch DB5 around a single formed surface and six cut apertures. The standard front trim now includes separately mounted sealed beams, sloping clear covers, concentric position lamps, a grille with eleven blades and seven uprights, chrome overriders, lower ducts, a bonnet scoop, coachbuilder scripts, a winged emblem, chrome spears and sill badges. The silver auction car guides the front trim. The model retains its existing twin mirrors and cabin. The front plate board is omitted to show the cooler.
+
+On both exports 56 of 66 manual outlines improved. The detailed mesh averaged 9.34 px before and 2.43 px after at a working width of 1,070 px. Removing the emblem and windscreen leaves 55 outlines at 4.84 and 2.41 px. Six weaker fairing traces and four other small regressions remain visible in the results. The measured minimum gap between front and inner glass is 19.32 mm on the detailed model. This is a model measurement. Both exports passed the file, mounting, wheel, glazing and light checks. Neither the photographs nor the stored dimensions establish a perfect physical replica.
+
+Next are the 1977 and later Vantages. Continue the track reference, controls, engines, sound and race tests. Workshop 06 is in review. Checkpoint 05 remains live. The verified full Three.js ZIP and Drive site link are required at each full release.
 
 ## Checkpoint 01 · Historical record
 

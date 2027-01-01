@@ -18,6 +18,7 @@ def trim(b,tag,surface,rect):
  # Surface samples are in atlas order, right and down. Size each mark at
  # its visible bounds, ignoring the transparent border around the drawing.
  i=b.slot
+ if getattr(b,'db5press',False) and tag=='mark':return 93.,10.25,1.48,'Bright'
  if i==16:
   if tag=='crest':
    diameter=144. if surface[...,0].mean()<b.axis else 104.

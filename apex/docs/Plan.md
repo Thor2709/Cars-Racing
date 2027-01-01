@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 02:05 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 02:30 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -345,3 +345,8 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 
 - [x] Rebuild and audit the 944 liftback, rear optics, European lettering, bumper and exhaust. Keep the 930 reflector and 944 foil stripe distinct. Retain the 44 comparison pairs and both glass measurements.
 - [ ] Check the new 944 rear under actual low sun and night lighting. Revisit outboard returns, lens clarity, exhaust and rear glass. Continue with all four Aston Martins using the approved references and comparable audits. Keep traffic and handling tests, track work and the complete ZIP at each release in the plan.
+
+#### 1 January 2027 · 02:30 UTC · DB5 front, sealed beams and trim
+
+- [x] Rebuild both DB5 front exports from the approved photos. Match the grille and fairing hardware, check 66 outline comparisons and keep each of the 48 pairs with its camera. Retain the weaker results for review.
+- [ ] Confirm the DB5 covers in side light, windscreen corners, trim, mirrors, cabin, rear and opening bonnet. Use the production manual car to settle trim on the 1977 Vantage and then revisit both newer Vantages. Continue the drivetrain, sound, control, full circuit and release tests. Keep a complete Three.js ZIP in Drive with every checkpoint.
