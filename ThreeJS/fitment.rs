@@ -3,6 +3,7 @@
 // All arrays and memories use FL, FR, RL, RR. Wheel forces are in newtons.
 #[derive(Clone, Copy)]
 struct Fitment {
+    axle_id:u8,
     width: f32, sidewall: f32, diameter: f32, cold_kpa: f32,
     brake_share: f32, compound: f32, sport: bool, race: bool, period:bool,
 }
@@ -30,7 +31,7 @@ const EQUIPMENT: [[f32;10];FLEET] = [
 ];
 fn fitment(i:usize,w:usize)->Fitment {
     let q=EQUIPMENT[i];let a=w/2;
-    Fitment { width:q[a]*0.001, sidewall:q[2+a]*0.001, diameter:q[4+a]*0.001,
+    Fitment { axle_id:(2*i+a)as u8,width:q[a]*0.001, sidewall:q[2+a]*0.001, diameter:q[4+a]*0.001,
         cold_kpa:q[6+a],brake_share:q[8],compound:q[9],sport:i<8||i==12||i==13,
         race:i<8,period:i==10||i==11 }
 }
@@ -45,12 +46,12 @@ impl Fitment{
     }
     fn radial_rate(self,pressure:f32)->f32 {
         // N/m, tyre at the hub. Pressure in kPa gauge.
-        (195000.*(self.width/0.205).powf(0.41)*(0.13325/self.sidewall).powf(0.31)
+        (self.axle().radial
         *(pressure/230.).powf(0.42)).clamp(145000.,353000.)
     }
     fn rotor_capacity(self)->f32 {
         // Vented effective iron mass x heat capacity in J/K.
-        485.*(8.35*(self.diameter/0.33).powf(2.65)).clamp(4.,16.5)
+        self.axle().rotor
     }
 }
 #[derive(Clone,Copy,Default)]
@@ -114,4 +115,53 @@ pub unsafe extern "C" fn pressure_setup(front:f32,rear:f32){
 #[no_mangle]
 pub extern "C" fn reference_pressure(model:usize,w:usize)->f32{
     if model>=FLEET||w>=4{0.}else{fitment(model,w).cold_kpa}
+}
+// A car's wheel dimensions remain fixed for one executable. Evaluate
+// size-dependent powers once per axle on this target using this target's
+// f32 library. No rounding to a table or interpolation of dynamic loads.
+#[derive(Clone,Copy)]
+struct SectionData{
+    spec:Fitment, section:TyreSection, radial:f32, rotor:f32,
+    flex_den:f32, flex_scale:f32, response:f32,
+}
+impl SectionData{
+    fn new(f:Fitment)->Self{
+        let d=f.width/0.205;
+        let profile=0.13325/f.sidewall;
+        Self{spec:f,section:TyreSection::of(f),
+          radial:195000.*d.powf(0.41)*profile.powf(0.31),
+          rotor:485.*(8.35*(f.diameter/0.33).powf(2.65)).clamp(4.,16.5),
+          flex_den:d.powf(0.52),flex_scale:d.powf(0.48),
+          response:f.compound*d.powf(0.46)*profile.powf(0.48)}
+    }
+}
+impl Fitment{
+    #[inline]
+    fn axle(self)->SectionData{
+        static FIXED:std::sync::OnceLock<[SectionData;2*FLEET]>=std::sync::OnceLock::new();
+        let all=FIXED.get_or_init(||std::array::from_fn(|i|SectionData::new(fitment(i/2,2*(i%2)))));
+        let d=all[self.axle_id as usize];let f=d.spec;
+        // A rig may override one or more dimensions after choosing the car.
+        if f.width==self.width&&f.sidewall==self.sidewall&&f.diameter==self.diameter
+            &&f.compound==self.compound&&f.period==self.period {d}
+        else{SectionData::new(self)}
+    }
+}
+#[cfg(test)]
+mod axle_constants{
+    use super::*;
+    #[test]fn independently_evaluated_dimensions(){
+        for i in 0..FLEET{
+            for j in 0..4{
+                let mut f=fitment(i,j);
+                for q in 0..3{
+                    if q==1{f.width*=1.013;}
+                    if q==2{f.diameter+=0.01;f.period = !f.period;}
+                    let d=f.axle();let b=SectionData::new(f);
+                    assert_eq!([d.radial,d.rotor,d.flex_den,d.flex_scale,d.response,d.section.design],
+                       [b.radial,b.rotor,b.flex_den,b.flex_scale,b.response,b.section.design]);
+                }
+            }
+        }
+    }
 }

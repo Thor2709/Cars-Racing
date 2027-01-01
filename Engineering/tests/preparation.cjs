@@ -46,6 +46,10 @@ function start(i,speed=0,aids=7,options={}){
  }
  if(options.mode!==undefined){
    assert.equal(api.tyre_preparation(options.mode,options.loss),1);
+   assert.equal(api.grid_readings(id),1);
+   assert.equal(view('trace_data',api.trace_stride())[3],options.roadC);
+   assert.equal(avg(3),74);
+   assert(avg(1)>130&&avg(1)<380);
    assert.equal(therm[1],[69,options.airC,112][options.mode]);
    assert(Math.abs(avg(8)-options.loss)<1e-5);
  }
@@ -89,9 +93,8 @@ for(const i of ids.slice(+(process.argv[3]||0),Number(process.argv[4]||count))){
    assert(end.wear+1e-6>=loss&&distance>10&&distance<300);
    api.recover_player();
    assert.equal(api.tyre_preparation((mode+1)%3,.3),0);
-   // recover_player clears transient corner log channels for one tick.
-   const immediate=capture();
-   for(const k of ['centre','gas','rim'])assert.equal(immediate[k],end[k]);
+   assert.deepEqual(capture(),end);
+   assert.equal(api.grid_readings(id),0);
    step();const e=capture();
    assert(Math.abs(end.wear-e.wear)<.0001&&Math.abs(end.core-e.core)<.2&&Math.abs(end.rotor-e.rotor)<.5&&Math.abs(end.gas-e.gas)<.2&&Math.abs(end.centre-e.centre)<1,'recovery heat');
    data.results.push({id:i,roadName,temp,loss,initial,end,distance,drift,peakHeat:rnd(peakHeat),peakP:rnd(peakP),maxSlip:rnd(maxSlip),ticks,lock,absActive,trace});

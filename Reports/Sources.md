@@ -1,5 +1,13 @@
 # Source register and reuse
 
+<!-- release11 -->
+### Wheel computation · 11 A
+
+[Matched time measurements](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Paired11.json) · [Full replays](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Replay11.json) · [Failure examples](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Worn11.json) · [A/B programs](https://github.com/Thor2709/Cars-Racing/tree/main/apex/lab/solver11)
+
+The profiling data comes from this host. The road and tyre parameters, validation evidence and source attributions from [10 A](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Thermal10.md) apply. The comparison uses identical inputs at the current simulation rate. It adds no external measurements.
+<!-- /release11 -->
+
 <!-- release10 -->
 ### Tyre setup and ABS · 10 A
 
