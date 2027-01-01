@@ -1,0 +1,366 @@
+{
+ "scope": "Manufacturer and secondary checks for two automatic road cars. Model estimates must be kept separate from measured figures and from test results.",
+ "cars": {
+  "15": {
+   "variant": "Volvo V70 R P2 Geartronic, UK, 2004",
+   "references": [
+    "volvo2003",
+    "volvoUK",
+    "fourC",
+    "v70TCM",
+    "rDrive",
+    "rEngine",
+    "sameFamily",
+    "v70Timing"
+   ],
+   "engine": "B5254T4",
+   "kW": 220,
+   "powerRPM": 6000,
+   "torqueNm": 350,
+   "torqueRPM": [
+    1850,
+    6000
+   ],
+   "rpmMax": 6500,
+   "rpmTransientLimit": 6800,
+   "transientSeconds": 3,
+   "idleRPM": 720,
+   "powerNote": "220.6 kW international sheet, rounded 220 kW in UK. 350 Nm at 6000 rpm gives 219.911 kW. Do not force an exact match across rounded units.",
+   "gearbox": "AW55-51",
+   "gears": [
+    4.66,
+    3.03,
+    1.98,
+    1.34,
+    1.02
+   ],
+   "reverse": 5.11,
+   "final": 2.65,
+   "zero100": 7.7,
+   "zero60mph": 7.4,
+   "governedKmh": 250,
+   "kerbMinKg": 1713,
+   "frontPercent": 54,
+   "massScope": "Model-level minimum and axle shares. A specific automatic kerb mass lacks scale data.",
+   "cd": 0.32,
+   "frontalArea": 2.23,
+   "cdA": 0.7136,
+   "dimensionsMm": [
+    4710,
+    1804,
+    1460
+   ],
+   "wheelbaseMm": 2755,
+   "tracksMm": [
+    1557,
+    1542
+   ],
+   "steeringTurns": 2.5,
+   "circleM": 13.2,
+   "discsMm": [
+    330,
+    330
+   ],
+   "braking100to0m": 36,
+   "repeatedBrakingM": 37,
+   "torqueTraceNote": "Visual read from the dashed right-hand curve in the 2003 technical PDF. Preserve the 350 Nm label through 6,000 and cap above it using rated power.",
+   "approximateTrace": [
+    [
+     1000,
+     235
+    ],
+    [
+     1200,
+     244
+    ],
+    [
+     1300,
+     249
+    ],
+    [
+     1400,
+     264
+    ],
+    [
+     1500,
+     282
+    ],
+    [
+     1600,
+     302
+    ],
+    [
+     1700,
+     329
+    ],
+    [
+     1750,
+     342
+    ],
+    [
+     1850,
+     350
+    ],
+    [
+     6000,
+     350
+    ],
+    [
+     6500,
+     328
+    ]
+   ]
+  },
+  "16": {
+   "variant": "Holden Commodore VF II SS V Redline Sportwagon, MY16 Australian automatic",
+   "references": [
+    "vfSpec16",
+    "vfV8spec",
+    "fuel",
+    "wagonTest",
+    "sedanClaim",
+    "sedanRun",
+    "gw6",
+    "vf2016",
+    "vf17dims",
+    "vf17tyres",
+    "vf17payload",
+    "vf17axle",
+    "vf17mode",
+    "vf17exhaust",
+    "vf17sport",
+    "ls3cal",
+    "sixL80",
+    "autoRatio",
+    "chevBrochure",
+    "chevMass"
+   ],
+   "engine": "LS3",
+   "kW": 304,
+   "powerRPM": 6000,
+   "torqueNm": 570,
+   "torqueRPM": 4400,
+   "dimensionsMm": [
+    4937,
+    1898,
+    1474
+   ],
+   "tracksMm": [
+    1593,
+    1590
+   ],
+   "wheelbaseMm": 2915,
+   "discsMm": [
+    355,
+    360
+   ],
+   "wheelsIn": [
+    8.5,
+    9
+   ],
+   "tyres": [
+    "245/40 R19",
+    "275/35 R19"
+   ],
+   "tareKg": 1822,
+   "tankL": 71,
+   "derivedKerbKg": 1867.14,
+   "fuelDensityAssumptionKgPerL": 0.74,
+   "estimatedFrontKg": 955.37,
+   "estimatedFrontPercent": 51.17,
+   "estimate": "Same static front load as related US-market auto sedan. Assumes wagon mass delta acts at rear axle. This is a proxy only.",
+   "finalRatioProxy": 3.27,
+   "zero100Proxy": 5.3,
+   "topKmhProxy": 240,
+   "proxyLimit": "Same automatic drivetrain in sedan references. No direct wagon proof of limiter, axle split or timed 0–100. A matched review mentions 4.9 seconds but another review separates 4.9 manual and 5.0 automatic in the sedan."
+  }
+ },
+ "sources": {
+  "volvo2003": {
+   "url": "https://volvoclub.org.uk/tech/Tech_Spec_S60R_V70R_2003.pdf",
+   "scope": "Volvo V70 R technical specifications, September 2003. Use the automatic column. Shared chassis and mass figures are model-level.",
+   "where": "PDF page 2, second car, right-hand engine table, plotted automatic torque and chassis tables",
+   "sha256": "9a30e98a978385eec19bd67a811712f30f9f3c50bd1ff636c0f1f090bf0fd195"
+  },
+  "volvoUK": {
+   "url": "https://volvoclub.org.uk/current/V70R_Fullprod_spec_July2003.pdf",
+   "scope": "Volvo Car UK price and specification book. Lists 220 kW at 6,000 and peak torque at 1,850 rpm. Actual mass depends on specifications. Defaults to manual for unmarked data.",
+   "where": "PDF page 5, Geartronic, weights and footnotes",
+   "sha256": "6b5a641dd4f96d0e964fd2f3c3e1284a074f85dca9794e104c8f45fc7608cb06"
+  },
+  "fourC": {
+   "url": "https://volvoclub.org.uk/tech/2004r/R5-Four-C.pdf",
+   "scope": "Volvo MY04 R technical training course 0819. Valve calculation 500 Hz and vehicle state 100 Hz. System response 10 to 30 ms. Rear coupling disengaged when braking.",
+   "where": "PDF pages 15–16 and 23–25",
+   "sha256": "a9fa091f2f290a90776d045e2963436ada450e4d487cc9e984ca74cce7cb8f95",
+   "strategy": "Front bias at constant speed. Shift rearward for turn-in and acceleration. Aim for even distribution in steady corners. Increase rear damping during acceleration and front damping under gentle braking."
+  },
+  "rEngine": {
+   "url": "https://volvoclub.org.uk/tech/2004r/R5-Engines.pdf",
+   "scope": "Volvo MY04 R engine training. 1.1 bar maximum boost above atmosphere. Different market and rounding in the overview.",
+   "where": "PDF page 11",
+   "sha256": "292496ea31efeeba29ae13427219c394edb83cec67754acbe1d937c98d3062db"
+  },
+  "rDrive": {
+   "url": "https://volvoclub.org.uk/press/60r70r/1010_1.shtml",
+   "scope": "Period R series press notes. Rear coupling engagement under 100 ms. Disengages for braking and stability intervention.",
+   "where": "Electronically-Controlled AWD System"
+  },
+  "sameFamily": {
+   "url": "https://volvoclub.org.uk/press/S80AWDApril2003.shtml",
+   "scope": "Same AWD family on S80 and V70. Front bias on dry straights. Up to around 70 percent rear with a quarter-turn relative slip. Not the specific V70 R software calibration.",
+   "where": "Electronically-controlled hydraulic clutch"
+  },
+  "v70TCM": {
+   "url": "https://charm.li/Volvo/2004/V70R%20AWD%20L5-2.5L%20Turbo%20VIN%2052%20B5254T4/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Transmission%20Control%20Systems/Description%20and%20Operation/Transmission%20Control%20Module%20%28TCM%29/Function/",
+   "scope": "2004 V70 R transmission control description. Partial and full converter lock programmed for gears 3–5.",
+   "where": "Shifting patterns, slipping lock-up and manual mode",
+   "operation": "Partial lock with 50 to 200 rpm of slip in gears 3 through 5, input at least 1,100 rpm, throttle at most 35 percent, oil between 40 and 120 degrees Celsius. Lock disabled in the first two gears."
+  },
+  "v70Timing": {
+   "url": "https://charm.li/Volvo/2004/V70R%20AWD%20L5-2.5L%20Turbo%20VIN%2052%20B5254T4/Repair%20and%20Diagnosis/Powertrain%20Management/Computers%20and%20Control%20Systems/Description%20and%20Operation/Engine%20Management%20System/Function/Part%202/",
+   "scope": "2004 engine management, short ignition delay under torque reduction requests before shifting.",
+   "where": "Ignition and the transmission control module"
+  },
+  "vfSpec16": {
+   "url": "https://www.carsales.com.au/research/holden/commodore/2016/ss-v-redline/50bd29a6-0c3d-4b5a-8f6e-37618830b2b8/",
+   "scope": "MY16 Australian SS V Redline wagon. 1,822 kg tare, 71 L tank, 4,937 mm length. Powertrain, wheels and tracks."
+  },
+  "vfV8spec": {
+   "url": "https://www.auto-data.net/en/holden-commodore-sportwagon-iv-vfii-facelift-2015-6.2-v8-413hp-automatic-51264",
+   "scope": "Broader V8 auto VF II Sportwagon family only. 1,855 to 1,867 kg kerb range."
+  },
+  "fuel": {
+   "url": "https://www.legislation.gov.au/F2005L03850/asmade/text",
+   "scope": "Australian Design Rule definitions. Tare assumes 10 L fuel. Kerb or unladen mass uses nominal full reservoirs and standard equipment.",
+   "where": "Definitions of Tare Mass, Kerb Mass and Unladen Mass"
+  },
+  "wagonTest": {
+   "url": "https://www.carsguide.com.au/car-reviews/2016-holden-commodore-ss-v-redline-sportwagon-review-road-test-39993",
+   "scope": "VF II automatic Redline Sportwagon road test. Brembo 355 and 360 mm discs. Article quotes 4.9 seconds without an instrumented run."
+  },
+  "sedanClaim": {
+   "url": "https://www.carsguide.com.au/car-reviews/vfii-holden-commodore-ss-v-redline-sedan-2016-review-road-test-47009",
+   "scope": "Same engine in Redline sedan, separates 4.9 seconds manual and 5.0 automatic. Describes dual-mode exhaust and FE3 specification."
+  },
+  "sedanRun": {
+   "url": "https://www.carsguide.com.au/car-reviews/2015-holden-commodore-ss-v-redline-vf-series-ii-adelaide-to-bathurst-1400km-test-36288",
+   "scope": "Redline VFII road test, reported repeated 5.2-second 0–100 km/h runs in the sedan."
+  },
+  "gw6": {
+   "url": "https://richmonds.com.au/portfolio/2015-holden-commodore-vf-ss-redline-auto/",
+   "scope": "Australian VF II Redline V8 automatic sedan sold April 2016. Listed equipment codes GW6, G80, FE3 and NPP plus seller figures of 240 km/h limited and 5.3 seconds to 100. Same engine but different body."
+  },
+  "vf2016": {
+   "url": "https://richmonds.com.au/portfolio/2016-holden-commodore-vf2-ssv-redline-auto/",
+   "scope": "2016 VFII sedan auto. Same seller lists 5.3 s and near 240 km/h. Treat both as the same secondary source."
+  },
+  "vf17dims": {
+   "url": "https://www.manualslib.com/manual/1825443/Holden-My17-Vf-Sedan.html?page=321",
+   "scope": "Holden MY17 Sportwagon SS V Redline design dimensions, one year later. 4,939 mm with 890 / 2,915 / 1,134 dimensions and 2,099 with mirrors.",
+   "where": "Printed page 319"
+  },
+  "vf17tyres": {
+   "url": "https://www.manualslib.com/manual/1825443/Holden-My17-Vf-Sedan.html?page=324",
+   "scope": "Holden MY17 SS V Redline. Normal pressures 250 kPa front and rear.",
+   "where": "Printed page 322"
+  },
+  "vf17payload": {
+   "url": "https://www.manualslib.com/manual/1825443/Holden-My17-Vf-Sedan.html?page=317",
+   "scope": "Holden MY17 Sportwagon SS V Redline capacity 480 kg without accessories.",
+   "where": "Printed page 315"
+  },
+  "vf17axle": {
+   "url": "https://www.manualslib.com/manual/1825443/Holden-My17-Vf-Sedan.html?page=318",
+   "scope": "Maximum 1,100 kg front and 1,370 kg rear axle ratings. Not the static loads.",
+   "where": "Printed page 316, Sportwagon V8"
+  },
+  "vf17mode": {
+   "url": "https://www.manualslib.com/manual/1825443/Holden-My17-Vf-Sedan.html?page=216",
+   "scope": "Redline automatic excludes the manual-only launch control.",
+   "where": "Printed page 214"
+  },
+  "vf17exhaust": {
+   "url": "https://www.manualslib.com/manual/1825443/Holden-My17-Vf-Sedan.html?page=201",
+   "scope": "Dual-mode exhaust changes tone via valves in the tailpipes.",
+   "where": "Printed page 199"
+  },
+  "vf17sport": {
+   "url": "https://www.manualslib.com/manual/1825443/Holden-My17-Vf-Sedan.html?page=203",
+   "scope": "Sport shift mode changes up later and down earlier.",
+   "where": "Printed page 201"
+  },
+  "ls3cal": {
+   "url": "https://www.chevrolet.com/performance-parts/crate-engines/ls-lsx-engines/ls3-engine",
+   "scope": "Chevrolet Performance LS3 crate engine. 6,600 rpm maximum recommendation, not a factory Holden ECU limiter.",
+   "dynoChart": {
+    "url": "https://www.chevrolet.com/content/dam/chevrolet/na/us/english/index/performance/new/performance-parts/crate-engines/ls-engines/ls3-engine/dyno-chart/2026-dyno-chart-ls3-v5.gif?imwidth=1200",
+    "sha256": "b9299a8eeefe762526900ea600775c3150ef777d7660fea322c51e33714edb04",
+    "frameZeroBased": 215,
+    "size": [
+     1720,
+     783
+    ],
+    "limit": "GM LS3 crate engine only. The performance exhaust and 430 hp curve cannot establish the production Australian calibration.",
+    "method": "Read the white torque path in pound-feet at x = 213.5 + 0.231 times the rpm difference from 800. Use 500 at y = 140, zero at y = 694 and 1.355818 Nm per pound-foot. Chart labels differ slightly from path values.",
+    "approximateRpmNm": [
+     [
+      1000,
+      411
+     ],
+     [
+      1400,
+      447
+     ],
+     [
+      1600,
+      462
+     ],
+     [
+      2000,
+      473
+     ],
+     [
+      2300,
+      490
+     ],
+     [
+      2800,
+      500
+     ],
+     [
+      3300,
+      513
+     ],
+     [
+      3900,
+      548
+     ],
+     [
+      4400,
+      572
+     ]
+    ]
+   }
+  },
+  "sixL80": {
+   "url": "https://www.chevrolet.com/performance-parts/transmissions",
+   "scope": "GM Chevrolet Performance SuperMatic 6L80E ratios. Rounded family check only."
+  },
+  "autoRatio": {
+   "url": "https://www.caranddriver.com/chevrolet/ss/specs/2016/chevrolet_ss_chevrolet-ss_2016",
+   "scope": "Related VF LS3 auto Chevrolet SS. Ratios 4.03/2.36/1.53/1.15/0.85/0.67 and 3.27 axle."
+  },
+  "chevBrochure": {
+   "url": "https://www.auto-brochures.com/makes/Chevrolet/SS/Chevrolet_US%20SS_2016.pdf",
+   "scope": "Related US sedan. Same 3.27 automatic and 3.70 manual rear ratios.",
+   "where": "PDF page 18",
+   "sha256": "5d3dd52b773f4900e23af0f126c5a8a571147d6fd09b38f2536ca5047e171349"
+  },
+  "chevMass": {
+   "url": "https://www.motortrend.com/reviews/2014-chevrolet-ss-first-test",
+   "scope": "MotorTrend measured the related LS3 and 6L80 VF automatic sedan. 3,974 lb, 53/47. 4.9 seconds to 60 mph, 107 ft from 60 mph, 0.96 g. No Sportwagon scales.",
+   "where": "Test results"
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "steps": 922,
+ "wraps": 325,
+ "low": 58,
+ "mix": 58,
+ "peak": 178,
+ "off": [
+  12,
+  13,
+  18,
+  15,
+  16,
+  15,
+  21,
+  16
+ ],
+ "high": [
+  79,
+  76,
+  78,
+  77,
+  76,
+  80,
+  79,
+  79
+ ],
+ "stages": [
+  {
+   "stage": "idle",
+   "steps": 32,
+   "active": 0,
+   "max": 0,
+   "mean": 0
+  },
+  {
+   "stage": "launch",
+   "steps": 452,
+   "active": 220,
+   "max": 0.8462,
+   "mean": 0.2472
+  },
+  {
+   "stage": "power",
+   "steps": 190,
+   "active": 190,
+   "max": 1,
+   "mean": 0.9746
+  },
+  {
+   "stage": "lift",
+   "steps": 98,
+   "active": 16,
+   "max": 0.925,
+   "mean": 0.0665
+  },
+  {
+   "stage": "brake",
+   "steps": 150,
+   "active": 0,
+   "max": 0,
+   "mean": 0
+  }
+ ]
+}

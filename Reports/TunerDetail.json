@@ -1,0 +1,140 @@
+{
+ "boost": {
+  "wing": {
+   "size": [
+    780,
+    468
+   ],
+   "mean": 2.2634,
+   "channelAbove25": 0.021
+  },
+  "bars": {
+   "size": [
+    780,
+    468
+   ],
+   "mean": 1.6501,
+   "channelAbove25": 0.00781
+  },
+  "vent-jet": {
+   "size": [
+    780,
+    468
+   ],
+   "mean": 1.3944,
+   "channelAbove25": 0.00705
+  },
+  "wide": {
+   "size": [
+    780,
+    468
+   ],
+   "mean": 0.7292,
+   "channelAbove25": 0.00424
+  }
+ },
+ "dj": {
+  "macro": {
+   "size": [
+    770,
+    462
+   ],
+   "mean": 3.3424,
+   "channelAbove25": 0.02509
+  },
+  "small": {
+   "size": [
+    770,
+    462
+   ],
+   "mean": 2.6644,
+   "channelAbove25": 0.01869
+  },
+  "wide": {
+   "size": [
+    770,
+    462
+   ],
+   "mean": 1.4482,
+   "channelAbove25": 0.00988
+  },
+  "tail": {
+   "size": [
+    770,
+    462
+   ],
+   "mean": 3.5951,
+   "channelAbove25": 0.04898
+  }
+ },
+ "amber": {
+  "bars": {
+   "roi": [
+    70,
+    115,
+    710,
+    233
+   ],
+   "samples": {
+    "web-boost2": {
+     "count": 3539,
+     "median": [
+      250.0,
+      157.0,
+      75.0
+     ]
+    },
+    "fast-boost2": {
+     "count": 2549,
+     "median": [
+      231.0,
+      132.0,
+      68.0
+     ]
+    },
+    "fast-boost3": {
+     "count": 3263,
+     "median": [
+      243.0,
+      148.0,
+      72.0
+     ]
+    }
+   }
+  },
+  "wing": {
+   "roi": [
+    423,
+    124,
+    558,
+    256
+   ],
+   "samples": {
+    "web-boost2": {
+     "count": 2034,
+     "median": [
+      255.0,
+      163.0,
+      78.0
+     ]
+    },
+    "fast-boost2": {
+     "count": 1089,
+     "median": [
+      231.0,
+      126.0,
+      66.0
+     ]
+    },
+    "fast-boost3": {
+     "count": 1865,
+     "median": [
+      255.0,
+      158.0,
+      75.0
+     ]
+    }
+   }
+  }
+ }
+}

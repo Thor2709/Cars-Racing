@@ -1,0 +1,966 @@
+{
+ "reference": "Checkpoint 04 simulation and content before any 05 model edits",
+ "units": "Bytes. Values per phase are cumulative. Assets are the additional files in that phase.",
+ "geometry": "Both versions reconstruct the same pre-existing GLBs. The higher-resolution files are optional in both.",
+ "circuit": "The original embedded the course JSON into game.js. Passes two and three losslessly compress that file separately.",
+ "approach1": {
+  "raw": 103250328,
+  "current": 76035367,
+  "gzip": 75187055,
+  "zstd": 71828458,
+  "lzma": 69792824,
+  "best": 69787921
+ },
+ "approach2": [
+  {
+   "label": "grid",
+   "start": 41088565,
+   "repacked": 39168725,
+   "before_get": 57,
+   "after_get": 60,
+   "assets": [
+    {
+     "file": "circuit.json",
+     "old": null,
+     "new": 123964
+    },
+    {
+     "file": "engine.wasm",
+     "old": 476574,
+     "new": 293332
+    },
+    {
+     "file": "env/access.webp",
+     "old": 701488,
+     "new": 701488
+    },
+    {
+     "file": "env/aggregate.webp",
+     "old": 698856,
+     "new": 698856
+    },
+    {
+     "file": "env/beach.webp",
+     "old": 303662,
+     "new": 303662
+    },
+    {
+     "file": "env/canopy.webp",
+     "old": 778778,
+     "new": 778778
+    },
+    {
+     "file": "env/city.bin",
+     "old": 96969,
+     "new": 92128
+    },
+    {
+     "file": "env/coast.bin",
+     "old": 720932,
+     "new": 488906
+    },
+    {
+     "file": "env/first-light.webp",
+     "old": 252028,
+     "new": 252028
+    },
+    {
+     "file": "env/ga.bin",
+     "old": 359173,
+     "new": 304115
+    },
+    {
+     "file": "env/gaia.webp",
+     "old": 4593506,
+     "new": 4593506
+    },
+    {
+     "file": "env/grass.webp",
+     "old": 649366,
+     "new": 649366
+    },
+    {
+     "file": "env/heath.webp",
+     "old": 805060,
+     "new": 805060
+    },
+    {
+     "file": "env/hip.bin",
+     "old": 50061,
+     "new": 43440
+    },
+    {
+     "file": "env/horizon.webp",
+     "old": 717062,
+     "new": 717062
+    },
+    {
+     "file": "env/land.bin",
+     "old": 976749,
+     "new": 929842
+    },
+    {
+     "file": "env/lineage.webp",
+     "old": 703802,
+     "new": 703802
+    },
+    {
+     "file": "env/lola.webp",
+     "old": 117448,
+     "new": 117448
+    },
+    {
+     "file": "env/lroc.webp",
+     "old": 2397968,
+     "new": 2397968
+    },
+    {
+     "file": "env/m1.webp",
+     "old": 466034,
+     "new": 466034
+    },
+    {
+     "file": "env/m31.webp",
+     "old": 1073560,
+     "new": 1073560
+    },
+    {
+     "file": "env/m33.webp",
+     "old": 578104,
+     "new": 578104
+    },
+    {
+     "file": "env/m42.webp",
+     "old": 128646,
+     "new": 128646
+    },
+    {
+     "file": "env/plants.bin",
+     "old": 4824169,
+     "new": 4724542
+    },
+    {
+     "file": "env/rails.bin",
+     "old": 115193,
+     "new": 86529
+    },
+    {
+     "file": "env/reserve.webp",
+     "old": 3702838,
+     "new": 3702838
+    },
+    {
+     "file": "env/shelter.webp",
+     "old": 1296972,
+     "new": 1296972
+    },
+    {
+     "file": "env/shore.bin",
+     "old": 6400,
+     "new": 4391
+    },
+    {
+     "file": "env/sun0.webp",
+     "old": 291404,
+     "new": 291404
+    },
+    {
+     "file": "env/sun1.webp",
+     "old": 272430,
+     "new": 272430
+    },
+    {
+     "file": "env/sun2.webp",
+     "old": 260614,
+     "new": 260614
+    },
+    {
+     "file": "env/supporters.webp",
+     "old": 707104,
+     "new": 707104
+    },
+    {
+     "file": "env/surface.webp",
+     "old": 1777742,
+     "new": 1777742
+    },
+    {
+     "file": "env/town.bin",
+     "old": 156143,
+     "new": 82148
+    },
+    {
+     "file": "env/track.webp",
+     "old": 1717186,
+     "new": 1717186
+    },
+    {
+     "file": "packed/0.glb",
+     "old": 3890374,
+     "new": 3172315
+    },
+    {
+     "file": "packed/0.webp",
+     "old": 24968,
+     "new": 24968
+    },
+    {
+     "file": "packed/1.webp",
+     "old": 34318,
+     "new": 34318
+    },
+    {
+     "file": "packed/10.webp",
+     "old": 31908,
+     "new": 31908
+    },
+    {
+     "file": "packed/11.webp",
+     "old": 32172,
+     "new": 32172
+    },
+    {
+     "file": "packed/12.webp",
+     "old": 32898,
+     "new": 32898
+    },
+    {
+     "file": "packed/13.webp",
+     "old": 34196,
+     "new": 34196
+    },
+    {
+     "file": "packed/14.webp",
+     "old": 33142,
+     "new": 33142
+    },
+    {
+     "file": "packed/2.webp",
+     "old": 28518,
+     "new": 28518
+    },
+    {
+     "file": "packed/3.webp",
+     "old": 32366,
+     "new": 32366
+    },
+    {
+     "file": "packed/4.webp",
+     "old": 33470,
+     "new": 33470
+    },
+    {
+     "file": "packed/5.webp",
+     "old": 26034,
+     "new": 26034
+    },
+    {
+     "file": "packed/6.webp",
+     "old": 29882,
+     "new": 29882
+    },
+    {
+     "file": "packed/7.webp",
+     "old": 29548,
+     "new": 29548
+    },
+    {
+     "file": "packed/8.webp",
+     "old": 36188,
+     "new": 36188
+    },
+    {
+     "file": "packed/9.webp",
+     "old": 35376,
+     "new": 35376
+    },
+    {
+     "file": "packed/distance.bin",
+     "old": 2057641,
+     "new": 1747472
+    },
+    {
+     "file": "swarf.webp",
+     "old": 380116,
+     "new": 380116
+    }
+   ]
+  },
+  {
+   "label": "first race",
+   "start": 64899202,
+   "repacked": 59130124,
+   "before_get": 64,
+   "after_get": 67,
+   "assets": [
+    {
+     "file": "packed/1.glb",
+     "old": 5146830,
+     "new": 4254250
+    },
+    {
+     "file": "packed/2.glb",
+     "old": 3416351,
+     "new": 2743873
+    },
+    {
+     "file": "packed/3.glb",
+     "old": 2347428,
+     "new": 1909877
+    },
+    {
+     "file": "packed/4.glb",
+     "old": 4270673,
+     "new": 3739949
+    },
+    {
+     "file": "packed/5.glb",
+     "old": 2926593,
+     "new": 2354244
+    },
+    {
+     "file": "packed/6.glb",
+     "old": 3254677,
+     "new": 2862372
+    },
+    {
+     "file": "packed/7.glb",
+     "old": 2448085,
+     "new": 2096834
+    }
+   ]
+  },
+  {
+   "label": "night",
+   "start": 64899202,
+   "repacked": 59130124,
+   "before_get": 64,
+   "after_get": 67,
+   "assets": []
+  },
+  {
+   "label": "telescope",
+   "start": 64899202,
+   "repacked": 59130124,
+   "before_get": 64,
+   "after_get": 67,
+   "assets": []
+  }
+ ],
+ "approach3": [
+  {
+   "label": "grid",
+   "start": 41088565,
+   "repacked": 38441496,
+   "before_get": 57,
+   "after_get": 60,
+   "assets": [
+    {
+     "file": "circuit.json",
+     "old": null,
+     "new": 123964
+    },
+    {
+     "file": "engine.wasm",
+     "old": 476574,
+     "new": 293332
+    },
+    {
+     "file": "env/access.webp",
+     "old": 701488,
+     "new": 701488
+    },
+    {
+     "file": "env/aggregate.webp",
+     "old": 698856,
+     "new": 698856
+    },
+    {
+     "file": "env/beach.webp",
+     "old": 303662,
+     "new": 303662
+    },
+    {
+     "file": "env/canopy.webp",
+     "old": 778778,
+     "new": 778778
+    },
+    {
+     "file": "env/city.bin",
+     "old": 96969,
+     "new": 92128
+    },
+    {
+     "file": "env/coast.bin",
+     "old": 720932,
+     "new": 488906
+    },
+    {
+     "file": "env/first-light.webp",
+     "old": 252028,
+     "new": 252028
+    },
+    {
+     "file": "env/ga.bin",
+     "old": 359173,
+     "new": 304115
+    },
+    {
+     "file": "env/gaia.webp",
+     "old": 4593506,
+     "new": 4593506
+    },
+    {
+     "file": "env/grass.webp",
+     "old": 649366,
+     "new": 649366
+    },
+    {
+     "file": "env/heath.webp",
+     "old": 805060,
+     "new": 805060
+    },
+    {
+     "file": "env/hip.bin",
+     "old": 50061,
+     "new": 43440
+    },
+    {
+     "file": "env/horizon.webp",
+     "old": 717062,
+     "new": 717062
+    },
+    {
+     "file": "env/land.bin",
+     "old": 976749,
+     "new": 929842
+    },
+    {
+     "file": "env/lineage.webp",
+     "old": 703802,
+     "new": 703802
+    },
+    {
+     "file": "env/lola.webp",
+     "old": 117448,
+     "new": 117448
+    },
+    {
+     "file": "env/lroc.webp",
+     "old": 2397968,
+     "new": 2397968
+    },
+    {
+     "file": "env/m1.webp",
+     "old": 466034,
+     "new": 466034
+    },
+    {
+     "file": "env/m31.webp",
+     "old": 1073560,
+     "new": 1073560
+    },
+    {
+     "file": "env/m33.webp",
+     "old": 578104,
+     "new": 578104
+    },
+    {
+     "file": "env/m42.webp",
+     "old": 128646,
+     "new": 128646
+    },
+    {
+     "file": "env/plants.bin",
+     "old": 4824169,
+     "new": 4237842
+    },
+    {
+     "file": "env/rails.bin",
+     "old": 115193,
+     "new": 86529
+    },
+    {
+     "file": "env/reserve.webp",
+     "old": 3702838,
+     "new": 3702838
+    },
+    {
+     "file": "env/shelter.webp",
+     "old": 1296972,
+     "new": 1296972
+    },
+    {
+     "file": "env/shore.bin",
+     "old": 6400,
+     "new": 4391
+    },
+    {
+     "file": "env/sun0.webp",
+     "old": 291404,
+     "new": 291404
+    },
+    {
+     "file": "env/sun1.webp",
+     "old": 272430,
+     "new": 272430
+    },
+    {
+     "file": "env/sun2.webp",
+     "old": 260614,
+     "new": 260614
+    },
+    {
+     "file": "env/supporters.webp",
+     "old": 707104,
+     "new": 707104
+    },
+    {
+     "file": "env/surface.webp",
+     "old": 1777742,
+     "new": 1777742
+    },
+    {
+     "file": "env/town.bin",
+     "old": 156143,
+     "new": 82148
+    },
+    {
+     "file": "env/track.webp",
+     "old": 1717186,
+     "new": 1717186
+    },
+    {
+     "file": "packed/0.glb",
+     "old": 3890374,
+     "new": 2909638
+    },
+    {
+     "file": "packed/0.webp",
+     "old": 24968,
+     "new": 24968
+    },
+    {
+     "file": "packed/1.webp",
+     "old": 34318,
+     "new": 34318
+    },
+    {
+     "file": "packed/10.webp",
+     "old": 31908,
+     "new": 31908
+    },
+    {
+     "file": "packed/11.webp",
+     "old": 32172,
+     "new": 32172
+    },
+    {
+     "file": "packed/12.webp",
+     "old": 32898,
+     "new": 32898
+    },
+    {
+     "file": "packed/13.webp",
+     "old": 34196,
+     "new": 34196
+    },
+    {
+     "file": "packed/14.webp",
+     "old": 33142,
+     "new": 33142
+    },
+    {
+     "file": "packed/2.webp",
+     "old": 28518,
+     "new": 28518
+    },
+    {
+     "file": "packed/3.webp",
+     "old": 32366,
+     "new": 32366
+    },
+    {
+     "file": "packed/4.webp",
+     "old": 33470,
+     "new": 33470
+    },
+    {
+     "file": "packed/5.webp",
+     "old": 26034,
+     "new": 26034
+    },
+    {
+     "file": "packed/6.webp",
+     "old": 29882,
+     "new": 29882
+    },
+    {
+     "file": "packed/7.webp",
+     "old": 29548,
+     "new": 29548
+    },
+    {
+     "file": "packed/8.webp",
+     "old": 36188,
+     "new": 36188
+    },
+    {
+     "file": "packed/9.webp",
+     "old": 35376,
+     "new": 35376
+    },
+    {
+     "file": "packed/distance.bin",
+     "old": 2057641,
+     "new": 1747472
+    },
+    {
+     "file": "swarf.webp",
+     "old": 380116,
+     "new": 380116
+    }
+   ]
+  },
+  {
+   "label": "first race",
+   "start": 64899202,
+   "repacked": 56746159,
+   "before_get": 64,
+   "after_get": 67,
+   "assets": [
+    {
+     "file": "packed/1.glb",
+     "old": 5146830,
+     "new": 3880890
+    },
+    {
+     "file": "packed/2.glb",
+     "old": 3416351,
+     "new": 2446081
+    },
+    {
+     "file": "packed/3.glb",
+     "old": 2347428,
+     "new": 1706085
+    },
+    {
+     "file": "packed/4.glb",
+     "old": 4270673,
+     "new": 3470363
+    },
+    {
+     "file": "packed/5.glb",
+     "old": 2926593,
+     "new": 2196048
+    },
+    {
+     "file": "packed/6.glb",
+     "old": 3254677,
+     "new": 2675630
+    },
+    {
+     "file": "packed/7.glb",
+     "old": 2448085,
+     "new": 1929566
+    }
+   ]
+  },
+  {
+   "label": "night",
+   "start": 64899202,
+   "repacked": 56746159,
+   "before_get": 64,
+   "after_get": 67,
+   "assets": []
+  },
+  {
+   "label": "telescope",
+   "start": 64899202,
+   "repacked": 56746159,
+   "before_get": 64,
+   "after_get": 67,
+   "assets": []
+  }
+ ],
+ "assets": {
+  "engine.wasm": "e7b424e83c423ea989543d38f4ea51e559ce3cca1d08475fade28e43ccd7ce79",
+  "env/access.webp": "90732b978c945d973dfe582dba8843352388327d3c060b99c74f9b95947adaf1",
+  "env/aggregate.webp": "6bbfbf245d11d2e711cf543ec7967fbe1c4c8d897a58898ec6c8cc028b81bb41",
+  "env/beach.webp": "990a1511cad3143b25a26a763c5760a7a78268f59a270d4d062e719ee6f2fe0c",
+  "env/canopy.webp": "dc8633d51e6ba360f437e1fa2dfd7a8b8176f624625e2fbd69666f3ef29175b1",
+  "env/city.bin": "009651cd1cd183558bd944abe09ae8529c7a9942e98f9119e35108b4c7e2d47c",
+  "env/coast.bin": "d1ddfe885b61e294182590b160b53c6c3df022a72cb0fdd2da4fd3962ff31794",
+  "env/first-light.webp": "7103ef3395a3cc59eb2cb487cb4073990dcab4739798faba78071f1d846cce9e",
+  "env/ga.bin": "086fe7362e581856691cb6bd2ce79c268c2a7ff43b08bfcaeacc936d05923c87",
+  "env/gaia.webp": "6f6d66207d64dd37a09b97fd6e235e24ae1abf9eb08e4f71ec7e0206e475f345",
+  "env/grass.webp": "3fc33b79e24759a991e19cc52b51582506e3ce7944884d2c0b07441b465f1f6b",
+  "env/heath.webp": "f0aaef003e4f02dace1c1ea640fd6df1aa71bf24e1f7a1cdda03712511b5787d",
+  "env/hip.bin": "b21ba1cea3fb7a60d809b7b8d92749ef71eb8bccc95116a14ce928b04fb72a0d",
+  "env/horizon.webp": "d285a951a73866e03e7768c4c00473ed0b2d7f9419f4f2403fc1a3be2416dbae",
+  "env/land.bin": "d1456f8c4f2b6b41c725e6662ad7810d378415514402ff33239f510188b37ae2",
+  "env/lineage.webp": "30652de4d55e075d03061b8316d5ab4ddfb48cf342984190a887e3537a8c9ce9",
+  "env/lola.webp": "816ba364c2753396b17def2a7a24b2d56313c3c18a6589131cdd70c13571b324",
+  "env/lroc.webp": "b803fcd227addf861bb547b168caa6d3e2d6f1580f6cfaa447e8df48459ed847",
+  "env/m1.webp": "f45bad89eaa27822923dde1239abb3f021bd4b634ef29f8af5b07ae13f80817a",
+  "env/m31.webp": "3b263a143f594af2ea06494471d97b5c0ab08ed12d209592edf4aaf60b0ad850",
+  "env/m33.webp": "cbc4b4bc1d94123fe790cc4cd28e15e13bce952ba408ed2e9468b74738ec0484",
+  "env/m42.webp": "e13918ef6bf961c70c77920ddfd679cfc9553fdf3b504dee30b86b599e0dd464",
+  "env/plants.bin": "fef1f0798221875981a5d1eaab316776374a85b025250970d45f7a7791c6665e",
+  "env/rails.bin": "e230dec9a612b6322780060292fee49d971106d99aa3a50932b237fd5e312271",
+  "env/reserve.webp": "0bce50c1156cf355e07684beb651f4150b1f1831a775af82c6218767ff3081ca",
+  "env/shelter.webp": "b130f93f3728c73cc06e284112d194b8088e2a5043706b2e5942e6bace3e5424",
+  "env/shore.bin": "9d48a8fc07ec56f964a681d00af8fdc5d52c684edf8b73af6df6f1b163e5665c",
+  "env/sun0.webp": "acedefdd8015c15e0e3b3bdb162fbe831bd1f81187be02c77474f8e9c64d7220",
+  "env/sun1.webp": "78e2752275e30eb5b3655020e04ee3681bc7c625f37d35b70661c4b0c48b9a68",
+  "env/sun2.webp": "6ec302f8e429b797f7182a670d3c8a9e48e24661ee8b989e074b78a1b75b735c",
+  "env/supporters.webp": "e098cab048e1820590993e25f3063c0581c9f301dd8d3cba49157e1afe4eb8ca",
+  "env/surface.webp": "66ad139567c73fe9881f30cdd05455c1d323b2bca8df686dece8bea64610820d",
+  "env/town.bin": "1a3c37f5f5b3cd16d0eccd93574d32532695b2e94d8eed7550cff3eecfbda19a",
+  "env/track.webp": "29dd8d7e99517f35610a58e71151cec0feded85d6c27f0450f0c58e0ef45e9ae",
+  "packed/0.glb": "0daca5d7be239637abde10615389f080c4086e48b4388891175e519b1bbda023",
+  "packed/0.webp": "93cf1b37083eb3a8ff5470be215efffba752725cbce9d1509b11a488e2f2a14a",
+  "packed/1.glb": "cbfb0feaa79b9b5c8fdb6c9eb7d950b5d4d16064d351e71ffd6c868a42bbb04a",
+  "packed/1.webp": "48720106572d51a60dbd0e88f55d9f750a3cc21a990389e7e4f2fb92d9d3ce8f",
+  "packed/10.glb": "8b1724cec586b374f443f572c6ff42bf1677606f0f8889f9dc52ad72e167f5d6",
+  "packed/10.webp": "64d97d8181e373b36262dae7ddc34866a857b0f123dc388f992cd883cd6d6f90",
+  "packed/11.glb": "103c7e69be99d0e613b8fa03ed2ddd1d27c87f9caccb41720e5c18e2c027da1c",
+  "packed/11.webp": "cc23a4a956b765fdfdd2a94c6920cd2ef50950b7045965bf7da1a4597777b027",
+  "packed/12.glb": "ae95124379c7519dc5c98fee7c2215cb65c315c37397cb7996cf37334289ac86",
+  "packed/12.webp": "582e1a1179ab22b1a404ff2325d5a3a00ba4e4362ab0ad216aa69c1593523782",
+  "packed/13.glb": "9551a5a3d991fccf8c4f15ebae0cfd1af950eba285f5e6eb8d80aec0d1bdeacf",
+  "packed/13.webp": "d75f39c422b226e0aebc14116424e5ed73179a092b7765d6dd8cbaa7425b89bf",
+  "packed/14.glb": "1e63a40755d91d4897ae39d625c7ed25763e62a8e40eebe50d1481a5877c69a0",
+  "packed/14.webp": "c49386903f4b69dfdd37c201eae819540268953818f3a5a262bb10e11336cada",
+  "packed/2.glb": "3b564a44cdcce9aaf616fb1f4377dc9c503af5e0208bc4302f23c9b757439f5e",
+  "packed/2.webp": "3ddc0f65606f8cc01e200b5e75756cf211b84cff324160a1f83f1689ad6c12f4",
+  "packed/3.glb": "af72e1a96bd282c650d4fcd366091bdd1527624db0b48bd2ce6d17ef9ad341f2",
+  "packed/3.webp": "50c59146be850e9ff0eff9f050416eb2eb4ca20dadcc291a95ead0a70433fd29",
+  "packed/4.glb": "080531ccc6f619da3af441756f52880e134230df9507a5f1311dfa3250d9e355",
+  "packed/4.webp": "e3043baa2409d670a49de1fc909bb64a2c810152c90e4eeaf6ee1cadb2f89e8d",
+  "packed/5.glb": "8a3556be559fadd28c40b7aee35c9ad5c974dc52c037718ee81ec86daa1a0d0b",
+  "packed/5.webp": "ca83145953b5a62ff880c89b9d76fb17e482caa067cd15a1a24401664b452177",
+  "packed/6.glb": "24f275186eee1815430fc393cb952b30cac2d4868585a4a1588238d7a65946f6",
+  "packed/6.webp": "8b0e4e2de6fc22f7ed4566bb53c47376e9aa22f5684bfdc2e7bbeb6d15961b8f",
+  "packed/7.glb": "46a113151451e01e463208d92cf6816a2fb32beb27ecce304aa2f3c5310a5790",
+  "packed/7.webp": "ca8d2f48d074de572f30e2624329021dc716335b1327ce161568640b9d2a678b",
+  "packed/8.glb": "ec64038e28f3093ddbb668dd7335f3f29c8e9d4aa20f63a6b5ce7450aa63dab7",
+  "packed/8.webp": "25947d7988aac813051fbcce4dd5a5158385296a2ba1e271838a5cad577d3925",
+  "packed/9.glb": "d6cf993d47e776d4f7554448bb776fea142521cb635b799a0e3e9a2a3f7e2f7b",
+  "packed/9.webp": "736d3b1b851327c899148c27f07a99891dedb99238676f7953ebd8fb6611914d",
+  "packed/distance.bin": "25364cc3cb62013b93b3fe2425609fab8a5226b2fd5ff1a1c7db3fd8b29c2692",
+  "swarf.webp": "4b293e6e5225ac9e7b9f11c99faf236501e96bb30ef5d52270a0faeb9ab65686"
+ },
+ "cars": [
+  {
+   "name": "build/packed/0.glb",
+   "sha256": "0daca5d7be239637abde10615389f080c4086e48b4388891175e519b1bbda023",
+   "decoded": 5215256,
+   "pass2": 3172315,
+   "pass3": 2909638
+  },
+  {
+   "name": "build/packed/1.glb",
+   "sha256": "cbfb0feaa79b9b5c8fdb6c9eb7d950b5d4d16064d351e71ffd6c868a42bbb04a",
+   "decoded": 6927628,
+   "pass2": 4254250,
+   "pass3": 3880890
+  },
+  {
+   "name": "build/packed/2.glb",
+   "sha256": "3b564a44cdcce9aaf616fb1f4377dc9c503af5e0208bc4302f23c9b757439f5e",
+   "decoded": 4904348,
+   "pass2": 2743873,
+   "pass3": 2446081
+  },
+  {
+   "name": "build/packed/3.glb",
+   "sha256": "af72e1a96bd282c650d4fcd366091bdd1527624db0b48bd2ce6d17ef9ad341f2",
+   "decoded": 3391916,
+   "pass2": 1909877,
+   "pass3": 1706085
+  },
+  {
+   "name": "build/packed/4.glb",
+   "sha256": "080531ccc6f619da3af441756f52880e134230df9507a5f1311dfa3250d9e355",
+   "decoded": 5356440,
+   "pass2": 3739949,
+   "pass3": 3470363
+  },
+  {
+   "name": "build/packed/5.glb",
+   "sha256": "8a3556be559fadd28c40b7aee35c9ad5c974dc52c037718ee81ec86daa1a0d0b",
+   "decoded": 4129536,
+   "pass2": 2354244,
+   "pass3": 2196048
+  },
+  {
+   "name": "build/packed/6.glb",
+   "sha256": "24f275186eee1815430fc393cb952b30cac2d4868585a4a1588238d7a65946f6",
+   "decoded": 4486472,
+   "pass2": 2862372,
+   "pass3": 2675630
+  },
+  {
+   "name": "build/packed/7.glb",
+   "sha256": "46a113151451e01e463208d92cf6816a2fb32beb27ecce304aa2f3c5310a5790",
+   "decoded": 3307688,
+   "pass2": 2096834,
+   "pass3": 1929566
+  },
+  {
+   "name": "build/packed/8.glb",
+   "sha256": "ec64038e28f3093ddbb668dd7335f3f29c8e9d4aa20f63a6b5ce7450aa63dab7",
+   "decoded": 3690276,
+   "pass2": 1432671,
+   "pass3": 1210431
+  },
+  {
+   "name": "build/packed/9.glb",
+   "sha256": "d6cf993d47e776d4f7554448bb776fea142521cb635b799a0e3e9a2a3f7e2f7b",
+   "decoded": 3610360,
+   "pass2": 1468913,
+   "pass3": 1238734
+  },
+  {
+   "name": "build/packed/10.glb",
+   "sha256": "8b1724cec586b374f443f572c6ff42bf1677606f0f8889f9dc52ad72e167f5d6",
+   "decoded": 3474596,
+   "pass2": 1388629,
+   "pass3": 1164809
+  },
+  {
+   "name": "build/packed/11.glb",
+   "sha256": "103c7e69be99d0e613b8fa03ed2ddd1d27c87f9caccb41720e5c18e2c027da1c",
+   "decoded": 3959544,
+   "pass2": 1511337,
+   "pass3": 1254318
+  },
+  {
+   "name": "build/packed/12.glb",
+   "sha256": "ae95124379c7519dc5c98fee7c2215cb65c315c37397cb7996cf37334289ac86",
+   "decoded": 3575596,
+   "pass2": 1532989,
+   "pass3": 1304090
+  },
+  {
+   "name": "build/packed/13.glb",
+   "sha256": "9551a5a3d991fccf8c4f15ebae0cfd1af950eba285f5e6eb8d80aec0d1bdeacf",
+   "decoded": 3888156,
+   "pass2": 1612061,
+   "pass3": 1357443
+  },
+  {
+   "name": "build/packed/14.glb",
+   "sha256": "1e63a40755d91d4897ae39d625c7ed25763e62a8e40eebe50d1481a5877c69a0",
+   "decoded": 4058816,
+   "pass2": 1565247,
+   "pass3": 1294435
+  },
+  {
+   "name": "cars/output/Boost.glb",
+   "sha256": "cbaeca28ad235d47dffd72dcdea49b1ff682417b58de5f4a4f5d87e4e8a741d4",
+   "decoded": 29661044,
+   "pass2": 16051544,
+   "pass3": 16051544
+  },
+  {
+   "name": "cars/output/DJ.glb",
+   "sha256": "93663eb5c0130b87e1bf6e89837fe8f92303c5f6fab2f771900c7e69e3968aa0",
+   "decoded": 37668608,
+   "pass2": 18980899,
+   "pass3": 18980899
+  },
+  {
+   "name": "cars/output/Wingo.glb",
+   "sha256": "a7248a33ec48211d9bdf82b2e804071c896eec3ee442ec6dca17d637d5bbbcf6",
+   "decoded": 28950440,
+   "pass2": 13384173,
+   "pass3": 13384173
+  },
+  {
+   "name": "cars/output/Snot Rod.glb",
+   "sha256": "0386a061caab7368fd3decfee7752e6c8d15ac005a2d6990bb40dd83ee144fe6",
+   "decoded": 17936112,
+   "pass2": 7904381,
+   "pass3": 7904381
+  },
+  {
+   "name": "cars/output/Lightning McQueen.glb",
+   "sha256": "fa228db41bcbe6d6691839dcf42477bab273b0f0b1db735f6aee8b8ff2a1b2d0",
+   "decoded": 25161388,
+   "pass2": 15030074,
+   "pass3": 15030074
+  },
+  {
+   "name": "cars/output/Sally.glb",
+   "sha256": "2794ebc7dc3ed168fa27294e5a745b595128a25c45c3a9f133277ae724ca5fb4",
+   "decoded": 21913928,
+   "pass2": 10630542,
+   "pass3": 10630542
+  },
+  {
+   "name": "cars/output/Doc Hudson.glb",
+   "sha256": "50aff76ff184b12dafbeda625a51031c3894759a599ce83f172a377b45ef8dc5",
+   "decoded": 19276336,
+   "pass2": 10272063,
+   "pass3": 10272063
+  },
+  {
+   "name": "cars/output/The King.glb",
+   "sha256": "f067c802fafde00f0fa2639c57d6d2f7735680b7787f6f2d76050d181a78f746",
+   "decoded": 15295232,
+   "pass2": 7775301,
+   "pass3": 7775301
+  },
+  {
+   "name": "road/output/8.glb",
+   "sha256": "73dc1e0bef7a6eaa26fb067c8f920e0181343713e04e1f90fcfdb2afa8728190",
+   "decoded": 10593196,
+   "pass2": 2395175,
+   "pass3": 2395175
+  },
+  {
+   "name": "road/output/9.glb",
+   "sha256": "24b0325ef339ecd6248af7ad3a3836de8a9b8d8f5ce3df62382d230b76441177",
+   "decoded": 10405532,
+   "pass2": 2381223,
+   "pass3": 2381223
+  },
+  {
+   "name": "road/output/10.glb",
+   "sha256": "6d53504024e06cf85c2c1a3ff5c7d5a559afc93775f4a05ba9944c0c00ada816",
+   "decoded": 10522512,
+   "pass2": 2217598,
+   "pass3": 2217598
+  },
+  {
+   "name": "road/output/11.glb",
+   "sha256": "5e9601504a2e71d57cf5a40a0a9ee1aa860c43070052a10ea169cd731fb5d8c8",
+   "decoded": 11012648,
+   "pass2": 2394615,
+   "pass3": 2394615
+  },
+  {
+   "name": "road/output/12.glb",
+   "sha256": "1cc4b4c3711abd14174744ba976f7e0538d5558305da7b1da9b71848fad849fc",
+   "decoded": 10201164,
+   "pass2": 2498535,
+   "pass3": 2498535
+  },
+  {
+   "name": "road/output/13.glb",
+   "sha256": "c043e7b9e714b45d3bdc3e259a4a5de200d73190cfd48547c5ab0bfea3b60456",
+   "decoded": 10871660,
+   "pass2": 2650716,
+   "pass3": 2650716
+  },
+  {
+   "name": "road/output/14.glb",
+   "sha256": "9c814865bc4ceee196fae1a68960fea11dbe18ea0e3ccce0d2349a8ce94fabc4",
+   "decoded": 11009468,
+   "pass2": 2473972,
+   "pass3": 2473972
+  }
+ ]
+}
