@@ -45,8 +45,12 @@ def dress(b):
    from newport import v540
    v540(b)
  if b.slot==12:
-  from gaydon import vh
-  vh(b)
+  if getattr(b,'vh43',False):
+   from vh43 import panels
+   panels(b)
+  else:
+   from gaydon import vh
+   vh(b)
  if b.slot==13:
   from gaydon import am6
   am6(b)

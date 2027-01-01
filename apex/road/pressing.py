@@ -12,6 +12,7 @@ from stampings import data
 def front_only(b):
  return getattr(b,"db5press",None)
 def joints(b):
+ if getattr(b,'vh43',False):return [421.,3895.]
  if getattr(b,"nose540",False):return [442.,4258.]
  if getattr(b,"db5press",False):return [398.,b.tail]
  if not b.detail or b.slot not in data:return None
@@ -24,7 +25,8 @@ class Press:
   self.b=b;self.index=index;self.sign=-1 if not index else 1
   self.normal=[self.sign,0,0]
   seam=self.join=joints(b)[index]
-  if getattr(b,"nose540",None):grid,upper,rows=(b.nose540,b.tail540)[index]
+  if getattr(b,'vh43',False):grid,upper,rows=b.vh43[index]
+  elif getattr(b,"nose540",None):grid,upper,rows=(b.nose540,b.tail540)[index]
   else:grid,upper,rows=front_only(b) or data[b.slot][index]
   S=self.max=grid[-1]
   grid=np.asarray(grid,dtype='d')
@@ -69,6 +71,7 @@ class Press:
   ys=np.unique(np.r_[np.linspace(H[0],H[-1],119),H])
   mesh=k(ys)
   if not index and hasattr(b,"frontFair"):mesh=b.frontFair(mesh,xs,ys)
+  if index and hasattr(b,"rearFair"):mesh=b.rearFair(mesh,xs,ys)
   # Anchor the wall at each elevation along the actual corner.
   wall=b.wall(seam,sideH(ys))
   alpha=soften((xs-grid[-3])/(S-grid[-3]))

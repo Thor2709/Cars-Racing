@@ -103,6 +103,9 @@ function roundel(){
 function stamp(key,i,circle=false){
  let s='';
  if(circle)s+=circ(600,600,562,K,S,13);
+ if(circle&&i===4&&process.env.APEX_COACHWORK==='6'){
+  s=circ(600,600,584,'#c0c1be','#474744',18)+circ(600,600,556,'#c4c6c3','#eeeeed',8)
+ }
  if(circle && (i===2||i===3)){
   const face=i===2?'#a6abae':'#bdbfc1';
   s=circ(600,600,576,face,'#f5f1df',35)+circ(600,600,475,face,'#343435',15)+circ(600,600,383,face,'#3d3735',16);
@@ -169,6 +172,11 @@ function touring(){
  const path='M120 85 C107 32 32 74 61 116 C74 136 120 133 107 174 C87 217 23 185 38 154 M109 174 Q136 160 149 128 Q103 221 183 176 L208 121 Q164 225 235 160 L256 120 L198 251 M240 147 Q321 78 295 158 Q281 189 235 183 C282 209 348 157 355 140 Q356 118 335 130 C307 140 302 208 354 183 L402 137 L393 121 L427 122 Q370 208 433 182 C492 144 535 35 490 69 Q476 86 451 164 C438 201 481 201 527 148 Q553 111 519 130 C482 157 482 212 550 176 L616 127 C561 108 535 229 603 172 L636 122 C609 184 609 274 575 246 C563 224 632 190 670 157 L703 127 C661 100 599 217 679 176 L723 122 Q683 284 663 246 C645 221 710 197 764 156 C799 126 767 105 748 145 Q709 231 809 162 L839 135 L832 116 L875 123 Q832 196 878 177 C900 163 903 119 958 126 C893 116 851 231 944 169 L977 122 Q930 212 1008 165';
  return '<g transform="translate(55 8) scale(1.06 1.17)"><path d="'+path+'" fill="none" stroke="#f6f4ea" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/></g>';
 }
+// 4.3 rear script. Slanted outer strokes and the open extended g.
+function vhLettering(){
+ const path='M42 48L89 291 459 49 M550 131H380Q325 131 302 171L259 252Q246 281 277 281H438L518 133 445 281H537L615 132H790Q826 132 803 173L747 281H849L957 66M855 132H1056 M1288 132H1139Q1090 132 1061 177L1014 257Q1002 281 1035 281H1194L1279 132 1200 281H1291 M1578 132H1415Q1375 132 1351 172L1305 254Q1288 281 1328 281H1502L1577 132 1462 340Q1449 364 1419 364H1229 M1605 282H1802 M1640 217H1854L1885 162Q1905 132 1866 132H1725Q1684 132 1669 160L1606 275Q1602 282 1614 282';
+ return '<g transform="translate(35 4) scale(1.225 .98)" fill="none" stroke="#fff" stroke-width="37" stroke-linejoin="round" stroke-linecap="square"><path d="'+path+'"/></g>'
+}
 function earlyVantage(){
  // Long right leg of the open V borders the other six characters.
  // Square lettering inside a narrow, raised silver enclosure.
@@ -197,6 +205,7 @@ async function one(i){
  let font=i===2?serif:sans;
  let size=[227,227,253,202,183,185,246][i],ital=i<4;
  let o=i<2?turbo():title(1200,300,script,size,W,i===6?600:700,font,2,ital||i===6?'italic':'normal');
+ if(i===4&&process.env.APEX_COACHWORK==='6')o=vhLettering();
  if(late||series){
    // The photographed rear lid carries the joined turbo script alone.
    o=o.replace(/M1610 88[^"]*/,'');
@@ -228,7 +237,7 @@ async function one(i){
  } else diagram=title(756,244,'P  R  N  D',163,W,500,sans,2);
  a+=patch('hand',diagram,1512,392);
  let buf=Buffer.from('<svg width="4096" height="4096" xmlns="http://www.w3.org/2000/svg">'+a+'</svg>');
- const file='textures/'+car.id+(late||series||db||i===3&&process.env.APEX_COACHWORK==='6'?'r6':'')+'.png';
+ const file='textures/'+car.id+(late||series||db||(i===3||i===4)&&process.env.APEX_COACHWORK==='6'?'r6':'')+'.png';
  await sharp(buf).png().toFile(file+'.writing');
  fs.renameSync(file+'.writing',file);
 }

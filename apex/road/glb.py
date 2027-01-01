@@ -159,6 +159,11 @@ def export(b,path):
   elif b.slot==9 and b.revision>=6 and mat=='Amber':val=('ef7912',.215,.524,.77)
   elif b.slot==9 and b.revision>=6 and mat=='Dual':val=('a9000e',.18,.312,.95)
   elif b.slot==9 and b.revision>=6 and mat=='Reverse':val=('d9dfdf',.173,.513,.676)
+  elif getattr(b,'vh43',False) and mat in ('Lamp','Full beam'):val=('223046',.099,.653,.634)
+  elif getattr(b,'vh43',False) and mat=='Projector lens':val=('243856',.087,.327,.94,.451)
+  elif getattr(b,'vh43',False) and mat=='Clear':val=('819cc3',.086,.082,.86,.132)
+  elif getattr(b,'vh43',False) and mat=='Garnet cover':val=('ce0416',.115,.173,.957,.39)
+  elif getattr(b,'vh43',False) and mat=='Reverse':val=('ebe7d9',.137,.543,.824)
   elif mat in ('Lamp','Full beam') and b.slot==13:val=('131528',.114,.58,.51)
   elif mat=='Glass' and b.slot in (10,11):val=('496469',.126,.19,.85,.445)
   elif b.slot==16 and mat=='Bead':val=('d2cfca',.135,.64,.52)
@@ -216,6 +221,7 @@ def export(b,path):
   if ex:m.update(extensions=ex)
   mats[mat]=add('materials',m);return mats[mat]
  parts=list(b.flatten())
+ if getattr(b,'vh43',False):d['asset']['extras']['series']='VH43-manual'
  if getattr(b,'nose540',False):d['asset']['extras']['series']='V540-manual'
  if hasattr(b,'glass_mm'):d['asset']['extras']['windows']=b.glass_mm
  if hasattr(b,'rolling'):d['asset']['extras']['rollingAssembly']=b.rolling

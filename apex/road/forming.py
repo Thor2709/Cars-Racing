@@ -208,6 +208,9 @@ def bonnet(b,x,t):
  if getattr(b,'nose540',False):
   from v540 import deck
   ys=deck(b,x,a,ys)
+ if getattr(b,'vh43',False):
+  from vh43 import channel_height
+  ys=channel_height(b,x,a,ys)
  if getattr(b,'db5press',False):
   from db5 import bonnet_height
   ys=bonnet_height(b,x,a,ys)

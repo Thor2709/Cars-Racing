@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 02:58 UTC
+## Development build 05 · 1 January, 03:27 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -362,6 +362,16 @@ Rebuilt both ends of the 1977 manual V8 Vantage. The production photographers sh
 Both exported meshes improved 156 of 161 traces. The five windscreen controls remain essentially unchanged. Mean error on the detailed mesh fell from 13.72 to 2.00 px. Front lamp and indicator error alone fell from 9.65 to 1.80 px. The model and camera replay reproduced both sets of results. Both GLBs passed format, wheel, window, mounting and lighting checks. Physical accuracy and photorealism remain open. The figures measure selected outlines at 1,070 px wide.
 
 Checkpoint 05 remains the deployed game while the candidate is reviewed. Continue both newer Vantages, all vehicles, controls, powertrain, sound, track and surroundings, transfer and browser tests. Every complete release must include a verified full Three.js ZIP in Drive, the live address and synchronized reports and GitHub source.
+
+### 1 January 2027 · 03:27 UTC · V8 Vantage 4.3 manual, 2005
+
+[72 comparisons](../media/updates/2027-01-01-0346-12.jpg) · [Body study](VH43.md) · [Measured results](VH43Study.json)
+
+Rebuilt the twin projector modules, swept covers, stepped light strips, washer caps, eight-bar grille, lower opening and tow fitting, bonnet and side vents, side trim, fuel flap, wheels, hatch, reversing lenses, tail script, lower grille and exhausts of the grey 4.3 manual. The UK car defines the wheels and plates. The Australian 4.3 supplies additional angles. Both levels of detail and a new 4,096 px artwork atlas are in the workshop.
+
+Fitted 375 marks on 15 photos, kept nine earlier cameras and made 48 detail comparisons. On both exports 122 of 124 outline measures improved, including all 40 front lighting checks. Two windscreen controls are unchanged. Master mean error fell from 8.145 to 1.543 pixels at 1,070 px width. Replaying the files reproduced all four sets of contour measurements. These fitted views cannot prove a one-to-one match. Check the far headlamp in three-quarter views, corner surfaces, glazing, cabin and finishes.
+
+The live release stays at 05 while the new candidates are tested. Continue the current Vantage and the track study, engine and sound work, controls, physics, performance and release checks. Every complete release includes a verified full Three.js ZIP on Drive, refreshed site address, GitHub files, comparisons and reports.
 
 ## Checkpoint 01 · Historical record
 

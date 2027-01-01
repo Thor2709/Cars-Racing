@@ -243,7 +243,24 @@ def wire(q):
  q.ring('Bright',[(z-5.,33.),(z-1.,41.),(z+5.,43.),(z+14.,40.),(z+16.,35.),(z+15.,32.1),
     (z+19.,30.),(z+21.,29.),(z+22.,26.),(z+21.,24.),(z+21.,21.),(z+23.,17.),(z+24.7,.1)],54)
  q.ring('Gunmetal',[(z+18.,32.1),(z+18.,30.8)],40)
+def vh_spun(q):
+ # The silver seven-spoke wheel of the early UK 4.3 manual.
+ # Rounded webs at both ends of each spoke and a fine relieved lip.
+ C=q.c;z=q.lip;R=q.R
+ casting(q,'Alloy',[0.,33.,47.,63.,72.,80.,86.],
+    [C+.7,C+1.28,C+1.06,C+2.,C+5.,C+8.,C+9.],pi/5.-.182,lip=14.65)
+ for a in np.arange(7)*2.*pi/7.:
+  r=[67.,73.,80.,89.,98.,109.,124.,148.,189.,R-31.,R-22.,R-16.,R-11.,R-5.]
+  w=[30.3,30.,28.1,23.7,21.,19.6,18.87,17.7,16.7,16.23,16.46,18.13,20.43,24.26]
+  d=[C+3.6,C+6.,C+9.53,C+12.3,C+14.5,C+16.,C+17.,z-2.88,z-1.14,z-.34,z+.17,z+.28,z+.82,z+1.]
+  spoke(q,a,r,w,d,thick=29.,metal='Alloy',edge='Bright',channel=-.91,taper=1.16)
+  for sign in [-1.,1.]:
+   q.b.tube('Alloy',q.face(np.array(d)-1.22,np.array(r),a+sign*.91*np.array(w)/np.array(r)),1.44,5)
+ q.ring('Alloy',[(z-44.,R-15.),(z-41.,R-23.),(z-29.,R-24.),(z-16.,R-19.),(z-6.,R-14.),(z-4.,R-10.)],inside=True)
+ q.ring('Bright',[(z-1.67,R-6.2),(z+.66,R-4.87),(z+1.14,R-2.3),(z+1.,R-.9)],q.N)
+ cup(q,C+.17,'Alloy',61.8)
 def vh(q):
+ if getattr(q.b,'vh43',False):return vh_spun(q)
  z=q.lip;R=q.R;C=q.c
  casting(q,'Alloy',[0.,34.,47.,68.,77.,83.],[C+.7,C+.6,C-1.,C+1.,C+4.9,C+8.9],pi/5.-.182,lip=13.35)
  # On the yellow Geneva car one spoke sits exactly between two lugs,

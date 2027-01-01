@@ -111,7 +111,10 @@ def intakes(b,sg):
   F.seam('Bright',[(x-194.,y),(x+193.,y)],9.12,8.,12.,10)
   F.fill('Gloss',rect(x,y,119.,19.5,6.),21.24,.19,8,12.,8.)
   F.art('script',x,y,112.,18.,22.7)
- if i==12:
+ if getattr(b,'vh43',False):
+  from vh43 import side_vent
+  side_vent(b,F,sg)
+ elif i==12:
   opening=cv([(1228.,711.),(1262.,650.),(1299.,637.),(1484.,637.),(1514.,651.),(1506.,715.),(1488.,730.),(1267.,729.)],23.)
   cut(b,sg,opening,32.,'front wing gill','Gunmetal',.87)
   F.seam('Paint',opening,2.6,.51,11.)

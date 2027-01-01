@@ -44,7 +44,7 @@ class Body(Forms):
   y-=self.shoulder_drop*(1.-np.sqrt(np.maximum(0.,1.-k*k)))
   return y
  def crown(self,x):
-  if (self.slot==9 and self.revision>=6) or getattr(self,'lift06',False):return self.hood(x,1.)
+  if (self.slot==9 and self.revision>=6) or getattr(self,'lift06',False) or getattr(self,'vh43',False):return self.hood(x,1.)
   return self.sash(clamp(x,self.nose,self.tail))-self.shoulder_drop
  def underside(self,x):
   base=self.rock(clamp(x,self.nose,self.tail))

@@ -127,7 +127,7 @@ def mirror(b,sg):
 def handle(b,s,sg,j):
  i=b.slot
  x,y={8:(2613.,756.),9:(2488.,754.),10:(2750.,819.),11:(2876.,814.),
-      12:(2642.,817.),13:(2796.,833.),14:((2515.,948.) if not j else (3561.,975.))}[i]
+      12:((2558.,778.) if getattr(b,'vh43',False) else (2642.,817.)),13:(2796.,833.),14:((2515.,948.) if not j else (3561.,975.))}[i]
  w={8:151.,9:162.,10:134.,11:157.,12:154.,13:157.,14:183.}[i]
  note(b,'door' if not j else 'second',b.wall(x,y,sg,14. if i not in (12,13) else 3.))
  def at(x,y,h=0.):return b.wall(x,y,sg,h)
@@ -185,6 +185,7 @@ def marker(b,sg):
  if i not in (8,9,11,12):return
  x,y={8:(1366.,565.),9:(1357.,707.),11:(242.,653.),12:(1417.,531.)}[i]
  if getattr(b,'lift06',False):x,y=1334.,546.
+ if getattr(b,'vh43',False):x,y=1364.,520.
  if i in (8,9,11):
   chamber(b,F,'Amber',x,y,64. if i!=11 else 73.,32. if i==8 else 27.,6.,8.,6,'Gloss' if i!=11 else 'Bright')
  else:
@@ -193,7 +194,9 @@ def marker(b,sg):
  note(b,'repeater',b.wall(x,y,sg,9.))
 def fuel(b,sg):
  i=b.slot
- if (sg==1 and i not in (8,10,11,12,13,14)) or (sg==-1 and i not in (9,10)):return
+ if getattr(b,'vh43',False):
+  if sg>0:return
+ elif (sg==1 and i not in (8,10,11,12,13,14)) or (sg==-1 and i not in (9,10)):return
  if i==9:
   H=hood(b,sg)
   if getattr(b,'nose06',False):
@@ -223,12 +226,12 @@ def fuel(b,sg):
    f=Field(b,lambda x,y,h:b.pane_side(x,y,sg,h),[0,0,sg])
    f.seam('Shadow',squircle(3509.,1003.,142.,90.,33,.51,.23),1.84,1.,8.)
   return
- x={12:3517.,14:4153.}[i]
+ x={12:3612. if getattr(b,'vh43',False) else 3517.,14:4153.}[i]
  # Lay the flap over the shoulder in arc length. Keep it out of the
  # quarter glass when the curvature near the haunch changes.
- w={12:134.,14:196.}[i]
+ w={12:145. if getattr(b,'vh43',False) else 134.,14:196.}[i]
  size={12:144.,14:154.}[i]
- fall={12:118.,14:102.}[i]
+ fall={12:138. if getattr(b,'vh43',False) else 118.,14:102.}[i]
  def project(x,y,d):
   q=fall-y
   h=b.shoulder_drop

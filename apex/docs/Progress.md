@@ -258,3 +258,7 @@ The [DB5 front study](DB5.md) includes 48 locked views across 17 cameras. The la
 ### 1 January 2027 · 02:58 UTC · 1977 V8 Vantage body, lighting and wheels
 
 The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 measured edges, 156 improved on both builds. The mean on the master fell from 13.72 to 2.00 pixels. Re-running the four comparisons from the two pairs of files reproduced every trace. Next are both newer Vantages, further work on glazing and the rear corners, race rendering, opening bays, sound, handling and the circuit.
+
+### 1 January 2027 · 03:27 UTC · V8 Vantage 4.3 manual, 2005
+
+[2005 V8 Vantage](VH43.md) · 72 matched views and 124 checks on both exported meshes. The master and race each improved 122 outlines. The detailed model's mean front lighting error fell from 10.70 to 1.76 px. All 196 light states passed per mesh. The current Vantage is next, then further circuit, vehicle, engine bay, audio, controls and publication work. 05 remains live.

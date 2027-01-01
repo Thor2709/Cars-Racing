@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 02:58 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 03:27 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -355,3 +355,8 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 
 - [x] Compare and revise both exports of the early 1977 Vantage using the registered manual and prototype photographs. Correct grille, lower intakes, lamps, hub and wheel surfaces, spoiler, trim, taillights and exhausts. Keep case-specific lighting checks and trace results.
 - [ ] Continue with the 4.3 manual and latest Vantage. Check the early car's rear corners and windscreen. Confirm all nine road cars in the staged race. Keep the reference-driven track and environment pass, controls, engine and sound work, size tests, full checkpoint ZIP and publication checks active.
+
+#### 1 January 2027 · 03:27 UTC · V8 Vantage 4.3 manual, 2005
+
+- [x] Compare and revise both exports of the 4.3 V8 Vantage using the UK and Australian pictures. Recheck lamps, front, rear, wheels, opening edges, mounts, controls and all 72 visual pairs.
+- [ ] Continue the current green Vantage. Revisit oblique lamp views, wheel arches and cabin in-game. Complete the track reference study inside and outside the circuit. Continue sound, engines, physics, controls, transfer tests, full ZIP, live site and publication checks.
