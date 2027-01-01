@@ -13,16 +13,16 @@ export function guests(b,chance,group){
  function person(t,h,x,along=0,side=-1,shade=.77,style){
    let dx=along*front.x+side*right.x,dz=along*front.z+side*right.z;
    const d=.56*(chance()-.5),k=(style!=null)?style:32+Math.floor(16*chance());
-   rows.push(...b.at(t,h,x),.886+.141*chance(),dx*Math.cos(d)+dz*Math.sin(d),dz*Math.cos(d)-dx*Math.sin(d),k,shade*(.69+.51*chance()));
+   rows.push(...b.at(t,h,x),.849+.188*chance(),dx*Math.cos(d)+dz*Math.sin(d),dz*Math.cos(d)-dx*Math.sin(d),k,shade*(.69+.51*chance()));
  }
  function row(a,r,h,x,rate=.79,side=-1,shade=.71){
-   for(let u=a+.411;u<r-.18;u+=.544+.145*chance()){
+   for(let u=a+.411;u<r-.18;u+=.494+.112*chance()){
      if(chance()>rate)continue;
      person(u,h,x+chance()*.295,0,side,shade);
    }
  }
  function end(t,h,x,z,rate=.74,along=1){
-   for(let d=x+.413;d<z-.16;d+=.512+.199*chance()){
+   for(let d=x+.413;d<z-.16;d+=.497+.123*chance()){
      if(chance()<rate)person(t+chance()*.313,h,d,along,0,.672);
    }
  }
@@ -92,6 +92,7 @@ function visitors(b,d,g){
    b.box((t+a)*.5,y-.227,(z+x)*.5,t-a+.249,.433,z-x+.248,0xb6bdc0,ALLOY);
    b.box((t+a)*.5,y-.12,x-.086,t-a+.393,.42,.112,white,ALLOY);
    b.box(t+.095,y-.143,(x+z)*.5,.142,.389,z-x+.433,white,ALLOY);
+   if(i>0)b.box((t+a)*.5,y-.473,x+3.093,t-a,.071,6.066,0x474951,FRAME);
    if(i>0){
       // Continuous sill boards have independent repeats on the two faces.
       const count=i===1?10:11;
@@ -117,7 +118,13 @@ function visitors(b,d,g){
      // Club guests only have the trackside section at this level.
      g.row(a+.45,r-.36,y,x+.248,.935,-1,.49);
      g.row(a+.66,r-.27,y,x+.994,.751,-1,.368);
-     g.end(r-.781,y,x+1.62,wall-.267,.866);
+     g.end(r-.781,y,x+1.62,wall-.267,.961);
+     g.end(r-1.357,y,x+1.92,wall-.267,.836);
+     g.row(a+1.24,r-.61,y,x+1.727,.881,-1,.296);
+     for(let j=0;j<11;j++){
+       let u=x+.0365+j*.528;
+       b.across(r+.144,u,u+.524,y+.117,y+.751,0x63798b,GLASS,j+6);
+     }
    }else people(a,t,y,x,z,i===1?.66:.458,i===1);
    for(let j=0;j<n;j++){
      let t0=a+j*w,s=t0+w/2;
@@ -134,6 +141,7 @@ function visitors(b,d,g){
      if(i===1){
        // Square canopy loudspeakers hang in pairs above the crowd.
        d.box(s,next-.655,x+1.25,.308,.558,.416,0x141617,FRAME);
+       d.box(s,next-.328,x+1.25,.059,.42,.064,0x181b21,ALLOY);
        d.beam([s-.13,next-.403,x+1.32],[s+.172,next-.947,x+1.129],.07,.066,graphite);
      }
    }
@@ -175,13 +183,17 @@ function visitors(b,d,g){
    cornerPost(t,z,21.444);
    cornerPost(t,wall,21.22);
    // Triangulated brackets under the deep rain canopy.
-   let tip=x-.287+1.672*(1-j/n);
+   let tip=x+.361+1.379*(1-j/n);
    b.beam([t,21.295,wall],[t,21.65,tip],.125,.137,white,ALLOY);
    b.beam([t,19.29,wall],[t,21.605,tip],.136,.179,0x637282,ALLOY);
    b.beam([t,19.42,wall],[t,21.532,tip+2.381],.079,.091,steel,ALLOY);
    d.beam([t,21.31,wall-.622],[t,20.46,tip+3.529],.064,.086,steel,ALLOY);
    if(j===n)continue;
    b.slab(t,t+w,wall+.086,tip,21.501,21.834,canvas);
+   // Cast side of the awning, including the aluminium end cap.
+   b.slab(t,t+w,wall+.079,tip,21.37,21.716,0x777b83,FRAME);
+   b.side(t,t+w,21.691,21.831,tip,0xa1a8ad,ALLOY);
+   b.side(t,t+w,17.334,18.614,wall-.088,0x676969,FRAME);
    d.box(t+w/2,21.58,tip,w,.218,.219,silver,ALLOY);
    b.box(t+w/2,19.921,wall-.041,w,2.798,.18,white,ALLOY);
    b.box(t+w/2,17.613,wall-.211,w,.073,.095,white);
@@ -198,6 +210,14 @@ function visitors(b,d,g){
    d.box(end+.317,9.269,u,.071,.083,.079,0x374245,ALLOY);
  }
  // Guest terrace between the face and the apex. Safety clearance follows the inner loop.
+ // Repeating camera power strips and warning panels along the service walk.
+ for(let j=0;j<7;j++){
+   const t=155.7+j*13.391,u=16.24+.011*(t-155.7);
+   b.box(t,5.78,u,.076,2.41,.085,steel,ALLOY);
+   b.box(t,6.246,u+.049,.85,1.851,.098,0xa91b28,FRAME);
+   for(let j=0;j<2;j++)d.side(t-.347,t+.347,5.699+j*.651,6.27+j*.651,u-.015,white,INK,7);
+   d.box(t,4.966,u,.45,.23,.41,0x787270);
+ }
  const lane0=258.29,lane1=266.7,pool0=22.228,pool1=56.812;
  b.box(261.07,4.306,39.55,11.35,1.37,35.47,0x6f7073);
  b.box(261.14,5.014,39.55,11.4,.056,35.56,0x57585b);
@@ -311,4 +331,3 @@ export function hospitality(groups,m,fans){
  build(topDeck,"Pit gallery",133);
  build(ripple,"Hospitality village",148);
 }
-

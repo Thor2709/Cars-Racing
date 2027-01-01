@@ -266,3 +266,7 @@ The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 mea
 ### 1 January 2027 · 03:52 UTC · Current Vantage, 4.0 twin-turbo coupe
 
 [Current green Vantage](AM6.md) · 80 comparisons, 134 traced outlines per mesh, 133 improved on each, including 45 of 45 front lighting checks. Projector identity is now determined by position. The nine regular vehicles and eight supplied cars all have 06 candidates. Integration and circuit, engine, sound and driving work continue. 05 stays live.
+
+### 1 January 2027 · 04:20 UTC · Grid, main grandstand and Tarzanbocht
+
+[Zandvoort, straight and first turn](Straight06.md) · 123 selected references. Eight matched pairs plus detail crops. The wheel appears in the intended rear view. Added a lossless previous-event surface layer, six joined roof panels, terrace, grass and race hardware. Haze, seating and shadows remain open. Checkpoint 05 stays available.

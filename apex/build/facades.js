@@ -35,12 +35,11 @@ function letters(){
        c.fillStyle="#faf9f2";c.fillRect(0,0,512,128);
        c.fillStyle="#0d1019";c.font="bold 128px Arial";c.textAlign="center";c.fillText(["150","100","50","DRS","200","P","SC","16","17","18","20","21","22","23","24","25","26","27"][i-40],258,110,470);
      }else if(i===58){
-       c.fillStyle="#111e49";c.fillRect(0,0,512,128);
-       c.fillStyle="#e9e9de";c.textAlign="center";
-       c.beginPath();c.arc(83,56,46,0,2*Math.PI);c.fill();
-       c.fillStyle="#111e49";c.beginPath();c.arc(83,56,20,0,2*Math.PI);c.fill();
-       c.fillStyle="#e9e9de";c.font="bold 71px Arial";c.fillText("levi nine",309,80,328);
-       c.font="bold 23px Arial";c.fillText("technology services",310,110);
+       c.fillStyle="#161923";c.fillRect(0,0,512,128);
+       c.fillStyle="#f3f3ee";c.textAlign='center';c.font='bold italic 74px Arial';
+       c.fillText("FIA",106,93,174);
+       c.fillStyle="#ef2d24";c.save();c.transform(1,0,-.74,1,280,19);
+       c.fillRect(0,0,198,27);c.fillRect(22,36,96,25);c.fillRect(124,36,53,53);c.restore();
      }else{
        c.fillStyle="#0f1c35";c.fillRect(0,0,512,128);c.fillStyle="#efefec";
        c.textAlign="center";c.font="82px Race";c.fillText(["CIRCUIT","TARZAN","SCHEIVLAK","#DutchGP","FINAL LAP"][i-59],256,93,465);
@@ -85,7 +84,9 @@ const materialShader=/*glsl*/`
  }else if(id<4.5){
    lit=albedo*mix(.272,k,night);
  }else if(id<5.5){
-   albedo=lettering(k,uvP);
+   // Keep the round star circular even on the long, low start bridge.
+   if(k>19.5)albedo=lettering(17.,vec2(clamp((uvP.x-.5)*2.13+.5,.013,.988),uvP.y));
+   else albedo=lettering(k,uvP);
    shine=.633;
  }else if(id<6.5){
    // Interior behind a raised shutter, lit ceiling and two receding service bays.
@@ -113,13 +114,27 @@ const materialShader=/*glsl*/`
    lit=albedo*(2.1+2.4*on)*on*pix*(1.-smoothstep(.389,.489,circle));
    albedo*=.021+.23*on;
  }else if(id<9.5){
-   albedo*=.71+.29*bar;
+   // Narrow polypropylene seats and their cast shadows, visible at the aisle.
+   float across=uvP.x*k;
+   float d=abs(fract(across)-.5);
+   float mask=1.-smoothstep(.38,.45,d);
+   float detailed=1.-smoothstep(.21,.584,ft.x*k);
+   float top=1.-.208*smoothstep(.193,.481,d);
+   if(detailed>.5&&(d>.466||uvP.y>top))discard;
+   albedo*=mix(.783,.33+.56*mask+.128*cos(6.28*d),detailed)*(.4+.6*bar);
  }else if(id<10.5){
    albedo*=.6+.4*smoothstep(.08,.35,uvP.y);
    metal=.21;shine=.45;
  }else if(id<11.5){
    float fold=sin((uvP.x*11.+uvP.y)*1.3+session.x*4.+k*.84);
-   if(k<-.5){albedo=uvP.y>.66666?vec3(.61,.018,.024):uvP.y<.33333?vec3(.013,.073,.396):vec3(.84);}
+   if(k< -1.5){
+     vec2 q=(uvP-.5)*vec2(1.73,1.);
+     float ellipse=length(vec2(q.x*.79,q.y));
+     float ring=1.-smoothstep(.013,.049,abs(ellipse-.269));
+     float blue=step(.494,fract(-k*.475));
+     albedo=mix(vec3(.011,.032,.114),vec3(.014,.315,.784),blue);
+     albedo=mix(albedo,vec3(.926),ring*.87);
+   }else if(k<-.5){albedo=uvP.y>.66666?vec3(.61,.018,.024):uvP.y<.33333?vec3(.013,.073,.396):vec3(.84);}
    else if(k>.5)albedo=lettering(k,uvP);
    albedo*=.871+.153*fold;
    lit=albedo*.087;
@@ -200,10 +215,10 @@ export async function architectural(session,signalState,telecast){
      boardUV=uv;
      typeID=style;
      if(abs(style.x-11.)<.5){
-       float f=sin(position.x*.315+position.z*.459+session.x*4.3);
-       transformed.x+=.266*uv.x*f;
-       transformed.z+=.31*uv.x*sin(f+session.x*3.1);
-       transformed.y+=.104*uv.x*cos(f+session.x*4.51);
+       float f=sin(position.x*.365+position.z*.459+session.x*3.73+uv.x*6.94+uv.y*.73);
+       transformed.x+=.154*uv.x*f;
+       transformed.z+=.315*uv.x*f;
+       transformed.y+=.139*uv.x*cos(f+session.x*3.64+uv.x*3.19);
      }`);
    s.fragmentShader=vary+sampleInk+"uniform sampler2D markings,telecast;uniform float liveSignal;uniform float signalState[18];\n#define similarHour session.y\n"+s.fragmentShader
     .replace("#include <color_fragment>","#include <color_fragment>\n"+materialShader)
@@ -234,4 +249,3 @@ export async function surroundings(scene){
    }
  };
 }
-

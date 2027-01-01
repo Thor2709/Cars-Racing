@@ -4,6 +4,7 @@
 import * as T from "three";
 import fixtures from "./env/event.json";
 import {Builder} from "./construct";
+import {frame} from "./coords";
 import {ALLOY,NEON,FRAME,GLASS,INK,LABEL,DIODE,SIGNAL,DISPLAY,LENS,LOUVRE} from "./facades";
 const V=T.Vector3;
 const steel=0x8a8e92,coal=0x20242d,dark=0x11131a,white=0xebebe6,orange=0xee601b,red=0xb41f23;
@@ -24,6 +25,23 @@ function panel(b,t,d){
    t.box(.271,y-.741,.0,.298,.241,.22,0x7a7d7b,ALLOY);
  }
  t.box(.011,1.21,0,.427,.551,.394,0x676975);
+}
+// The distance boards and the small repeater panels are different items.
+// The latter face the TV cameras. Their base follows the actual verge elevation.
+function repeater(cell,d){
+ if(d.t<54||d.t>215||d.sign!==-1)return;
+ const f=frame(d.t),x=-f.half-1.826;
+ const base=f.at(x,.013);
+ const a=new Builder({base,front:new V(f.right.z,0,-f.right.x),right:f.right});
+ // Low, foam-faced chevron with a narrow foot. Preserve at least 1 m
+ // clearance to the asphalt, including the two feet.
+ const half=.687;
+ a.box(0,.331,0,.217,.653,half*2,0x086441,FRAME);
+ for(let side of [-1,1]){
+   a.across(side*.113,-half,half,.123,.558,white,INK,17,side>0);
+   a.box(0,.024,side*.462,.553,.052,.137,0x0c2e27);
+ }
+ combine(a,cell);
 }
 function board(b,t,d){
  let drs=d.id==="DRS",high=drs?2.246:2.516,x=-.772*d.sign;
@@ -153,6 +171,7 @@ export function officials(collection,m,fans){
    const b=new Builder(pos),t=new Builder(pos);
    ({LED:panel,board,post,crane:lift,screen:monitor,tower:mast})[d.type](b,t,d,fans);
    combine(b,cell[0]);combine(t,cell[1]);
+   if(d.type==="board")repeater(cell[0],d);
  }
  const lamps=[];
  for(let [k,[b,t]] of cells){
@@ -163,4 +182,3 @@ export function officials(collection,m,fans){
  }
  return (dark)=>{if(dark<.37)for(let o of lamps)if(o)o.visible=false;};
 }
-

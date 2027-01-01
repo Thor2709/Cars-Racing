@@ -3,6 +3,7 @@ import {L,control} from "./coords";
 import {add,texture} from "./tiles";
 import main from "./env/track.webp";
 import pit from "./env/access.webp";
+import launch from "./env/launch.webp";
 import weathering from "./env/lineage.webp";
 // Longitudinal and lateral distances in metres. The paint and rubber are part of the surface,
 // so all of them see the same shadows, headlamps, underglow and filtering as the base material.
@@ -12,7 +13,7 @@ const vary=`
  varying vec3 border;
 `;
 const source=/*glsl*/`
- uniform sampler2D chips, binder, deposits;
+ uniform sampler2D chips, binder, deposits, takeoff;
  uniform vec2 lap;
  float secHash(vec2 x){
    vec3 q=fract(vec3(x.xyx)*vec3(.1031,.1030,.0973));
@@ -33,18 +34,19 @@ const source=/*glsl*/`
    float gold=0.;
    if(p.y<1. && p.y>-340.){
      vec2 t=vec2(p.x,p.y-lap.y);
-     float box=stripe(t.y,.417,aa.y);
+     float box=stripe(t.y,.375,aa.y);
      vec2 cell=floor(t/.209);
      float check=mix(mod(cell.x+cell.y,2.),.42,smoothstep(.056,.31,max(aa.x,aa.y)));
+     check*=1.-smoothstep(.179,.242,abs(t.y));
      white=max(white,box*(1.-check));
      checker=box*check;
      float i=clamp(floor((-p.y+1.47)/8.),0.,39.);
      float side=mod(i,2.)*2.-1.;
      vec2 q=vec2(p.x+.325-side*2.915,p.y+2.53+8.*i);
-     float front=boxPaint(q,vec2(1.46,.077),aa);
-     float tab=boxPaint(vec2(abs(q.x)-1.397,q.y+1.674),vec2(.064,1.68),aa);
+     float front=boxPaint(q,vec2(1.39,.057),aa);
+     float tab=boxPaint(vec2(abs(q.x)-1.334,q.y+1.126),vec2(.052,1.158),aa);
      white=max(white,max(front,tab*.89));
-     gold=boxPaint(vec2(q.x+side*1.953,q.y+.363),vec2(1.78,.062),aa);
+     gold=boxPaint(vec2(q.x+side*1.871,q.y+.361),vec2(1.691,.049),aa);
    }
    // DRS and light panel crossing lines.
    float loopmark=max(stripe(p.y-166.6,.043,aa.y),stripe(p.y-1425.3,.041,aa.y));
@@ -71,7 +73,7 @@ const street=/*glsl*/`
  float chipsV=clamp(.983+speck*.92+grit*.48+tide*.35,.46,1.58);
  float worn=clamp(.941+speck*.27+grit*.14+tide*.22,0.,1.);
  float edge=course.x-abs(x);
- vec3 pigment=vec3(.085,.086,.089);
+ vec3 pigment=vec3(.084,.084,.085);
  float finish=.774;
  if(isCurb){
    float t=border.x;
@@ -133,7 +135,19 @@ const street=/*glsl*/`
      }
      heat+=first*(.093*stain(.384*(x-mainLine))+.019);
    }
-   float rubber=min(.673,heat+skids*(.832+speck*.621));
+   // Separate launch and race rubber atlas. The affine derivatives (rather
+   // than differences of the wrapped UVs) keep the gutters stable in motion.
+   vec2 tangent=vec2(p.y*(38./3072.),x*(14./2048.));
+   vec2 dirX=dFdx(tangent),dirY=dFdy(tangent);
+   float tracks=0.;
+   if(p.y>=-248. && p.y<392.){
+      float row=(p.y+248.)/80.;
+      vec2 pos=vec2((fract(row)*3040.+16.)/3072.,(256.*floor(row)+128.+14.*x)/2048.);
+      tracks=textureGrad(takeoff,pos,dirX,dirY).r;
+      // Bleed the pore texture through the deposit, including the locked wheels.
+      tracks*=clamp(.984+.35*grit+.68*speck,.52,1.25);
+   }
+   float rubber=min(.731,(heat+skids*(.816+speck*.592))*(1.-.295*first)+.834*tracks*(1.-.963*heat));
    // Slightly different ages of asphalt, transverse patches, cold joints, and loose rubber near the margins.
    float batch=floor((s+57.)/109.);
    float batchTint=secHash(vec2(batch,10.))*.101+.916;
@@ -142,9 +156,9 @@ const street=/*glsl*/`
    float scatter=(1.-smoothstep(.22,2.71,edge))*smoothstep(1.55,3.66,abs(laneError))*(.29+.71*corner);
    float ball=step(.945,secHash(floor(lane*49.7)))*(1.-smoothstep(.003,.023,max(aa.x,aa.y)));
    float marbles=(ball*.54+max(0.,-speck)*.87)*scatter;
-   pigment=(pigment+.018*grit+.018*tide)*batchTint*(1.-.186*seam-.067*belt-rubber-marbles);
+   pigment=(pigment+.031*grit+.029*tide)*batchTint*(1.-.186*seam-.067*belt-rubber-marbles);
    pigment*=clamp(1.+mapped*.925,.583,1.29);
-   finish-=.167*heat+.081*corner*line-.234*mapped;
+   finish-=.167*heat+.081*corner*line-.234*mapped+.235*tracks;
    float edgePaint=stripe(edge,.076,aa.x+.002);
    if(x>0. && p.y>-275. && p.y<449.){
      // Dashed convergence line on the straight and the tapered return lane past Tarzanbocht.
@@ -163,17 +177,21 @@ const street=/*glsl*/`
    pigment=mix(pigment,vec3(.017,.018,.021),paint.g);
    pigment=mix(pigment,vec3(.841,.611,.103),paint.b*.89);
    finish=mix(finish,.591,ink);
+   // Wheelspin etches newly painted boxes too. Break up the plain
+   // blanket of white using aggregate here without changing the line width.
+   float coat=clamp(.993+.31*grit+.46*speck,.413,1.);
+   pigment*=mix(1.,coat*(1.-.776*tracks),max(ink,paint.b));
    grain*=1.-.46*ink;
  }
  diffuseColor.rgb=pigment*mix(1.,chipsV,.62+.38*close);
 `;
-function material(chips,binder,deposits,kerb){
+function material(chips,binder,deposits,kerb,grid){
  const m=new T.MeshStandardMaterial({color:0xffffff});
  m.name=kerb?"Profiled orange and white kerbs":"Rubber, aggregate and paint";
  m.userData.road=true;
  m.customProgramCacheKey=()=>kerb?"curb":"circuit";
  m.onBeforeCompile=shader=>{
-   Object.assign(shader.uniforms,{chips:{value:chips},binder:{value:binder},deposits:{value:deposits},lap:{value:new T.Vector2(L,control)}});
+   Object.assign(shader.uniforms,{chips:{value:chips},binder:{value:binder},deposits:{value:deposits},takeoff:{value:grid},lap:{value:new T.Vector2(L,control)}});
    shader.vertexShader=vary+"attribute vec4 visit; attribute vec3 kerb;\n"+shader.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nlane=uv;course=visit;border=kerb;");
    shader.fragmentShader=vary+source+"const bool isCurb="+kerb+";\n"+shader.fragmentShader
       .replace("#include <map_fragment>",street)
@@ -187,8 +205,8 @@ function material(chips,binder,deposits,kerb){
  return m;
 }
 export async function roadMesh(scene,w){
- const [fine,chips,wear]=await Promise.all([texture(main,true,8),texture(pit,true,6),texture(weathering,false,8)]);
- const track=material(fine,chips,wear,false),curb=material(fine,chips,wear,true);
+ const [fine,chips,wear,grid]=await Promise.all([texture(main,true,8),texture(pit,true,6),texture(weathering,false,8),texture(launch,false,8)]);
+ const track=material(fine,chips,wear,false,grid),curb=material(fine,chips,wear,true,grid);
  for(let sector=0;sector<32;sector++){
    for(let sign of [0,1,-1]){
      const n=w.build_sector(sector,sign);
@@ -203,4 +221,3 @@ export async function roadMesh(scene,w){
  }
  return chips;
 }
-

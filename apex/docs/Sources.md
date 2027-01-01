@@ -265,3 +265,17 @@ Collecting Cars UK [left and right](https://images.collectingcars.com/003707/DSC
 [Body study](AM6.md) · [80 comparisons](../media/updates/2027-01-01-0416-13.jpg) · [Cameras](AM6Cameras.json) · [Measured results](AM6Study.json)
 
 The [study](AM6.md) indexes the exact files used by each of the 30 comparison cameras, their original dimensions and their custodians. These include [front](https://images.collectingcars.com/083710/SS1-5604.jpg), [grille and lights](https://images.collectingcars.com/083710/SS1-5625.jpg), [lamps and wing](https://images.collectingcars.com/083710/SS1-5638.jpg), [wheel and gill](https://images.collectingcars.com/083710/SS1-5728.jpg), [rear](https://images.collectingcars.com/083710/SS1-5749.jpg), [lettering and badge](https://images.collectingcars.com/083710/SS1-5789.jpg), [corner duct and pipes](https://images.collectingcars.com/083710/SS1-5772.jpg) on the Collecting Cars Dubai car. Supplementary camera views include [Bramley](https://www.bramley.com/blobs/stock/14694/images/a3e829e0-8b49-494c-90e3-7c70a0b5dc0e/untitled-15-of-25.jpg) and [Aston Martin](https://media.astonmartin.com/wp-content/uploads/2024/10/f15adcdff6f0410c52a5871fc92b5ffd.jpg). Only images with the correct vehicle and approved catalogue status were used. Trim, colour, handedness, plates and lighting options vary. The photographs remain separate from the game and public comparison. All 3D geometry, drawn details and camera marks for this iteration are in the repository.
+
+## Zandvoort • Expanded photographic study, 1 January
+
+[Selection and exact URLs](CircuitLibrary06.json) · [Evidence and limitations](Straight06.md) · [Second optical check](Straight06Transfer.json)
+
+| Source | Use |
+|---|---|
+| [Circuit Zandvoort corners](https://www.circuitzandvoort.nl/en/corners/) and [main grandstand](https://www.circuitzandvoort.nl/en/locations/main-grand-stand/) | Banked road, kerbs, control stripe, spectator access, roof station and rib layout |
+| [Permanent stand in daylight](https://circuit-zandvoort.b-cdn.net/production/20240722_102653.jpg) | Underside lettering, end-panel print, seat chevrons, stairs and fasteners |
+| [Dutch GP start at 7,712 pixels](https://dutchgp.com/app/uploads/2024/07/145A5963.jpg), [2025 start](https://dutchgp.com/app/uploads/2025/10/46A9175-3.jpg) and [Dutch GP overview](https://dutchgp.com/en/explore-the-track/) | Distinct seasonal event views for temporary structures, flags, vegetation and tyre marks |
+| [Circuit Zandvoort and coast](https://circuit-zandvoort.b-cdn.net/production/A38I8892.jpg) | Aerial orientation, water features, arena and links to surrounding streets |
+| [Dromo](https://studiodromo.it/portfolio/zandvoort/) | Construction reference only. Exclude pre-race graphics and simulated renders from final surface matching. |
+
+The owner review includes photo comparisons. GitHub and the game use the generated geometry, renders, original graphic layouts and measurements. See the survey and attribution records above for the underlying geographic datasets.

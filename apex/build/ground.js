@@ -63,8 +63,45 @@ const shader=/*glsl*/`
  float bare=exp(-15.*abs(dEdge-.183-.062*(herb.g-.5)));
  tint=mix(tint,vec3(.161,.121,.063)*(.25+herb.g*1.22),pasture*bare*.689);
  tint*=1.-.164*exp(-8.*abs(dEdge-.124));
+ // Race-straight grass is mown in long swathes. Distinguish the
+ // thin, worn shoulders on both edges and interrupted brighter turf.
+ float along=localGround.x;
+ if(along>-282. && along<286. && localGround.y<0. && dEdge<17.){
+   float side=-localGround.y-localGround.w;
+   float run=smoothstep(-282.,-257.,along)*(1.-smoothstep(246.,260.,along));
+   float soil=texture2D(thatch,vec2(along*.0417,side*.0971)).g-.5;
+   float cutMark=cos(side*2.91+.028*along+.317*soil);
+   float wheel=abs(side-.481-.147*sin(along*.141)-.159*soil);
+   float verge=smoothstep(.095,.227,side+.13*(herb.g-.5));
+   float bald=1.-smoothstep(.086,.437,wheel);
+   float rim=1.-smoothstep(.117,1.174,side+.864*soil+.31*(herb.g-.5));
+   float erosion=smoothstep(.02,.21,.983*soil+.191*moisture+.12*rim+.111*bald);
+   float drain=smoothstep(4.,5.1,side);
+   vec3 blades=mix(vec3(.044,.076,.012),vec3(.063,.121,.016),.5+.5*cutMark);
+   blades=mix(blades,vec3(.108,.077,.038),.714*erosion);
+   blades*=clamp(.89+1.28*(herb.g-.5)+.92*soil+.351*(rock.g-.5),.347,1.64);
+   tint=mix(tint,blades,run*pasture*verge*.873*(1.-.87*drain));
+   tint*=1.-run*.324*rim*pasture;
+ }
  ${serviceCourt}
  ${pitGround}
+ // The guest terrace has a narrow asphalt service path and orange safety
+ // edge. Survey colours show winter hardstanding without the temporary club.
+ if(yard.x>129. && yard.x<271. && yard.y>14.56 && yard.y<24.4){
+   float s=yard.x,x=yard.y;
+   float t=smoothstep(129.,152.,s)*(1.-smoothstep(250.,267.,s));
+   float grade=smoothstep(14.56,15.1,x)*(1.-smoothstep(22.3,24.4,x));
+   float grain2=clamp(.87+.851*(tram.g-.5)+.15*moisture,.379,1.171);
+   float path=smoothstep(18.94,19.12,x);
+   float stripe=inkline(x-22.104,.217,deltaY.y);
+   float patches=smoothstep(-.054,.122,moisture+.331*(herb.g-.5));
+   vec3 edge=mix(vec3(.048,.089,.024),vec3(.136,.11,.065),patches);
+   vec3 pad=mix(edge,vec3(.106,.099,.094),path);
+   pad=mix(pad,vec3(.812,.216,.018),stripe*.962);
+   pad*=grain2*(1.-.341*smoothstep(20.656,22.73,x));
+   tint=mix(tint,pad,t*grade);
+   sealed=mix(sealed,path,t*grade);
+ }
  // Curved painted runoff on the outside of Tarzanbocht. The surface
  // follows survey elevation, so the lettering also follows the camber.
  if(localGround.x>246. && localGround.x<317. && localGround.y< -6.48 && localGround.y> -37.){
@@ -141,4 +178,3 @@ export async function ground(scene,binder,ortho){
    add(scene,g,m,false,true,"Dunes "+id);
  });
 }
-

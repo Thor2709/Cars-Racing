@@ -60,16 +60,19 @@ export async function supporters(scene,session){
       // Hospitality and public grandstands have different dress mixes.
       // Keep the faces, caps, arms, and shoes from the selected person.
       float h=fract(coord.y*16.);
-      float torso=smoothstep(.385,.51,h)*(1.-smoothstep(.696,.755,h));
-      float select=1.-step(mix(.339,.92,clothing.y),clothing.x);
+      float torso=smoothstep(.229,.372,h)*(1.-smoothstep(.653,.737,h));
+      float select=1.-step(mix(.494,.96,clothing.y),clothing.x);
       float hue=fract(clothing.x*3.791);
       float light=dot(body.rgb,vec3(.415,.433,.152));
       float hit=smoothstep(.037,.172,body.r-body.g)*smoothstep(.073,.298,body.r-body.b);
-      vec3 cloth=hue<.264?vec3(.092,.104,.145):hue<.481?vec3(.092,.182,.361):
-                 hue<.781?vec3(1.54,1.51,1.458):hue<.869?vec3(.139,.446,.357):
+      vec3 cloth=hue<.264?vec3(.04,.049,.08):hue<.481?vec3(.046,.091,.261):
+                 hue<.781?vec3(1.66,1.647,1.567):hue<.869?vec3(.139,.446,.357):
                  hue<.943?vec3(.881,.086,.082):vec3(.479,.487,.598);
       body.rgb=mix(body.rgb,cloth*light,torso*hit*select);
-      body.rgb=mix(body.rgb,vec3(dot(body.rgb,vec3(.233,.601,.166))),.065+.061*lod);
+      body.rgb=mix(body.rgb,vec3(dot(body.rgb,vec3(.233,.601,.166))),.028+.042*lod);
+      // Match the orange/neutral balance in the stands. Avoid turning the
+      // hospitality terraces into a continuous block of orange uniforms.
+      body.rgb*=mix(vec3(1.023,.981,.992),vec3(.947,1.023,1.164),clothing.y);
       gl_FragColor=vec4(tint*body.rgb,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -108,18 +111,20 @@ export async function supporters(scene,session){
        const start=j*gap-width*.5+.61;
        let level=height+rake*i;
        for(let k=0;k<seatCount;k++){
-         if(rand()<(main?.102:.063))continue;
+         if(rand()<(main?.048:.051))continue;
          let along=start+(gap-1.22)*(k+.5)/seatCount+(rand()-.5)*.093;
          let d=side*(i+.569)*pitch;
          let t=-side,tilt=rand()*.716-.358;
          let dx=t*right.x*Math.cos(tilt)+front.x*Math.sin(tilt),dz=t*right.z*Math.cos(tilt)+front.z*Math.sin(tilt);
-         let standing=rand()<(i>rows-3?.68:.218);
+         let standing=rand()<(i>rows-3?.806:i===0?.46:.328);
          let view=standing?32+Math.floor(16*rand()):Math.floor(32*rand());
          if(rand()<.051)view=standing?39:29;
          pose.copy(base).addScaledVector(front,along).addScaledVector(right,d);
-         let shade=(roof?.347+.264*(1.-i/rows):.806)*(.56+.89*rand());
-         if(name==="Pit"&&along< -52)shade*=.534+.427*(1.-i/rows);
-         list.push(pose.x,level+(standing?0:.03),pose.z,.884+.174*rand(),dx,dz,view,shade);
+         const edge=T.MathUtils.smoothstep(i/rows,0,.9);
+         let shade=(roof?.445-.237*edge:.887)*(.555+.932*rand());
+         if(name==="Pit")shade*=.398+.602*T.MathUtils.smoothstep(along+i*.41,-83,-63);
+         if(name==="Ben Pon")shade*=1.-.648*T.MathUtils.smoothstep(along-i*.36,36,56);
+         list.push(pose.x,level+(standing?0:.03),pose.z,.839+.218*rand(),dx,dz,view,shade);
        }
      }
    }
@@ -133,4 +138,3 @@ export async function supporters(scene,session){
  }
  return {put,stand,update};
 }
-

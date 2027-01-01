@@ -1,12 +1,14 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 03:52 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 04:20 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
 [Checkpoint 05](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 15 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
 
 ## Current work for 06
+
+- [x] [Starting straight and Tarzanbocht](Straight06.md) · Register the 06 wheel in two photos, remap the underside of the stand and test the new 640 m of tyre tracks. Continue the remaining corners next.
 
 - [x] Inspect and revise each of the eight film cars using the fixed photographic library. Retain the shape and lighting residuals with the before-and-after pairs.
 - [x] Reproduce the repeated AI contact issue, retest the new traffic rules and record the results under [Passing and braking](Traffic.md).
@@ -366,3 +368,8 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 
 - [x] Current green Vantage. Two exports, 80 pairs, 134 contours and 196 lighting combinations per variant. Preserve the oblique rear badge regression.
 - [ ] Continue full circuit and surroundings study with the combined reference set. Recheck aero, grip, controls, steering transitions, suspension, camera, sound, engines, storage, vehicle integration and real play. Maintain compact half-hour reviews by changed subject, GitHub updates and the full verified Three.js ZIP at every numbered checkpoint.
+
+#### 1 January 2027 · 04:20 UTC · Grid, main grandstand and Tarzanbocht
+
+- [x] Rebuild the straight and Tarzan scene in the 06 workshop and register the wheel against two photographs. Check all 7,000 cabin orientations, the five roof interfaces, the grid and sector timing. Keep 123 selected photographs indexed with dimensions, URLs and hashes.
+- [ ] Carry the photographic study to every corner and the off-track surroundings. Revise local materials, shading, banks, rails, vegetation and lighting. Keep the 17-car integration, camera, driving, audio, engine, performance and storage checks in progress. Include a complete Three.js ZIP and fresh comparisons at each numbered release.

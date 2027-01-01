@@ -19,6 +19,12 @@ const E=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('
 if(!/^[0-9-]+$/.test(d.id))throw Error(d.id);
 // A compact comparison can show two independent details per side.
 function side(file){
+ if(file.camera){
+   const [path,width,left,top]=file.camera;
+   if(![width,left,top].every(Number.isFinite)||width<100||width>1400||left>0.01||top>0.01)
+     throw Error("Invalid paired viewport");
+   return '<div class="reference"><img src="'+data(path)+'" style="width:'+width+'%;left:'+left+'%;top:'+top+'%"></div>';
+ }
  if(file.panel){
    return '<div class="settingView"><img src="'+data(file.panel)+'"></div>';
  }

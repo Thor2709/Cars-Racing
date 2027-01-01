@@ -1,6 +1,6 @@
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 03:52 UTC
+## Development build 05 · 1 January, 04:20 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -382,6 +382,16 @@ The ninth production vehicle now has detailed and race workshop files. The curre
 Both meshes improve 133 of 134 traces. Mean error on the detailed car fell from 11.8175 to 2.4074 px. All 45 front lighting contours improved. The rear badge regressed from 0.807 to 1.711 px in view D. The closest angles of the tailpipe and rear name still need review. The exported files passed all 196 lighting states apiece, physical mounting, wheel clearance, window seam and static dimension tests. The 05 release is still live.
 
 The circuit comparison now has priority. Four supplied YouTube URLs returned access errors again, so no frames have been claimed. Use primary circuit, race organiser and aerial photos, plus the existing height data. Continue the handling, camera, controls, performance, sound and engine work. Each numbered release includes the complete Three.js ZIP, reports, images, site address and GitHub updates.
+
+### 1 January 2027 · 04:20 UTC · Grid, main grandstand and Tarzanbocht
+
+[Circuit comparison](../media/updates/2027-01-01-0446-17.jpg) · [Study and game views](Straight06.md) · [Photographic selection](CircuitLibrary06.json) · [Geometry](Straight06Study.json) · [2025 cross-check](Straight06Transfer.json)
+
+Studied 309 source files, including alternate encodings, and retained 123 selections covering all 14 turns and the surroundings. The first revision on the circuit includes the main grandstand, roof ribs and lettering, seat shells, handrails, flags, improved crowd variety, crew walkway, wheel and support frame, timing masts, signal display, low boards, verge and asphalt. A Rust tool builds a second race-wear pass between stations −248 m and +392 m. The lossless file is 137,208 bytes. The contact simulation remains separate from this visual change.
+
+The revised wheel fits the first photograph to one pixel at 965 pixels wide. A separate 2025 photo check gives 9.97 pixels at 1,274 pixels wide. The ride passed 7,000 cabin-to-rim checks. Thirty side-by-side comparisons cover eight matched game cameras. The Dutch GP event is an interpretation. Haze, repeated people, flags, upper-deck shadows, the ground around the club, the remaining turns and night lighting require further review.
+
+The workshop build has not replaced checkpoint 05. Continue checking Drive as work proceeds. Each numbered checkpoint gets a full Three.js ZIP, updated Drive report and images, GitHub source and the private site link.
 
 ## Checkpoint 01 · Historical record
 

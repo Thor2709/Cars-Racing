@@ -23,8 +23,8 @@ export function span(group,m,station,left,right,lower,h,identity,tag,depth=1.31)
  let panels=start?1:Math.max(1,Math.round(span/(h*5.17)));
  for(let j=0;j<panels;j++){
    let a=left-.387+j*(span+.774)/panels,bx=a+(span+.774)/panels;
-   b.across(-thick,a,bx,lower+.059,lower+h-.024,cream,INK,start?17:identity);
-   b.across(thick,bx,a,lower+.059,lower+h-.024,cream,INK,start?17:identity);
+   b.across(-thick,a,bx,lower+.059,lower+h-.024,cream,INK,start?20:identity);
+   b.across(thick,bx,a,lower+.059,lower+h-.024,cream,INK,start?20:identity);
  }
  if(start){
    // The advertising bridge continues over the fast lane at race weekends.
@@ -40,13 +40,40 @@ export function span(group,m,station,left,right,lower,h,identity,tag,depth=1.31)
    b.box(0,3.645,left,depth+.044,3.441,.892,0x0d3986);
    b.box(0,3.469,right,depth+.041,3.246,1.013,0x085537);
    // Double stacks of red start lamps and two upper rows in individual black visors.
-   let lo=lower-.512;
-   b.box(-thick-.19,lo+.828,-.48,.336,1.713,2.78,0x07090e);
+   // Hang the signal box below the centreline of the artwork. The backs of
+   // the lights and the bracket remain visible from the reverse camera.
+   let lo=lower-1.437;
+   for(let x of [-1.658,.697]){
+     minor.box(-thick-.074,lower+.181,x,.102,1.198,.096,0x1e222b,ALLOY);
+     minor.beam([-thick-.281,lower+.238,x],[-thick-.016,lower+.658,x],.070,.089,steel);
+   }
+   b.box(depth*.5+.04,lower-.685,-.48,.124,1.356,3.544,0x181a22,ALLOY);
+   b.across(depth*.5+.115,1.23,-2.19,lower-1.287,lower-.14,0xffffff,LABEL,58);
+   // The two pale lattice towers along the timing line carry cameras and aerials.
+   for(const [x,height,dx] of [[9.877,20.83,.784],[10.974,18.35,.461]]){
+      const y=lower+h+.089;
+      const slim=height-y;
+      const w=dx*.5;
+      for(let side of [-1,1]){
+        for(let end of [-1,1])
+          b.box(w*end,y+slim*.5,x+w*side,.069,slim,.068,steel,ALLOY);
+        let N=Math.round(slim/.976);
+        for(let j=0;j<N;j++){
+          let a=y+j*slim/N,c=a+slim/N,r=(j%2===0?-w:w);
+          b.beam([w*side,a,x-r],[w*side,c,x+r],.038,.036,steel);
+          minor.beam([-r,a,x+w*side],[r,c,x+w*side],.037,.036,steel);
+          if(j%2)minor.box(w*side,c,x,.04,.044,dx,steel,ALLOY);
+        }
+      }
+      b.box(0,height,x,dx,.144,dx,steel,ALLOY);
+      minor.box(0,height+.204,x,.096,.347,.096,0xec592e,NEON,.94);
+   }
+   b.box(-thick-.19,lo+.828,-.48,.336,1.713,2.78,0x0d1017);
    minor.box(-thick-.187,lo+1.76,-.48,.67,.083,2.932,black,ALLOY);
    for(let i=0;i<5;i++)for(let j=0;j<4;j++){
      let x=-1.567+i*.544,y=lo+.239+j*.408;
      minor.box(-thick-.424,y+.195,x,.364,.034,.454,0x050608);
-     minor.box(-thick-.371,y,x,.074,.407,.478,0x111218,ALLOY);
+     minor.box(-thick-.371,y,x,.074,.407,.478,0x242732,ALLOY);
      b.across(-thick-.52,x-.178,x+.178,y-.179,y+.179,j<2?0xff1b09:j===2?0x71eda0:0xffab0e,DIODE,j<2?i:7);
    }
    for(let x of [-4.,2.905])for(let i=0;i<2;i++)
@@ -109,4 +136,3 @@ export function gantries(group,m){
  span(group,m,3321.2,-15.291,13.686,5.726,1.856,3,"Arena bridge",1.875);
  span(group,m,4052.5,-15.17,13.53,5.828,2.31,1,"Final bridge",2.31);
 }
-
