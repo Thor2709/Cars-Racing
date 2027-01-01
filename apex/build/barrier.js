@@ -37,8 +37,16 @@ function guardMaterial(ink){
       float shade=mix(.731,ridge+.8*smoothstep(.049,.162,metalAA),.75-.56*profile.y);
       float grainZinc=fract(sin(7.11*floor(course*96.)+19.13*floor(v.y*95.))*32621.);
       float zinc=1.+(grainZinc-.5)*.134*(1.-smoothstep(.011,.051,alongAA));
-      base=vec3(.468,.481,.493)*zinc*var0*shade*(.67+.33*joint)+bolt*.36;
-      metal=.416;gloss=.526;
+      // Two rows of pressings near the splice and an oxidized edge.
+      float seamX=abs(picket-.113);
+      float trough=abs(rib.y-.155);
+      float radial=length(vec2(seamX,trough-.079));
+      float sharp=1.-smoothstep(.016,.113,alongAA);
+      float washer=1.-smoothstep(.013,.028+.24*alongAA,radial);
+      float fixing=(.41-.31*smoothstep(.005,.018,radial))*washer;
+      zinc*=1.-.158*(1.-smoothstep(.004,.012+.231*alongAA,abs(picket-.182)))*sharp;
+      base=vec3(.525,.528,.518)*zinc*var0*shade*(.67+.33*joint)+bolt*.36+fixing*sharp;
+      metal=.348;gloss=.478+.126*trough;
     }else if(style<1.5){
       float joint=smoothstep(.001,.016+alongAA*.11,picket);
       float salt=sin(course*7.31+sin(course*6.45))*sin(course*29.);
@@ -74,6 +82,9 @@ function guardMaterial(ink){
       base=(profile.y>1.5?vec3(.085,.376,.138):vec3(.43,.42,.392))*var0;
     }else{
       base=lettering(profile.y,v);
+      if(abs(profile.y-6.)<.01){
+        base=alternateInk(v);
+      }
       float eyelet=length(vec2(min(fract(v.x),1.-fract(v.x))*5.,abs(abs(v.y-.5)-.464)));
       float grommet=1.-smoothstep(.014,.021+metalAA,eyelet);
       float hem=smoothstep(.0,.027,min(v.y,1.-v.y));
@@ -126,9 +137,13 @@ function meshFence(){
      float x=meshWire(a.x*6.59,.014);
      float y=meshWire(a.y*11.605,.023);
      float cable=meshWire((a.y-.22)*1.872,.0122);
-     float tie=meshWire(a.x*.986,.005);
+     // Every four metres, a second narrow binding at a straining post.
+     float wrapWire=meshWire((a.x+.046)*.2483,.0023);
+     float tie=max(meshWire(a.x*.986,.005),wrapWire);
      float wire=1.-(1.-x)*(1.-y)*(1.-cable)*(1.-tie);
-     diffuseColor=vec4(mix(vec3(.028,.032,.034),vec3(.131,.156,.179),.19+cable*.44+y*.15),wire*.912);
+     float oxide=.5+.5*sin(.29*a.x+.88*sin(.4*a.x));
+     vec3 darkSteel=mix(vec3(.022,.023,.022),vec3(.053,.024,.014),oxide*.468);
+     diffuseColor=vec4(mix(darkSteel,vec3(.115,.128,.136),.19+cable*.44+y*.15),wire*.912);
     `);
  });
  return wire;

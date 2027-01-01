@@ -38,10 +38,11 @@ function badge(c,id){
   case 2:
     text(c,"#DutchGP",765,127,1050,141,"bold 174px Arial");break;
   case 3:
-    fill("#d20825");c.save();c.transform(1,0,-.46,1,78,0);
-    text(c,"DHL",758,128,710,151,"bold 180px Arial",12);
-    for(let n=0;n<3;n++){c.fillRect(101,127+n*32,308,21);c.fillRect(1101,127+n*32,320,21);}
-    fill("#ffd124");c.fillRect(0,114,1536,8);c.restore();break;
+    fill("#cc1021");c.save();c.transform(1,0,-.52,1,77,0);
+    c.strokeStyle="#cc1021";c.lineJoin="round";
+    text(c,"DHL",758,128,754,145,"bold 180px Arial",15);
+    for(let n=0;n<3;n++){c.fillRect(68,130+n*28,279,16);c.fillRect(1152,130+n*28,295,16);}
+    fill("#ffd124");c.fillRect(0,113,1536,7);c.restore();break;
   case 4:
     c.fillStyle="#db111d";c.fillRect(347,41,671,46);
     c.fillRect(347,43,86,165);
@@ -57,7 +58,7 @@ function badge(c,id){
     c.fillRect(438,193,365,5);break;
   case 6:
     fill(grad(["#48af43","#16ae90","#039fca","#0075cf"]));c.fillRect(0,0,1536,256);
-    fill("white");text(c,"aramco",759,126,968,130,"bold 169px Arial");break;
+    fill("white");text(c,"aramco",759,126,1198,151,"bold 169px Arial");break;
   case 7:
     text(c,"Lenovo",771,127,860,149,"bold 172px Arial");break;
   case 8:
@@ -134,5 +135,12 @@ export const sampleInk=`
    vec2 uv=vec2(guide.x,1.-(index+1.-clamp(guide.y,.019,.981))/20.);
    return texture2D(fascia,uv).rgb;
  }
+ // The green and blue panels alternate along a continuous strip in the GP photos.
+ vec3 alternateInk(vec2 p){
+   vec3 sourceInk=lettering(6.,p);
+   float typeCoverage=clamp((min(sourceInk.r,sourceInk.b)-.017)/.973,.0,1.);
+   float greenBlue=mod(floor(p.x),2.);
+   vec3 panelColour=mix(vec3(.009,.179,.032),vec3(.006,.144,.387),greenBlue);
+   return mix(panelColour,vec3(.99,.995,.964),typeCoverage);
+ }
 `;
-

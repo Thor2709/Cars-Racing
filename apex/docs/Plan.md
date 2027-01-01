@@ -1,12 +1,14 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 05:16 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 05:43 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
 [Checkpoint 05](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 15 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
 
 ## Current work for 06
+
+- [x] [Banking and verge hardware](Bowl06.md) · Refine crossfall and the substrate beneath the kerbs. Check the road joins, move the television lift and compare 21 paired views, including the sign hardware and the painted apron.
 
 - [x] [Gerlach and Hugenholtz](Bank06.md) · Rebuild the first infield verges and paint with AHN6 and PDOK measurements. Record the 18 before-and-after game views, seven windows of crossfall and unresolved slope and fence differences.
 
@@ -387,3 +389,8 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 
 - [x] Use the ground survey and locked photos on the first infield corners. Record the paint spacing, crossfall, sign position, restored ground distances and remaining differences. Test runoff and mixed-grid racing.
 - [ ] Recheck the banking, kerb flanks, service areas and later turns. Continue the night pass, model integration, driving, engine, sound and lossless distribution work. Every playable checkpoint needs a verified complete Three.js ZIP in Drive, site link and source update.
+
+#### 1 January 2027 · 05:43 UTC · Hugenholtz crossfall and Gerlach trackside equipment
+
+- [x] Update the bank, tyre and kerb heights. Check the rail, lift and Gerlach hardware against the photo set and the measured course. Document remaining differences and compare all 21 pairs.
+- [ ] Study the climb, shelter and sightlines outside Slotemakerbocht, Scheivlak, the outer dunes and the rest of the lap. Continue vehicle integration, sound, lighting and delivery tests. Include the complete Three.js ZIP in Drive for every checkpoint.

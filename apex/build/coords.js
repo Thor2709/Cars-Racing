@@ -17,7 +17,10 @@ export function frame(s,lane=0){
   const ds=L/N,b=section(s),before=section(s-ds),after=section(s+ds);
   const pos=new V(b[0],b[2],b[1]);
   const right=new V(before[1]-after[1],0,after[0]-before[0]).normalize();
-  const h=(x,row=b,offset=0)=>mapGround&&Math.abs(x)>row[5]+.221?mapGround.level(s+offset,x):surface(row,x);
+  // The same Rust function supplies the fine residual in the banking.
+  const h=(x,row=b,offset=0)=>mapGround&&(Math.abs(x)>row[5]+.221||s+offset>=728&&s+offset<864)
+    ?mapGround.level(s+offset,x):surface(row,x);
+  pos.y=h(0);
   const bank=clamp((h(lane+.79)-h(lane-.79))/1.58,-.53,.53);
   const slope=(h(lane,after,ds)-h(lane,before,-ds))/(ds*2*Math.max(.3,1-b[4]*lane));
   const f=new V(right.z,slope,-right.x).normalize();
@@ -31,4 +34,3 @@ export function frame(s,lane=0){
   return {p:pos,r,u,f,bank,slope,at,right,k:b[4],half:b[5],row:b,
     quat:new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(r,u,f.clone().negate()))};
 }
-

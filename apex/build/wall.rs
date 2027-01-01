@@ -175,7 +175,21 @@ impl Strip {
                 }
                 self.slat([0.054, 0.991], [0.125, 0.991], 5., 0.);
                 if detailed {
-                    self.sweep([0.092, 0.974], [0.092, -0.025], 5., 2.);
+                    // Use the actual double-sided W-section on the back too.
+                    // A plain closure is needed only where the front is a flat ad panel.
+                    if ad {
+                        self.sweep([0.092, 0.974], [0.092, -0.025], 5., 2.);
+                    } else {
+                        self.slat([0.125,0.991],[0.145,0.956],5.,0.);
+                        self.slat([0.054,0.055],[0.109,0.046],5.,0.);
+                        if post {
+                            // Stand-off plates tie each rail back to its upright.
+                            for j in 0..3 {
+                                let y=0.211+j as f32*0.311;
+                                self.mast([0.127,y-0.061],[0.127,y+0.061],0.07);
+                            }
+                        }
+                    }
                     if post && net < 1. {
                         self.mast([0.187, -0.24], [0.187, 1.045], 0.075);
                     }

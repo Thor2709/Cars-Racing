@@ -105,13 +105,28 @@ const street=/*glsl*/`
      pigment=mix(pigment,vec3(.753,.762,.691),smoothstep(594.437-bandAA,594.437+bandAA,s));
    }
    if(x>0. && s>606. && s<643.){
-     float coat=smoothstep(624.78-aa.y,625.62+aa.y,s);
+     // The white lead-in widens progressively in the aerial and in e005.
+     float threshold=626.21+2.66*t+.82*t*t+.016*(grit+speck);
+     float aaToe=aa.y+aa.x*3.24;
+     float coat=smoothstep(threshold-aaToe-.026,threshold+aaToe+.026,s);
      pigment=mix(vec3(.739,.741,.708),pigment,smoothstep(629.82-aa.y,630.13+aa.y,s));
-     pigment=mix(vec3(.084,.08,.078)*(.865+.107*grit),pigment,coat);
+     // A worn green event finish over the low concrete shoulder.
+     vec3 grassToe=vec3(.036,.074,.011)*clamp(.91+1.184*speck+.621*grit+.37*tide,.41,1.84);
+     float bareToe=smoothstep(.067,.289,tide+.51*grit+.46*speck);
+     grassToe=mix(grassToe,vec3(.136,.117,.082),.53*bareToe);
+     float drain=.146+.038*sin(.893*s)+.047*speck;
+     vec3 inlet=mix(vec3(.084,.08,.078)*(.865+.107*grit),grassToe,smoothstep(drain-aa.x-.021,drain+aa.x+.024,t*border.y));
+     pigment=mix(inlet,pigment,coat);
      joint*=coat;
      ridges*=coat;
    }
+   float touched=1.-smoothstep(48.,126.,range);
+   float hairline=1.-smoothstep(.006,.019+aa.x,abs(cm+.029*sin(s*.723)+.018*speck));
+   float chipsEdge=1.-smoothstep(.025,.068+aa.y,saw);
+   float skip=smoothstep(.087,.243,speck+.514*grit);
    pigment*=1.-.34*joint-.077*ridges;
+   pigment*=1.-touched*(.196*chipsEdge*skip+.099*hairline*skip);
+   grain+=touched*(vec2(.012,.069)*joint+vec2(.041,.027)*ridges);
    pigment*=.91+.17*worn;
    finish=.657;
  }else{
@@ -157,6 +172,13 @@ const street=/*glsl*/`
      }
      skids*=1.-.29*run;
      heat*=1.-.237*run;
+   }
+   if(s>504. && s<658.){
+     float fadeIn=smoothstep(504.,548.,s)*(1.-smoothstep(621.,658.,s));
+     // The two racing grooves overlap rather than ending as black lines.
+     skids*=1.-.412*fadeIn;
+     float ridgePair=exp(-.49*abs(x-course.y+.741*sin(s*.091)));
+     heat=heat*(1.-.416*fadeIn)+.084*ridgePair*fadeIn;
    }
    // Braking rubber extends around the wide first turn. Laid-down
    // arcs differ from the short dark skid pair produced by each lock-up.
@@ -254,7 +276,7 @@ export async function roadMesh(scene,w){
    for(let sign of [0,1,-1]){
      const n=w.build_sector(sector,sign);
      if(!n)continue;
-     const rows=129*(sign?7:21),g=new T.BufferGeometry();
+     const rows=129*w.sector_pitch(sector,sign),g=new T.BufferGeometry();
      const v=new T.InterleavedBuffer(new Float32Array(w.memory.buffer,w.vertices(),rows*15).slice(),15);
      for(let [name,size,offset] of [["position",3,0],["normal",3,3],["uv",2,6],["visit",4,8],["kerb",3,12]])
         g.setAttribute(name,new T.InterleavedBufferAttribute(v,size,offset));

@@ -51,12 +51,12 @@ function board(b,t,d){
  b.box(.05,y+.018,x,.138,.85,width,0x252831);
  b.across(-.027,x-width*.48,x+width*.48,y-.391,y+.391,white,LABEL,({150:40,100:41,50:42,DRS:43,200:44})[d.id]);
  if(d.t===556||d.t===506){
-   // Painted backs facing the exit camera. Retain the distance label on approach.
-   b.box(.131,y,x,.02,.848,width,0xffcc04);
-   b.across(.146,x-width*.497,x+width*.497,y-.196,y+.196,0xffffff,INK,3,true);
-   t.box(.152,y-.275,x,.024,.186,.428,0x5c6063,ALLOY);
-   t.beam([.1,y+.467,.0],[.1,y+.467,x*1.65],.043,.046,steel);
-   t.beam([.1,y+.467,x*1.65],[.1,y+.338,x*1.65],.043,.046,steel);
+   // Galvanized back of the braking board. The separate yellow case is at 580 m.
+   b.box(.129,y,x,.017,.824,width-.029,0x66696b,ALLOY);
+   for(let side of [-1,1]){
+      t.box(.144,y+side*.277,x,.066,.036,width*.96,0xb4b6b3,ALLOY);
+      t.box(.171,y,x+side*.469,.024,.796,.042,0xaca8a1,ALLOY);
+   }
  }
  t.beam([.092,high-1.13,0],[.094,high-.215,x*1.48],.058,.063,steel);
  t.box(.144,high-.217,x,.037,.05,width*.94,steel,ALLOY);
@@ -116,7 +116,7 @@ function monitor(b,t,d){
 function lift(b,t,d){
  // Telescopic TV platforms and their outriggers. Move the boom a little towards the circuit.
  const k=d.sign,H=d.h,z=-k*(.105*H),x=(d.id%2?1:-1)*H*.364;
- const paint=[0xa52227,0xed7810,0x153566,0xeaa01a][d.id%4];
+ const paint=[0xb59959,0xed7810,0x153566,0xeaa01a][d.id%4];
  b.box(0,.688,0,5.2,1.873,2.76,0x303541,ALLOY);
  b.box(1.21,1.74,0,1.918,1.42,1.963,paint,ALLOY);
  b.box(1.343,1.972,0,1.69,.659,2.031,0x173e5c,GLASS,1);

@@ -3,7 +3,7 @@ Total output lines: 594
 
 # Development report · 31 December 2026
 
-## Development build 05 · 1 January, 05:16 UTC
+## Development build 05 · 1 January, 05:43 UTC
 
 **Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
@@ -363,6 +363,16 @@ Measured paint spacing directly on the 8 cm orthophoto and recovered 18 of 29 in
 Updated signs, yellow and blue-green wall covers, the blue equipment canopy, vehicle marks, zinc, grass and bare shoulders. Restored ground station coordinates on 73,010 of 101,702 tile vertices. The screen and lift positions no longer obscure the main stand in the fitted camera. Rebuilt the lighting table, compared 36 original game images, checked 266,902 surface points, and ran eight mixed grids with no off-track steps. The upper sign location, foreground fence, shape of the kerb flanks, distant buildings and outer banking need another review.
 
 The private site still serves 05. The next playable checkpoint needs its own tested, complete Three.js ZIP in Drive, release files, report and updated site link.
+
+### 1 January 2027 · 05:43 UTC · Hugenholtz crossfall and Gerlach trackside equipment
+
+[Comparison](../media/updates/2027-01-01-0616-17.jpg) · [21 matched views and tests](Bowl06.md) · [Surface study](Bowl06Study.json) · [Footprints](Bowl06Footprints.json)
+
+Fitted 48,303 class 2 AHN6 points to improve the bank and made the Rust driving surface available to the renderer. In a second set of five-metre strip checks the height error dropped from 23.22 mm to 21.34 mm RMS. The mean absolute difference in 21 crossfall windows fell from 0.427° to 0.120°. These checks use the original survey. The two inner windows near 775 m and 785 m still need attention.
+
+Densified two sectors and verified 680 paired edges with zero gap. Rebuilt the steel rail backs, adjusted paint and signs, added equipment, cable supports, marshals and horns, and moved a television lift clear of the bank. The new outer strip follows the asphalt. The near board now has a closer width but its measured centre is 6.68 px from the reference. Verified 42 game images, 264 lighting batches, 266,902 road queries and 64 finishes.
+
+The private site stays on 05 until a tested playable checkpoint has its complete Three.js ZIP, release notes and site link in Drive.
 
 ## Checkpoint 01 · Historical record
 

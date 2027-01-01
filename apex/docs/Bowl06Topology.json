@@ -1,0 +1,13 @@
+{
+ "asphalt_triangles": 184240,
+ "minimum_horizontal_triangle_m2": 0.081269,
+ "paired_interior_edges": 271584,
+ "unpaired_interior": 0,
+ "sector_joins": 32,
+ "paired_joint_edges": 680,
+ "max_gap_mm": 0,
+ "barrier_builds": 312,
+ "barrier_all_lods_quads": 101468,
+ "most_barrier_vertices_in_chunk": 5456,
+ "capacity": 8192
+}

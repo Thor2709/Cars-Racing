@@ -66,6 +66,7 @@ const shader=/*glsl*/`
  // Across the site, track the grading machines in the gravel and mown
  // shoulders next to the circuit. Use the road coordinate only where the
  // triangulation stays inside a single part of the lap.
+ float along=localGround.x;
  float dS=fwidth(localGround.x);
  float bandWidth=fwidth(dEdge);
  float amount=(1.-smoothstep(8.,48.,dS))*(1.-smoothstep(29.,53.,dEdge));
@@ -100,9 +101,32 @@ const shader=/*glsl*/`
  float court=1.-smoothstep(5.4,11.67,contact+1.6*moisture);
  tint=mix(tint,vec3(.081,.078,.071)*(.541+.886*tram.g),court*.898);
  tint*=1.-stage*.537;
+ // Outside of Hugenholtz on the race weekend. A second, flat
+ // sponsor strip sits on the sloping tarmac below the vertical wall.
+ // The rail narrows by roughly half its setback between the exits.
+ if(along>754. && along<848. && localGround.y>0. && dEdge<10.){
+   float side=localGround.y-localGround.w;
+   float inkWidth=max(.019,.57*fwidth(side));
+   float runway=mix(.0,1.,smoothstep(761.,788.,along));
+   float rampMark=.814+.202*runway;
+   float heightMark=mix(1.629,2.258,runway);
+   float across=(side-rampMark)/heightMark;
+   float angleMark=along-762.31+.093*side;
+   float dInk=max(.018,.52*fwidth(angleMark));
+   float gate=smoothstep(-dInk,dInk,angleMark)*(1.-smoothstep(72.71-dInk,72.71+dInk,angleMark));
+   float shape=smoothstep(-inkWidth,inkWidth,side-rampMark)*
+         (1.-smoothstep(-inkWidth,inkWidth,side-rampMark-heightMark));
+   float ragged=clamp(.916+.65*(tram.g-.532)+.41*(rock.g-.459),.356,1.124);
+   float marked=shape*gate*amount;
+   vec3 paint=alternateInk(vec2(angleMark*(7./72.71),across));
+   float skid=exp(-6.5*abs(side-1.7+.954*sin(.167*angleMark)));
+   float seam=1.-smoothstep(.006,.019+inkWidth,abs(across-.487));
+   vec3 brushed=paint*(.946-.34*skid-.119*seam)*ragged;
+   tint=mix(tint,brushed,marked);
+   sealed=max(sealed,marked);
+ }
  // Race-straight grass is mown in long swathes. Distinguish the
  // thin, worn shoulders on both edges and interrupted brighter turf.
- float along=localGround.x;
  // Two different maintenance regimes in the first infield.
  // The telephoto view through Gerlach shows a lush narrow green strip,
  // with bare scree behind the fence. Do not recolour the paved exits.
@@ -112,13 +136,21 @@ const shader=/*glsl*/`
    float outcrop=localGround.y<0.?5.6+.34*sin(.043*along):4.37;
    float cut=smoothstep(outcrop-.81,outcrop+.89,side+.396*hoarfrost);
    float salt=clamp(.78+1.532*edgeGrain+.75*moisture+.37*infield.y,.314,1.727);
-   vec3 green=vec3(.064,.126,.018)*salt;
+   vec3 green=vec3(.046,.104,.012)*salt;
    green*=.89+.161*cos(side*3.71+.141*hoarfrost);
-   float scrub=clamp(.94+2.02*(rock.g-.5)+.44*hoarfrost+.393*edgeGrain,.381,1.61);
-   vec3 raw=vec3(.116,.080,.048)*scrub;
+   float scrub=clamp(1.16+2.02*(rock.g-.5)+.44*hoarfrost+.393*edgeGrain,.381,1.61);
+   vec3 raw=vec3(.159,.107,.063)*scrub;
    float verge=smoothstep(.28,.64,side)*(1.-smoothstep(8.9,12.79,side));
    tint=mix(tint,mix(green,raw,cut),q*verge*amount*max(pasture*.879,cut*.781));
+   // A narrow bare tyre path just behind the fence.
+   float beaten=1.-smoothstep(.33,.984,abs(side-6.72+.29*hoarfrost));
+   tint=mix(tint,vec3(.248,.183,.108)*scrub,beaten*.66*q*amount*step(localGround.y,0.));
    detail*=1.+.35*q*verge;
+   if(along>602. && localGround.y>0.){
+     // Finish the low toe in the same turf as the verge.
+     float foot=smoothstep(605.,608.91,along)*(1.-smoothstep(623.6,626.1,along));
+     tint=mix(tint,green,foot*amount*(1.-smoothstep(1.13,1.35,side)));
+   }
  }
  // Hugenholtz. The inside shoulder is stripped almost to earth with
  // a sandier uphill section near the rail. Mix scales so no painted
@@ -128,7 +160,7 @@ const shader=/*glsl*/`
    float arc=smoothstep(720.,756.,along)*(1.-smoothstep(853.,881.,along));
    float shadowEdge=.102*edgeGrain+.104*moisture;
    float toe=smoothstep(.63,.994,side+shadowEdge)*(1.-smoothstep(12.,24.,side));
-   float worn=smoothstep(2.9,6.82,side+1.022*hoarfrost+.282*edgeGrain);
+   float worn=smoothstep(3.2,8.42,side+1.022*hoarfrost+.282*edgeGrain);
    float patches=clamp(.918+1.328*(grain.g-.473)+1.247*(rock.g-.479)+.66*infield.x+.347*hoarfrost,.287,1.644);
    float grooveA=abs(side-1.37-.187*cos(.27*along)-shadowEdge);
    float grooveB=abs(side-1.81-.236*sin(.13*along)-shadowEdge);
@@ -136,7 +168,7 @@ const shader=/*glsl*/`
    vec3 exposed=mix(vec3(.048,.034,.027),vec3(.221,.149,.081),worn)*patches;
    float islands=smoothstep(.54,.843,hoarfrost+.6*edgeGrain+infield.x);
    exposed*=vec3(1.)-vec3(.293,.312,.353)*furrow*mower;
-   tint=mix(tint,exposed,amount*toe*arc*(.989-.372*islands));
+   tint=mix(tint,exposed,amount*toe*arc*(.986-.225*islands));
    detail*=1.+.55*arc*toe;
  }
  if(along>-282. && along<286. && localGround.y<0. && dEdge<17.){

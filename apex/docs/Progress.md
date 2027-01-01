@@ -278,3 +278,7 @@ The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 mea
 ### 1 January 2027 · 05:16 UTC · Gerlach, banking and grip surface
 
 [Gerlach and Hugenholtz](Bank06.md) · Added the orthophoto paint table, seven measured changes in kerb height and recovery of clipped ground distances. Verified 260 lighting batches, the rail geometry, 169 terrain tiles, 62 sector joins and 64 finishes. The two yellow markers are within 9 pixels of their locations in e005. The reference includes different sun, fence and crowd arrangements. The upper sign, outer slope and kerb sides remain open.
+
+### 1 January 2027 · 05:43 UTC · Hugenholtz crossfall and Gerlach trackside equipment
+
+[Hugenholtz and Gerlach](Bowl06.md) · Revised crossfall, toe heights, verge signs, wall panels, steel, the camera platform footprint and event equipment. The continuous surface and the fine local mesh differ by up to 1.37 mm at sampled triangle centres. The previous mesh over the new surface differed by 5.49 mm. Nineteen of 21 slope estimates improved. Check high-side venues, the T2 fence, near marker, remaining foliage and most of the outer track before release.

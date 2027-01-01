@@ -24,6 +24,7 @@ fn surface(r: &Section, x: f32) -> f32 {
     let lateral = u * r[5];
     r[2] + r[3] * lateral + u * u * (r[6] + u * (r[7] + u * r[8])) + (x - lateral) * bank_at(r, x)
 }
+include!("banking.rs");
 // Ground returns give a low shoulder before the raised right-hand kerb
 // at Gerlach. The same profile drives both wheel contacts and road geometry.
 include!("env/gerlach.rs");
@@ -70,7 +71,7 @@ unsafe fn speeds(len: f32) {
         let i = j % N;
         let r = &ROAD[i];
         let k = r[4] * 0.71 + r[12] * 0.29;
-        let b = bank_at(r, r[11] * 0.6);
+        let b = surveyed_bank(i as f32*len/N as f32, r, r[11] * 0.6);
         let accel = (9.68 - 9.81 * b * k.signum()).max(5.7);
         // A crest unloads the outside tyre just when it has to turn the car.
         // Estimate vertical curvature over the next wheel-load transition,

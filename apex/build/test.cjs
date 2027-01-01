@@ -37,11 +37,13 @@ w.reset(L);
 for (let i = 0; i < 360; i++) w.tick(1, 0, i > 240 ? 0.5 : 0, 0, 0);
 assert(c[1]>2.65);
 for(let b=0;b<32;b++){
- assert.equal(w.build_sector(b,0),128*20*6);
- const v=new Float32Array(w.memory.buffer,w.vertices(),129*21*15);
+ const pitch=w.sector_pitch(b,0);
+ assert.equal(pitch,b===5||b===6?61:21);
+ assert.equal(w.build_sector(b,0),128*(pitch-1)*6-(pitch===61?120:0));
+ const v=new Float32Array(w.memory.buffer,w.vertices(),129*pitch*15);
  assert(v.every(Number.isFinite));
  for(let i=0;i<129;i+=4){
-   const j=(i*21+10)*15;
+   const j=(i*pitch+(pitch-1)/2)*15;
    assert(Math.abs(w.deck(v[j+7],0)-v[j+1])<0.0006);
    assert(v[j+4]>0.9);
  }

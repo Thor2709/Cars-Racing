@@ -49,7 +49,7 @@ unsafe fn ground_at(s: f32, q: &Section, x: f32) -> f32 {
 unsafe fn terrain_at(s: f32, q: &Section, x: f32) -> f32 {
     let margin = x.abs() - q[5];
     if margin <= 0.221 {
-        return surface(q, x);
+        return surveyed_surface(s, q, x);
     }
     let (i, t) = sector_pair(s);
     let (k, f) = sample_pair(margin);
@@ -69,7 +69,7 @@ pub unsafe extern "C" fn level(s: f32, x: f32) -> f32 {
 }
 unsafe fn local_bank(s: f32, q: &Section, x: f32) -> f32 {
     if x.abs() <= q[5] {
-        bank_at(q, x)
+        surveyed_bank(s, q, x)
     } else {
         clamp(
             (ground_at(s, q, x + 0.79) - ground_at(s, q, x - 0.79)) / 1.58,

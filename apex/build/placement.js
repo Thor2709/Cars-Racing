@@ -13,7 +13,7 @@ export function place(blocks,m,fans){
  hospitality(blocks,m,fans);
  gantries(blocks,m);
  stands(blocks,m,fans);
- infield(blocks,m);
+ infield(blocks,m,fans);
  const posts=officials(blocks,m,fans);
  standingRoom(blocks,m,fans);
  return posts;
