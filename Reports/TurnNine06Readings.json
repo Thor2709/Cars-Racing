@@ -1,0 +1,333 @@
+{
+ "reading": "Colour in the original JPEGs. Median sRGB levels and local luma deviation. The same pixel windows in 780 px working views. Small changes in camera, date and lighting affect these readings.",
+ "difference": {
+  "t9drone": 10.7565,
+  "t9slope": 6.9588,
+  "t9wide": 9.9395,
+  "t9edge": 5.3321,
+  "t9paint": 8.5418,
+  "t9exit": 3.8551,
+  "t9verge": 21.2213,
+  "t9ridge": 7.8774,
+  "t9in": 3.3101,
+  "t9branch": 11.822,
+  "t9left": 3.344,
+  "t9back": 8.1829,
+  "t9under": 3.7724,
+  "slotroof": 6.502,
+  "booth": 14.9154,
+  "slottest": 11.8774,
+  "t9sun": 8.039
+ },
+ "distinct_files": 34,
+ "t9drone": {
+  "e": {
+   "wedge": {
+    "median": [
+     126.0,
+     126.0,
+     127.0
+    ],
+    "luma_sigma": 3.11,
+    "mean_channel_error": 78.33
+   },
+   "exit gravel": {
+    "median": [
+     188.0,
+     178.0,
+     168.0
+    ],
+    "luma_sigma": 4.38,
+    "mean_channel_error": 7.0
+   },
+   "shoulder": {
+    "median": [
+     129.0,
+     133.0,
+     75.0
+    ],
+    "luma_sigma": 4.59,
+    "mean_channel_error": 78.33
+   },
+   "dune": {
+    "median": [
+     135.0,
+     132.0,
+     87.0
+    ],
+    "luma_sigma": 33.55,
+    "mean_channel_error": 12.0
+   },
+   "tarmac": {
+    "median": [
+     117.0,
+     115.0,
+     118.0
+    ],
+    "luma_sigma": 1.74,
+    "mean_channel_error": 6.33
+   },
+   "entry verge": {
+    "median": [
+     139.0,
+     140.0,
+     86.0
+    ],
+    "luma_sigma": 9.28,
+    "mean_channel_error": 30.33
+   }
+  },
+  "f": {
+   "wedge": {
+    "median": [
+     68.0,
+     67.0,
+     72.0
+    ],
+    "luma_sigma": 2.88,
+    "mean_channel_error": 21.0
+   },
+   "exit gravel": {
+    "median": [
+     179.0,
+     175.0,
+     174.0
+    ],
+    "luma_sigma": 2.81,
+    "mean_channel_error": 5.0
+   },
+   "shoulder": {
+    "median": [
+     185.0,
+     173.0,
+     164.0
+    ],
+    "luma_sigma": 6.82,
+    "mean_channel_error": 16.67
+   },
+   "dune": {
+    "median": [
+     105.0,
+     96.0,
+     51.0
+    ],
+    "luma_sigma": 27.03,
+    "mean_channel_error": 25.33
+   },
+   "tarmac": {
+    "median": [
+     112.0,
+     113.0,
+     118.0
+    ],
+    "luma_sigma": 1.92,
+    "mean_channel_error": 8.0
+   },
+   "entry verge": {
+    "median": [
+     109.0,
+     95.0,
+     66.0
+    ],
+    "luma_sigma": 16.92,
+    "mean_channel_error": 8.0
+   }
+  },
+  "reference": {
+   "wedge": {
+    "median": [
+     39.0,
+     45.0,
+     60.0
+    ],
+    "luma_sigma": 8.05
+   },
+   "exit gravel": {
+    "median": [
+     182.0,
+     180.0,
+     181.0
+    ],
+    "luma_sigma": 8.59
+   },
+   "shoulder": {
+    "median": [
+     195.0,
+     190.0,
+     187.0
+    ],
+    "luma_sigma": 9.4
+   },
+   "dune": {
+    "median": [
+     140.0,
+     118.0,
+     70.0
+    ],
+    "luma_sigma": 17.47
+   },
+   "tarmac": {
+    "median": [
+     116.0,
+     120.0,
+     131.0
+    ],
+    "luma_sigma": 5.4
+   },
+   "entry verge": {
+    "median": [
+     99.0,
+     102.0,
+     73.0
+    ],
+    "luma_sigma": 21.42
+   }
+  }
+ },
+ "t9slope": {
+  "e": {
+   "skyline": {
+    "median": [
+     196.0,
+     204.0,
+     213.0
+    ],
+    "luma_sigma": 21.67,
+    "mean_channel_error": 132.0
+   },
+   "grass": {
+    "median": [
+     58.0,
+     70.0,
+     42.0
+    ],
+    "luma_sigma": 16.63,
+    "mean_channel_error": 9.67
+   },
+   "bend": {
+    "median": [
+     106.0,
+     109.0,
+     118.0
+    ],
+    "luma_sigma": 2.24,
+    "mean_channel_error": 6.67
+   }
+  },
+  "f": {
+   "skyline": {
+    "median": [
+     196.0,
+     204.0,
+     213.0
+    ],
+    "luma_sigma": 21.67,
+    "mean_channel_error": 132.0
+   },
+   "grass": {
+    "median": [
+     85.0,
+     75.0,
+     44.0
+    ],
+    "luma_sigma": 20.72,
+    "mean_channel_error": 13.67
+   },
+   "bend": {
+    "median": [
+     102.0,
+     106.0,
+     118.0
+    ],
+    "luma_sigma": 2.64,
+    "mean_channel_error": 9.0
+   }
+  },
+  "reference": {
+   "skyline": {
+    "median": [
+     66.0,
+     73.0,
+     78.0
+    ],
+    "luma_sigma": 40.05
+   },
+   "grass": {
+    "median": [
+     69.0,
+     66.0,
+     28.0
+    ],
+    "luma_sigma": 14.18
+   },
+   "bend": {
+    "median": [
+     117.0,
+     117.0,
+     117.0
+    ],
+    "luma_sigma": 5.9
+   }
+  }
+ },
+ "slotroof": {
+  "e": {
+   "bank": {
+    "median": [
+     146.0,
+     133.0,
+     93.0
+    ],
+    "luma_sigma": 12.86,
+    "mean_channel_error": 66.0
+   },
+   "roof": {
+    "median": [
+     95.0,
+     30.0,
+     32.0
+    ],
+    "luma_sigma": 45.05,
+    "mean_channel_error": 31.33
+   }
+  },
+  "f": {
+   "bank": {
+    "median": [
+     70.0,
+     61.0,
+     26.0
+    ],
+    "luma_sigma": 30.32,
+    "mean_channel_error": 7.0
+   },
+   "roof": {
+    "median": [
+     105.0,
+     29.0,
+     31.0
+    ],
+    "luma_sigma": 41.28,
+    "mean_channel_error": 28.67
+   }
+  },
+  "reference": {
+   "bank": {
+    "median": [
+     80.0,
+     59.0,
+     35.0
+    ],
+    "luma_sigma": 9.74
+   },
+   "roof": {
+    "median": [
+     149.0,
+     58.0,
+     44.0
+    ],
+    "luma_sigma": 25.76
+   }
+  }
+ }
+}

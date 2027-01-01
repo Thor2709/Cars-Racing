@@ -1,0 +1,5 @@
+Apex Run   /   Zandvoort   /   08
+
+Extract A to play offline. Open ThreeJS/play.html in a WebGL 2 browser and keep vehicles.js next to it.
+Extract A, B and all C archives together to restore every source, runtime asset, dependency, website file and report in the snapshot.
+ThreeJS/ holds the complete project. Use sh build.sh then node bundle.cjs or node site.cjs dist. Dependencies were installed for Linux x86-64. Use npm ci on another system. Serve Hosted/ by HTTP to use the web edition. See Reports/ for findings and limitations.

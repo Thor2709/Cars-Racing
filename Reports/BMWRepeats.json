@@ -1,0 +1,702 @@
+{
+ "scope": "Repeat screening within subjects in the fresh reference library. Similar cameras, shared backgrounds or lighting changes can trigger a match. Less overlap, a changed aspect ratio or a flat panel can evade detection. No photographs are deleted.",
+ "method": "SHA-256, then SIFT descriptor ratio below 0.72, RANSAC with 2.5 px threshold at 512 by 296. A likely repeat also needs 22 aligned marks and 0.95 luminance correlation after registration. Review each pair before relying on it.",
+ "subjects": [
+  "730d xDrive M Sport"
+ ],
+ "photos": 406,
+ "missing": [],
+ "comparedPairs": 82215,
+ "candidates": [
+  {
+   "a": "mSport-023.jpg",
+   "b": "mSport-026.jpg",
+   "status": "similar projection, verify",
+   "matches": 58,
+   "inliers": 36,
+   "coverage": 0.289,
+   "overlap": 0.929,
+   "luminanceCorrelation": 0.798
+  },
+  {
+   "a": "g11uk-000.jpg",
+   "b": "g11uk-001.jpg",
+   "status": "likely repeat",
+   "matches": 171,
+   "inliers": 166,
+   "coverage": 0.624,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9802
+  },
+  {
+   "a": "g11uk-003.jpg",
+   "b": "g11uk-004.jpg",
+   "status": "likely repeat",
+   "matches": 152,
+   "inliers": 147,
+   "coverage": 0.632,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9861
+  },
+  {
+   "a": "g11uk-014.jpg",
+   "b": "g11uk-015.jpg",
+   "status": "likely repeat",
+   "matches": 106,
+   "inliers": 102,
+   "coverage": 0.595,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9901
+  },
+  {
+   "a": "g11uk-019.jpg",
+   "b": "g11uk-020.jpg",
+   "status": "similar projection, verify",
+   "matches": 176,
+   "inliers": 165,
+   "coverage": 0.382,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8873
+  },
+  {
+   "a": "g11uk-019.jpg",
+   "b": "g11uk-023.jpg",
+   "status": "similar projection, verify",
+   "matches": 160,
+   "inliers": 151,
+   "coverage": 0.393,
+   "overlap": 0.956,
+   "luminanceCorrelation": 0.9378
+  },
+  {
+   "a": "g11uk-020.jpg",
+   "b": "g11uk-023.jpg",
+   "status": "similar projection, verify",
+   "matches": 136,
+   "inliers": 127,
+   "coverage": 0.387,
+   "overlap": 0.94,
+   "luminanceCorrelation": 0.9018
+  },
+  {
+   "a": "g11uk-021.jpg",
+   "b": "g11uk-023.jpg",
+   "status": "similar projection, verify",
+   "matches": 71,
+   "inliers": 40,
+   "coverage": 0.178,
+   "overlap": 0.972,
+   "luminanceCorrelation": 0.7463
+  },
+  {
+   "a": "g11uk-025.jpg",
+   "b": "g11uk-028.jpg",
+   "status": "similar projection, verify",
+   "matches": 68,
+   "inliers": 44,
+   "coverage": 0.087,
+   "overlap": 0.656,
+   "luminanceCorrelation": 0.8685
+  },
+  {
+   "a": "g11uk-025.jpg",
+   "b": "g11uk-056.jpg",
+   "status": "similar projection, verify",
+   "matches": 42,
+   "inliers": 25,
+   "coverage": 0.106,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8146
+  },
+  {
+   "a": "g11uk-034.jpg",
+   "b": "g11uk-042.jpg",
+   "status": "similar projection, verify",
+   "matches": 47,
+   "inliers": 39,
+   "coverage": 0.089,
+   "overlap": 0.797,
+   "luminanceCorrelation": 0.8013
+  },
+  {
+   "a": "g11uk-038.jpg",
+   "b": "g11uk-039.jpg",
+   "status": "similar projection, verify",
+   "matches": 83,
+   "inliers": 72,
+   "coverage": 0.331,
+   "overlap": 0.192,
+   "luminanceCorrelation": 0.9249
+  },
+  {
+   "a": "g11uk-049.jpg",
+   "b": "g11uk-050.jpg",
+   "status": "similar projection, verify",
+   "matches": 52,
+   "inliers": 44,
+   "coverage": 0.086,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7881
+  },
+  {
+   "a": "g11uk-056.jpg",
+   "b": "g11uk-057.jpg",
+   "status": "similar projection, verify",
+   "matches": 90,
+   "inliers": 71,
+   "coverage": 0.234,
+   "overlap": 0.308,
+   "luminanceCorrelation": 0.9129
+  },
+  {
+   "a": "g11iaa-005.jpg",
+   "b": "g11iaa-011.jpg",
+   "status": "similar projection, verify",
+   "matches": 49,
+   "inliers": 27,
+   "coverage": 0.113,
+   "overlap": 0.925,
+   "luminanceCorrelation": 0.7451
+  },
+  {
+   "a": "g11iaa-020.jpg",
+   "b": "g11iaa-023.jpg",
+   "status": "likely repeat",
+   "matches": 236,
+   "inliers": 226,
+   "coverage": 0.738,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9968
+  },
+  {
+   "a": "g11italy-000.jpg",
+   "b": "g11italy-015.jpg",
+   "status": "similar projection, verify",
+   "matches": 97,
+   "inliers": 67,
+   "coverage": 0.312,
+   "overlap": 0.67,
+   "luminanceCorrelation": 0.8952
+  },
+  {
+   "a": "g11italy-001.jpg",
+   "b": "g11italy-020.jpg",
+   "status": "similar projection, verify",
+   "matches": 133,
+   "inliers": 79,
+   "coverage": 0.38,
+   "overlap": 0.951,
+   "luminanceCorrelation": 0.823
+  },
+  {
+   "a": "g11italy-002.jpg",
+   "b": "g11italy-021.jpg",
+   "status": "similar projection, verify",
+   "matches": 232,
+   "inliers": 155,
+   "coverage": 0.602,
+   "overlap": 0.9,
+   "luminanceCorrelation": 0.8355
+  },
+  {
+   "a": "g11italy-002.jpg",
+   "b": "g11italy-032.jpg",
+   "status": "similar projection, verify",
+   "matches": 135,
+   "inliers": 76,
+   "coverage": 0.491,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8117
+  },
+  {
+   "a": "g11italy-003.jpg",
+   "b": "g11italy-023.jpg",
+   "status": "identical bytes"
+  },
+  {
+   "a": "g11italy-003.jpg",
+   "b": "g11italy-025.jpg",
+   "status": "similar projection, verify",
+   "matches": 104,
+   "inliers": 61,
+   "coverage": 0.297,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8235
+  },
+  {
+   "a": "g11italy-003.jpg",
+   "b": "g11italy-026.jpg",
+   "status": "similar projection, verify",
+   "matches": 54,
+   "inliers": 37,
+   "coverage": 0.276,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9065
+  },
+  {
+   "a": "g11italy-003.jpg",
+   "b": "g11italy-027.jpg",
+   "status": "similar projection, verify",
+   "matches": 44,
+   "inliers": 28,
+   "coverage": 0.18,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8322
+  },
+  {
+   "a": "g11italy-004.jpg",
+   "b": "g11italy-040.jpg",
+   "status": "identical bytes"
+  },
+  {
+   "a": "g11italy-004.jpg",
+   "b": "g11italy-041.jpg",
+   "status": "similar projection, verify",
+   "matches": 86,
+   "inliers": 79,
+   "coverage": 0.321,
+   "overlap": 0.949,
+   "luminanceCorrelation": 0.8865
+  },
+  {
+   "a": "g11italy-004.jpg",
+   "b": "g11italy-043.jpg",
+   "status": "similar projection, verify",
+   "matches": 46,
+   "inliers": 42,
+   "coverage": 0.391,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.843
+  },
+  {
+   "a": "g11italy-004.jpg",
+   "b": "g11italy-047.jpg",
+   "status": "similar projection, verify",
+   "matches": 30,
+   "inliers": 23,
+   "coverage": 0.209,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7215
+  },
+  {
+   "a": "g11italy-018.jpg",
+   "b": "g11italy-019.jpg",
+   "status": "similar projection, verify",
+   "matches": 157,
+   "inliers": 124,
+   "coverage": 0.529,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9494
+  },
+  {
+   "a": "g11italy-023.jpg",
+   "b": "g11italy-025.jpg",
+   "status": "similar projection, verify",
+   "matches": 104,
+   "inliers": 61,
+   "coverage": 0.297,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8235
+  },
+  {
+   "a": "g11italy-023.jpg",
+   "b": "g11italy-026.jpg",
+   "status": "similar projection, verify",
+   "matches": 54,
+   "inliers": 37,
+   "coverage": 0.276,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9065
+  },
+  {
+   "a": "g11italy-023.jpg",
+   "b": "g11italy-027.jpg",
+   "status": "similar projection, verify",
+   "matches": 44,
+   "inliers": 28,
+   "coverage": 0.18,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8322
+  },
+  {
+   "a": "g11italy-025.jpg",
+   "b": "g11italy-026.jpg",
+   "status": "similar projection, verify",
+   "matches": 74,
+   "inliers": 53,
+   "coverage": 0.375,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.9236
+  },
+  {
+   "a": "g11italy-025.jpg",
+   "b": "g11italy-027.jpg",
+   "status": "likely repeat",
+   "matches": 118,
+   "inliers": 104,
+   "coverage": 0.439,
+   "overlap": 0.972,
+   "luminanceCorrelation": 0.9687
+  },
+  {
+   "a": "g11italy-025.jpg",
+   "b": "g11sample9-009.jpg",
+   "status": "similar projection, verify",
+   "matches": 38,
+   "inliers": 22,
+   "coverage": 0.199,
+   "overlap": 0.503,
+   "luminanceCorrelation": 0.7543
+  },
+  {
+   "a": "g11italy-026.jpg",
+   "b": "g11sample3-008.jpg",
+   "status": "similar projection, verify",
+   "matches": 19,
+   "inliers": 15,
+   "coverage": 0.11,
+   "overlap": 0.182,
+   "luminanceCorrelation": 0.8172
+  },
+  {
+   "a": "g11italy-026.jpg",
+   "b": "g11sample3-011.jpg",
+   "status": "similar projection, verify",
+   "matches": 27,
+   "inliers": 15,
+   "coverage": 0.133,
+   "overlap": 0.601,
+   "luminanceCorrelation": 0.7351
+  },
+  {
+   "a": "g11italy-026.jpg",
+   "b": "g11sample9-009.jpg",
+   "status": "similar projection, verify",
+   "matches": 33,
+   "inliers": 23,
+   "coverage": 0.35,
+   "overlap": 0.142,
+   "luminanceCorrelation": 0.8339
+  },
+  {
+   "a": "g11italy-033.jpg",
+   "b": "g11sample5-022.jpg",
+   "status": "similar projection, verify",
+   "matches": 26,
+   "inliers": 19,
+   "coverage": 0.101,
+   "overlap": 0.973,
+   "luminanceCorrelation": 0.7683
+  },
+  {
+   "a": "g11italy-040.jpg",
+   "b": "g11italy-041.jpg",
+   "status": "similar projection, verify",
+   "matches": 86,
+   "inliers": 79,
+   "coverage": 0.321,
+   "overlap": 0.949,
+   "luminanceCorrelation": 0.8865
+  },
+  {
+   "a": "g11italy-040.jpg",
+   "b": "g11italy-043.jpg",
+   "status": "similar projection, verify",
+   "matches": 46,
+   "inliers": 42,
+   "coverage": 0.391,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.843
+  },
+  {
+   "a": "g11italy-040.jpg",
+   "b": "g11italy-047.jpg",
+   "status": "similar projection, verify",
+   "matches": 30,
+   "inliers": 23,
+   "coverage": 0.209,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7215
+  },
+  {
+   "a": "g11italy-041.jpg",
+   "b": "g11italy-043.jpg",
+   "status": "similar projection, verify",
+   "matches": 65,
+   "inliers": 57,
+   "coverage": 0.385,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7376
+  },
+  {
+   "a": "g11italy-041.jpg",
+   "b": "g11italy-047.jpg",
+   "status": "similar projection, verify",
+   "matches": 54,
+   "inliers": 42,
+   "coverage": 0.259,
+   "overlap": 0.983,
+   "luminanceCorrelation": 0.767
+  },
+  {
+   "a": "g11italy-041.jpg",
+   "b": "g11italy-048.jpg",
+   "status": "similar projection, verify",
+   "matches": 49,
+   "inliers": 41,
+   "coverage": 0.227,
+   "overlap": 0.982,
+   "luminanceCorrelation": 0.7631
+  },
+  {
+   "a": "g11italy-043.jpg",
+   "b": "g11italy-047.jpg",
+   "status": "similar projection, verify",
+   "matches": 77,
+   "inliers": 70,
+   "coverage": 0.434,
+   "overlap": 0.642,
+   "luminanceCorrelation": 0.7961
+  },
+  {
+   "a": "g11italy-043.jpg",
+   "b": "g11italy-048.jpg",
+   "status": "similar projection, verify",
+   "matches": 71,
+   "inliers": 61,
+   "coverage": 0.343,
+   "overlap": 0.654,
+   "luminanceCorrelation": 0.7711
+  },
+  {
+   "a": "g11italy-043.jpg",
+   "b": "g11italy-049.jpg",
+   "status": "similar projection, verify",
+   "matches": 95,
+   "inliers": 77,
+   "coverage": 0.304,
+   "overlap": 0.944,
+   "luminanceCorrelation": 0.7689
+  },
+  {
+   "a": "g11italy-047.jpg",
+   "b": "g11italy-048.jpg",
+   "status": "similar projection, verify",
+   "matches": 128,
+   "inliers": 108,
+   "coverage": 0.415,
+   "overlap": 0.991,
+   "luminanceCorrelation": 0.9405
+  },
+  {
+   "a": "g11italy-047.jpg",
+   "b": "g11italy-049.jpg",
+   "status": "similar projection, verify",
+   "matches": 108,
+   "inliers": 87,
+   "coverage": 0.385,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8696
+  },
+  {
+   "a": "g11italy-048.jpg",
+   "b": "g11italy-049.jpg",
+   "status": "likely repeat",
+   "matches": 142,
+   "inliers": 126,
+   "coverage": 0.513,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.972
+  },
+  {
+   "a": "g11eu-000.jpg",
+   "b": "g11eu-001.jpg",
+   "status": "similar projection, verify",
+   "matches": 213,
+   "inliers": 134,
+   "coverage": 0.339,
+   "overlap": 0.948,
+   "luminanceCorrelation": 0.9167
+  },
+  {
+   "a": "g11laser-001.jpg",
+   "b": "g11laser-004.jpg",
+   "status": "similar projection, verify",
+   "matches": 53,
+   "inliers": 30,
+   "coverage": 0.178,
+   "overlap": 0.918,
+   "luminanceCorrelation": 0.745
+  },
+  {
+   "a": "g11sur-001.jpg",
+   "b": "g11sur-002.jpg",
+   "status": "similar projection, verify",
+   "matches": 137,
+   "inliers": 126,
+   "coverage": 0.457,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.729
+  },
+  {
+   "a": "g11sur-001.jpg",
+   "b": "g11sur-003.jpg",
+   "status": "similar projection, verify",
+   "matches": 127,
+   "inliers": 126,
+   "coverage": 0.457,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7269
+  },
+  {
+   "a": "g11sur-002.jpg",
+   "b": "g11sur-003.jpg",
+   "status": "similar projection, verify",
+   "matches": 133,
+   "inliers": 126,
+   "coverage": 0.457,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.76
+  },
+  {
+   "a": "g11sur-002.jpg",
+   "b": "g11sur-004.jpg",
+   "status": "similar projection, verify",
+   "matches": 139,
+   "inliers": 126,
+   "coverage": 0.457,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7638
+  },
+  {
+   "a": "g11sur-002.jpg",
+   "b": "g11sur-005.jpg",
+   "status": "similar projection, verify",
+   "matches": 147,
+   "inliers": 127,
+   "coverage": 0.469,
+   "overlap": 0.996,
+   "luminanceCorrelation": 0.7591
+  },
+  {
+   "a": "g11sur-003.jpg",
+   "b": "g11sur-004.jpg",
+   "status": "similar projection, verify",
+   "matches": 132,
+   "inliers": 126,
+   "coverage": 0.457,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.7633
+  },
+  {
+   "a": "g11sur-003.jpg",
+   "b": "g11sur-006.jpg",
+   "status": "similar projection, verify",
+   "matches": 147,
+   "inliers": 128,
+   "coverage": 0.457,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8016
+  },
+  {
+   "a": "g11sample1-018.jpg",
+   "b": "g11sample1-019.jpg",
+   "status": "likely repeat",
+   "matches": 144,
+   "inliers": 95,
+   "coverage": 0.504,
+   "overlap": 0.888,
+   "luminanceCorrelation": 0.9575
+  },
+  {
+   "a": "g11sample3-008.jpg",
+   "b": "g11sample3-011.jpg",
+   "status": "similar projection, verify",
+   "matches": 82,
+   "inliers": 51,
+   "coverage": 0.191,
+   "overlap": 1.0,
+   "luminanceCorrelation": 0.8443
+  },
+  {
+   "a": "g11sample5-002.jpg",
+   "b": "g11sample9-002.jpg",
+   "status": "similar projection, verify",
+   "matches": 44,
+   "inliers": 27,
+   "coverage": 0.127,
+   "overlap": 0.95,
+   "luminanceCorrelation": 0.7725
+  },
+  {
+   "a": "g11sample5-014.jpg",
+   "b": "g11sample5-015.jpg",
+   "status": "likely repeat",
+   "matches": 39,
+   "inliers": 25,
+   "coverage": 0.374,
+   "overlap": 0.97,
+   "luminanceCorrelation": 0.9735
+  },
+  {
+   "a": "g11sample5-014.jpg",
+   "b": "g11sample5-043.jpg",
+   "status": "similar projection, verify",
+   "matches": 34,
+   "inliers": 19,
+   "coverage": 0.306,
+   "overlap": 0.99,
+   "luminanceCorrelation": 0.9511
+  },
+  {
+   "a": "g11sample10-000.jpg",
+   "b": "g11sample10-004.jpg",
+   "status": "similar projection, verify",
+   "matches": 99,
+   "inliers": 67,
+   "coverage": 0.416,
+   "overlap": 0.93,
+   "luminanceCorrelation": 0.8681
+  },
+  {
+   "a": "g11sample10-001.jpg",
+   "b": "g11sample10-003.jpg",
+   "status": "similar projection, verify",
+   "matches": 147,
+   "inliers": 110,
+   "coverage": 0.333,
+   "overlap": 0.953,
+   "luminanceCorrelation": 0.8598
+  },
+  {
+   "a": "g11sample13-009.jpg",
+   "b": "g11sample13-012.jpg",
+   "status": "similar projection, verify",
+   "matches": 49,
+   "inliers": 35,
+   "coverage": 0.199,
+   "overlap": 0.805,
+   "luminanceCorrelation": 0.7741
+  },
+  {
+   "a": "g11sample5-015.jpg",
+   "b": "g11sample5-017.jpg",
+   "status": "similar projection, verify",
+   "matches": 38,
+   "inliers": 23,
+   "coverage": 0.328,
+   "overlap": 0.992,
+   "luminanceCorrelation": 0.9174
+  },
+  {
+   "a": "g11sample5-017.jpg",
+   "b": "g11sample5-043.jpg",
+   "status": "similar projection, verify",
+   "matches": 22,
+   "inliers": 16,
+   "coverage": 0.315,
+   "overlap": 0.98,
+   "luminanceCorrelation": 0.9158
+  }
+ ]
+}

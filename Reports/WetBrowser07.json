@@ -1,0 +1,100 @@
+{
+ "channels": {
+  "readings": [
+   [
+    "Brakes",
+    [
+     "FL 67°\n0.0 MPa",
+     "FR 67°\n0.0 MPa",
+     "RL 67°\n0.0 MPa",
+     "RR 67°\n0.0 MPa"
+    ]
+   ],
+   [
+    "Grip",
+    [
+     "FL 66%\nSlip 2%",
+     "FR 81%\nSlip 3%",
+     "RL 39%\nSlip 1%",
+     "RR 42%\nSlip 1%"
+    ]
+   ],
+   [
+    "Travel",
+    [
+     "FL +2\nmm",
+     "FR -17\nmm",
+     "RL +16\nmm",
+     "RR -5\nmm"
+    ]
+   ],
+   [
+    "Tread",
+    [
+     "FL 8.0\nmm tread",
+     "FR 8.0\nmm tread",
+     "RL 8.0\nmm tread",
+     "RR 8.0\nmm tread"
+    ]
+   ],
+   [
+    "Water",
+    [
+     "FL 1.26\nmm film",
+     "FR 1.24\nmm film",
+     "RL 1.26\nmm film",
+     "RR 1.25\nmm film"
+    ]
+   ],
+   [
+    "Load",
+    [
+     "FL 62°\n5.0 kN",
+     "FR 62°\n3.2 kN",
+     "RL 60°\n4.9 kN",
+     "RR 60°\n3.4 kN"
+    ]
+   ],
+   [
+    "Pressure",
+    [
+     "FL 296\nkPa  59°",
+     "FR 296\nkPa  59°",
+     "RL 274\nkPa  59°",
+     "RR 274\nkPa  59°"
+    ]
+   ]
+  ],
+  "locked": true,
+  "fixed": true,
+  "kpa": [
+   296.39349365234375,
+   273.67816162109375
+  ],
+  "mm": 1.256801724433899,
+  "conditions": 2
+ },
+ "render": {
+  "count": 0,
+  "time": 9.716666221618652,
+  "speed": 30.692554473876953,
+  "pos": [
+   448.86451439129405,
+   7.7527064672090225,
+   696.5806861190817
+  ],
+  "calls": 799,
+  "triangles": 631411,
+  "screen": [
+   1040,
+   650
+  ],
+  "stdev": 51.95517171246801,
+  "valid": 29392,
+  "samples": 29392,
+  "error": 0,
+  "lost": false
+ },
+ "errors": [],
+ "later": []
+}

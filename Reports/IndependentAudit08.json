@@ -1,0 +1,15 @@
+{
+  "sha256": "c7563762eb5fab09ac1db899a80705406239482798cbf62b7b3fdfc39f50f071",
+  "total": 816,
+  "curves": 114,
+  "maxDisagreement": {
+    "r": 9.071034805455212e-06,
+    "accel": 9.97043497209739e-06,
+    "disp": 0.0005169426940785371,
+    "one": 2.8495958833474333e-05,
+    "late": 0.0001406877551097807
+  },
+  "largestMirroredDisplacementDifferenceM": 1.000000000139778e-06,
+  "largeSlides": 110,
+  "yawPassWithLargeSlide": 0
+}

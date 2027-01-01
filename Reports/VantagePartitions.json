@@ -1,0 +1,348 @@
+[
+ {
+  "slot": 12,
+  "method": "Train on vta, vtc and vtd only. Compare each window separately. Continuously interpolate shared lateral, vertical and forward offsets over three stations on each side. Preserve topology. Last three coefficients are shifts per metre of height. The 1977 Vantage vent pane shares the main sheet in the model. Masks alone are never a bodywork revision.",
+  "stations_m": [
+   -1.55,
+   -0.85,
+   0.1
+  ],
+  "out_up_forward_m": [
+   [
+    -0.034415645506903035,
+    0.0133838372114008,
+    -0.026316773549247455
+   ],
+   [
+    -0.008160384475726964,
+    -0.059489795560532965,
+    0.007264063216355768
+   ],
+   [
+    0.12672879697013606,
+    0.16533479187711803,
+    0.13063731302780932
+   ]
+  ],
+  "perHeight": [
+   -0.06135566392751703,
+   0.16285534216688827,
+   -0.34579736070949124
+  ],
+  "samples": [
+   {
+    "photo": "av2005-011.jpg",
+    "fit": true,
+    "base": {
+     "door": 0.63932,
+     "quarter": 0.14986,
+     "whole": 0.60464
+    },
+    "segmented": {
+     "door": 0.80661,
+     "quarter": 0.63113,
+     "whole": 0.7796
+    }
+   },
+   {
+    "photo": "av2005-006.jpg",
+    "fit": true,
+    "base": {
+     "door": 0.6761,
+     "quarter": 0.13351,
+     "whole": 0.65372
+    },
+    "segmented": {
+     "door": 0.78875,
+     "quarter": 0.7294,
+     "whole": 0.78392
+    }
+   },
+   {
+    "photo": "av2005-014.jpg",
+    "fit": true,
+    "base": {
+     "door": 0.75295,
+     "quarter": 0.31035,
+     "whole": 0.74203
+    },
+    "segmented": {
+     "door": 0.81283,
+     "quarter": 0.64162,
+     "whole": 0.78429
+    }
+   },
+   {
+    "photo": "av2005-021.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.6506,
+     "quarter": 0.15981,
+     "whole": 0.60701
+    },
+    "segmented": {
+     "door": 0.84036,
+     "quarter": 0.65638,
+     "whole": 0.81542
+    }
+   },
+   {
+    "photo": "av2005-001.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.70816,
+     "quarter": 0.17889,
+     "whole": 0.67642
+    },
+    "segmented": {
+     "door": 0.76321,
+     "quarter": 0.66056,
+     "whole": 0.76005
+    }
+   },
+   {
+    "photo": "av2005-019.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.70436,
+     "quarter": 0.36626,
+     "whole": 0.68927
+    },
+    "segmented": {
+     "door": 0.63381,
+     "quarter": 0.66133,
+     "whole": 0.63794
+    }
+   },
+   {
+    "photo": "av2005-007.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.74779,
+     "quarter": 0.17725,
+     "whole": 0.7217
+    },
+    "segmented": {
+     "door": 0.70336,
+     "quarter": 0.66578,
+     "whole": 0.71126
+    }
+   },
+   {
+    "photo": "a66pc-025.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.76146,
+     "quarter": 0.28331,
+     "whole": 0.71545
+    },
+    "segmented": {
+     "door": 0.7797,
+     "quarter": 0.74156,
+     "whole": 0.77208
+    }
+   },
+   {
+    "photo": "a66pc-021.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.49687,
+     "quarter": 0.0,
+     "whole": 0.54899
+    },
+    "segmented": {
+     "door": 0.58926,
+     "quarter": 0.15138,
+     "whole": 0.61656
+    }
+   },
+   {
+    "photo": "avnsw-011.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.5823,
+     "quarter": 0.12329,
+     "whole": 0.5427
+    },
+    "segmented": {
+     "door": 0.65985,
+     "quarter": 0.54802,
+     "whole": 0.64332
+    }
+   }
+  ]
+ },
+ {
+  "slot": 13,
+  "method": "Train on vta, vtc and vtd only. Compare each window separately. Continuously interpolate shared lateral, vertical and forward offsets over three stations on each side. Preserve topology. Last three coefficients are shifts per metre of height. The 1977 Vantage vent pane shares the main sheet in the model. Masks alone are never a bodywork revision.",
+  "stations_m": [
+   -1.55,
+   -0.85,
+   0.1
+  ],
+  "out_up_forward_m": [
+   [
+    -0.09605267080430657,
+    -0.024254742530541534,
+    -0.03504398285507902
+   ],
+   [
+    -0.01700275078377613,
+    -0.028927133378900332,
+    -0.014225094703542936
+   ],
+   [
+    -0.19443721847585732,
+    -0.0006231764622838808,
+    -0.06759539668667498
+   ]
+  ],
+  "perHeight": [
+   0.01375391772733341,
+   -0.008231365720555632,
+   -0.16023980261196832
+  ],
+  "samples": [
+   {
+    "photo": "bm24-013.jpg",
+    "fit": true,
+    "base": {
+     "door": 0.7252,
+     "quarter": 0.66429,
+     "whole": 0.71641
+    },
+    "segmented": {
+     "door": 0.90211,
+     "quarter": 0.85886,
+     "whole": 0.8954
+    }
+   },
+   {
+    "photo": "bm24-003.jpg",
+    "fit": true,
+    "base": {
+     "door": 0.82085,
+     "quarter": 0.68352,
+     "whole": 0.80542
+    },
+    "segmented": {
+     "door": 0.9185,
+     "quarter": 0.60833,
+     "whole": 0.87661
+    }
+   },
+   {
+    "photo": "bm24-008.jpg",
+    "fit": true,
+    "base": {
+     "door": 0.72061,
+     "quarter": 0.46831,
+     "whole": 0.70765
+    },
+    "segmented": {
+     "door": 0.85461,
+     "quarter": 0.89988,
+     "whole": 0.86372
+    }
+   },
+   {
+    "photo": "bm24-010.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.60671,
+     "quarter": 0.54078,
+     "whole": 0.60155
+    },
+    "segmented": {
+     "door": 0.72836,
+     "quarter": 0.76492,
+     "whole": 0.73534
+    }
+   },
+   {
+    "photo": "bm24-011.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.85922,
+     "quarter": 0.35128,
+     "whole": 0.8276
+    },
+    "segmented": {
+     "door": 0.74495,
+     "quarter": 0.3258,
+     "whole": 0.68938
+    }
+   },
+   {
+    "photo": "bm24-005.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.75082,
+     "quarter": 0.81271,
+     "whole": 0.75726
+    },
+    "segmented": {
+     "door": 0.87204,
+     "quarter": 0.6329,
+     "whole": 0.84275
+    }
+   },
+   {
+    "photo": "avpress3-009.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.83627,
+     "quarter": 0.37273,
+     "whole": 0.78563
+    },
+    "segmented": {
+     "door": 0.76471,
+     "quarter": 0.50306,
+     "whole": 0.72969
+    }
+   },
+   {
+    "photo": "bm24-012.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.81206,
+     "quarter": 0.62088,
+     "whole": 0.77484
+    },
+    "segmented": {
+     "door": 0.84,
+     "quarter": 0.729,
+     "whole": 0.81486
+    }
+   },
+   {
+    "photo": "avpress2-009.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.80686,
+     "quarter": 0.24731,
+     "whole": 0.77428
+    },
+    "segmented": {
+     "door": 0.92045,
+     "quarter": 0.55176,
+     "whole": 0.86877
+    }
+   },
+   {
+    "photo": "dubai25-003.jpg",
+    "fit": false,
+    "base": {
+     "door": 0.69221,
+     "quarter": 0.57906,
+     "whole": 0.67563
+    },
+    "segmented": {
+     "door": 0.88028,
+     "quarter": 0.77521,
+     "whole": 0.86364
+    }
+   }
+  ]
+ }
+]

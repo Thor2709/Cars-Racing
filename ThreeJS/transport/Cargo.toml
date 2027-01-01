@@ -1,0 +1,27 @@
+[package]
+name = "trackpack"
+edition = "2024"
+version = "0.1.0"
+publish = false
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[features]
+default = ["photographs", "geometry"]
+photographs = ["dep:lepton_jpeg"]
+geometry = ["dep:lzma-rust2"]
+zstd = ["dep:ruzstd"]
+
+[dependencies]
+lepton_jpeg = { version = "=0.5.9", optional = true }
+lzma-rust2 = { version = "=0.27.0", default-features = false, features = ["std"], optional = true }
+ruzstd = { version = "=0.9.1", default-features = false, features = ["std"], optional = true }
+
+[profile.release]
+panic = "abort"
+lto = "thin"
+strip = "symbols"
+codegen-units = 1
+opt-level = 3
+incremental = false

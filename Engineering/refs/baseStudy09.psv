@@ -1,0 +1,13 @@
+pavingDb0 https://api.openalex.org/works?search=asphalt%20pavement%20water%20film%20thickness%20empirical%20drainage%20surface%20texture&per_page=8&select=id,title,doi,open_access,publication_year
+pavingDb1 https://api.openalex.org/works?search=tire%20pavement%20friction%20water%20film%20tread%20depth%20braking%20texture&per_page=8&select=id,title,doi,open_access,publication_year
+pavingDb2 https://api.openalex.org/works?search=auto%20racing%20track%20rubber%20deposition%20race%20circuit%20wet%20asphalt%20grip&per_page=8&select=id,title,doi,open_access,publication_year
+pavingDb3 https://api.openalex.org/works?search=asphalt%20pavement%20thermal%20conductivity%20density%20heat%20capacity%20field%20measurements&per_page=8&select=id,title,doi,open_access,publication_year
+pavingDb4 https://api.openalex.org/works?search=automotive%20tyre%20wear%20emission%20mass%20energy%20dissipation%20braking&per_page=8&select=id,title,doi,open_access,publication_year
+pavingDb5 https://api.openalex.org/works?search=tyre%20spray%20water%20film%20drainage%20wheel%20road%20vehicle&per_page=8&select=id,title,doi,open_access,publication_year
+pavingDb6 https://api.openalex.org/works?search=tire%20test%20data%20force%20slip%20angle%20experimental%20passenger%20tyre%20datasets&per_page=8&select=id,title,doi,open_access,publication_year
+pavingLib0 https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=12&query=asphalt%20pavement%20water%20film%20thickness%20empirical%20drainage%20surface%20texture%20OPEN_ACCESS%3Ay
+pavingLib1 https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=12&query=tire%20pavement%20friction%20water%20film%20tread%20depth%20braking%20texture%20OPEN_ACCESS%3Ay
+pavingLib2 https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=12&query=auto%20racing%20track%20rubber%20deposition%20race%20circuit%20wet%20asphalt%20grip%20OPEN_ACCESS%3Ay
+pavingLib3 https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=12&query=asphalt%20pavement%20thermal%20conductivity%20density%20heat%20capacity%20field%20measurements%20OPEN_ACCESS%3Ay
+pavingLib4 https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=12&query=automotive%20tyre%20wear%20emission%20mass%20energy%20dissipation%20braking%20OPEN_ACCESS%3Ay
+pavingLib5 https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&pageSize=12&query=tyre%20spray%20water%20film%20drainage%20wheel%20road%20vehicle%20OPEN_ACCESS%3Ay
