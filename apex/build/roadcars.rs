@@ -30,13 +30,15 @@ struct Variant {
     split: f32,
     final_drive: f32,
     governor: f32,
+    converter: bool,
     gears: &'static [f32],
     curve: &'static [(f32, f32)],
 }
 include!("packed/production.rs");
 const FILM_COUNT: usize = 8;
 const FLEET: usize = FILM_COUNT + FACTORY.len();
-const INTERLEAVED: [usize; FLEET] = [0, 8, 1, 9, 2, 10, 3, 11, 4, 12, 5, 13, 6, 14, 7];
+// Keep the two catalogues independent of grid size. A mixed race
+// alternates from the selected entry and wraps inside each group.
 static mut MIXED: bool = false;
 #[no_mangle]
 pub unsafe extern "C" fn use_mixed(yes: i32) {
@@ -47,19 +49,15 @@ pub unsafe extern "C" fn grid_id(pick: usize, slot: usize) -> usize {
     lineup(pick % FLEET, slot % 8, MIXED)
 }
 fn lineup(pick: usize, slot: usize, mix: bool) -> usize {
-    if mix {
-        let start = if pick < 8 {
-            pick * 2
-        } else {
-            (pick - 8) * 2 + 1
-        };
-        INTERLEAVED[(start + slot) % FLEET]
-    } else if pick < 8 {
-        (pick + slot) % 8
-    } else if slot == 7 {
-        5 // Sally guest entry on the seven-car production grid
+    let road = pick >= FILM_COUNT;
+    let start = if road { pick - FILM_COUNT } else { pick };
+    let same = !mix || slot % 2 == 0;
+    let offset = if mix { slot / 2 } else { slot };
+    let next = start + offset + usize::from(!same && road);
+    if same == road {
+        FILM_COUNT + next % FACTORY.len()
     } else {
-        8 + (pick - 8 + slot) % FACTORY.len()
+        next % FILM_COUNT
     }
 }
 fn factory(id: usize) -> Option<&'static Variant> {
@@ -151,7 +149,17 @@ impl Shaft {
         // overspeed sends additional torque to the front differential.
         if v.split > 0. {
             let base = v.split - (s.ax * v.h_cg / (9.81 * rig[0])).clamp(-0.12, 0.19);
-            let target = (base + 1.41 * (r - f) / s.v.max(4.)).clamp(0.14, 0.67);
+            let slip = (r - f) / s.v.max(4.);
+            let target = if v.split > 0.75 {
+                // Front-driven P2. Reduce front share under power or when
+                // the front wheels spin faster, modelling the rear coupling.
+                (base - 0.166 * gas + 1.71 * slip).clamp(0.5, 1.)
+            } else {
+                (base + 1.41 * slip).clamp(0.14, 0.67)
+            };
+            if self.rpm == 0. {
+                self.front = v.split;
+            }
             self.front += clamp(target - self.front, DT * 6.);
         } else {
             self.front = 0.
@@ -170,7 +178,7 @@ impl Shaft {
         let driven = selector * v.gears[gear];
         // Choose the next gear where tractive effort crosses over, subject
         // to the rev limit. Use separate up/down thresholds for hysteresis.
-        let lift = if top >= 7 {
+        let lift = if v.converter {
             (1. - gas) * v.upshift * 0.29
         } else {
             0.
@@ -221,7 +229,7 @@ impl Shaft {
         if v.lag > 0. {
             let fill = gas * ((self.rpm - v.idle) / (v.onset - v.idle)).clamp(0., 1.);
             if shift_up {
-                self.boost *= if top >= 7 { 0.93 } else { 0.69 };
+                self.boost *= if v.converter { 0.93 } else { 0.69 };
             }
             self.boost += (fill - self.boost) * DT
                 / (DT
@@ -237,7 +245,7 @@ impl Shaft {
         } else {
             0.
         };
-        let converter = top >= 7;
+        let converter = v.converter;
         let cut = if d.shift <= 0. {
             1.
         } else {
@@ -293,6 +301,10 @@ mod road_car_tests {
                 for i in 0..8 {
                     let m = lineup(picked, i, mixed);
                     assert!(!used[m]);
+                    assert_eq!(
+                        m >= FILM_COUNT,
+                        (picked >= FILM_COUNT) ^ (mixed && i % 2 != 0)
+                    );
                     used[m] = true;
                 }
             }

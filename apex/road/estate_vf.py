@@ -474,13 +474,8 @@ class VF(Estate):
    self.box('Dash',[2527,687,718*s],[1749,408,84],28)
    self.box('Leather',[3888,678,698*s],[1207,542,119],36)
    self.box('Gloss',[2724,710,s*656],[1049,83,104],26)
-  ctr=P(2041,845,377);normal=unit(P(1.,.364,0))
-  self.rod('Gloss',ctr-201*normal,ctr,41.,17)
-  _,e,f=normal_frame(normal)
-  a=np.linspace(0.,pi*2.,73)
-  self.tube('Leather',ctr+177.*(np.cos(a[:,None])*e+np.sin(a[:,None])*f),18.6,11,True,normal)
-  for vec in [e,-e,-f]:self.rod('Leather',ctr,ctr+170*vec,22.,12)
-  self.ball('Leather',ctr,[74,147,181],20,12,pow=.68)
+  from estate_controls import fit as install_controls
+  install_controls(self)
   self.ball('Gloss',[2325,1266,0],[85,72,268],17,9,pow=.55)
   self.rod('Gloss',[2325,1276,0],[2247,1351,0],13.,8)
 if __name__=='__main__':

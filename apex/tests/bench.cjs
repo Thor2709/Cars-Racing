@@ -31,7 +31,7 @@ function go(c){
  const front=(d[16]+d[17])/sum;
  assert(Math.abs(front-c.front/100)<.003,'stationary load split');
  assert(Math.abs(sum/9.81-c.weight)<3,'static mass');
- assert.equal(w.catalogue_len(),15);
+ assert.equal(w.catalogue_len(),8+cars.length);
  let max=0,peak=0,hp=0,prevGear=1,t60,t100,t160,quarter,step100;
  const gearEvents=[];
  const time=process.env.SHORT?24:153;
@@ -68,4 +68,4 @@ function go(c){
  raw.push(measurements);
 }
 for(const c of cars)if(process.argv.length<3||process.argv.includes(String(c.id)))go(c);
-if(!process.env.SHORT&&raw.length===7)fs.writeFileSync('../docs/Bench.json',JSON.stringify(raw,null,2)+'\n');
+if(!process.env.SHORT&&raw.length===cars.length)fs.writeFileSync('../docs/Bench.json',JSON.stringify(raw,null,2)+'\n');

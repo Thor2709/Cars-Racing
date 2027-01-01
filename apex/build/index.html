@@ -3,7 +3,7 @@
   <meta charset="utf-8" /><meta
     name="viewport"
     content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"
-  /><link rel="icon" href="data:," /><title>Zandvoort · Apex Run</title>
+  /><link rel="icon" href="data:," /><meta name="apex-checkpoint" content="06 G" /><title>Zandvoort · Apex Run 06 G</title>
   <style>
     @font-face {
       font-family: Race;
@@ -683,6 +683,12 @@
       .card span{font-size:11px}
       #viewer .bar.top>div{gap:4px}
       #viewer button{min-height:28px;font-size:13px;padding:5px 8px}
+    }
+    @media(max-width:740px){
+      #groups{gap:clamp(4px,1.55vw,11px)}
+      #groups button,#mixed{font-size:clamp(10px,3.05vw,13px)}
+      #groups #switch{display:none}
+      #mixed{padding:5px 7px;white-space:nowrap}
     }
     @media(max-height:680px) and (max-aspect-ratio:1/1){
       footer{bottom:2.5%}#cars{margin-top:6px}

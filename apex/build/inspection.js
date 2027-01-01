@@ -16,10 +16,12 @@ const detail=[
  [.15,.692,-1.97,.367,.268,3.63],
  [.796,.534,-.83,1.337,.124,3.28],
  [.713,.691,1.395,2.157,.279,3.87],
- [.643,.673,-2.21,.546,.171,3.57]
+ [.643,.673,-2.21,.546,.171,3.57],
+ [.509,.607,-2.148,.45,.148,3.01],
+ [.646,.652,-2.039,.51,.16,3.35]
 ];
-const heights=[.712,1.03,1.26,.844,.772,.705,.803,.918,.663,.681,.733,.73,.684,.681,.743];
-const orbit=[8.57,8.28,9.58,9.01,8.47,8.16,8.6,8.97,8.32,8.01,8.52,9.08,8.18,8.65,9.33];
+const heights=[.712,1.03,1.26,.844,.772,.705,.803,.918,.663,.681,.733,.73,.684,.681,.743,.754,.764];
+const orbit=[8.57,8.28,9.58,9.01,8.47,8.16,8.6,8.97,8.32,8.01,8.52,9.08,8.18,8.65,9.33,9.04,9.36];
 export function inspection(refresh,switchTo,remember=()=>{}){
  const s={wear:0,open:false,hidden:false,drag:false,lid:0,travel:0,wardrobe:0,expression:0,demo:0,lights:-1,preset:0,angle:.73,elevation:.116,zoom:1,target:new T.Vector3(),id:0};
  const pointers=new Map();
@@ -141,4 +143,3 @@ export function inspection(refresh,switchTo,remember=()=>{}){
  for(let key of ['pointerup','pointercancel','lostpointercapture'])addEventListener(key,release);
  return s;
 }
-

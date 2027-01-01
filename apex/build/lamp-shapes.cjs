@@ -1,4 +1,4 @@
-// Measure the light sources on the seven real car GLBs. All input geometry is
+// Measure the light sources on the road car GLBs. All input geometry is
 // read after body, lens and end-panel fitting. Output dimensions are mm.
 // A centre and half vector describe each piece of a bent light guide.
 const fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
@@ -89,7 +89,7 @@ function fit(id,file){
 }
 function measure(folder){
  const rows=[];
- for(let i=8;i<15;++i)rows.push(fit(i,path.join(folder,i+'.glb')));
+ for(let i=8;i<8+require('./production.json').length;++i)rows.push(fit(i,path.join(folder,i+'.glb')));
  return rows;
 }
 if(require.main===module){

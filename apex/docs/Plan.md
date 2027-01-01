@@ -1,12 +1,20 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 07:00 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 07:29 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
-[Checkpoint 05](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 15 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
+[Checkpoint 06 G](https://apex-run-zandvoort.givingsun2048.chatgpt.site) has 17 cars, seven opponents, one to 72 laps and four lighting choices. **Settings → Race → Time of day** or **T** switches between midday, sunset, night and dawn. On the starting grid, **N** opens the sky viewer. The numbered releases are preserved on [GitHub](https://github.com/Thor2709/Cars-Racing/releases). The link to the private site is also in the Drive report.
 
-## Current work for 06
+## Next priority · Driving physics
+
+- [ ] Audit the 06 G Rust forces, units, integration, aids and telemetry against published models and available vehicle data. Keep the evidence, assumptions and test conditions.
+- [ ] Run identical tests before and after. Start with tyres, tarmac, combined slip, load sensitivity, temperature, surface texture, kerbs, grip changes and very low speeds.
+- [ ] Validate brake balance, ABS, transients and stopping. Check pitch, roll, wheel loads, dampers, bumps, airborne recovery and road banking.
+- [ ] Review speed-dependent drag, balance, lift and ride-height response. Recheck acceleration, steering, yaw, two-axle traction, driving without assistance, AI and all 17 grids before publishing.
+- [ ] Keep the archive for 06 G intact. Compare the next revision against this fixed reference.
+
+## Released in 06 G and continuing work
 
 - [x] [Scheivlak and Masters](Scheivlak06.md) · Five ground profiles and the view out to sea, evaluated with 20 pairs of game captures.
 
@@ -32,7 +40,8 @@ Updated 1 January 2027 at 07:00 UTC. The milestones below can be checked indepen
 - [x] Rework the 930 nose, wheels and side trim. Check both exports against earlier and additional photo angles. [Measurements and limitations](Type930Front.md)
 - [x] [Rebuild the 944 pop-up headlights](Type951.md) and inspect both exported meshes through the lift.
 - [x] Complete the latest set of bodywork studies on all nine production cars. Check both exports against the vetted photographs and retain open findings in each study.
-- [ ] Complete Volvo and Holden systems, integration, engine and sound work. Continue the photographic review of the circuit inside and outside the fences. Revisit unresolved vehicle details in the individual study reports.
+- [x] Integrate the two wagons with the selector, garage, 4K catalogue, telemetry and mixed races.
+- [ ] Refine Volvo and Holden systems, engine and sound work. Continue the photographic review of the circuit inside and outside the fences. Revisit unresolved vehicle details in the individual study reports.
 - [ ] Deliver one compact comparison per subject every half hour during active work. Recheck Drive for instructions, update GitHub and put the full verified Three.js ZIP set in Drive at each numbered checkpoint.
 
 The dated entries below preserve the requests as they arrived. Later results supersede earlier targets.
@@ -215,8 +224,8 @@ For each interval use one comparison image where practical. For every car touche
 - [x] Refit the seven road cars’ reflected lighting to the physical lens panels and check the emitter transforms, vehicle switches and 944 pod interlock. Record where a full independent photographic check remains necessary.
 - [x] Assemble a new high-quality reference library. Check source, variant, camera, resolution and which surfaces are visible. Keep the originals separate from game distribution. Exclude toys, early concept designs and unrelated trim. Use only approved members of the new collection for future visual fit decisions.
 - [ ] Collect both profiles, front, rear, four corners, roof, underbody, cabin and opening panels for each vehicle. Record each lamp, seal, badge, graphic, vent, wheel, tyre, speaker, pipe, reflector, fastener and engine detail where visible. Fit cameras and measure landmarks, outline errors and visible parts. Audit every model before another body revision. Repeat with held-out views. A missing view is an open question.
-- [ ] Add Volvo V70 R P2 in very dark blue. Verify year, market, factory colour, AWD system, gearbox, suspension and running mass. Resolve early versus facelift differences.
-- [ ] Add Holden Commodore VF SS V Redline Sportwagon in Red Hot. Confirm series, motor, rear equipment and brakes using an actual Redline wagon. Distinguish the 6.0-litre VF and 6.2-litre VF II before fixing the specification.
+- [x] Add Volvo V70 R P2 in very dark blue. Verify year, market, factory colour, AWD system, gearbox, suspension and running mass. Resolve early versus facelift differences.
+- [x] Add Holden Commodore VF SS V Redline Sportwagon in Red Hot. Confirm series, motor, rear equipment and brakes using an actual Redline wagon. Distinguish the 6.0-litre VF and 6.2-litre VF II before fixing the specification.
 - [ ] Research engine layouts and reference audio for all seventeen vehicles. Tie ignition events to crank angle, firing order, throttle and engine load. Resolve induction, catalysts, manifolds, exhaust and pipe delay where supported. Verify RPM, spectral character, engine braking, gear shifts, tyre speed, scrub, slip, surface and load against usable samples. Restrict redistribution to recordings with appropriate rights. Document inferred parts and sound where no real engine exists.
 - [ ] Model engine bays with openable front or rear covers, pivots, latches, internals visible from outside, moving auxiliaries and inspection cameras. Check collisions and synchronize motion with the simulation. Do not claim exact audio or geometry without a comparison.
 - [ ] Retain the existing driving, track, storage, site expiry, stop-file, checkpoint, archive and compression requirements. Continue the full-resolution check and final 05 release tests.
@@ -421,3 +430,12 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 - [x] Check the live version on request. Prepare all 17 cars outside the active build and run the new powertrain and grid tests.
 - [ ] Bring the live private site to the latest tested build now. Preserve every upfront download, check three lossless passes, the Volvo and Holden, browser controls and all four skies. Put the link and entire verified Three.js ZIP in Drive and update GitHub.
 - [ ] Continue the photographic circuit work at Turns 10–14, including the shoreline and marsh. Resume the outstanding vehicle, engine, driving, camera and sound work.
+
+#### 1 January 2027 · 07:24 UTC · Interim 06 G is live
+
+- [x] Release the current build before waiting for more art. Keep the same private address, confirm visibility and record the build label.
+- [ ] Match the automatic Volvo launch to the period data, test the new cabins, finish the remaining track comparisons, continue sound research, and ship the full archive with verified links.
+
+#### 1 January 2027 · 07:29 UTC · Owner requests a full vehicle-dynamics review
+
+- [ ] Collect research and make the tyre and tarmac, suspension, braking and aero comparisons reproducible. Release validated improvements with specific before-and-after measurements.

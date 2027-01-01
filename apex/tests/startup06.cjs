@@ -97,11 +97,14 @@ const server=http.createServer((req,res)=>{
        assert.deepEqual(later,[]);assert.deepEqual(issues,[]);
     };
     result.standard=[];result.original=[];
-    for(let id=0;id<plans.length;id++){
+    const smoke=process.argv.includes('--smoke');
+    const order=smoke?[15,16]:plans.map((v,i)=>i);
+    for(const id of order){
        await p.evaluate(async id=>{review.select(id);await review.garageManager.ready(id);review.position();},id);
        await until(()=>!!review.fleet[review.chosen]&&document.getElementById("progress").hidden);
        assert.equal(await p.evaluate(()=>review.chosen),id);
        result.standard.push(id);
+       if(smoke){noRequests();console.log('Wagon loaded',id);continue;}
        await p.evaluate(()=>document.getElementById('quality').click());
        await until(()=>review.garageManager.master===review.chosen||document.querySelector('#quality').textContent.includes('Retry'));
        const [master,why]=await p.evaluate(()=>[review.garageManager.master,document.getElementById('quality').title]);
@@ -140,7 +143,7 @@ const server=http.createServer((req,res)=>{
     result.requests_after_garage=later.length;
     const data=JSON.stringify(result,null,1)+'\n';
     console.log('Upfront test passed',result.race, 'requests after ready',later.length);
-    fs.writeFileSync(path.join(folder,'startup06.json'),data);
-    if(process.argv.includes('--save'))fs.writeFileSync(path.join(root,'docs/Startup06Check.json'),data);
+    fs.writeFileSync(path.join(folder,smoke?'smoke.json':'startup06.json'),data);
+    if(!smoke&&process.argv.includes('--save'))fs.writeFileSync(path.join(root,'docs/Startup06Check.json'),data);
  }finally{await b.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});

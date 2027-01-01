@@ -167,9 +167,9 @@ async function run() {
       el.setAttribute("aria-pressed", i === chosen),
     );
     Array.from($("cars").children).forEach(
-      (el, i) => (el.hidden = i >> 2 !== chosen >> 2),
+      (el, i) => (el.hidden = group.groupId(i) !== group.groupId(chosen)),
     );
-    $("switch").title="Next group · "+["Racers","Classics","Modern","Tuners"][chosen>>2];
+    $("switch").title="Next group · "+group.next(chosen)[0];
     w.reset(L);
     state[0][0] = -40;
     state[0][1] = -2.13;
@@ -558,7 +558,7 @@ async function run() {
     };
     btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=()=>keys[btn.dataset.k]=0;
   }
-  $("switch").onclick = () => select((((chosen>>2)+1)%4)*4);
+  $("switch").onclick = () => select(group.next(chosen)[1]);
   select(0);
   function controller(){
     const pad=gamepad(prefs,padState,key=>{

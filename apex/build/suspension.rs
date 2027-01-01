@@ -24,7 +24,7 @@ const fn arm(a: f32, g: f32, c: f32, r: f32, h: f32, z: f32) -> Axle {
     }
 }
 const BEAM: Axle = arm(0., 0., 0., 0., 0., 0.);
-const UPRIGHTS: [[Axle; 2]; 7] = [
+const UPRIGHTS: [[Axle; 2]; FACTORY.len()] = [
     // 944 and 930. Strut front, semi-trailing rear.
     [
         arm(0.55, 0.34, 3.5, 0.415, 0.004, 0.084),
@@ -49,6 +49,16 @@ const UPRIGHTS: [[Axle; 2]; 7] = [
     [
         arm(0.37, 0.51, 7.0, 0.482, 0.004, 0.085),
         arm(1.43, 0.51, 0., 0.53, 0.008, 0.127),
+    ],
+    // P2 R strut and multilink, with nominal R camber settings.
+    [
+        arm(0.30, 0.34, 4.0, 0.414, 0.003, 0.090),
+        arm(0.30, 0.53, 0., 0.51, 0.007, 0.121),
+    ],
+    // VF II FE3. Strut and independent rear, provisional gains.
+    [
+        arm(0.67, 0.38, 6.9, 0.459, 0.007, 0.082),
+        arm(1.09, 0.56, 0., 0.55, 0.009, 0.126),
     ],
 ];
 

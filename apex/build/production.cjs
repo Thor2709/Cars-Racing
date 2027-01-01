@@ -10,19 +10,23 @@ const f=n=>{
 const field={
  mass:'weight',balance:c=>c.front/100,cd_area:'cdA',aero_f:'fDown',aero_r:'rDown',
  h_cg:'cgHeight',freq_f:'freqF',freq_r:'freqR',friction:'grip',long_ratio:'traction',roll:'rolling',
- kw:'kW',rated:'powerRPM',peak:'torqueNm',onset:'peakFrom',idle:'idle',launch:'launch',
+ // Nominal kW and Nm are independently rounded in the V70 R table.
+ kw:c=>Math.min(c.kW,c.torqueNm*c.powerRPM*Math.PI/30000),rated:'powerRPM',peak:'torqueNm',onset:'peakFrom',idle:'idle',launch:'launch',
  upshift:'shift',cut:'limiter',duration:'shiftTime',eff:'eff',lag:'lag',unboosted_loss:'turboLoss',
- coast:'coast',split:'nominalSplit',final_drive:'finalDrive',governor:c=>c.id===14?c.topKmh/3.6:0,
+ coast:'coast',split:'nominalSplit',final_drive:'finalDrive',governor:c=>c.id>=14?c.topKmh/3.6:0,
 };
 const values=cars.map((c,i)=>{
  check.equal(c.id,i+8);check(c.front>20&&c.front<75);
  check(c.gears.every((g,i,a)=>g>0&&(!i||g<a[i-1])));
  check(c.torqueSamples.every(([r,t],i,a)=>t>=0&&t<=c.torqueNm&&(!i||r>a[i-1][0])));
  const maxPower=c.torqueSamples.reduce((a,[r,t])=>Math.max(a,r*t*Math.PI/30000),0);
- check(Math.abs(maxPower-c.kW)<.001);
+ check(Math.abs(maxPower-c.kW)<(c.id===15?.09:.001));
+ check(Math.abs(maxPower-field.kw(c))<.001);
+ check.equal(typeof c.converter,'boolean');
  check(c.torqueSamples.some(([r,t])=>r===c.peakFrom&&Math.abs(t-c.torqueNm)<.01));
  check(c.launch<c.shift&&c.shift<c.limiter&&c.limiter>c.powerRPM);
  let s=Object.entries(field).map(([name,key])=>name+': '+f(typeof key==='function'?key(c):c[key]));
+ s.push('converter: '+c.converter);
  s.push('gears: &['+c.gears.map(f).join(', ')+']');
  s.push('curve: &['+c.torqueSamples.map(p=>'('+p.map(f).join(', ')+')').join(', ')+']');
  return '    Variant { // '+c.make+' '+c.name+' • '+c.model+'\n        '+s.join(',\n        ')+',\n    },';

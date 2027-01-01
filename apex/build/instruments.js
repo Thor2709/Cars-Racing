@@ -16,19 +16,23 @@ const info=[
  "Early V540 specification. The period engine outputs and kerb weight are estimates for this variant.",
  "The original 4.3-litre V8 with the manual six-speed gearbox and optional 19-inch wheels.",
  "The current standard Vantage uses the updated 680 PS rating. The earlier launch car was rated at 665 PS.",
- "Short-wheelbase G11 with the M Sport package. DIN weight is shown. The equivalent EU value is 1,900 kg."
+ "Short-wheelbase G11 with the M Sport package. DIN weight is shown. The equivalent EU value is 1,900 kg.",
+ "Magic Blue V70 R with the five-speed automatic and 350 Nm turbo five. The listed mass is Volvo’s minimum across the range.",
+ "The Australian VF Series II Commodore SS V Redline Sportwagon uses a 6.2-litre LS3 and a six-speed automatic."
 ];
-const ordinals=["Tuners","Racers","Classics","Modern"];
+const categories=[["Tuners",0],["Racers",4],["Classics",8],["Modern",12],["Wagons",15]];
+const groupId=id=>categories.findLastIndex(([,first])=>first<=id);
+const next=id=>categories[(groupId(id)+1)%categories.length];
 export function instruments(w,getId,select,menu){
  const dialog=$("dataSheet"),slider=$("revs"),groups=$("groups");
- const tabs=ordinals.map((label,i)=>{
+ const tabs=categories.map(([label,first])=>{
     const b=document.createElement("button");
     b.textContent=label;
-    b.onclick=()=>select(4*i);groups.insertBefore(b,$("switch"));
+    b.onclick=()=>select(first);groups.insertBefore(b,$("switch"));
     return b;
  });
  function selected(id){
-    tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===(id>>2))));
+    tabs.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===groupId(id))));
     $("dataButton").title="View "+specs[id][0]+" specifications · D";
     if(dialog.open)populate();
  }
@@ -141,5 +145,5 @@ export function instruments(w,getId,select,menu){
       e.preventDefault();select(getId()+(e.code==="ArrowRight"?1:-1));
    }
  });
- return {show,close,selected,get open(){return dialog.open}};
+ return {show,close,selected,groupId,next,get open(){return dialog.open}};
 }

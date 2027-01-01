@@ -2,15 +2,17 @@
 
 Drive a surveyed reconstruction of Circuit Zandvoort in a browser. Three.js draws the track, vehicles and lighting. A Rust/WebAssembly simulation runs the race at 120 fixed steps per second.
 
-![Race-week paddock seen from the infield](apex/media/track/01-paddock.jpg)
+![Evening at Scheivlak](apex/media/track/06/dunes/scgold-g.jpg)
 
 ## Play
 
-The 05 build updates the seven road cars, compresses the game assets losslessly and corrects the map on small screens. [Eight new film comparisons](apex/docs/FilmAngles.json) and [seven road-car comparisons](apex/docs/AngleReview.json) show where the meshes fit and where they still differ.
+Checkpoint **06 G** has 17 cars, including two new wagons. The web build fetches all models, circuit data and sky imagery before you can drive. Allow about **236 MB** on a cold start. Press **T** to change lighting, or **N** on the grid to open Sky. [See the tests and remaining work](apex/docs/Development.md).
 
-**In development for 06** · [Scheivlak and Masters](apex/docs/Scheivlak06.md) · [One download phase](apex/docs/Startup06.md) · [Turn 9 shoulders](apex/docs/TurnNine06.md) · [Slotemaker and the crest](apex/docs/Crest06.md) · [Banking and verge hardware](apex/docs/Bowl06.md) · [Gerlach and Hugenholtz](apex/docs/Bank06.md) · [Lighting around the lap](apex/docs/Skylight06.md) · [Starting straight and Tarzan](apex/docs/Straight06.md) · [Current Vantage](apex/docs/AM6.md) · [2005 V8 Vantage](apex/docs/VH43.md) · [1977 V8 Vantage](apex/docs/V540.md) · [DB5 body and lighting](apex/docs/DB5.md) · [944 rear and European lighting](apex/docs/Type951Tail.md) · [944 lamp motion and front panels](apex/docs/Type951.md) · [930 front, wheels and sides](apex/docs/Type930Front.md) · [930 rear and reflector](apex/docs/Type930.md) · [Holden SS V Redline wagon](apex/docs/VFBody.md) · [Volvo V70 R models](apex/docs/P2Body.md) · [BMW optics](apex/docs/BMWOptics.md) · [Traffic tests](apex/docs/Traffic.md) · [Earlier and revised drivers](apex/media/race/06/README.md) · [Film car studies](apex/docs/Development.md) · [Remaining work](apex/docs/Plan.md)
+[Illustrated review with 51 paired car views and nine circuit comparisons](apex/media/updates/Apex-Run-06-G.pdf) · [All 17 cars](apex/media/updates/Apex-Run-17-cars.jpg) · [Full browser test](apex/docs/Full06.json)
 
-**[Get the complete fifth checkpoint](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-05)**. Choose **Source code (zip)** and open `ThreeJS/play.html` after extraction. Keep `vehicles.js` in the same folder. Use the repository's [main branch](https://github.com/Thor2709/Cars-Racing/tree/main) to review the working files, tests and car studies.
+**Inside 06 G** · [Scheivlak and Masters](apex/docs/Scheivlak06.md) · [One download phase](apex/docs/Startup06.md) · [Turn 9 shoulders](apex/docs/TurnNine06.md) · [Slotemaker and the crest](apex/docs/Crest06.md) · [Banking and verge hardware](apex/docs/Bowl06.md) · [Gerlach and Hugenholtz](apex/docs/Bank06.md) · [Lighting around the lap](apex/docs/Skylight06.md) · [Starting straight and Tarzan](apex/docs/Straight06.md) · [Current Vantage](apex/docs/AM6.md) · [2005 V8 Vantage](apex/docs/VH43.md) · [1977 V8 Vantage](apex/docs/V540.md) · [DB5 body and lighting](apex/docs/DB5.md) · [944 rear and European lighting](apex/docs/Type951Tail.md) · [944 lamp motion and front panels](apex/docs/Type951.md) · [930 front, wheels and sides](apex/docs/Type930Front.md) · [930 rear and reflector](apex/docs/Type930.md) · [Holden SS V Redline wagon](apex/docs/VFBody.md) · [Volvo V70 R models](apex/docs/P2Body.md) · [BMW optics](apex/docs/BMWOptics.md) · [Traffic tests](apex/docs/Traffic.md) · [Earlier and revised drivers](apex/media/race/06/README.md) · [Film car studies](apex/docs/Development.md) · [Remaining work](apex/docs/Plan.md)
+
+**[Get the preceding checkpoint 05](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-05)**. Choose **Source code (zip)** and open `ThreeJS/play.html` after extraction. Keep `vehicles.js` in the same folder. Use the repository's [main branch](https://github.com/Thor2709/Cars-Racing/tree/main) to review the working files, tests and car studies.
 
 ![BMW 730d xDrive at dawn during an eight-car race](apex/media/race/04/bmw-dawn.jpg)
 
@@ -22,7 +24,7 @@ cargo build --manifest-path transport/Cargo.toml --locked --release
 node bundle.cjs
 ```
 
-Keep the generated `play.html` and `vehicles.js` together and open `play.html` in a local browser. The pair includes textures, 15 race models, track and WebAssembly module. No runtime CDN, account or server is required for this edition. Select a car, open **Inspect car** or start a race. Open **?** in the game for controls. For a sharper inspection use **Load 4K** with the files from `apex/cars/output` or `apex/road/output`. On the hosted version **Load 4K** downloads just the full model for the selected car.
+Keep the generated `play.html` and `vehicles.js` together and open `play.html` in a local browser. The pair includes textures, 17 race models, track and WebAssembly module. No runtime CDN, account or server is required for this edition. Select a car, open **Inspect car** or start a race. Open **?** in the game for controls. For a sharper inspection use **Load 4K** with the files from `apex/cars/output` or `apex/road/output`. On the hosted version **Load 4K** decodes the selected car from the data fetched at startup.
 
 To generate a static web directory, run `node site.cjs dist` from the same folder and serve `dist` over HTTP. To recompile the simulator, install Rust stable and run the following in `apex/build`.
 
@@ -35,7 +37,7 @@ The build includes a precompiled lossless WebAssembly decoder. Rebuild that file
 
 ## Driving and race setup
 
-Pick from Tuners, Racers, Classics or Modern. **Specs** shows the selected car, including estimated fields and an interactive torque curve for the seven production cars. Choose a class or mixed field, one to 72 laps and the opponent pace. Select **Start race** or **Spectate**. The race has one player slot and seven AI opponents. Taking manual control never changes the race format.
+Pick from Tuners, Racers, Classics, Modern or Wagons. **Specs** shows the selected car, including estimated fields and an interactive torque curve for the nine production cars. Choose a class or mixed field, one to 72 laps and the opponent pace. Select **Start race** or **Spectate**. The race has one player slot and seven AI opponents. Taking manual control never changes the race format.
 
 | Action | Keyboard | Standard controller |
 | --- | --- | --- |

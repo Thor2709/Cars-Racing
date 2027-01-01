@@ -294,3 +294,11 @@ The [1977 Vantage study](V540.md) has 62 comparisons from 18 cameras. Of 161 mea
 ### 1 January 2027 · 07:00 UTC · Five shoulder profiles, the coast and the site update request
 
 [Scheivlak and Masters](Scheivlak06.md) · 20 paired cameras and 27 comparisons. Five local kerb profiles improved on reserved strips. The 15-patch error fell to 15.13. The owner requested immediate release integration. The 17-car test build passed 22 Rust checks and needs further work on wagon calibration, packaging and gameplay before replacing live 05.
+
+### 1 January 2027 · 07:24 UTC · Interim 06 G is live
+
+Published the integrated 17-car game on the owner’s instruction. Logged site revision 7, 34 model transfers and 34 clean one-lap class and mixed races. Sent the site link and the first lineup image and began the requested illustrated change list.
+
+### 1 January 2027 · 07:29 UTC · Owner requests a full vehicle-dynamics review
+
+Verified 17 standard models and 17 full-detail models after disconnecting the browser. The 26-page illustrated progress report has 51 model comparisons and nine circuit pairs. Added the request for substantially improved driving, starting with tyres and tarmac.

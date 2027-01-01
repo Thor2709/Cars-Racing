@@ -370,36 +370,31 @@ class P2(Estate):
 
  def interior(self):
   # Estate cabin and luggage floor. The right-hand position is from the
-  # original dark car. None of the orange donor leather is transferred.
+  # early Volvo with light beige leather and the dark dashboard.
   self.box('Dash',[2759,366,0],[3170,110,1455],42)
   self.box('Well',[2340,505,0],[1245,171,229],41)
   self.box('Leather',[2455,659,0],[468,192,215],41)
   self.box('Suede',[3898,684,0],[1030,74,1265],24)
-  self.box('Leather',[3296,737,0],[182,566,1377],66,rot(2,-.235),2)
-  self.box('Leather',[3055,492,0],[491,129,1368],56)
+  self.box('Hide',[3296,737,0],[182,566,1377],66,rot(2,-.235),2)
+  self.box('Hide',[3055,492,0],[491,129,1368],56)
   self.ball('Dash',[1521,773,0],[483,219,1566],29,13,pow=.55)
   self.ball('Dash',[1661,866,386],[271,111,478],20,9,pow=.76)
   for s in (-1,1):
    for x,z in [(2185,401),(3130,423)]:
-    self.box('Leather',[x,463,z*s],[509,149,515],57,cuts=2)
-    self.ball('Suede',[x,530,z*s],[417,85,343],19,10,pow=.53)
+    self.box('Hide',[x,463,z*s],[509,149,515],57,cuts=2)
+    self.ball('Hide',[x,530,z*s],[417,85,343],19,10,pow=.53)
     p=P(x+191,795,z*s)
-    self.ball('Leather',p,[198,680,514],24,15,rot(2,-.234),.55)
-    self.ball('Suede',p+P(-76,15,0),[81,590,377],21,16,rot(2,-.234),.62)
+    self.ball('Hide',p,[198,680,514],24,15,rot(2,-.234),.55)
+    self.ball('Hide',p+P(-76,15,0),[81,590,377],21,16,rot(2,-.234),.62)
     for sign in (-1,1):
-     self.ball('Leather',p+P(-43,-50,sign*203),[194,517,133],19,11,rot(2,-.201),.64)
+     self.ball('Hide',p+P(-43,-50,sign*203),[194,517,133],19,11,rot(2,-.201),.64)
      self.rod('Steel',p+P(56,215,sign*65),p+P(105,437,sign*65),6.,10)
-    self.ball('Leather',p+P(93,345,0),[145,201,258],23,10,pow=.57)
+    self.ball('Hide',p+P(93,345,0),[145,201,258],23,10,pow=.57)
    self.box('Dash',[2443,687,718*s],[1749,408,84],28)
    self.box('Leather',[3763,678,698*s],[1207,542,119],36)
    self.box('Gloss',[2612,710,s*656],[1049,83,104],26)
-  ctr=P(1925,845,377);normal=unit(P(1.,.364,0))
-  self.rod('Gloss',ctr-201*normal,ctr,41.,17)
-  _,e,f=normal_frame(normal)
-  a=np.linspace(0.,pi*2.,73)
-  self.tube('Leather',ctr+177.*(np.cos(a[:,None])*e+np.sin(a[:,None])*f),18.6,11,True,normal)
-  for vec in [e,-e,-f]:self.rod('Leather',ctr,ctr+170*vec,22.,12)
-  self.ball('Leather',ctr,[74,147,181],20,12,pow=.68)
+  from estate_controls import fit as install_controls
+  install_controls(self)
   self.ball('Gloss',[2240,1219,0],[85,72,268],17,9,pow=.55)
   self.rod('Gloss',[2240,1238,0],[2122,1320,0],13.,8)
 if __name__=='__main__':

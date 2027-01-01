@@ -16,7 +16,8 @@ const transport=fs.existsSync(path.join(site,"transport.wasm.gz.bin"))?require("
 await require("../build/decode.cjs").ready;
 let total=0,full=0,base=0,original=0;
 const map=JSON.parse(load("masters/catalogue.json"));
-assert.equal(map.length,15);
+const roster=8+require('../build/production.json').length;
+assert.equal(map.length,roster);
 for(let [id,q] of map.entries()){
  const blocks=q.blocks.map(([ref,len])=>{
    const p=ref.split('?')[0],f=load(p);
@@ -47,7 +48,7 @@ for(let f of walk(site)){
     base+=size;
  }
 }
-assert.equal(std.size,15);
+assert.equal(std.size,roster);
 assert(total<255*1024**2);
 console.log("HOSTED_OK",JSON.stringify({bytes:total,standards:std.size,masters:map.length,assetBytes:base,masterTransferBytes:full,masterUncompressedBytes:original}));
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,5 +1,11 @@
 # All downloads before the garage
 
+**Released 06 G** · [All 17 cars in both modes](Full06.json) · [Performance](Bench06.json) · [Race tests](Laps06G.json)
+
+The 06 G run served 100 files totalling 235,616,619 bytes, with 97 payload checks. I withheld part of the Holden master. The garage waited for the final file and then opened. I disconnected the browser, tested the two detail levels on every car, selected four lighting presets, used Sky and ran a complete race. The browser requested no additional resources. Chromium emitted 16 early abort notifications during loading. The server completed all 100 transfers, the browser confirmed all 97 payloads and opened every model. This test used a local server with the exact directory sent to Sites.
+
+## Earlier 15-car run
+
 Workshop 06 F · 1 January 2027 · [Turn 9 study](TurnNine06.md) · [Packager](../build/site.cjs) · [Launcher](../build/initial.cjs) · [Browser check](../tests/startup06.cjs)
 
 The owner requested a single up-front download phase for every game asset. This supersedes earlier plans for fetching selected 4K models, staged grid downloads and optional sky transfers. The change applies across the web edition including future cars and sound files.

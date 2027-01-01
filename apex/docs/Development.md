@@ -1,13 +1,21 @@
 Warning: truncated output (original token count: 23992)
 Total output lines: 594
 
-# Development report · 31 December 2026
+# Development report · 1 January 2027
 
-## Development build 05 · 1 January, 07:00 UTC
+## Development build 06 G · 1 January, 07:29 UTC
 
-**Checkpoint 05 is live on the private ChatGPT Site.** It has 15 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
+**Checkpoint 06 G is live on the private ChatGPT Site.** It has 17 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
-**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [Sally](SallyStudy.md) · [Doc Hudson](DocStudy.md) · [The King](KingStudy.md) · [BMW](BMWStudy.md) · [Holden Sportwagon](VFBody.md) · [Volvo model](P2Body.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). These are separate development candidates for review.
+[26-page illustrated comparison](../media/updates/Apex-Run-06-G.pdf) · [All 17 cars](../media/updates/Apex-Run-17-cars.jpg) · [Full disconnected test](Full06.json) · [Storage tests](Transfer06G.json)
+
+### Released on 1 January · 07:21 UTC
+
+The loading page shows **APEX RUN · 06 G**. Select **Wagons** for the Volvo V70 R P2 and Holden VF II SS V Redline Sportwagon. This interim release includes the first 06 revisions of all eight film models, the nine road cars, the revised Rust drivers, the circuit through Scheivlak, Masters and Turn 9 and the new lighting. The site has a single download phase of **235.62 MB** on a cold start. This includes the 17 detailed models. Choosing one later still needs time for decoding and graphics memory.
+
+In the packaged game I verified 34 model transfers against their source files and disconnected Chromium after startup. I could select the wagons, cycle the lighting, use Sky and complete a mixed eight-car race. A separate simulation test completed all 272 entries in 34 one-lap races with zero reported contacts. The Volvo accelerated to 100 km/h in 6.56 s against a 7.7 s target. This needs work. The cabin prototypes and further bodywork, sound and circuit revisions are in development.
+
+**Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [Sally](SallyStudy.md) · [Doc Hudson](DocStudy.md) · [The King](KingStudy.md) · [BMW](BMWStudy.md) · [Holden Sportwagon](VFBody.md) · [Volvo model](P2Body.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). The latest game includes these revisions. The earlier workshop notes below are a dated record.
 
 ### 22:38 UTC · Passing, braking and stopped-car tests
 
@@ -17,7 +25,7 @@ Across all four settings, 960 cars finished 3,840 individual laps with 3,172 pas
 
 These are repeatable test results for the 06 candidate. A human can still cause a collision. The test does not certify every scenario or a subjective driving feel. The owner site continues to run checkpoint 05. [Read the method, individual results and limitations](Traffic.md) or [see the controlled before-and-after cameras](../media/race/06/README.md).
 
-### Current release · 05
+### Earlier release · 05
 
 All seven road vehicles received five rounds of body, glass, lamp, running gear and finishing work. See the [matched road-car review](AngleReview.json) and the separate [eight film-car checks](FilmAngles.json). The film cars retain their supplied geometry as the base, with the earlier revisions in place. They are playable, and all eight still need visual work. The two additional estate cars are in the reference collection stage. No track mesh changed in this release. The circuit, steering and handling are still under review.
 
@@ -401,6 +409,14 @@ The live site is still 05. Test the integrated 17-car build before publishing. I
 The new WebAssembly engine checks five local profiles against 11,266 ground returns. At the inside of Scheivlak the held-out strip error fell from 106.55 to 18.97 mm. The Masters inside dropped from 80.65 to 21.70 mm. Rebuilt the exit gravel, sand tongue, kerb markings and approach rubber. Corrected midday haze and missing coastal objects. The mean difference between 15 colour patches and the operator photo fell from 47.60 to 15.13. The nearer sea is now too dark, and the low pond, hotel and some grass areas need work.
 
 The owner asked at 06:49 UTC if the existing ChatGPT Site contained the latest changes and requested that update. The checked live version is 05 from 31 December. Prioritize checkpoint 06 publication over additional new track work. All 17 vehicles are now packed in a separate integration tree with new wagon powertrains, suspension and grid rules. All 22 Rust tests pass there. The Volvo first acceleration result is 6.42 seconds against a published 7.7. Calibration and browser checks are in progress. Keep every asset up front, compare three compression passes, verify Drive copies of the entire Three.js ZIP and update GitHub, the private site and its link.
+
+### 1 January 2027 · 07:24 UTC · Interim 06 G is live
+
+The owner asked for the current game to go online before further development. I published the tested 17-car package to the existing private address and checked the result. Sites confirmed version 7 and active access. The site source revision is `95150a6d17fd4d5bc97a46505e8aa524646241f7`. For identity and transfer checks see [startup](Quick06.json), [race results](Laps06G.json) and [road benchmarks](Bench06.json). The 235.62 MB transferred is a cold packaged-browser measurement. It excludes the hosting service’s sign-in screens. The browser tests ran on the same packaged directory served locally.
+
+### 1 January 2027 · 07:29 UTC · Owner requests a full vehicle-dynamics review
+
+The next priority is a substantial driving revision. The request calls for research into established tyre, tarmac, suspension, aerodynamic and braking models, a comparison with this game and changes supported by test results. The current release is the control for that work. [Full browser test](Full06.json) passed all 17 models at both detail settings. In three byte-verified storage passes the same 34 GLBs occupied 197.81, 190.34 and 189.30 MB. The smallest choice per file would use 189.15 MB. These are vehicle bytes. The site released on request uses the first pass. A smaller release still requires a new build and browser comparison. The 26-page illustrated review and the latest wagon and launch comparisons are available in Drive.
 
 ## Checkpoint 01 · Historical record
 

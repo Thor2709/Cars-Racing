@@ -5,6 +5,8 @@ from pathlib import Path
 import sys,hashlib,json,zipfile,collections,copy,os
 tag=sys.argv[1]
 root=Path('release')
+parts_dir=Path(os.environ.get('APEX_SHIP_DIR',root))
+parts_dir.mkdir(parents=True,exist_ok=True)
 name='Apex-Run-ThreeJS-'+tag
 meta=json.loads((root/(name+'.json')).read_text())
 limit=100*1024**2
@@ -42,7 +44,7 @@ with zipfile.ZipFile(archive) as full:
  for key,items in sorted(parts.items()):
   div=ranges(items)
   for idx,batch in enumerate(div):
-   out=root/(name+'-'+key+('' if len(div)==1 else f'-{idx+1:02}')+'.zip')
+   out=parts_dir/(name+'-'+key+('' if len(div)==1 else f'-{idx+1:02}')+'.zip')
    with zipfile.ZipFile(out,'w') as z:
     for e in batch:
      new=copy.copy(e)
