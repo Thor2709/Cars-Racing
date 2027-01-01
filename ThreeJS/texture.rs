@@ -41,7 +41,7 @@ impl TraceLayer{
         self.rubber=(self.rubber+w*z.material).min(124.);
         let transport=(z.swept*w).min(0.95);
         self.dirt=(self.dirt+transport*(0.27*z.grit*(1.-self.dirt)-0.34*self.dirt)).clamp(0.,0.77);
-        self.excess=(self.excess+w*z.delta).min(59.);
+        self.excess=(self.excess+w*z.delta).clamp(-18.,59.);
     }
     fn add(&mut self,other:Self,w:f32){
         self.removed+=other.removed*w;
@@ -117,7 +117,7 @@ unsafe fn clear_traces(){
 }
 
 unsafe fn mark_surface(i:usize,j:usize,road:Footprint,fit:Fitment,p:&Contact,
-        cs:&CornerState,wet:WetState,rolling:f32){
+        cs:&CornerState,wet:WetState){
     let sample=road.layer;
     TRACE_DATA[i][j]=[sample.removed,sample.rubber,sample.dirt,ATMOSPHERE.road+sample.excess,
         road.place.row,road.place.col,road.film_depth(ATMOSPHERE.moisture),sample.effect(edge_fade(wet.depth/0.75))];
@@ -126,7 +126,7 @@ unsafe fn mark_surface(i:usize,j:usize,road:Footprint,fit:Fitment,p:&Contact,
     let distance=DT*p.speed.abs().min(140.);
     let load=(p.fz/1660.).clamp(0.,1.);
     let work=cs.dissipated*DT;
-    if distance<0.000015&&work<0.001{return}
+    if distance<0.000015&&work<0.001&&cs.thermal.road_w.abs()<0.1{return}
     let inverse_area=N as f32/(LEN*LANE_STEP);
     let swept=(distance*fit.width*load*area*inverse_area).min(1.7);
     let clearing=if wet.depth>0.01{
@@ -137,8 +137,9 @@ unsafe fn mark_surface(i:usize,j:usize,road:Footprint,fit:Fitment,p:&Contact,
     let abrasion=if fit.race{0.000044}else{0.000023};
     let retained=(0.61-0.39*ATMOSPHERE.moisture)*area;
     let laid=work*abrasion*retained*inverse_area;
-    // Share of slip and rolling work into the immediate asphalt skin.
-    let q=(0.32*work+0.074*distance*rolling.abs())*area;
+    // Signed heat flux includes conduction between tread and road.
+    // The opposing side of this exchange has already left the wheel.
+    let q=cs.thermal.road_w*DT*area;
     MARKS[MARK_COUNT]=WheelPass{at:road.place,swept,dose:swept*clearing,
         delta:q*inverse_area/HEAT_J_PER_M2_K,material:laid,grit:cs.pickup};
     MARK_COUNT+=1;
@@ -182,7 +183,7 @@ unsafe fn invalidate_map(){FIELD_CURRENT=false;FILM_CURRENT=false;}
         let v=cell.layer.aged(STEPS.saturating_sub(cell.last)as f32*DT,ATMOSPHERE.moisture,DRAINAGE[k].recharge);
         let f=if ATMOSPHERE.moisture>0.{WATER_COUNTS*DRAINAGE[k].mm}else{0.};
         MATERIAL_MAP[k]=[(f*(1.-v.removed)).round()as u8,(v.density()*255.).round()as u8,
-            (v.dirt*255.).round()as u8,(v.excess*7.969).round()as u8];
+            (v.dirt*255.).round()as u8,(v.excess.max(0.)*7.969).round()as u8];
     }
     MATERIAL_MAP.as_ptr().cast()
 }

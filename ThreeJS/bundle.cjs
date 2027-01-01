@@ -53,7 +53,7 @@ async function play(assets,codec64,workerJS){
  const entries=Object.entries(models).sort((a,b)=>parseInt(path.basename(a[0]))-parseInt(path.basename(b[0])));
  if(entries.length!==8+require("./production.json").length)throw Error("Missing cars");
  const garage="globalThis.__garage="+JSON.stringify(Object.fromEntries(entries))+";";
- const init=runtime.helper+"\n("+play.toString()+")("+JSON.stringify(scene)+","+JSON.stringify(runtime.transport.toString("base64"))+","+JSON.stringify(runtime.worker)+").then(()=>{"+script+"\n globalThis.__buffers.clear();delete globalThis.__buffers;}).catch(e=>{document.getElementById('load').textContent=e.message;console.error(e)});";
+ const init=runtime.helper+"\n("+play.toString()+")("+JSON.stringify(Object.fromEntries(Object.keys(scene).sort().map(k=>[k,scene[k]])))+","+JSON.stringify(runtime.transport.toString("base64"))+","+JSON.stringify(runtime.worker)+").then(()=>{"+script+"\n globalThis.__buffers.clear();delete globalThis.__buffers;}).catch(e=>{document.getElementById('load').textContent=e.message;console.error(e)});";
  const html=fs.readFileSync("index.html","utf8")
    .replace(/(title|body)\.woff2/g,n=>"data:font/woff2;base64,"+fs.readFileSync(n).toString("base64"))
    .replace("</html>",()=>'<script type="text/plain" id="licences">'+licences+"</script></html>")

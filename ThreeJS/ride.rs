@@ -36,7 +36,7 @@ fn ride_step(
     data:RideInput, c:&mut State, wheels:&mut [Contact;4],modes:&[CornerState;4],
     log:&mut [[f32;CORNER_SIZE];4],point:&[Running;4],
     hardware:&mut [Cylinder;4],sensors:&mut [[f32;SHOCK_STRIDE];4],mode:usize,air:f32
-){
+)->[f32;4]{
     const SUB:usize=RIDE_STEPS;
     const H:f32=DT/SUB as f32;
     let RideInput{mass,front,cg,g,model,down_f,down_r,drag,grade,aero_side,aero_roll,drag_height}=data;
@@ -53,6 +53,7 @@ fn ride_step(
     let mut newton=[0.;4];
     let mut iv=[0.;4];
     let mut damp_heat=[0.;4];
+    let mut flex_heat=[0.;4];
     let mut power=[0.;4];
     // Tangential force at the contact patches excludes grade. Aerodynamic
     // drag acts above the road and must not pitch the chassis like braking.
@@ -159,6 +160,12 @@ fn ride_step(
                 p.z=clamp(p.z+0.5*H*(p.dz+next),0.19);
                 p.dz=next;
                 newton[w]+=contact/SUB as f32;
+                // Actual dashpot force after the unilateral contact limit.
+                // Only count the corrected midpoint, not both solver passes.
+                if deflect>0.{
+                    let rate=iv[w]-hub[w];
+                    flex_heat[w]+=((contact-link.kt*deflect)*rate).max(0.)/SUB as f32;
+                }
                 damp_heat[w]+=shock.dissipation/SUB as f32;
                 power[w]+=shock.power/SUB as f32;
                 if n+1==SUB{
@@ -193,6 +200,7 @@ fn ride_step(
         log[w][23]=damp_heat[w];
     }
     c.roll=roll;c.pitch=pitch;c.heave=heave;
+    flex_heat
 }
 #[cfg(test)]
 mod body_response{

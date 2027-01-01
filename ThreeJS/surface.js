@@ -25,6 +25,7 @@ export function applySurface(w,prefs){
  button.setAttribute("aria-label","Track surface, "+name+". Cycle conditions");
  w.track_conditions(wet,road,air);
  w.pressure_setup(prefs.frontKpa,prefs.rearKpa);
+ w.tyre_preparation(prefs.preparation||0,(prefs.startingWear||0)/100);
  if(!filmField.value){
   const tw=w.water_pitch();
   if(w.water_range_mm()!==4)throw Error("Incompatible water map");

@@ -73,11 +73,7 @@ impl TyreCurve {
         let lx=s.blend(0.108,0.140,0.099);
         let ly=s.blend(0.154,0.169,0.133);
         let adhesion=|slope:f32|(1.-slope*(1.-0.63*loose)*df).clamp(0.723,1.168);
-        let optimum=if fit.race{86.}else if fit.sport{78.}else{68.};
-        // Smooth temperature curve. Compound dispersion and depth are
-        // estimates; a measured temperature curve for one tyre is not universal.
-        let delta=((0.84*temp+0.16*cs.core-optimum)/if fit.race{54.}else{60.}).clamp(-2.,2.);
-        let temp_scale=(1.-0.174*delta.powi(2)/(1.+0.22*delta.powi(2))).max(0.57);
+        let temp_scale=cs.thermal.grip(fit,cs.core,temp);
         let pressure_cost=(1.-0.43*(p-1.).powi(2)).max(0.81);
         let grit=(1.-0.183*cs.pickup*(1.-loose)).clamp(0.7,1.);
         let wear=if fit.race {1.-0.243*edge_fade((cs.wear-0.37)/0.63)}
@@ -230,32 +226,13 @@ impl Tread {
         (u,fx,fy)
     }
 }
-impl CornerState{
-    fn heat(&mut self,fit:Fitment,temp:&mut f32,power:f32,work_roll:f32,v:f32,
-            cond:Conditions,surface:Footprint,load:f32) {
-        let d=fit.width/0.24;
-        let skin_cap=2680.*d;
-        let core_cap=12400.*d;
-        let ins=(self.core-*temp)*93.*d;
-        let cool_air=(cond.air-*temp)*(4.8+v.min(100.)*0.34+17.*cond.moisture)*d;
-        let ground=(cond.road+surface.layer.excess-*temp)*(4.4+v.min(100.)*0.385)*(load/3700.).clamp(0.,1.6);
-        let film=power*0.59;
-        let rim=(self.rotor-self.core)*0.74+(cond.air-self.core)*(1.84+0.052*v);
-        *temp=(*temp+DT*(ins+cool_air+ground+film+work_roll*0.057)/skin_cap).clamp(-20.,220.);
-        self.core=(self.core+DT*(rim-ins+work_roll*0.254+power*0.033)/core_cap).clamp(-20.,160.);
-        let abrasion=power*(1.+edge_fade((*temp-103.)/52.)+0.45*surface.gravel);
-        self.tire_work=(self.tire_work+DT*abrasion).min(1.0e9);
-        self.wear=(self.test_wear+self.tire_work/(if fit.race{38.0e6}else{107.0e6}*d)).clamp(0.,1.);
-        let throw=surface.gravel*0.114+surface.grass*0.049;
-        self.pickup=(self.pickup+DT*v*(throw*(1.-self.pickup)-(1.-surface.loose())*self.pickup*0.016)).clamp(0.,1.);
-    }
-}
 impl Contact {
     #[allow(clippy::too_many_arguments)]
     fn coupled(&mut self,cs:&mut CornerState,log:&mut [f32;CORNER_SIZE],fit:Fitment,
         energy:&mut [f32;8],pedal:f32,vx:f32,vy:f32,spin:&mut f32,radius:f32,mu:f32,ratio:f32,drive:f32,
         brake:f32,hand:f32,disc:Disc,aids:u32,road:Footprint,
-        fz:f32,steer:f32,gamma:f32,temp:&mut f32,atmos:Conditions,crr:f32)->(f32,f32,f32){
+        fz:f32,steer:f32,gamma:f32,temp:&mut f32,atmos:Conditions,crr:f32,
+        heat:&mut [f32;HEAT_BAND],vertical:f32,air_speed:f32,water:WetState)->(f32,f32,f32){
         let (sn,co)=steer.sin_cos();
         let v=vx*co+vy*sn;
         let transverse=vy*co-vx*sn;
@@ -312,9 +289,16 @@ impl Contact {
             force.service*radius,pedal*PEDAL_N,stored,slip,work];
         let cr=road.resistance(crr,curve.pressure/(fit.cold_kpa+40.),speed,atmos.moisture);
         let resistance=fz*cr*(v/0.62).clamp(-1.,1.);
-        let friction_w=force.service*(u.abs()+u0.abs())*0.5;
-        cs.heat(fit,temp,work,resistance.abs()*speed,speed,atmos,road,fz);
-        cs.braking_heat(fit,atmos,v,friction_w);
+        // If a wheel sticks, line pressure specifies a capacity. Heating
+        // must use the reaction actually needed to bring the rotor to rest.
+        let demand=force.service+force.parking;
+        let used=if u==0.{(free/h-fx).abs().min(demand)}else{demand};
+        let friction_w=0.5*(u0.abs()+u.abs())*used;
+        let flux=HeatInput{slip:work,roll:resistance.abs()*speed,brake:friction_w,vertical,
+            foot:curve.foot,speed,air_speed,gamma,shear:fy/fz.max(200.),load:fz,radius,
+            film:water.depth,float:water.float,road:atmos.road+road.layer.excess,
+            air:atmos.air,moisture:atmos.moisture};
+        cs.heat(fit,temp,flux,road,heat);
         cs.trail=curve.pneumatic(cs.eps_x,cs.slip_angle,radius,gamma)*unladen*(1.-0.54*loose);
         let aligning=-cs.trail*fy*clamp(v/0.82,1.);
         let damping=log[23];

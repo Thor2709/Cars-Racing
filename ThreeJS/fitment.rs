@@ -55,6 +55,7 @@ impl Fitment{
 }
 #[derive(Clone,Copy,Default)]
 struct CornerState {
+    thermal:ThermalState,
     inflation:f32,test_wear:f32,core:f32,rotor:f32,hot_pad:f32, wear:f32, pickup:f32,
     elastic:f32, dissipated:f32,
     eps_x:f32, eps_y:f32, slip_angle:f32, trail:f32,
@@ -63,14 +64,14 @@ struct CornerState {
 }
 impl CornerState{
     fn start()->Self{
-        Self{core:58.,rotor:74.,hot_pad:64.,abs_target:1.,tc_open:1.,fresh:true,..Default::default()}
+        Self{thermal:ThermalState::warm(),core:58.,rotor:74.,hot_pad:64.,abs_target:1.,tc_open:1.,fresh:true,..Default::default()}
     }
     fn recover(&mut self){
-        *self=Self{inflation:self.inflation,test_wear:self.test_wear,core:self.core,rotor:self.rotor,hot_pad:self.hot_pad,tire_work:self.tire_work,wear:self.wear,pickup:self.pickup,..Self::start()}
+        *self=Self{thermal:self.thermal,inflation:self.inflation,test_wear:self.test_wear,core:self.core,rotor:self.rotor,hot_pad:self.hot_pad,tire_work:self.tire_work,wear:self.wear,pickup:self.pickup,..Self::start()}
     }
     fn kpa(&self,e:Fitment)->f32 {
         // Fixed effective cavity volume, absolute kelvin and absolute pressure.
-        ((e.cold_kpa+self.inflation+101.325)*(273.15+self.core)/293.15-101.325).clamp(120.,465.)
+        ((e.cold_kpa+self.inflation+101.325)*(273.15+self.thermal.node[4] as f32)/293.15-101.325).clamp(120.,465.)
     }
 }
 #[derive(Clone,Copy)]

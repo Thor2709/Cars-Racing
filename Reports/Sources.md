@@ -1,5 +1,21 @@
 # Source register and reuse
 
+<!-- release10 -->
+### Tyre setup and ABS · 10 A
+
+- [UN Regulation 13-H, Annex 6](https://eur-lex.europa.eu/eli/reg/2015/2364/oj/eng), sections 5.3.1–5.3.6. We selected the sudden grip loss, sudden recovery and split surface exercises. The connected driveline, virtual surface properties, load cases and controller in the game differ from those prescribed. The 50 km/h recovery test is closest to section 5.3.3. The 40 and 100 km/h variants are sensitivity checks.
+- [Bosch on anti-lock braking](https://www.bosch-mobility.com/en/solutions/braking-systems/antilock-braking-system/) describes wheel-speed signals and reducing and restoring brake pressure. [MathWorks ABS example](https://www.mathworks.com/help/simulink/slref/modeling-an-anti-lock-braking-system.html) shows wheel slip, tyre force and hydraulic modulation for a single wheel. We record slip at each of four contacts, pressure in MPa, motion of the whole car and a sustained deceleration threshold. We have no manufacturer controller maps.
+- [Numerical tests and limitations](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving10.md) · [Source data for tread behaviour](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/ThermalSources10.json) · [Tyre and brake model](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Thermal10.md) · [Reproducibility files](https://github.com/Thor2709/Cars-Racing/tree/main/apex/lab/solver11)
+<!-- /release10 -->
+
+<!-- tyres1446 -->
+**14.46 CET · Tyre heat**  
+
+[Source register](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/ThermalSources10.json) · [Reference data and modifications](https://github.com/Thor2709/Cars-Racing/tree/main/apex/lab/heat10) · [Method and error measurements](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Thermal10.md)
+
+Alcázar Vargas et al., [Modeling of the Influence of Operational Parameters on Tire Lateral Dynamics](https://doi.org/10.3390/s22176380), Sensors, 2022, figures 14 and 15. Lines digitized at one-second intervals and pooled into three transverse positions. Licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The 185 data samples are approximate, derived from figures. Other technical references guided the structure and checks. No measured tyre data was available for each of the 17 cars.
+<!-- /tyres1446 -->
+
 <!-- release09 -->
 **14.16 CET · 09 A**  
 

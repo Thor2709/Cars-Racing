@@ -67,7 +67,11 @@ impl Footprint {
 unsafe fn scan_patch(st:f32,y:f32,r:&Section,fit:Fitment,angle:f32,v:f32)->Footprint{
     // Five footprint strips near material boundaries. Interior asphalt
     // takes the uniform fast path. Longitudinal envelope follows each kerb.
-    if let Some(test)=PAD{return test.sample(r,y,fit.width);}
+    if let Some(test)=PAD{
+        let mut sample=test.sample(r,y,fit.width);
+        patch_transition(st,&mut sample,SURFACE_STEP);
+        return sample;
+    }
     let len=LEN.max(1.);
     let s=st.rem_euclid(len);let u=s/len;
     let mut p=Footprint::default();

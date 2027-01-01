@@ -16,6 +16,7 @@ include!("stability.rs");
 include!("cylinder.rs");
 include!("breeze.rs");
 include!("ride.rs");
+include!("thermics.rs");
 include!("tread.rs");
 include!("controls.rs");
 include!("roadcars.rs");
@@ -69,7 +70,7 @@ pub unsafe extern "C" fn reset(len: f32) {
     CLOCK = 0.;
     DRIVER_MARGIN = 1.;
     ATMOSPHERE=BASE_AIR;
-    PAD=None;
+    PAD=None;SURFACE_STEP=None;
     reset_officials();
     clear_traces();
     invalidate_map();
@@ -84,6 +85,7 @@ pub unsafe extern "C" fn reset(len: f32) {
         CYLINDERS[i]=[Cylinder::default();4];
         SHOCK_LOG[i]=[[0.;SHOCK_STRIDE];4];
         CORNER[i]=[CornerState::start();4];
+        THERMAL[i]=[[0.;HEAT_BAND];4];
         CORNER_LOG[i]=[[0.;CORNER_SIZE];4];
         DRIVE[i] = Drive::fresh();
         PATCH[i] = [Contact::default(); 4];
@@ -273,7 +275,8 @@ pub unsafe extern "C" fn tick(
             point[w]=Running{x,y,delta,radius,gamma,road,rough};
         }
         let grade=slope*c.heading.cos()+bank*c.heading.sin();
-        ride_step(RideInput{mass,front:static_front,cg,g,model,down_f:front_aero,down_r:rear_aero,drag,grade,
+        let convective=(GUST[i][3].powi(2)+GUST[i][4].powi(2)).sqrt()*(1.-0.61*tow.clamp(0.,0.8));
+        let vertical_heat=ride_step(RideInput{mass,front:static_front,cg,g,model,down_f:front_aero,down_r:rear_aero,drag,grade,
            aero_side:FLOW[i][0],aero_roll:GUST[i][6],drag_height:GUST[i][7]},
            c,&mut PATCH[i],&CORNER[i],&mut CORNER_LOG[i],&point,
            &mut CYLINDERS[i],&mut SHOCK_LOG[i],if i==0{CHASSIS_MODE}else{1},ATMOSPHERE.air);
@@ -313,9 +316,10 @@ pub unsafe extern "C" fn tick(
             let crr=rolling_drag(model,v);
             let (forward,across,alignment)=wheel.coupled(corner_state,channels,fit,&mut ENERGY[i][w],stop,
                 v-y*c.yaw,c.side+x*c.yaw,&mut c.spin[w],radius,mu,mu_ratio,
-                tractive,braking,parking,disc,aids,road,fz,delta,gamma,&mut dyno.surface[w],ATMOSPHERE,crr);
+                tractive,braking,parking,disc,aids,road,fz,delta,gamma,&mut dyno.surface[w],ATMOSPHERE,crr,
+                &mut THERMAL[i][w],vertical_heat[w],convective,water);
             c.angle[w] = (c.angle[w] + c.spin[w] * DT) % std::f32::consts::TAU;
-            mark_surface(i,w,road,fit,wheel,corner_state,water,channels[22]);
+            mark_surface(i,w,road,fit,wheel,corner_state,water);
             let use_ratio = wheel.use_grip;
             let road_speed = wheel.speed.abs();
             AXLES[i][7]+=channels[22];

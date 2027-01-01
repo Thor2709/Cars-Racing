@@ -76,7 +76,7 @@ async function run() {
     vehicle:()=>chosen,racing:()=>mode==="race",before(){releaseControls();},after(){dirty=true;last=performance.now();},
     changed(key,val){
       if(key==="time")setHour(val);
-      if(mode==="menu"&&["surface","frontKpa","rearKpa"].includes(key))applySurface(w,prefs);
+      if(mode==="menu"&&["surface","frontKpa","rearKpa","preparation","startingWear"].includes(key))applySurface(w,prefs);
       if(key==="lamps")inspect.lights=val-1;
       if(key==="audio"&&sound!==val)toggleSound();
       if(key==="angle")view=val;
