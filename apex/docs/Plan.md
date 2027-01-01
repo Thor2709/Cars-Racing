@@ -1,5 +1,14 @@
 # Cars Racing development plan
 
+<!-- release09 -->
+**1 January 2027 · 14.16 CET · 09 A**  
+
+- The release includes engine gas exchange, separate intake and exhaust wave paths, four tyre contact sources and a lower cost distant engine bank. Reproduced the web build, tested the complete download gate, disconnected for racing and checked the resulting wheel and sound signals. [Evidence](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving09.md)
+- Owner direction received at 12.55.23 UTC. Freeze all development at **14.55.23 UTC on 1 January 2027**. Finish the final Drive and GitHub delivery and verification, then end activity. This replaces the open-ended development schedule further down. Keep car and circuit artwork frozen. Do not initiate any recurring task. The existing site availability setting is separate.
+- Until the freeze, prioritize matched tyre, brake and pavement tests at the same speed, controlled thermal histories, and the remaining race matrix. Record the surface in every comparison. Leave unresolved real-world calibration gaps explicit.
+- Preserve a full project snapshot, sources, compiled assets, known issues, plan, report, diagrams and listening tests with each handoff.
+<!-- /release09 -->
+
 <!-- lab1346 -->
 ## 09 A sound and steering trials · 1 January 2027 · 12:41 UTC
 

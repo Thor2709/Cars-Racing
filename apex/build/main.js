@@ -361,16 +361,18 @@ async function run() {
     prefs.audio=sound;
     soundIcon();
     try{
-      if(sound&&!audio)audio=engineSound();
+      if(sound&&!audio)audio=engineSound(undefined,w,mute);
       if(sound)audio.ctx.resume().catch(mute);else audio?.mute();
     }catch{mute();}
     function mute(){
+      audio?.mute();
+      if(audio)audio.ctx.close().catch(()=>{});audio=undefined;
       sound=prefs.audio=false;soundIcon();settings.update();
       driveHUD.announce("Audio unavailable");
     }
   }
   function updateAudio(){
-    audio?.update(sound&&!paused&&mode==="race"&&!settings.open,prefs,grid,state,drives,power,driveHUD.patches,view);
+    audio?.update(sound&&!paused&&mode==="race"&&!settings.open,prefs,chosen,view,lookBack);
   }
   async function race(ai) {
     if(staging)return;

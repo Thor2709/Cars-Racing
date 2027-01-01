@@ -39,6 +39,14 @@ def run(code,web,dest,mode='all'):
  for k,f in safe_files(P('media/updates'),('*.jpg',)):
   if '-' in code and code.split('-')[-1].isdigit() and '-'+code.split('-')[-1]+'-' in k and k.startswith('2027-01-01-'):
    src['Engineering/Images/'+k]=f
+ if P('media/audio').exists():
+  for k,f in safe_files(P('media/audio'),('*.mp3','*.md','*.csv','*.json')):
+   src['Engineering/media/audio/'+k]=f
+ if P('docs/LastImages.json').is_file():
+  for k in json.loads(P('docs/LastImages.json').read_bytes())['names']:
+   f=P('media/updates')/k
+   assert f.is_file() and P(k).name==k and k.endswith('.jpg')
+   src['Engineering/Images/'+k]=f
  # Also include the research and test programs used to reproduce the analysis.
  for folder,patterns in [('tests',('*.cjs','*.js','*.py','*.rs')),('tools',('*.py','*.rs','*.cjs')),('refs',('*.psv','dynamics.py'))]:
   for k,f in safe_files(P(folder),patterns):
@@ -53,7 +61,7 @@ def run(code,web,dest,mode='all'):
  for name in ['A-Offline','C-Assets','B-Project']:
   if mode=='base'and name=='B-Project':continue
   existing=out/(code+'-base.json')
-  if mode=='all'and existing.exists()and name!='B-Project':
+  if ((mode=='all'and name!='B-Project')or (mode=='base'and name=='C-Assets'))and existing.exists():
    chosen={k:v for k,v in json.loads(existing.read_bytes()).items()if '-'+name+'-' in k}
    files=set()
    for file,meta in chosen.items():

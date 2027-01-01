@@ -12,7 +12,7 @@
   {
    "topic": "Thermodynamics, heat, exchange, friction and combustion",
    "key": "mitLect1",
-   "title": "Vehicle Road Load Requirement 1 Pb  ( FR  FD  Fa  FC ) S V T Pb = Required engin",
+   "title": "Vehicle Road Load Requirement 1 Pb \uf03d ( FR \uf02b FD \uf02b Fa \uf02b FC ) S V \uf068T Pb = Required engin",
    "uri": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/cf3aaf55ae71710c9bfd3056515b9b67_MIT2_61S17_lec2.pdf",
    "bytes": 75781,
    "sha256": "8e69dbe2998f09fd5faf85b12e9bcf27a31d7ffe6e010758ecaec7f979df530e"
@@ -36,7 +36,7 @@
   {
    "topic": "Thermodynamics, heat, exchange, friction and combustion",
    "key": "mitLect4",
-   "title": "2/26/2014 Equilibrium combustion products: Dissociation effects P=30 atmospheres © Mc",
+   "title": "2/26/2014 Equilibrium combustion products: Dissociation effects P=30 atmospheres \u00a9 Mc",
    "uri": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/79a4fb328edcbb374b313f305396bd6a_MIT2_61S17_lec6.pdf",
    "bytes": 211872,
    "sha256": "97dda4d01f873f80123872729797ca129fbb2a7d38354c24e75bc22e72d5bd42"
@@ -52,7 +52,7 @@
   {
    "topic": "Thermodynamics, heat, exchange, friction and combustion",
    "key": "mitLect6",
-   "title": "Gas exchange Processes To move working fluid in and out of engine • Engine performanc",
+   "title": "Gas exchange Processes To move working fluid in and out of engine \u2022 Engine performanc",
    "uri": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/6ec38b3fc5493e328115e0a49a565f35_MIT2_61S17_lec8.pdf",
    "bytes": 432976,
    "sha256": "cf55580a6c922ed0f4f1b819b156fb2dfd5d942100ea20632de6f00167fa750b"
@@ -60,7 +60,7 @@
   {
    "topic": "Thermodynamics, heat, exchange, friction and combustion",
    "key": "mitLect7",
-   "title": "SI engine combustion  1 SI – engine combustion: How to “burn” things? Reactants  Pr",
+   "title": "SI engine combustion \uf049 1 SI \u2013 engine combustion: How to \u201cburn\u201d things? Reactants \uf0ae Pr",
    "uri": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/f8aec73c2e9233c4e8e3674d77428483_MIT2_61S17_lec9.pdf",
    "bytes": 308104,
    "sha256": "d04dd25a07962c4b1ef0f825a7f3d42edc9ceb2def5bfddc2b0c1fedb3dd3ec6"
@@ -68,7 +68,7 @@
   {
    "topic": "Thermodynamics, heat, exchange, friction and combustion",
    "key": "mitLect8",
-   "title": "SI Engine Combustion  Spark discharge characteristics Fig.9-39",
+   "title": "SI Engine Combustion \uf049\uf049 Spark discharge characteristics Fig.9-39",
    "uri": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/35c1c5bbf304c0f41e1de0cec0b0ee85_MIT2_61S17_lec10.pdf",
    "bytes": 607804,
    "sha256": "e2c28d97f895ae6fccbf9b8a13af078e9b32d841ffc409d791dfc863dadba2a8"
@@ -100,7 +100,7 @@
   {
    "topic": "Thermodynamics, heat, exchange, friction and combustion",
    "key": "mitLect15",
-   "title": "Engine Friction and Lubrication Engine friction – terminology – Pumping loss – Rubbin",
+   "title": "Engine Friction and Lubrication Engine friction \u2013 terminology \u2013 Pumping loss \u2013 Rubbin",
    "uri": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/ad971a51c4a7f2db8a20f9570c870f0d_MIT2_61S17_lec19.pdf",
    "bytes": 435615,
    "sha256": "ab155ca6be0eb304d4c1a0b3051602006edbc157cf4de477618ec6db21118c83"
@@ -108,7 +108,7 @@
   {
    "topic": "Thermodynamics, heat, exchange, friction and combustion",
    "key": "mitLect16",
-   "title": "Engine Turbo/Super Charging Super and Turbo-charging Why super/ turbo-charging? • Fue",
+   "title": "Engine Turbo/Super Charging Super and Turbo-charging Why super/ turbo-charging? \u2022 Fue",
    "uri": "https://ocw.mit.edu/courses/2-61-internal-combustion-engines-spring-2017/6b7b9273297b0993ffad47a4f463b641_MIT2_61S17_lec20.pdf",
    "bytes": 662704,
    "sha256": "88f31fd32044c030d6310242e1fba790d3303293e71645315966d22e585abdc7"
@@ -148,7 +148,7 @@
   {
    "topic": "Ideal gas, reacting cylinder examples and port flow",
    "key": "cantera16",
-   "title": "Ideal Gas Control Volume Reactor — Cantera 3.2.0 documentation",
+   "title": "Ideal Gas Control Volume Reactor \u2014 Cantera 3.2.0 documentation",
    "uri": "https://cantera.org/stable/reference/reactors/ideal-gas-reactor.html",
    "bytes": 36385,
    "sha256": "11f32bc190b78e8162fd1c77d276599f641a3e663b36bc43f9bbef80b2c02ef2"
@@ -156,7 +156,7 @@
   {
    "topic": "Ideal gas, reacting cylinder examples and port flow",
    "key": "cWall16",
-   "title": "Reactor Interactions — Cantera 3.2.0 documentation",
+   "title": "Reactor Interactions \u2014 Cantera 3.2.0 documentation",
    "uri": "https://cantera.org/stable/reference/reactors/interactions.html",
    "bytes": 47542,
    "sha256": "07c104542e6f91ab212628982e5d4dcea6c010a3ec8c15d3336feb198fb19018"
@@ -164,7 +164,7 @@
   {
    "topic": "Ideal gas, reacting cylinder examples and port flow",
    "key": "canteraMix16",
-   "title": "Ideal Gas Constant Pressure Reactor — Cantera 3.2.0 documentation",
+   "title": "Ideal Gas Constant Pressure Reactor \u2014 Cantera 3.2.0 documentation",
    "uri": "https://cantera.org/stable/reference/reactors/ideal-gas-constant-pressure-reactor.html",
    "bytes": 34872,
    "sha256": "8d03bb7859288decf64439f93a2c66ad8667feca0e36ebc63035c4f5590c540a"
@@ -228,7 +228,7 @@
   {
    "topic": "Real-time implementation",
    "key": "chAudio16",
-   "title": "Audio worklet design pattern  |  Blog  |  Chrome for Developers",
+   "title": "Audio worklet design pattern \u00a0|\u00a0 Blog \u00a0|\u00a0 Chrome for Developers",
    "uri": "https://developer.chrome.com/blog/audio-worklet-design-pattern/",
    "bytes": 126586,
    "sha256": "597b013528b749677a8a9c5b46ac8c9c43f5b6d969594b9e99e9af9f36e77f55"
@@ -244,7 +244,7 @@
   {
    "topic": "Real-time implementation",
    "key": "workletPerf16",
-   "title": "Audio Worklet is now available by default  |  Blog  |  Chrome for Developers",
+   "title": "Audio Worklet is now available by default \u00a0|\u00a0 Blog \u00a0|\u00a0 Chrome for Developers",
    "uri": "https://developer.chrome.com/blog/audio-worklet/",
    "bytes": 143280,
    "sha256": "f4e36d4452f9003beb4f798b7e24b7367cca84890504cbc8a454d6629338eeff"
@@ -284,7 +284,7 @@
   {
    "topic": "Engine specifications and comparison sources",
    "key": "specSheet6",
-   "title": "Porsche 911 Coupe (Type 930) 3.3 Turbo S (330 Hp, 1984 – 1989) | Technical Specs, Fuel consumption, Dimensions",
+   "title": "Porsche 911 Coupe (Type 930) 3.3 Turbo S (330 Hp, 1984 \u2013 1989) | Technical Specs, Fuel consumption, Dimensions",
    "uri": "https://www.auto-data.net/en/porsche-911-coupe-type-930-3.3-turbo-s-330hp-6655",
    "bytes": 62203,
    "sha256": "4735d88fe66963ef4f4bc05bda1c8a0f29d218262dac90d45e6696abefc29e95"
@@ -300,7 +300,7 @@
   {
    "topic": "Engine specifications and comparison sources",
    "key": "specSheet8",
-   "title": "V8 Vantage (bolt-on & flip-tail) « Aston Martins",
+   "title": "V8 Vantage (bolt-on & flip-tail) \u00ab Aston Martins",
    "uri": "https://astonmartins.com/car/v8-vantage-v540-bolt-on-and-flip-tail/",
    "bytes": 95367,
    "sha256": "e83c50d1929a7aa6d7100334e5b29c6a7c60940cfd8656ce677b289aa6e44d61"
@@ -308,7 +308,7 @@
   {
    "topic": "Engine specifications and comparison sources",
    "key": "specSheet9",
-   "title": "Aston Martin V8 Vantage V540 Guide — Supercar Nostalgia",
+   "title": "Aston Martin V8 Vantage V540 Guide \u2014 Supercar Nostalgia",
    "uri": "https://supercarnostalgia.com/blog/aston-martin-v8-vantage-v540",
    "bytes": 242727,
    "sha256": "8f29a43249d418b54c296c24eebf0e7e81a332ffd36cc93f538609f9c1750a89"
@@ -324,7 +324,7 @@
   {
    "topic": "Engine specifications and comparison sources",
    "key": "specSheet11",
-   "title": "V8 Vantage 4.3 « Aston Martins",
+   "title": "V8 Vantage 4.3 \u00ab Aston Martins",
    "uri": "https://astonmartins.com/car/v8-vantage-4-3/",
    "bytes": 136099,
    "sha256": "04324961f5b910433190661d335b6c9871d1c3e445328e05e54ce082ef670f7c"
@@ -332,7 +332,7 @@
   {
    "topic": "Engine specifications and comparison sources",
    "key": "specSheet12",
-   "title": "Aston Martin V8 Vantage (2005) 4.3 i V8 32V (385 Hp, 2005 – 2008) | Technical Specs, Fuel consumption, Dimensions",
+   "title": "Aston Martin V8 Vantage (2005) 4.3 i V8 32V (385 Hp, 2005 \u2013 2008) | Technical Specs, Fuel consumption, Dimensions",
    "uri": "https://www.auto-data.net/en/aston-martin-v8-vantage-2005-4.3-i-v8-32v-385hp-3054",
    "bytes": 63958,
    "sha256": "ac0e9a009135e291d7b59a3b927db00052246e62a574a49c50bfc79dad4d9be7"
@@ -368,6 +368,86 @@
    "uri": "https://en.wikipedia.org/wiki/Mercedes-Benz_M176/M177/M178_engine",
    "bytes": 145602,
    "sha256": "6681bd04fd6ba6acdb5d8c02838135cb822b5bbca5de507fa4c4c2ddbafeebce"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "comboca17",
+   "title": "Automotive Muffler",
+   "uri": "https://www.comsol.com/model/automotive-muffler-3",
+   "bytes": 40647,
+   "sha256": "c837a1f364e3dae60856bf8ac9411b4f3db8d068e5e3ab0e11162464a2fb245d"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "acous11",
+   "title": "International Journal of GEOMATE, March, 2020, Vol.18, Issue 67, pp. 195-201 ISSN: 21",
+   "uri": "https://geomatejournal.com/geomate/article/download/528/426",
+   "bytes": 348167,
+   "sha256": "872b0bc9e3b3ecc3917afe3047ad7f495d54eae8a045ded8286fc9f0ddfd07ec"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "dspBo17f",
+   "title": "Linear Interpolation | Physical Audio Signal Processing",
+   "uri": "https://www.dsprelated.com/freebooks/pasp/Linear_Interpolation.html",
+   "bytes": 116824,
+   "sha256": "f4b88d59514d403217052edd8b6bde4ce28ef187d8223bbf2e40105063ca64ad"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "garrett172",
+   "title": "Choose The Right Garrett Turbocharger - Performance Upgrade",
+   "uri": "https://www.garrettmotion.com/racing-and-performance/choosing-a-turbocharger/",
+   "bytes": 598005,
+   "sha256": "6b5377613c03bd638dbec11377b76119651d68f80b87345ad2676eb28d4519e1"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "tM17a",
+   "title": "Isentropic Flow Equation Derivation",
+   "uri": "https://www.grc.nasa.gov/www/k-12/airplane/isndrv.html",
+   "bytes": 15599,
+   "sha256": "615fc48ab561c906837e464403280d24ab972257dea3d550751f1100f68925b1"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "tM17b",
+   "title": "First Law of Thermodynamics",
+   "uri": "https://www.grc.nasa.gov/www/k-12/airplane/thermo1.html",
+   "bytes": 11997,
+   "sha256": "8daa2fa623c7d9fea8eee8ea4e096079f86bea0cadc67ce14e24c75c1ffe0e81"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "prosCar17b",
+   "title": "SI Core Engine - Spark-ignition engine from intake to exhaust port - Simulink",
+   "uri": "https://www.mathworks.com/help/autoblks/ref/sicoreengine.html",
+   "bytes": 339594,
+   "sha256": "8bd9ed94341aa996ccaf2b502c55cde19ed2fa44e9009d09690110ac57cec77c"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "prosCar17d",
+   "title": "CI Core Engine - Compression-ignition engine from intake to exhaust port - Simulink",
+   "uri": "https://www.mathworks.com/help/autoblks/ref/cicoreengine.html",
+   "bytes": 341238,
+   "sha256": "8b875b255f4559e34321c32940ea025e89f3d22337d8b3f3b980a79b22d7752b"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "prosCar17g",
+   "title": "Mapped SI Engine - Spark-ignition engine model using lookup tables - Simulink",
+   "uri": "https://www.mathworks.com/help/autoblks/ref/mappedsiengine.html",
+   "bytes": 234297,
+   "sha256": "3a5f7326acd6b1e89b7a7530cd1c3ac947e5067d941e725ec7de8ef5e6adc9eb"
+  },
+  {
+   "topic": "Wave propagation, expansion, gas flow and engine model comparisons",
+   "key": "proice17",
+   "title": "Diesel-type internal combustion engine simulation with gaseous fuel \u2014 Cantera 3.2.0 documentation",
+   "uri": "https://cantera.org/stable/examples/python/reactors/ic_engine.html",
+   "bytes": 223546,
+   "sha256": "68693c21920ff5149e15b856ae7ab465e2ca3fe9316a32f8bb8a75ec639ec23e"
   }
  ]
 }

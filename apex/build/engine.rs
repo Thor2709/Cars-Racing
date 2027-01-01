@@ -20,6 +20,7 @@ include!("tread.rs");
 include!("controls.rs");
 include!("roadcars.rs");
 include!("powertrain.rs");
+include!("telemetry.rs");
 const N: usize = 4096;
 const DT: f32 = 1. / 120.;
 #[derive(Clone, Copy, Default)]

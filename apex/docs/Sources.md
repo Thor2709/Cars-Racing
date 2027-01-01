@@ -1,5 +1,11 @@
 # Source register and reuse
 
+<!-- release09 -->
+**14.16 CET · 09 A**  
+
+[Engine, exhaust, tyre and sound references](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/AcousticsSources09.json) contains 56 retrieved entries. [Application and remaining measurement gaps](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving09.md) and [earlier code review](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Acoustics09.md) separate live code from experiments. The cited Engine Simulator repositories were read for comparison. The linked YouTube clip could not be played in this workspace. The sounds here were synthesized from the local Rust model. Independent direct recordings would be needed to compare timbre.
+<!-- /release09 -->
+
 <!-- lab1346 -->
 ## 09 A sound and steering trials · 1 January 2027 · 12:41 UTC
 

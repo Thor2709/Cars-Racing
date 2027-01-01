@@ -1,5 +1,13 @@
 # Cars Racing · Apex Run
 
+<!-- release09 -->
+## Checkpoint 09 A · 1 January 2027 · 14.16 CET review
+
+**09 A has passed local release tests.** The Rust sound engine is connected to the driving model. Listen for the power cut on a shift, the pitch after lifting and four tyres under braking. A revised steering controller passed 442 completed one-lap trials with 0 sampled road-edge excursions and 0 vehicle contact starts. These are automated trials on a subset of conditions. The first eight vehicles use hypothetical engine designs.
+
+[Private game](https://apex-run-zandvoort.givingsun2048.chatgpt.site) · [All 17 driving recordings and traces](https://drive.google.com/open?id=1gUoEumA3bnRRaD1hJQWOLBBe9A-yoeLi) · [Comparison sheets](https://drive.google.com/drive/folders/1P6ol8tbZIF8Mg9Peo0VvqMeRze8RaB80) · [Sources](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/AcousticsSources09.json) · [Read the test results](https://github.com/Thor2709/Cars-Racing/blob/main/apex/docs/Driving09.md)
+<!-- /release09 -->
+
 <!-- lab1346 -->
 ## 09 A sound and steering trials · 1 January 2027 · 12:41 UTC
 
