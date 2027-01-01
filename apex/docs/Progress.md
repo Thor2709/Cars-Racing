@@ -242,3 +242,7 @@ The [930 rear comparison](Type930.md) now covers two exports and 34 studio pairs
 ### 1 January 2027 · 01:08 UTC · 930 bonnet, lamps, wheels and sides
 
 The late upright 930 now has new front, side and wheel geometry on top of the revised rear. See the [38-view report](Type930Front.md). The two GLBs pass validation, wheel, fitting, rail, glass and 196 lighting-state checks each. Traces from two independent front views of other 930s are mixed. The old oblique lamp error is still high. The wider windscreen treatment is confined to the front pillars after a regression in the backlight. The workshop car has 654,863 triangles in the race mesh and 865,207 in the master. Verify browser performance before release. Checkpoint 05 remains live.
+
+### 1 January 2027 · 01:37 UTC · 944 Turbo S pop-up lights and front panels
+
+The [1988 944 Turbo S front study](Type951.md) records a working pair of hinged covers and 38 comparisons. Mean projected contour error changed from 8.53 to 1.47 pixels, with 64 of 66 outlines improved. The two exports passed 484 sampled cover positions in total and 196 illumination states per model. One crest and the low far-side lamp remain worse. The rear and the full on-track test remain open. The next complete Three.js archive and site promotion are still pending.

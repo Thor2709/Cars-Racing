@@ -89,7 +89,12 @@ def load(i,after,switches=None,comparison_indices=None,geometry=None):
  def geo():
   if not raw_input:
    for node in d['nodes']:
-    if i==8 and os.getenv('PODS_DOWN')=='1' and node['name']in ('PodL','PodR'):continue
+    pod=0.
+    if i==8 and node['name'] in ('PodL','PodR'):
+     travel=d['nodes'][0]['extras']['rig'].get('podTravel')
+     opening=float(os.getenv('POD_RISE',0. if os.getenv('PODS_DOWN')=='1' else 1.))
+     if not travel and opening<=.004:continue
+     pod=-(travel or .931)*(1.-opening*opening*(3.-2.*opening))
     if i==6 and after and len(d['scenes'])>1:
      k=int(os.getenv('HERITAGE',0))
      name=node['name']
@@ -97,7 +102,7 @@ def load(i,after,switches=None,comparison_indices=None,geometry=None):
     for ordinal,part in enumerate(d['meshes'][node['mesh']]['primitives']):
      a=part['attributes'];ax=[-1,1,-1]
      v=(get(a['POSITION']).reshape(-1,3)+node['translation'])*ax;n=get(a['NORMAL']).reshape(-1,3)*ax
-     r=0.
+     r=pod
      if i==3 and after and node['name']=='Butterflies' and os.getenv('GAS'):
       r=float(os.environ['GAS'])*1.411
      if i==5 and after and os.getenv('WING'):

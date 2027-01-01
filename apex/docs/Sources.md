@@ -1,5 +1,9 @@
 # Source register and reuse
 
+## Porsche 944 pop-up lights
+
+The [951 front report](Type951.md) maps twenty distinct frames from the approved photo registers to [the studio cameras](Type951Cameras.json). The six UK angles show a 1989 Turbo with M030. Those pictures determine shared European sheet metal and the combination lights. The 1988 US Turbo S supplies raised and closed checks without transferring its plate, US impact pads, side markers or ride height. Three Richmonds cars provide secondary checks of the common lights. See [individual URLs and checksums](ReferenceLibrary.json) and [the additional records](RoadReference06.json). The images in the public comparison and motion study are original renders of the game geometry. No donor image forms part of the car.
+
 ## Late 930 and related Porsche galleries
 
 [Study and limitations](Type930.md) · [Exact measurements](Type930Study.json) · [Supplement](RoadReference06.json) · [Original catalogue](ReferenceLibrary.json)

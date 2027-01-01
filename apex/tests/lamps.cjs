@@ -91,7 +91,9 @@ for(let id=8;id<=14;++id){
     if(driver.raised<=.64){assert(!visible("Headlamps"));cutoff++;}
    }
    assert(cutoff>0);assert.equal(driver.raised,sw);
-   assert(pods.every(p=>p.visible===!!sw));
+   const motion=body.userData.rig.podTravel;
+   assert(pods.every(p=>p.visible===(!!motion||!!sw)));
+   if(motion)assert(pods.every(p=>Math.abs(p.rotation.x+motion*(1-sw))<1e-8));
    assert.equal(visible("Headlamps"),!!sw);
   }
   result.interlockFrames=90;

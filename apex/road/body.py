@@ -44,7 +44,7 @@ class Body(Forms):
   y-=self.shoulder_drop*(1.-np.sqrt(np.maximum(0.,1.-k*k)))
   return y
  def crown(self,x):
-  if self.slot==9 and self.revision>=6:return self.hood(x,1.)
+  if (self.slot==9 and self.revision>=6) or getattr(self,'lift06',False):return self.hood(x,1.)
   return self.sash(clamp(x,self.nose,self.tail))-self.shoulder_drop
  def underside(self,x):
   base=self.rock(clamp(x,self.nose,self.tail))
@@ -137,7 +137,7 @@ class Body(Forms):
   xi=np.unique(np.r_[sl,lo,hi,self.opening(0),self.opening(1)])
   keep=~(((np.abs(xi-self.fa)<self.arch[0]+7)|(np.abs(xi-self.ra)<self.arch[1]+7))&np.isin(xi,sl))
   xi=xi[keep]
-  if getattr(self,'nose06',False):
+  if getattr(self,'nose06',False) or getattr(self,'lift06',False):
    xi=np.r_[np.linspace(self.nose,438.,46 if dense else 31),xi[xi>439.]]
   import pressing
   bounds=pressing.joints(self)
@@ -220,6 +220,7 @@ class Body(Forms):
    pressing.attach(self,t)
    return
   for front in [True,False]:
+   if front and getattr(self,'lift06',False):continue
    xx=self.nose if front else self.tail;d=-1 if front else 1
    lo=self.rock(xx)
    tau=np.r_[-t[1:][::-1],t]

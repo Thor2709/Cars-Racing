@@ -131,6 +131,12 @@ def export(b,path):
    if getattr(b,'nose06',False):finish[9]=(.297,.008,.843)
    val=(b.spec['colour'],*finish[b.slot])
    name="Pearl base and lacquer"
+  elif getattr(b,'lift06',False) and mat=='Bead':val=('d4d1cc',.233,.623,.351)
+  elif getattr(b,'lift06',False) and mat=='Glass':val=('152d39',.116,.183,.841,.681)
+  elif getattr(b,'lift06',False) and mat=='Lamp':val=('979fa5',.156,.776,.576)
+  elif getattr(b,'lift06',False) and mat in ('Full beam','Fog lamp'):val=('b7b8af',.157,.781,.498)
+  elif getattr(b,'lift06',False) and mat=='Clear':val=('abbbc4',.095,.123,.842,.154)
+  elif getattr(b,'lift06',False) and mat=='Amber':val=('e46f0d',.203,.47,.674)
   elif getattr(b,'nose06',False) and mat=='Glass':val=('112831',.11,.151,.876,.692)
   elif getattr(b,'nose06',False) and mat=='Lamp':val=('b9bdbe',.156,.72,.66)
   elif getattr(b,'nose06',False) and mat=='Fog lamp':val=('a6a6a0',.205,.68,.61)

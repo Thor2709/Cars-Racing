@@ -94,9 +94,11 @@ def clubsport(q):
  # Seven curved teardrop windows with narrow webs at the outside and a
  # broad, almost flat central dish around the five recessed fasteners.
  curve=[(0.,108.),(19.,110.),(33.,118.),(49.,136.),(62.,154.),(61.,166.),(48.,176.),(21.,181.),(0.,182.)]
+ if getattr(q.b,'lift06',False):
+  curve=[(0.,117.),(23.,119.),(38.,127.),(52.,142.),(60.,160.),(59.,170.),(48.,178.),(23.,183.),(0.,184.)]
  loop=smooth_loop(curve+[(-x,r)for x,r in curve[-2:0:-1]],4 if q.full else 3)
  holes=[rotate(loop,k*2*pi/7)for k in range(7)]
- casting(q,'Alloy',[0.,84.,124.,166.,R-7.],[C-1.,C-1.,C+1.41,C+1.75,C+1.21],pi/5.,holes,23.,lip=16.9)
+ casting(q,'Bead' if getattr(q.b,'lift06',False) else 'Alloy',[0.,84.,124.,166.,R-7.],[C-1.,C-1.,C+1.41,C+1.75,C+1.21],pi/5.,holes,23.,lip=16.9)
  cup(q,C-2.9,'Alloy',65.)
  for hole in holes:
   pts=hole.copy();x=mag(pts)

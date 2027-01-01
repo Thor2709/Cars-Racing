@@ -127,6 +127,9 @@ def overhang(b,x,y,z):
  a,c=b.turn
  f=1.-soften((x-b.nose)/(b.fa-b.arch[0]-b.nose-12))
  r=1.-soften((b.tail-x)/(b.tail-b.ra-b.arch[1]-13))
+ if getattr(b,'lift06',False):
+  from type951 import offset
+  return x+offset(b,x,np.abs(z))-r*(curl(c)+92.+16.*q*q)
  if b.slot==8:return x+f*(curl(a)+25.)-r*(curl(c)+92.+16.*q*q)
  if b.slot==10:
   # Headlamp recess in the pressed wing and a very slight undercut at the rear.
@@ -197,6 +200,9 @@ def bonnet(b,x,t):
   if getattr(b,'nose06',False):
    from type930_nose import crown
    ys=crown(b,x,a,ys)
+ if getattr(b,'lift06',False):
+  from type951 import surface
+  ys=surface(b,x,a,ys)
  return ys
 
 def flank(b,x,y):
@@ -244,6 +250,8 @@ def flank(b,x,y):
  # panel under the car. Preserve a clean boundary at the base of the wing.
  edge*=soften(t/.11)
  roll=.969-.542*soften((lower+177.-y)/185.)
+ if getattr(b,'lift06',False):
+  inset*=lerp(.147,1.,soften((x-b.nose)/416.))
  return wide-inset*(1.-roll*full)-edge*valley
 
 def wing_lip(b,j,side):
@@ -291,6 +299,10 @@ def padding(b,side,stations,sill):
  if b.slot>=12:
   b.tube('Satin',l-P(0.,35.,side*11.),3.44,6,axis=[0.,1.,0])
 def top_sheet(b,X,T,side):
+ if getattr(b,'lift06',False) and X[0]<100.:
+  from type951 import forward
+  if T[0]==0.:forward(b,X[X<=438.],side)
+  X=X[X>=438.]
  x,t=np.meshgrid(X,T*side)
  g=deck(b,x,t)
  dx=deck(b,x+.15,t)-deck(b,x-.15,t)

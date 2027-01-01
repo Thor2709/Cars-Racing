@@ -24,7 +24,7 @@ def folded(path):
  atlas=[(w['name'] if 'name'in w else '',w.get('mimeType'))for w in doc.get('images',[])]
  tags=data['inlays']
  for item in tags:
-  if item['tag']=='lettering':
+  if item['tag']=='lettering' and '930' in data.get('title',''):
    assert item['components']==7 and item['holes']==3,item
  return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),bytes=path.stat().st_size,
    triangles=sum(len(f)for *_,f in groups),atlas=atlas,rearQuarters=plates,art=tags)

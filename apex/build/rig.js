@@ -119,8 +119,10 @@ export function install({body,id,wheels,root}){
       driver.moving=rise!==open;
       driver.raised=rise;
       for(const pod of pods){
-        pod.rotation.x=-.931*(1-rise*rise*(3.-2.*rise));
-        pod.visible=rise>.004;
+        // The newer 951 carries its painted cover on the hinge. It
+        // stays visible at both limits, closing the opening in the wing.
+        pod.rotation.x=-(rig.podTravel??.931)*(1-rise*rise*(3.-2.*rise));
+        pod.visible=!!rig.podTravel||rise>.004;
       }
       bulbs*=T.MathUtils.smoothstep(rise,.64,.991);
     }

@@ -105,7 +105,13 @@ def exterior(b):
    if idx==14:
     s.seam('Bright',np.c_[x,y+91],7.6,12,23,6)
     s.seam('Gloss',np.c_[x,y+77],6.,11.,23,6)
-  if idx==8:
+  if getattr(b,'lift06',False):
+   y=546.
+   for l,r in [(1386.,1550.),(1560.,2636.),(2644.,2770.)]:
+    s.fill('Shadow',rect((l+r)*.5,y,r-l,25.,6.),4.6,.2,4,8.)
+    s.fill('Paint',rect((l+r)*.5,y+1.,r-l-2.,21.,6.),9.1,1.55,5,8.)
+   s.seam('Shadow',[(1546.,302.),(2627.,304.)],2.,1.,12.)
+  elif idx==8:
    y=b.y(86)
    s.plaque('Paint',rect(b.axis+46,y,b.wb-931,31,10),10,3,2.7,'Shadow')
    s.seam('Bright',[(b.fa+529,y+3),(b.ra-470,y+3)],3.4,14)
@@ -115,7 +121,7 @@ def exterior(b):
   x=np.linspace(b.wind[0]+60,b.wind[-1]-119,60)
   b.tube(bright,b.wall(x,b.sash(x)-26,sg,2),4.9 if idx in (11,14) else 3.,7,axis=[0,0,1])
  # Bonnet panel divisions.
- if hasattr(b,'press') or getattr(b,'nose06',False):return
+ if hasattr(b,'press') or getattr(b,'nose06',False) or getattr(b,'lift06',False):return
  for sg in (-1,1):
   m=hood(b,sg);x=np.linspace(b.nose+12,b.wind[0]+3,43)
   r=[.59,.61,.648,.65,.796,.82,.7][slot]

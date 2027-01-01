@@ -17,8 +17,12 @@ def dress(b):
  b.part='Shell'
  wipes(b)
  if b.slot==8:
-  from weissach import transaxle
-  transaxle(b)
+  if getattr(b,'lift06',False):
+   from type951 import front
+   front(b)
+  else:
+   from weissach import transaxle
+   transaxle(b)
  if b.slot==9:
   if getattr(b,'nose06',False):
    from type930_nose import panels
