@@ -4,6 +4,8 @@ new Float32Array(w.memory.buffer,w.track(),4096*13).set(road.flat());
 let states=Array.from({length:8},(_,i)=>new Float32Array(w.memory.buffer,w.states()+136*i,34));
 let drive=Array.from({length:8},(_,i)=>new Float32Array(w.memory.buffer,w.drive_data()+96*i,24));
 const dims=fs.readFileSync(path.resolve(__dirname,"../build/packed/chassis.rs"),"utf8").split("\n").filter(s=>s.startsWith("    [")).map(s=>JSON.parse(s.trim().slice(0,-1)));
+// Edge counters here measure track excursions. Run tests/traffic.py
+// to count actual car/rail contacts and intersecting vehicle envelopes.
 const summary=[];
 if(dims.length!==w.catalogue_len())throw Error("Rig mismatch");
 fs.mkdirSync(path.resolve(__dirname,"../logs"),{recursive:true});
@@ -46,7 +48,7 @@ for(let id of models){
  let avg=logs.reduce((s,t)=>s+t.edges,0)/8,imp=logs.reduce((s,t)=>s+t.hits,0);
  if(!process.env.SOLO && (states.some(s=>!(s[16]>0))||imp>0||avg>0))process.exitCode=1;
  summary.push({selection:id,models:grid,times:states.map(s=>+s[16].toFixed(3)),minEdgeMeters:logs.map(t=>+t.least.toFixed(3)),edgeSteps:logs.map(t=>t.edges)});
- console.log(mixed?'mixed':'grid',id,'finish',states.map(s=>+s[16].toFixed(1)).join(' '),'off/sec',(avg/120).toFixed(2),'hits',imp);
+ console.log(mixed?'mixed':'grid',id,'finish',states.map(s=>+s[16].toFixed(1)).join(' '),'off/sec',(avg/120).toFixed(2),'centreBeyondEdgeSteps',imp);
  if(full)for(let i=0;i<8;i++){
     const {snaps,...info}=logs[i];
     console.log(w.grid_id(id,i),...Object.keys(info).map(k=>k+'='+(Array.isArray(info[k])?info[k].join(','):Math.round(info[k]*100)/100)));

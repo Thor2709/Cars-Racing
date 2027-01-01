@@ -1,6 +1,6 @@
 # Cars Racing development plan
 
-Updated 1 January 2027 at 07:29 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
+Updated 1 January 2027 at 07:40 UTC. The milestones below can be checked independently. A single overall percentage would mix measurements, artistic judgements and work with different scopes.
 
 ## What is ready to play
 
@@ -434,8 +434,13 @@ The current [930 front and side changes](Type930Front.md) have 62 front and 34 r
 #### 1 January 2027 · 07:24 UTC · Interim 06 G is live
 
 - [x] Release the current build before waiting for more art. Keep the same private address, confirm visibility and record the build label.
-- [ ] Match the automatic Volvo launch to the period data, test the new cabins, finish the remaining track comparisons, continue sound research, and ship the full archive with verified links.
+- [x] Publish and verify the 06 G website and the complete project in Drive and GitHub.
+- [ ] Match the automatic Volvo launch to the period data, test the new cabins, finish the remaining track comparisons and continue sound research.
 
 #### 1 January 2027 · 07:29 UTC · Owner requests a full vehicle-dynamics review
 
 - [ ] Collect research and make the tyre and tarmac, suspension, braking and aero comparisons reproducible. Release validated improvements with specific before-and-after measurements.
+
+#### 1 January 2027 · 07:40 UTC · Downloads verified and collision test repeated
+
+- [x] Verify the extracted files individually, recheck contact and edge measurements with separate counters and upload the site address and full restoration links.

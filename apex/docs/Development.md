@@ -3,17 +3,19 @@ Total output lines: 594
 
 # Development report · 1 January 2027
 
-## Development build 06 G · 1 January, 07:29 UTC
+## Development build 06 G · 1 January, 07:40 UTC
 
 **Checkpoint 06 G is live on the private ChatGPT Site.** It has 17 drivable cars, one to 72 laps against seven opponents, six camera choices and the time of day control under **Settings → Race**. Use **T** to switch between midday, golden hour, night and dawn. Choose **Sky** on the grid or press **N** to examine the Moon, star field and astronomical imagery. The sky is a dated observation with selectable lighting presets. It does not advance as a live planetarium.
 
 [26-page illustrated comparison](../media/updates/Apex-Run-06-G.pdf) · [All 17 cars](../media/updates/Apex-Run-17-cars.jpg) · [Full disconnected test](Full06.json) · [Storage tests](Transfer06G.json)
 
+**[Complete download](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-06)** · [File verification](Checkpoint06.json) · [Collision checks](Traffic06G.json). Choose **Source code (zip)**. Unpack it and open `ThreeJS/play.html` alongside `vehicles.js`.
+
 ### Released on 1 January · 07:21 UTC
 
 The loading page shows **APEX RUN · 06 G**. Select **Wagons** for the Volvo V70 R P2 and Holden VF II SS V Redline Sportwagon. This interim release includes the first 06 revisions of all eight film models, the nine road cars, the revised Rust drivers, the circuit through Scheivlak, Masters and Turn 9 and the new lighting. The site has a single download phase of **235.62 MB** on a cold start. This includes the 17 detailed models. Choosing one later still needs time for decoding and graphics memory.
 
-In the packaged game I verified 34 model transfers against their source files and disconnected Chromium after startup. I could select the wagons, cycle the lighting, use Sky and complete a mixed eight-car race. A separate simulation test completed all 272 entries in 34 one-lap races with zero reported contacts. The Volvo accelerated to 100 km/h in 6.56 s against a 7.7 s target. This needs work. The cabin prototypes and further bodywork, sound and circuit revisions are in development.
+In the packaged game I verified 34 model transfers against their source files and disconnected Chromium after startup. I could select the wagons, cycle the lighting, use Sky and complete a mixed eight-car race. A separate simulation test completed all 272 entries in 34 one-lap races with zero reported contacts. The Volvo accelerated to 100 km/h in 6.56 s against a 7.7 s target. This needs work. The cabin prototypes and further bodywork, sound and circuit revisions are in development. The current priority is a measured revision of tyre contact, tarmac, braking, suspension and aerodynamics.
 
 **Latest workshop comparisons** · [Boost](BoostStudy.md) · [DJ](DJStudy.md) · [Wingo](WingoStudy.md) · [Snot Rod](SnotStudy.md) · [Lightning McQueen](McQueenStudy.md) · [Sally](SallyStudy.md) · [Doc Hudson](DocStudy.md) · [The King](KingStudy.md) · [BMW](BMWStudy.md) · [Holden Sportwagon](VFBody.md) · [Volvo model](P2Body.md) · [Estate engineering](EstateEngineering.md) · [Fixed reference library](ReferenceLibrary.json). The latest game includes these revisions. The earlier workshop notes below are a dated record.
 
@@ -417,6 +419,12 @@ The owner asked for the current game to go online before further development. I 
 ### 1 January 2027 · 07:29 UTC · Owner requests a full vehicle-dynamics review
 
 The next priority is a substantial driving revision. The request calls for research into established tyre, tarmac, suspension, aerodynamic and braking models, a comparison with this game and changes supported by test results. The current release is the control for that work. [Full browser test](Full06.json) passed all 17 models at both detail settings. In three byte-verified storage passes the same 34 GLBs occupied 197.81, 190.34 and 189.30 MB. The smallest choice per file would use 189.15 MB. These are vehicle bytes. The site released on request uses the first pass. A smaller release still requires a new build and browser comparison. The 26-page illustrated review and the latest wagon and launch comparisons are available in Drive.
+
+### 1 January 2027 · 07:40 UTC · Downloads verified and collision test repeated
+
+The [06 G release](https://github.com/Thor2709/Cars-Racing/releases/tag/checkpoint-06) restores 2,445 files, including 2,147 files in ThreeJS. The one-file archive downloaded from GitHub was 590,393,652 bytes and matched the master file by file. I read back each of the seven Drive ZIPs and checked the uploaded checksums. Part A is sufficient to run the offline game. The 26-page illustrated review is in Drive and GitHub.
+
+**Correction on contact counts.** The original 34-race log measured track excursions. I repeated all 34 with separate car and rail counters, and checked that the 272 individual finish times still agreed to the original precision. Both counts were zero. The [actual contact test](Traffic06G.json) also recorded zero overlaps across 2,272,936 nearby envelope checks. Minimum clearance was 0.482 m and the smallest lateral track margin was 0.123 m. The original archive predates the counter clarification. Its game code is unchanged.
 
 ## Checkpoint 01 · Historical record
 

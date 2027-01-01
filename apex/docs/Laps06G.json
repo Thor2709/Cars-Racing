@@ -13,7 +13,10 @@
    136.6
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.517
  },
  {
   "field": "grid",
@@ -29,7 +32,10 @@
    137.3
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.799
  },
  {
   "field": "grid",
@@ -45,7 +51,10 @@
    139.5
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.892
  },
  {
   "field": "grid",
@@ -61,7 +70,10 @@
    137.2
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.026
  },
  {
   "field": "grid",
@@ -77,7 +89,10 @@
    138.0
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.587
  },
  {
   "field": "grid",
@@ -93,7 +108,10 @@
    138.7
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.604
  },
  {
   "field": "grid",
@@ -109,7 +127,10 @@
    142.1
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.851
  },
  {
   "field": "grid",
@@ -125,7 +146,10 @@
    142.2
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.695
  },
  {
   "field": "grid",
@@ -141,7 +165,10 @@
    168.4
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.523
  },
  {
   "field": "grid",
@@ -157,7 +184,10 @@
    155.4
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.516
  },
  {
   "field": "grid",
@@ -173,7 +203,10 @@
    161.8
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.346
  },
  {
   "field": "grid",
@@ -189,7 +222,10 @@
    159.6
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.377
  },
  {
   "field": "grid",
@@ -205,7 +241,10 @@
    173.2
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.561
  },
  {
   "field": "grid",
@@ -221,7 +260,10 @@
    162.6
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.446
  },
  {
   "field": "grid",
@@ -237,7 +279,10 @@
    155.9
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.433
  },
  {
   "field": "grid",
@@ -253,7 +298,10 @@
    142.7
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.549
  },
  {
   "field": "grid",
@@ -269,7 +317,10 @@
    165.7
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.532
  },
  {
   "field": "mixed",
@@ -285,7 +336,10 @@
    162.2
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.753
  },
  {
   "field": "mixed",
@@ -301,7 +355,10 @@
    155.1
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.047
  },
  {
   "field": "mixed",
@@ -317,7 +374,10 @@
    143.4
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.024
  },
  {
   "field": "mixed",
@@ -333,7 +393,10 @@
    165.6
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.757
  },
  {
   "field": "mixed",
@@ -349,7 +412,10 @@
    167.0
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.229
  },
  {
   "field": "mixed",
@@ -365,7 +431,10 @@
    155.4
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.356
  },
  {
   "field": "mixed",
@@ -381,7 +450,10 @@
    161.6
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.11
  },
  {
   "field": "mixed",
@@ -397,7 +469,10 @@
    158.8
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.482
  },
  {
   "field": "mixed",
@@ -413,7 +488,10 @@
    137.5
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.057
  },
  {
   "field": "mixed",
@@ -429,7 +507,10 @@
    140.5
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.852
  },
  {
   "field": "mixed",
@@ -445,7 +526,10 @@
    141.7
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.048
  },
  {
   "field": "mixed",
@@ -461,7 +545,10 @@
    139.0
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.286
  },
  {
   "field": "mixed",
@@ -477,7 +564,10 @@
    136.6
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.606
  },
  {
   "field": "mixed",
@@ -493,7 +583,10 @@
    138.4
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.183
  },
  {
   "field": "mixed",
@@ -509,7 +602,10 @@
    136.7
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 0.897
  },
  {
   "field": "mixed",
@@ -525,7 +621,10 @@
    136.9
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.376
  },
  {
   "field": "mixed",
@@ -541,6 +640,9 @@
    137.2
   ],
   "offPerSecond": 0.0,
-  "contacts": 0
+  "edgeExcursions": 0,
+  "contacts": 0,
+  "railContacts": 0,
+  "minGapMeters": 1.28
  }
 ]

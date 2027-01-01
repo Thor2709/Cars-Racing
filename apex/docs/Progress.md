@@ -302,3 +302,7 @@ Published the integrated 17-car game on the owner’s instruction. Logged site r
 ### 1 January 2027 · 07:29 UTC · Owner requests a full vehicle-dynamics review
 
 Verified 17 standard models and 17 full-detail models after disconnecting the browser. The 26-page illustrated progress report has 51 model comparisons and nine circuit pairs. Added the request for substantially improved driving, starting with tyres and tarmac.
+
+### 1 January 2027 · 07:40 UTC · Downloads verified and collision test repeated
+
+All seven ordinary project ZIPs and restoration notes verified on Drive. Checked the single ZIP from the published GitHub tag. Preserved the pre-upgrade 06 G engine as a control. A second 34-race pass measured the car contacts directly and confirmed zero for these runs.
