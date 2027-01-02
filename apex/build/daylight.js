@@ -1,3 +1,4 @@
+import {casterLayer} from "./road-batches";
 import * as T from "three";
 import {floodlights} from "./pools";
 import day from "./env/sun0.webp";
@@ -46,6 +47,8 @@ export function atmosphere(renderer,scene,envs){
  const sun=new T.DirectionalLight(),skyLight=new T.HemisphereLight(),rim=new T.DirectionalLight();
  scene.add(sun,sun.target,skyLight,rim);
  sun.castShadow=true;
+ // Keep ordinary scene casters on layer zero alongside rigid vehicle shadows.
+ sun.shadow.camera.layers.enable(casterLayer);
  sun.shadow.mapSize.set(2048,2048);
  Object.assign(sun.shadow.camera,{left:-25,right:25,top:25,bottom:-25,near:1,far:181});
  sun.shadow.camera.updateProjectionMatrix();

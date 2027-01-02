@@ -1,4 +1,5 @@
 import * as T from "three";
+import {lampCover} from "./lenses";
 import {headlight,roadLights} from "./lamps";
 import {deposit} from "./scrub";
 import {flame} from "./afterfire";
@@ -92,6 +93,7 @@ export function install({body,id,wheels,root}){
    if(m.name==="Equalizer")equalizer(m,clock);
    if(m.name==="Gaze"){gaze(m,offset);m.roughness=.50;m.clearcoat=0;m.specularIntensity=.38;}
    if(m.name==="Pearl base and lacquer")metallic(m,glow,id,residue);
+   if(id>=8)lampCover(m);
    wiring?.attach(m);
    if(m.transparent){m.depthWrite=false;m.forceSinglePass=true;}
  });

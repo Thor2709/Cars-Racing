@@ -83,6 +83,7 @@ document.getElementById("credits").textContent =
 const assets = [a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16];
 if (assets.length !== specs.length || cards.length !== assets.length) throw Error('Incomplete car catalogue');
 export async function car(id, data) {
+  const raceAsset=!data;
   await prepareLevels();
   // The web launcher already holds every packet. Restore the local GLB for this slot.
   if (!data) {
@@ -137,7 +138,7 @@ export async function car(id, data) {
     if(o.material.name==='Metal and rubber'||o.material.name==='Eyelid assembly'||o.material.emissiveMap)for(const t of [o.material.map,o.material.roughnessMap,o.material.emissiveMap])if(t){t.anisotropy=1;t.generateMipmaps=false;t.minFilter=T.NearestFilter;}
     o.castShadow = o.receiveShadow = true;
   });
-  const car={id,root,body,wheels,lod:reducedFleet(root,id,parser)};
+  const car={id,root,body,wheels,lod:reducedFleet(root,id,parser,raceAsset)};
   if(extras){
    car.outfit=n=>{
      if(n===car.suit)return;
