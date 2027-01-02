@@ -1,7 +1,0 @@
-cap2025 https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?request=GetCapabilities&service=WMS
-capcir https://service.pdok.nl/hwh/luchtfotocir/wms/v1_0?request=GetCapabilities&service=WMS
-cap2026 https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0
-base1 https://service.pdok.nl/lv/bgt/ogc/v1
-capbrt https://service.pdok.nl/brt/top10nl/ogc/v1
-base2 https://api.pdok.nl/lv/bgt/ogc/v1/collections
-base3 https://api.pdok.nl/brt/top10nl/ogc/v1/collections

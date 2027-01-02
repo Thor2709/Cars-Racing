@@ -1,2 +1,0 @@
-pdok/town1b.json https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/pand/items?bbox=96000%2C488160%2C96999%2C488680&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&cursor=AUUbbA%7CGx77Tg&f=json&limit=1000
-pdok/town3b.json https://api.pdok.nl/kadaster/bgt/ogc/v1/collections/pand/items?bbox=96738%2C487800%2C97500%2C488160&bbox-crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&crs=http%3A%2F%2Fwww.opengis.net%2Fdef%2Fcrs%2FEPSG%2F0%2F28992&cursor=QUyL%7CZRP4LA&f=json&limit=1000
