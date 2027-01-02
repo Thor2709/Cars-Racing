@@ -6,6 +6,7 @@ def interior(b):
  # waist and allow for the rear passenger cell of the longer G11.
  x=b.wind[1]+[412,521,551,421,392,428,546][a]
  if idx==14:x-=162
+ if getattr(b,'tail951',False):x=2559. # Seat rails stay fixed as the windscreen moves.
  centre=b.rail0*.551
  bl=b.sash(b.wind[0])
  h=b.H-304 if idx!=10 else b.H-387
@@ -61,7 +62,8 @@ def interior(b):
  dashboard(b,x,centre)
  # Mirror stem descends from the curved top rail, clear of the glass.
  u=b.wind[1]
- b.rod('Gloss',P(u+54,b.H-24,0),P(u+74,b.H-131,0),11,8)
+ top=min(b.H-24,b.roof(u+54)-17.) if getattr(b,'tail951',False) else b.H-24
+ b.rod('Gloss',P(u+54,top,0),P(u+74,b.H-131,0),11,8)
  b.box('Gloss',[u+65,b.H-125,0],[38,65,228],16,rot(1,-.09))
  b.box('Steel',[u+86,b.H-125,0],[4,54,209],1,rot(1,-.09))
  # A transverse web at the back of the cabin to conceal the boot.

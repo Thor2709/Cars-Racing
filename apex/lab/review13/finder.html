@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Road cars · Photo finder</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151b;color:#edf1f4;font:16px/1.5 system-ui,sans-serif}
+main,header,.tools{width:min(1190px,94vw);margin:auto}header{padding:35px 0 22px}h1{font-size:clamp(30px,4.4vw,53px);line-height:1.1;margin:9px 0 13px;letter-spacing:-.046em}
+p{font-size:15px;color:#bed0de;max-width:86ch;margin:8px 0}small,aside{font:650 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8be5d0}
+.bar{background:#151d26f5;border:1px solid #304052;border-width:1px 0;position:sticky;top:0;z-index:1}
+.tools,.row,.links{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.tools{padding:12px 0}#status{margin-left:auto;font-size:14px;color:#b8cfe0}
+.row{gap:24px;padding:21px 0;border-bottom:1px solid #304052;scroll-margin-top:140px}.number{font:500 24px/1 ui-monospace,monospace;color:#91a4b4}
+.item{flex:1 1 320px}.item span{font-size:14px;color:#b7c8d6}.item strong{display:block;font-size:22px;line-height:1.25;letter-spacing:-.025em;margin-bottom:4px}
+.links{margin-top:10px}a,button,select{border:0;border-radius:6px;background:#243445;color:#e1edf5;font:bold 14px/1.45 system-ui;padding:9px 12px;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.46;cursor:default}.links a,.links button{padding:7px 10px}.links a:first-of-type{background:#2e4b53;color:#a0f0df}
+a:hover,button:hover:not(:disabled),:focus-visible{outline:2px solid #81edd5;outline-offset:2px}#add,#zip{background:#87e3cb;color:#133c36}
+.thumb{padding:0;display:grid;place-items:center;position:relative;flex:0 1 46%;min-width:270px;aspect-ratio:2.44;background:#0b1015;overflow:hidden;outline:1px dashed #526170;outline-offset:-1px}
+.thumb img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.thumb:has(img){outline:1px solid #384454}.thumb em{font-style:normal;font-size:14px;font-weight:600;color:#afc2d1}.thumb i{display:block;font-size:11px;font-weight:500;font-style:normal;color:#90a2b0;margin-top:4px}
+.row.selected .thumb,.row.hover .thumb{outline:2px solid #87e3cb}.row.selected .number{color:#87e3cb}
+footer{padding:28px 0 55px}dialog{max-width:98vw;border:1px solid #486071;border-radius:10px;background:#10151b;color:white;padding:12px}dialog img{display:block;max-width:94vw;max-height:80vh;margin:10px auto}dialog::backdrop{background:#000d}dialog div{display:flex;align-items:center;justify-content:space-between}
+#queue{padding:10px 0}#queue:empty{display:none}#queue div{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:5px 0}#queue img{width:min(330px,92vw);height:145px;object-fit:contain}select{max-width:90vw}
+@media(max-width:790px){header{padding-top:19px}.row{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start}.item{grid-column:2;grid-row:1}.thumb{grid-column:1/3;min-width:0;width:100%;grid-row:2}.number{font-size:19px;margin-top:5px}.tools{gap:6px}.tools button{font-size:12px;flex:auto;padding:8px}.links{gap:6px}#status{margin-left:0;width:100%}.item strong{font-size:20px}p{font-size:14px}}
+</style>
+<header><aside>Apex Run &nbsp; / &nbsp; Reference photos</aside><h1>Comparison images</h1>
+<p>01–23 follow the original comparisons. 24 is a second crop of 19. 25 is the extra DB5 driving shot. Select an image to enlarge it.</p>
+<p id="help">Drop a screenshot on its row or select the row and paste. You can add several files together. The page checks names and dimensions and asks about ambiguous matches. Save a copy to keep the images on this device.</p></header>
+<div class="bar"><div class="tools"><button id="add">Add screenshots</button><button id="save">Save complete page</button><button id="zip">Download ZIP</button><span role="status" id="status"></span></div></div>
+<input hidden id="pick" type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple>
+<main><div id="queue"></div><div id="list"></div>
+<footer><p>Images and Web search for the visible title or credit. Gallery and profile links are leads and may show other photos. Match the view before using a download. The images stay on this device. The ZIP contains the original files with numbered names.</p></footer></main>
+<dialog><div><strong></strong><button id="close">Close</button></div><img alt=""></dialog>
+<script id="records" type="application/json">[]</script>
+<script id="pictures" type="application/json">{}</script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q), rows=JSON.parse($('#records').textContent), images=JSON.parse($('#pictures').textContent);
+const list=$('#list'), queue=$('#queue'), pick=$('#pick'), modal=$('dialog');
+let selected='13', target=null;
+function add(parent,tag,text,attrs={}){
+  const e=document.createElement(tag);e.textContent=text;Object.assign(e,attrs);parent.append(e);return e
+}
+function setStatus(message=''){
+  const n=Object.keys(images).length;
+  $('#status').textContent=message||n+' of '+rows.length+' attached';
+  $('#zip').disabled=$('#save').disabled=!n;
+  $('#help').hidden=n===rows.length
+}
+function choose(k){
+  selected=k;
+  for(const row of list.children)row.classList.toggle('selected',row.dataset.key===k)
+}
+function input(k){
+  target=k;pick.multiple=!k;pick.value='';pick.click()
+}
+function show(row){
+  const [k,car,view,term,link]=row, box=document.getElementById('p'+k);
+  box.replaceChildren();
+  add(box,'div',k,{className:'number'});
+  const thumb=add(box,'button','',{className:'thumb',title:'Select '+k+' for paste or drop'});
+  thumb.setAttribute('aria-label',(images[k]?'Enlarge ':'Add ')+k+' '+car);
+  thumb.onfocus=()=>choose(k);
+  if(images[k]){
+    add(thumb,'img','',{src:images[k],alt:car+' · '+view});
+    thumb.onclick=()=>{modal.querySelector('img').src=images[k];modal.querySelector('strong').textContent=k+' · '+car+' · '+view;modal.showModal()}
+  }else{
+    const hint=add(thumb,'em','+  Add comparison '+k);
+    add(hint,'i','Drop here or paste on this row');
+    thumb.onclick=()=>{choose(k);input(k)}
+  }
+  const item=add(box,'div','',{className:'item'});
+  add(item,'strong',car);add(item,'span',view);
+  const nav=add(item,'div','',{className:'links'});
+  const search=encodeURIComponent(term);
+  for(const [title,href] of [['Images','https://www.google.com/search?tbm=isch&q='+search],['Web','https://www.google.com/search?q='+search],[k==='13'?'Profile':'Gallery',link]]){
+    if(href)add(nav,'a',title,{href,target:'_blank',rel:'noreferrer'})
+  }
+  if(images[k]){
+    add(nav,'button','Replace').onclick=()=>input(k);
+    add(nav,'button','Detach').onclick=()=>{delete images[k];show(row);setStatus()}
+  }
+  box.onclick=()=>choose(k);
+  box.ondragover=e=>{e.preventDefault();box.classList.add('hover')};
+  box.ondragleave=()=>box.classList.remove('hover');
+  box.ondrop=e=>{e.preventDefault();e.stopPropagation();box.classList.remove('hover');choose(k);take(e.dataTransfer.files,k)}
+}
+function assign(k,url){
+  images[k]=url;show(rows.find(r=>r[0]===k));setStatus()
+}
+function undecided(url,name){
+  const box=add(queue,'div','');add(box,'img','',{src:url,alt:name});
+  const menu=add(box,'select','');add(menu,'option','Choose a view for '+name,{value:''});
+  for(const [k,car,view] of rows)add(menu,'option',k+' · '+car+' · '+view,{value:k});
+  menu.onchange=()=>{if(menu.value){assign(menu.value,url);box.remove()}};
+  add(box,'button','Skip').onclick=()=>box.remove();
+}
+async function take(files,k){
+  for(const file of files){
+    if(!['image/png','image/jpeg','image/webp','image/avif'].includes(file.type)){setStatus('Use a PNG, JPEG, WebP or AVIF file');continue}
+    const url=await new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(file)});
+    const img=new Image();img.src=url;
+    try{await img.decode()}catch{setStatus('Could not read '+file.name);continue}
+    const match=file.name.match(/^0?([1-9]|1[0-9]|2[0-5])(?:[. _-]|$)/);
+    const ratio=rows.filter(([id,,,,,w,h])=>Math.abs(w*img.height/h/img.width-1)<.0023);
+    const id=k&&files.length===1?k:match?match[1].padStart(2,'0'):ratio.length===1?ratio[0][0]:null;
+    if(id&&(!images[id]||(k&&files.length===1)))assign(id,url);else undecided(url,file.name)
+  }
+  if(queue.childElementCount){setStatus('Choose a view for '+queue.childElementCount+' images');queue.scrollIntoView({block:'center'})}
+}
+for(const r of rows){const el=add(list,'section','',{id:'p'+r[0],className:'row'});el.dataset.key=r[0];show(r)}
+choose(selected);setStatus();
+$('#add').onclick=()=>input(null);pick.onchange=()=>take(pick.files,target);
+document.ondragover=e=>e.preventDefault();
+document.ondrop=e=>{e.preventDefault();take(e.dataTransfer.files,null)};
+document.onpaste=e=>{if(e.clipboardData.files.length){e.preventDefault();take(e.clipboardData.files,selected)}};
+$('#close').onclick=()=>modal.close();
+function download(name,blob){
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+$('#save').onclick=()=>{
+  const page=document.documentElement.cloneNode(true);
+  for(const sel of ['#list','#queue'])page.querySelector(sel).replaceChildren();
+  page.querySelector('dialog img').removeAttribute('src');page.querySelector('dialog').removeAttribute('open');
+  page.querySelector('#pictures').textContent=JSON.stringify(images);
+  download('my-comparisons.html',new Blob(['<!doctype html>\n',page.outerHTML],{type:'text/html'}))
+};
+// The ZIP store method keeps the photo bytes untouched and works offline.
+function zipFiles(){
+  const parts=[],directory=[];
+  const table=Uint32Array.from({length:256},(_,i)=>{for(let k=0;k<8;k++)i=(i>>>1)^((i&1)?0xedb88320:0);return i});
+  const u16=x=>new Uint8Array([x,x>>>8]),u32=x=>new Uint8Array([x,x>>>8,x>>>16,x>>>24]);
+  let offset=0;
+  for(const k of Object.keys(images).sort()){
+    const [tag,payload]=images[k].split(','),extension=tag.split('/')[1].split(';')[0];
+    const name=new TextEncoder().encode(k+'.'+extension), bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+    let crc=-1;for(const v of bytes)crc=table[(v^crc)&255]^(crc>>>8);
+    const fields=[u16(20),u16(0),u16(0),u16(0),u16(33),u32(~crc),u32(bytes.length),u32(bytes.length),u16(name.length),u16(0)];
+    parts.push(u32(0x04034b50),...fields,name,bytes);
+    directory.push(u32(0x02014b50),u16(20),...fields,u16(0),u16(0),u16(0),u32(0),u32(offset),name);
+    offset+=30+name.length+bytes.length
+  }
+  const n=Object.keys(images).length,size=directory.reduce((s,x)=>s+x.length,0);
+  return new Blob([...parts,...directory,u32(0x06054b50),u16(0),u16(0),u16(n),u16(n),u32(size),u32(offset),u16(0)],{type:'application/zip'})
+}
+$('#zip').onclick=()=>download('car-comparisons.zip',zipFiles());
+</script></html>

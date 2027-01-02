@@ -6,7 +6,7 @@ const {MeshoptEncoder:encoder,MeshoptDecoder:decoder,MeshoptSimplifier:reduce}=r
 function switched(id,m){
  return id>=8&&m.emissiveFactor!=null&&!["Ivory","Needle","Gauges","Halo"].includes(m.name);
 }
-function car(id,folder="models",secure=true,summary=null){
+function car(id,folder="models",secure=true,summary=null,sourceCounts=null){
  const f=fs.readFileSync(folder+'/'+id+'.glb'),a=f.readUInt32LE(12);
  const doc=JSON.parse(f.subarray(20,20+a)),bin=f.subarray(28+a);
  const out=[];
@@ -20,6 +20,19 @@ function car(id,folder="models",secure=true,summary=null){
     let mat=material.name;
     const v=view(pr.attributes.POSITION),uv=view(pr.attributes.TEXCOORD_0),normal=view(pr.attributes.NORMAL);
     const faces=Uint32Array.from(view(pr.indices));
+    // The DB5 rear plate backing is a separate island at the very end of
+    // the shell. Keep both close layers intact when switching distances.
+    const layered=id===10 && doc.nodes.some(o=>o.mesh===m&&o.name==='Shell');
+    const plate=layered && mat==='Gloss';
+    const rearLimit=plate ? doc.accessors[pr.attributes.POSITION].max[2]-.14 : Infinity;
+    const backing=[],rest=[];
+    if(plate)for(let j=0;j<faces.length;j+=3){
+      const [a,b,c]=faces.subarray(j,j+3);
+      const end=[a,b,c].map(n=>v[3*n+2]>rearLimit);
+      assert(end.every(x=>x===end[0]),'Review DB5 backing island');
+      (end[0]?backing:rest).push(a,b,c);
+    }
+    if(plate)assert(backing.length>0&&rest.length>0);
     let paint=mat==="Pearl base and lacquer",lamp=/LED|Headlamp|brake|markers|Gaze|Equalizer/.test(mat);
     const region=reduce.getScale(v,3);
     let attr=new Float32Array(v.length/3*5);
@@ -30,12 +43,20 @@ function car(id,folder="models",secure=true,summary=null){
     let prev=faces;
     for(let i=0;i<2;i++){
       let ratio=paint?[.238,.071][i]:lamp?[.491,.207][i]:[.211,.078][i];
-      let count=Math.min(prev.length,3*Math.round(faces.length/3*ratio));
+      // A reduced close mesh still uses the original author's distance
+      // budgets. Applying the fractions twice would erase small details.
+      let original=sourceCounts?.[m]?.[p]??faces.length;
+      assert(original>=faces.length&&original%3===0);
+      let count=Math.min(prev.length,3*Math.round(original/3*ratio));
       let error=(paint?[.011,.036]:[.021,.094])[i];
       const wt=paint?.121:.035,wN=paint?.037:.014;
-      const [newidx,err]=(prev.length<147||mat==="Gaze"||secure&&isLamp)?[prev,0]:reduce.simplifyWithAttributes(prev,v,3,attr,5,[wN,wN,wN,wt,wt],null,count,error,['Prune']);
+      const leave=prev.length<147||mat==="Gaze"||secure&&isLamp||count===prev.length||(layered&&mat==='Art');
+      const input=plate ? Uint32Array.from(rest) : prev;
+      const [part,err]=leave?[input,0]:reduce.simplifyWithAttributes(input,v,3,attr,5,[wN,wN,wN,wt,wt],null,Math.max(3,count-backing.length),error,['Prune']);
       assert(err<=error+.01);
+      const newidx=plate?Uint32Array.from([...part,...backing]):part;
       let ix=newidx.length&&newidx.length<=prev.length*.918?newidx:prev;
+      if(plate&&ix!==prev){rest.length=0;for(const t of part)rest.push(t);}
       if(ix!==prev){
         let data=encoder.encodeIndexBuffer(ix,ix.length,4);
         let test=new Uint32Array(ix.length);

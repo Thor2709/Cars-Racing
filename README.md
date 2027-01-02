@@ -1,5 +1,17 @@
 # Cars Racing · Apex Run
 
+## 13 A · Zandvoort and the road fleet
+
+**2 January 2027** · [Download the offline game](https://codeload.github.com/Thor2709/Cars-Racing/zip/refs/tags/13a-offline) · [Optional 4K garage models](https://codeload.github.com/Thor2709/Cars-Racing/zip/refs/tags/13a-masters) · [All three packages](https://codeload.github.com/Thor2709/Cars-Racing/zip/refs/heads/downloads-13a)
+
+Extract the offline ZIP. Open **play.html** in Chrome or Edge and keep **vehicles.js** beside it. In the combined download, both files are in **ThreeJS**. Press Enter to race or Space for Auto. The offline game has no expiry.
+
+All 17 driving models have been reduced, saving 44.2% of the near-model triangles across the fleet. The [workshop report](apex/docs/Workshop13.md) includes six views of each road car, camera and geometry findings, rendering measurements and known limitations. See the [photo workflow](apex/docs/PhotoMesh.md) for the next correction pass.
+
+The [13 A web files](https://codeload.github.com/Thor2709/Cars-Racing/zip/refs/tags/13a-site) are verified for staging. The last documented private Sites deployment is **12 A**. See the [deployment handoff](apex/docs/Publish13.md) for the exact source tree and checks.
+
+## Earlier checkpoints
+
 <!-- close12 -->
 ## Final verification of 12 A
 

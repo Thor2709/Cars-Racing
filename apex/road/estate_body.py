@@ -140,6 +140,11 @@ class Estate(Forms):
   a=np.linspace(pi,0.,69 if self.detail>1 else 49)
   xx=x+r*np.cos(a);yy=h+(r+self.arch_lift[j])*np.sin(a)
   return np.vstack(([[x-r-6.,65.],[x-r-2.,h-75.]],np.c_[xx,yy],[[x+r+2.,h-75.],[x+r+6.,65.]]))
+ def tub_wall(self,j):
+  # At full lock the inside of the front tread sweeps past the
+  # straight-ahead sidewall by almost 200 mm. Keep a vertical return
+  # inboard of that arc. The rear only needs roll and camber travel.
+  return self.track[j]*.5-(341. if j==0 else 190.)
  def wells(self,side,d,silhouette):
   for j,x in enumerate(self.axles):
    arch=self.wheelarch(j)
@@ -148,10 +153,18 @@ class Estate(Forms):
    pts=refine(np.asarray(g.coords),13.)
    a=d.pos(pts)
    lip=d.pos(pts,-11.)
-   back=lip.copy();back[:,2]=side*(self.track[j]*.5-self.tyres[j,0]*.5-104.)
+   # Flare the liner upwards inside the painted lip for bump travel.
+   # The opening and its folded paint retain their traced positions.
+   shoulder=lip.copy()
+   shoulder[:,2]-=side*28.
+   shoulder[:,1]+=31.*soften((lip[:,1]-self.rad[j])/224.)
+   shoulder[:,0]+=np.clip((lip[:,0]-x)/self.arch[j],-1.,1.)*21.
+   back=shoulder.copy();back[:,2]=side*self.tub_wall(j)
    self.sheet('Paint',np.stack([a,lip]))
    self.tube('Paint',a,2.8,6)
-   self.sheet('Well',np.stack([lip,back]),P(x,self.rad[j],side*750.)-lip)
+   corner=lerp(lip,shoulder,.20)
+   corner[:,1]=lerp(lip[:,1],shoulder[:,1],.53)
+   self.sheet('Well',np.stack([lip,corner,shoulder,back]),P(x,self.rad[j],side*750.)-lip)
    c=np.tile(P(x,self.rad[j],back[0,2]),(len(back),1))
    self.sheet('Well',np.stack([back,c]),[0,0,side])
    self.sheet('Well',np.stack([c[:2],np.array([back[0],back[-1]])]),[0,0,side])
@@ -185,14 +198,37 @@ class Estate(Forms):
    z=np.linspace(-self.end_width[i],self.end_width[i],109)
    edge=d.map(z,y);inner=edge.copy();inner[:,0]=self.R if i else self.F
    self.sheet('Well',np.stack([edge,inner]),[0,-1,0])
-  self.box('Well',[self.L*.485,241,0],[self.L-918.,113.,1065.],35)
+  self.box('Well',[self.L*.485,241,0],[self.L-918.,113.,2.*self.tub_wall(0)],35)
   for s in [-1,1]:
    for j,x in enumerate(self.axles):
-    p=P(x,220.,s*(self.track[j]*.5-54.))
+    p=P(x,220.,s*self.tub_wall(j))
     for k in [-1,1]:
-     q=P(x+k*172.,217.,s*340.)
+     q=P(x+k*172.,217.,s*287.)
      self.rod('Steel',q,p,24.,10)
-    self.rod('Gunmetal',P(x,230.,s*345.),P(x,self.rad[j],s*self.track[j]*.5),33.,16)
+ def cabin_floor(self,front,rear):
+  # End the wide floor at the tub bulkheads. The narrower pieces carry
+  # the footwells and load floor inboard of the wheelhouses.
+  a=self.fa+self.arch[0]+42.
+  b=self.ra-self.arch[1]-44.
+  for l,r,w in [(front,a,self.tub_wall(0)),(a,b,728.),(b,rear,self.tub_wall(1))]:
+   self.box('Dash',[(l+r)*.5,366,0],[r-l,110,2*w],26)
+  for s in (-1,1):
+   self.box('Dash',[(a+b)*.5,687,718*s],[b-a,408,84],28)
+   self.box('Leather',[self.ra,843,698*s],[1207,200,119],36)
+   self.box('Leather',[self.ra,561,(self.tub_wall(1)-40.)*s],[928,394,79],27)
+ def uprights(self):
+  # A spindle belongs to the steered, non-spinning upright. A fixed
+  # cross-car rod through the hub would sweep through the moving rotor.
+  for i,key in enumerate(('FL','FR','RL','RR')):
+   self.part='Upright'+key
+   axis=P(0.,0.,1. if i%2 else -1.)
+   wheel=self.rolling[key]
+   # The bell projects 24 mm behind the inner disc in brakes.rotor.
+   z=wheel['discFrontMM']-wheel['discWidthMM']-28.
+   end=-self.track[i//2]*.5+self.tub_wall(i//2)-6.
+   self.lathe('Gunmetal',self.origins[key],axis,
+     [(end,22.),(-121.,22.),(-108.,34.),(-67.,37.),(z,47.),(z,.01)],20)
+  self.part='Shell'
 
  def build(self):
   self.surface_setup()
@@ -201,4 +237,5 @@ class Estate(Forms):
   self.underpan();self.interior()
   from running import running
   running(self)
+  self.uprights()
   return self

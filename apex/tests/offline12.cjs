@@ -3,6 +3,8 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {pathToFileURL}=require('node:url');
 (async()=>{
+ const version=process.env.APEX_VERSION||'12 A';
+ const chosen=Number(process.env.APEX_CAR||'1');
  const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-gpu-shader-disk-cache']});
  try {
   const cx=await b.newContext({offline:true,viewport:{width:920,height:540}}),p=await cx.newPage();
@@ -23,9 +25,9 @@ const {pathToFileURL}=require('node:url');
   await p.waitForFunction(()=>document.querySelector('#load')?.hidden||document.querySelector('#load')?.textContent.includes('Unable to start'),null,{polling:310});
   const opened=await p.evaluate(()=>({title:document.title,cars:Object.keys(globalThis.__garage||{}).length,offline:!navigator.onLine,ready:!!globalThis.review&&document.querySelector('#load').hidden}));
   console.log('Opened',opened,files,remote,errors);
-  assert(opened.title.includes('12 A')&&opened.cars===17&&opened.offline&&opened.ready);
-  const result=await p.evaluate(async()=>{
-   const r=review,w=r.w,id=1;
+  assert(opened.title.includes(version)&&opened.cars===17&&opened.offline&&opened.ready);
+  const result=await p.evaluate(async id=>{
+   const r=review,w=r.w;
    r.select(id);await r.garageManager.ready(id);
    r.settings.set('preparation',1);r.settings.set('startingWear',90);r.settings.set('wind',2);r.settings.set('surface',2);
    r.prefs.laps=1;await r.race(true);
@@ -35,12 +37,12 @@ const {pathToFileURL}=require('node:url');
    for(;ticks<40500&&!r.state.every(q=>q[16]>0);ticks++)w.tick(0,0,0,1,id,0);
    r.position();
    return {start,id:r.chosen,grid:r.grid,wear,ticks,finishes:r.state.map(q=>+q[16].toFixed(3))};
-  });
+  },chosen);
   console.log('Finished',result);
-  assert.equal(result.id,1);assert.equal(result.start,'race');assert.equal(result.finishes.length,8);
+  assert.equal(result.id,chosen);assert.equal(result.start,'race');assert.equal(result.finishes.length,8);
   assert(result.finishes.every(s=>s>0)&&Math.abs(result.wear-.9)<.001);
   assert.deepEqual(files,['play.html','vehicles.js']);assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
-  fs.writeFileSync(process.argv[3],JSON.stringify({version:'12 A',mode:'Only play.html and vehicles.js via Playwright local responses. Network disabled before navigation. Managed browser blocks direct file URLs.',opened,result,files,remote,errors},null,1)+'\n');
+  fs.writeFileSync(process.argv[3],JSON.stringify({version,mode:'Only play.html and vehicles.js via Playwright local responses. Network disabled before navigation. Managed browser blocks direct file URLs.',opened,result,files,remote,errors},null,1)+'\n');
   console.log('Two-file offline interception passed');
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

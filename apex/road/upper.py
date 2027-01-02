@@ -133,21 +133,28 @@ def waist(b,x,y,side,off):
  if getattr(b,'nose06',False):
   w=w+(15.6-6.7*tumble)*(1.-soften((x-1586.)/481.))
  z=flare(b,x,y,w)
+ if hasattr(b,'rear5'):
+  from db5_tail import post
+  z=post(x,y,z)
  if getattr(b,'tail951',False):
-  z-=73.*soften((x-3554.)/462.)
+  from type951_fit import pillar
+  z=pillar(b,x,y,z)
  return P(x,y,side*(z+off))
 def skin(b,x,t,rise=0):
  # Carry a shallow crown out into the post. The last station matches
  # both the position and tangent plane of the side at the same X and Y.
  a=np.abs(t)
  X=x+sweep(b,x)*a**2.25
+ if hasattr(b,'rear5'):
+  from db5_tail import wrap
+  X=wrap(b,x,a,X)
  u=clamp((a-.796)/.204)
  drop=b.crown_drop*(.55*a**2+.45*u**3.3)
  if getattr(b,'tail951',False):
   # Curved rear glass continues down the flank almost to the waist.
   # Use the same height function when unrolling the side aperture.
-  from type951_tail import edge_drop
-  drop+=edge_drop(b,x,a)
+  from type951_fit import glass
+  drop,blend=glass(b,x,a,drop)
  Y=b.roof(x)-drop
  width=waist(b,X,b.roof(x)-b.crown_drop,1,0)[...,2]
  outer=waist(b,X,Y,1,0)[...,2]
@@ -155,6 +162,12 @@ def skin(b,x,t,rise=0):
  # At a = 1, radial derivative of the first term is zero. The
  # remaining width derivative follows the unbroken pillar exactly.
  radial=(a+(1.-a)*match)*lerp(width,outer,match)
+ if getattr(b,'tail951',False):
+  # Use physical transverse stations on the hatch, including the edge
+  # cut and all conductors. The outer rail meets the side exactly.
+  end,_=glass(b,x,1.,b.crown_drop)
+  track=waist(b,X,b.roof(x)-end,1,0)[...,2]
+  radial=lerp(radial,a*track,blend)
  return P(X,Y+rise,np.sign(t)*radial)
 
 
@@ -246,28 +259,51 @@ def roof(b):
  def laminated(x,z):return rail(x,z)-P(0.,2.7,0.)
  slots=b.screens
  paths=[screen(slot) for slot in slots]
+ if hasattr(b,'rear5'):
+  # Vary the corner radii independently of the tessellation step.
+  # The constant-radius fillet of a densely sampled rim is clamped
+  # to half of the shortest segment and leaves tiny square corners.
+  a,c,w1,w2,ga,gc,_=slots[1]
+  phase=np.linspace(-np.pi,np.pi,109 if b.detail>1 else 81)
+  power=np.where(np.sin(phase)>0.,.235,.333)
+  u=np.sign(np.cos(phase))*np.abs(np.cos(phase))**power
+  t=(1.+np.sign(np.sin(phase))*np.abs(np.sin(phase))**power)*.5
+  paths[1]=refine(P(lerp(a+ga*u*u,c+gc*u*u,t),600.*lerp(w1,w2,t)*u),17.)
+  paths[1][-1]=paths[1][0]
  boundaries=[shapely.Polygon(s)for s in paths]
  sheet=shapely.box(b.roofStart,-600,b.roofEnd,600)
  for polygon in boundaries:
   assert polygon.is_valid and sheet.contains(polygon)
   sheet=sheet.difference(polygon)
+ if getattr(b,'tail951',False):
+  from type951_fit import panel,sunroof
+  insert=panel()
+  assert sheet.contains(insert)
+  sheet=sheet.difference(insert)
  coords=np.r_[np.arange(0,470,31 if b.detail>1 else 45),478.,497.,523.,548.,570.,586.,595.,599.,600.002]
  cuts=np.r_[-coords[:0:-1],coords]
  roof_patch=region(b,'Paint',sheet,rail,[0,1,0],cuts,edge=(0,lambda x,z:{s:np.flatnonzero(s*z>599.99995)for s in [-1,1]}))
+ if getattr(b,'tail951',False):
+  sunroof(b,rail,insert,roof_patch,cuts)
  for j,(loop,polygon,slot) in enumerate(zip(paths,boundaries,slots)):
   label='Privacy' if j and b.slot in (8,12,13,14) else 'Glass'
   from weatherstrip import close
   pane=region(b,label,polygon,laminated,[0,1,0],cuts)
   close(b,roof_patch,pane,polygon,label,'Backlight' if j else 'Windscreen')
   seal(b,loop,rail,[0,1,0],'Bright' if b.slot in (10,11) else 'Gloss',major=True)
-  if j:
+  if j and not hasattr(b,'rear5'):
    a,c,w1,w2,ga,gc,_=slot
    n=18 if getattr(b,'tail951',False) else 11 if b.slot<12 else 13
    t=np.linspace(-.925,.925,38)
    for s in np.linspace(.111,.917,n):
     x=lerp(a+ga*t*t,c+gc*t*t,s)
     grid=b.roof_skin(x,t*lerp(w1,w2,s),-3.88)
-    if getattr(b,'tail951',False):grid=b.roof_skin(x+8.2*t*t,t*lerp(w1,w2,s),-2.05)
+    if getattr(b,'tail951',False):
+     # Follow the curved surface at a small constant inset. Extra
+     # samples stop long chords dipping through the rolled section.
+     fine=np.linspace(-.922,.922,83)
+     station=lerp(a+ga*fine*fine,c+gc*fine*fine,s)
+     grid=b.roof_skin(station+3.5*fine*fine,fine*lerp(w1,w2,s),-1.36)
     b.tube('Heater',grid,.57,4,axis=[0.,1.,0.])
  # Pale underside with a black reveal along each edge of the headliner.
  lo=slots[0][1]+max(0.,slots[0][5])+9.

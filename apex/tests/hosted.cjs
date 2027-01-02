@@ -40,7 +40,7 @@ for(let f of walk(site)){
     assert(used.has(f)||rel==='masters/catalogue.json','Unused '+rel);
  }else if(rel.startsWith('assets/')){
     const work=rel.slice(7).replace(/(?:\.gz\.bin|\.ar)$/,'');
-    const b=fs.readFileSync(path.join(root,"build",work));
+    const b=fs.readFileSync(path.join(process.env.APEX_BUILD||path.join(root,"build"),work));
     const d=load(rel),decoded=rel.endsWith('.ar')?Buffer.from(transport.restore(d,b.length)):rel.endsWith('.gz.bin')?z.gunzipSync(d):d;
     assert(decoded.equals(b),'Mismatch for '+rel);
     assert(source.includes('./'+rel+'?v='+hash(d).slice(0,14)),'Unreferenced '+rel);

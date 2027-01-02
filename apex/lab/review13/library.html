@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Road car reference library</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#10151c;color:#e6edf5}
+main{width:min(1680px,94vw);margin:30px auto}header,.row,nav,.jump{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header,.jump{justify-content:space-between}h1{font-size:clamp(26px,3.5vw,42px);line-height:1.1;margin:6px 0;letter-spacing:-.04em}h2{font-size:21px;letter-spacing:-.02em;margin:0 0 5px}
+.tag{font:650 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#82d9d2}
+p{max-width:107ch;color:#b0bfd0;margin:7px 0 12px}
+button,select,input,.upload{border-radius:7px;border:1px solid #364657;padding:9px 12px;background:#213042;color:#edf3fa;font:600 14px system-ui;cursor:pointer;max-width:100%}
+label.upload{display:inline-block}input[type=file]{width:1px;opacity:0;position:absolute;pointer-events:none}
+button:hover,label:focus-within,label:hover,select:focus-visible{outline:2px solid #81dccf}button:disabled{opacity:.4}
+[aria-pressed=true],button.active{background:#ade3dd;color:#152633;border-color:#ade3dd}nav{padding:16px 0;border:solid #2e3c4b;border-width:1px 0}
+input[type=search]{min-width:230px;flex:auto;cursor:text;background:#131f2c}
+input::placeholder{color:#99aabc;font-weight:400}article{display:grid;grid-template-columns:minmax(285px,.92fr) minmax(375px,1.45fr);gap:22px;margin-top:20px}
+section{min-width:0}#records{display:grid;gap:6px;margin:12px 0}
+#records button{display:flex;align-items:center;text-align:left;min-width:0;gap:14px;padding:9px;overflow-wrap:anywhere}
+#records span{flex:1}#records small{font-size:13px;display:block;font-weight:420;margin-top:3px;opacity:.88}
+#records canvas{width:102px;height:64px;background:#15212d;border-radius:4px;object-fit:contain}
+aside{position:sticky;top:16px;align-self:start;min-width:0}
+.card{background:#1b2531;border:1px solid #314355;border-radius:12px;padding:18px;overflow-wrap:anywhere}
+#drawing,#projection{display:block;width:100%;background:#141e28;max-height:49vh;object-fit:contain;margin:13px 0;border:1px solid #2e4254;border-radius:6px}
+[hidden]{display:none!important}#matched{margin-top:12px}#matched p{margin-bottom:5px}#result{color:#a6e8d7}
+#detail.withModel canvas{max-height:31vh}
+@media(min-width:851px){#detail.withModel{max-height:94vh;overflow:auto;scrollbar-color:#5e7585 #18242e}}
+a{color:#9ae4dd;font-weight:600}#digest{font:12px ui-monospace,monospace;color:#98afc2}
+#read{color:#ffda83}#feedback{min-height:20px;color:#8edfd6;font-size:14px}#coords{font-size:14px;min-height:18px;margin:6px 0}
+#summary{margin-bottom:10px}#foot{margin-top:24px;border-top:1px solid #344454;padding-top:18px}
+@media(max-width:850px){article{display:flex;flex-direction:column-reverse;gap:16px}aside{position:static;width:100%}.card{padding:13px}main{margin:18px auto}#records canvas{width:80px}button,input,select,.upload{font-size:13px}}
+</style>
+<main>
+<header><div><span class="tag">Apex Run &nbsp; / &nbsp; Historical sources</span><h1>Road car reference library</h1></div>
+<div class="row"><label class="upload">Check local files<input id="files" type="file" multiple accept="image/*"></label><label class="upload">Check a folder<input id="folder" type="file" webkitdirectory multiple></label></div></header>
+<p id="summary"></p>
+<div class="row" id="switch" hidden><button id="latest" aria-pressed="true">Current high-density traces</button><button id="archive" aria-pressed="false">Historical source list</button></div>
+<p id="intro">These are the original hand measurements. A second panel shows the game car in the saved camera when available. Match local files to check edges directly on the original photos. Only byte-identical photos are used.</p>
+<div role="status" aria-live="polite" id="feedback"></div>
+<nav><input id="query" type="search" aria-label="Search the archive" placeholder="Try mirror, p2vc, vent or grille"><select id="car" aria-label="Car"><option value="">All cars</option></select><select id="status" aria-label="Review status"><option value="">Any review status</option></select><select id="kind" aria-label="Available evidence"><option value="">All sources</option><option value="study">Saved measurements</option><option value="catalogue">Catalogue records</option><option value="links">Older source lists</option><option value="restored">Local file matches</option></select><button id="clear">Reset</button></nav>
+<article>
+<section><div class="jump"><b id="count"></b><div class="row"><button id="prev">Previous</button><button id="next">Next</button></div></div><div id="records"></div></section>
+<aside><div class="card" id="detail">
+<div id="line" class="tag"></div><h2 id="name"></h2><div class="row" id="links"></div>
+<canvas id="drawing" width="1400" height="840" aria-label="Saved measurement grid"></canvas>
+<div class="row"><select id="pose" aria-label="Select saved study"></select><button id="draw" aria-pressed="true">Show marks</button><label id="nodeLabel" hidden><input type="checkbox" id="nodes"> All points</label><span class="tag" id="mode"></span></div>
+<div id="coords"></div>
+<div id="matched" hidden>
+<div class="row"><button id="refine" hidden>Trace local pixels</button><button id="saveTrace" hidden>Save measured paths</button><span class="tag">Game car · saved pose</span></div>
+<p id="result" role="status"></p>
+<canvas id="projection" width="1400" height="840" aria-label="Game car with study overlay"></canvas>
+<p id="lens"></p>
+</div>
+<div id="caption"></div><p id="description"></p><p id="read"></p><div id="digest"></div>
+</div></aside></article>
+<p id="foot">A source listing alone does not establish the correct body, model year or trim. The catalogue retains excluded and related examples for context. Files are checked in this tab using SHA-256. Nothing is uploaded. Closing the tab clears the temporary file matches. The earlier source lists lack a digest and cannot be matched automatically.</p>
+</main>
+<script type="application/json">[]</script>
+<script id="current" type="application/json">[]</script>
+<script id="projected" type="application/json">{}</script>
+<script>
+/* Local edge measurements */
+const archiveRows=JSON.parse(document.querySelector('script').textContent),$=k=>document.getElementById(k),newRows=JSON.parse($('current').textContent)
+const projected=JSON.parse($('projected').textContent),results=new WeakMap()
+const studies=new Map((projected.views||[]).map(q=>[q.photo+'|'+q.study,q]))
+for(const r of archiveRows)for(const v of r.views){
+ const q=studies.get(r.photo+'|'+v.study)
+ if(!q)continue
+ if(q.slot!==r.id||(q.identity||null)!==(r.sha256||null)||q.grid.join()!=v.size.join())throw Error('Mismatched historical study '+r.photo)
+ v.pose=q
+}
+let data=archiveRows
+const files=new Map(),sizes=new Set(),hashes=new Set(),per=10
+for(const r of [...archiveRows,...newRows]){
+ r.words=[r.photo,r.view,r.subject,r.restriction,r.url,r.features,r.book,r.sha256,r.status,...r.views.map(a=>a.note||'')].join(' ').toLowerCase()
+ if(r.sha256){sizes.add(r.bytes);hashes.add(r.sha256)}
+}
+const cars=['Porsche 944 Turbo S','Porsche 911 Turbo S','Aston Martin DB5','V8 Vantage · 1977','V8 Vantage · 2005','Vantage · current','BMW 730d','Volvo V70 R','Holden SS V Redline']
+const nice=r=>cars[r.id-8]
+for(const r of [...archiveRows,...newRows])r.words+=' '+nice(r).toLowerCase()
+cars.forEach((c,i)=>$('car').add(new Option(c,i+8)))
+for(const s of [...new Set([...archiveRows,...newRows].map(a=>a.status))].sort())$('status').add(new Option(s,s))
+const fmt=n=>n.toLocaleString('en-US')
+const count=fn=>fmt(data.filter(fn).length)
+$('summary').textContent=count(r=>r.sha256)+' catalogue entries · '+count(r=>!r.sha256)+' additional links · '+count(r=>r.views.length)+' records with markings · '+cars.length+' cars'
+data.sort((a,b)=>a.id-b.id||b.paths-a.paths||b.marks-a.marks||a.photo.localeCompare(b.photo))
+let found=[],page=0,current=null,selected=0,overlay=true,activeFile=0
+const link=(label,url)=>{
+ if(!/^https?:\/\//.test(url))return
+ const a=document.createElement('a');a.target='_blank';a.rel='noopener noreferrer';a.href=url;a.textContent=label;$('links').append(a)
+}
+async function photo(row){
+ if(row.asset){
+   const img=new Image();img.src=row.asset;await img.decode()
+   return createImageBitmap(img)
+ }
+ const file=files.get(row.sha256)
+ if(!file)return null
+ try{return await createImageBitmap(file)}catch{return null}
+}
+function plot(el,view,img,thumb=false){
+ const ctx=el.getContext('2d')
+ if(!view&&!img){
+  el.width=thumb?230:1250;el.height=thumb?140:480
+  ctx.fillStyle='#92a9bc';ctx.textAlign='center';ctx.font=thumb?'24px system-ui':'29px system-ui'
+  ctx.fillText(thumb?'Source link':'No saved marks or local photo for this view',el.width/2,el.height/2)
+  return
+ }
+ const [w,h]=view?.size||[img.width,img.height]
+ el.width=thumb?300:1600;el.height=Math.round(h*el.width/w)
+ const s=el.width/w
+ ctx.scale(s,s)
+ if(img)ctx.drawImage(img,0,0,w,h)
+ if(!view||(!overlay&&!thumb))return
+ if(!img&&!thumb){
+   ctx.strokeStyle='#263743';ctx.lineWidth=1/s
+   for(let i=0;i<=10;i++){ctx.beginPath();ctx.moveTo(i*w/10,0);ctx.lineTo(i*w/10,h);ctx.moveTo(0,i*h/10);ctx.lineTo(w,i*h/10);ctx.stroke()}
+ }
+ const mark=(x,y,color)=>{ctx.beginPath();ctx.fillStyle=color;ctx.arc(x,y,(thumb?1.85:4.5)/s,0,Math.PI*2);ctx.fill()}
+ const found=results.get(view)
+ if(found&&!thumb)overlayPoints(ctx,[w,h],found,s,$('nodes').checked)
+ ctx.lineJoin='round';ctx.lineWidth=(thumb?1.6:2.2)/s
+ for(const [tag,p]of view.lines){
+   if(found&&!thumb&&!tag.endsWith(' bounds'))continue
+   const col=view.dense?'#ffdb62':/screen|glass|glazing|front|rear|right|left/.test(tag)?'#65dfef':'#ffcf50'
+   ctx.beginPath();ctx.strokeStyle=col;p.forEach(([x,y],n)=>n?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke()
+   if(!thumb&&(view.dense?$('nodes').checked:true))for(const pt of p)mark(...pt,col)
+ }
+ if(view.pose&&!thumb&&!found&&$('nodes').checked){
+   for(const [n,path]of view.pose.paths)for(const [x,y]of path){
+     ctx.beginPath();ctx.arc(x,y,1.9/s,0,Math.PI*2);ctx.lineWidth=.95/s
+     ctx.strokeStyle='#dfc886';ctx.stroke()
+   }
+ }
+ for(const [,x,y,a,b,ang]of view.ellipses){
+   ctx.beginPath();ctx.strokeStyle='#83eabe';ctx.ellipse(x,y,a,b,ang*Math.PI/180,0,2*Math.PI);ctx.stroke()
+ }
+ for(const [tag,x,y] of view.points){
+  mark(x,y,'#ff9659')
+  if(!thumb&&view.points.length<=13){
+   ctx.font=21/s+'px system-ui';ctx.fillStyle='#f1f5fa';ctx.fillText(tag,x+6/s,y-6/s)
+  }
+ }
+}
+async function detail(){
+ const version=++activeFile,r=current
+ $('detail').hidden=!r
+ if(!r)return
+ $('line').textContent=nice(r)+'  /  '+(r.asset?'Current high-density trace':r.views.length?'Historical hand marks':'Source only')
+ $('name').textContent=r.photo
+ $('links').replaceChildren();link('Open source image ↗',r.url);if(r.page)link('Source page ↗',r.page)
+ $('pose').replaceChildren(...r.views.map((q,i)=>new Option(q.study,i)))
+ $('pose').hidden=!r.views.length;$('pose').selectedIndex=selected
+ const view=r.views[selected]
+ const q=view?.pose
+ $('matched').hidden=!q
+ $('detail').classList.toggle('withModel',!!q)
+ $('projection').hidden=true
+ $('refine').hidden=true;$('saveTrace').hidden=true
+ $('result').textContent=''
+ $('caption').textContent=[r.view,r.width?r.width+' × '+r.height+' px':'',view?view.size.join(' × ')+' marking grid':''].filter(Boolean).join('  ·  ')
+ $('description').textContent=[r.restriction,view?.note||''].filter(Boolean).join(' ')
+ const n=view?view.lines.reduce((sum,p)=>sum+p[1].length,view.points.length):0
+ $('read').textContent=view?view.dense?view.lines.length+' feature traces · '+fmt(n)+' boundary points · '+fmt(r.hits)+' supported by an image edge':
+    'Older study · '+fmt(n)+' hand marks across '+view.lines.length+' paths and '+view.points.length+' named points · '+view.ellipses.length+' ovals':''
+ $('digest').textContent=r.asset?r.book:r.sha256?'SHA-256  '+r.sha256:r.book+' · no saved SHA-256'
+ $('coords').textContent=view?'Move over a mark for its name.':''
+ const image=await photo(r)
+ if(version===activeFile){
+  $('mode').textContent=r.asset?'Measured photo':results.has(view)?'Local edge check':image?'Verified photo':files.has(r.sha256)?'Verified · cannot decode':view?'Archive · marks only':'Source link'
+  $('nodeLabel').hidden=!r.asset&&!q?.paths?.length
+  $('draw').hidden=!view||(!image&&!q)
+  plot($('drawing'),view,image)
+  if(q){
+    const metrics=results.get(view)
+    const n=q.paths.reduce((s,v)=>s+v[1].length,0)
+    const lens=q.camera
+    $('refine').hidden=!image||!q.paths.length
+    $('refine').textContent=metrics?'Show archived marks':'Trace local pixels'
+    $('saveTrace').hidden=!metrics
+    $('result').textContent=metrics?
+      fmt(metrics.reduce((s,p)=>s+p.hit.filter(Boolean).length,0))+' of '+fmt(n)+' local samples have edge support. Orange gaps are uncertain. Check details and identity visually.':
+      (n?fmt(n)+' search locations. Open circles show interpolation only. Match the local photo to refine these paths.':'Only landmarks or feature boxes were saved for this view.')
+    $('lens').textContent='Camera '+lens[0].toFixed(1)+'° yaw · '+lens[1].toFixed(1)+'° pitch · '+lens[3].toFixed(2)+' m · '+Math.round(lens[3]*lens[4])+' px effective focal length on the study grid. '+(q.cameraFrom?'Pose from '+q.cameraFrom+' on the same photo. ':'')+'Original study parameters held fixed.'
+    const model=new Image();model.src=projected.images[q.model];await model.decode()
+    if(version===activeFile){
+      $('projection').hidden=false
+      plot($('projection'),view,model)
+    }
+  }
+ }
+ image?.close()
+}
+$('refine').onclick=async()=>{
+ const row=current,view=row.views[selected]
+ if(results.has(view)){results.delete(view);return detail()}
+ const version=activeFile
+ const image=await photo(row)
+ if(!image)return
+ try{
+   if(version!==activeFile)return
+   const curves=traceLocal(nativeField(image,view.size),view.pose.paths)
+   results.set(view,curves);overlay=true;$('draw').setAttribute('aria-pressed',true)
+   await detail()
+ }catch(e){$('result').textContent=e.message}finally{image.close()}
+}
+$('saveTrace').onclick=()=>{
+ const r=current,v=r.views[selected],curves=results.get(v)
+ if(!curves)return
+ const data={photo:r.photo,sha256:r.sha256,grid:v.size,study:v.study,projection:v.pose.camera,
+   method:'Local colour edge probes. Review manually. False hit entries are unmeasured.',curves}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+ a.download=r.photo+'-trace.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('drawing').onpointermove=e=>{
+ const v=current?.views[selected]
+ if(!v)return
+ const el=$('drawing'),r=el.getBoundingClientRect(),[w,h]=v.size,s=Math.min(r.width/w,r.height/h)
+ const x=(e.clientX-r.left-r.width/2)/s+w/2,y=(e.clientY-r.top-r.height/2)/s+h/2
+ const pts=v.lines.flatMap(([n,path])=>path.map(([u,b])=>[n,u,b])).concat(v.points,v.ellipses)
+ let least=32/s,t=''
+ for(const [name,u,b] of pts){
+  const gap=Math.hypot(u-x,b-y)
+  if(gap<least){least=gap;t=name+' · '+u+', '+b}
+ }
+ $('coords').textContent=t||'Move over a mark for its name.'
+}
+function display(){
+ $('records').replaceChildren();$('prev').disabled=page===0;$('next').disabled=(page+1)*per>=found.length
+ $('count').textContent=found.length?(page*per+1)+'–'+fmt(Math.min((page+1)*per,found.length))+' of '+fmt(found.length):'No matches'
+ for(const q of found.slice(page*per,(page+1)*per)){
+  const b=document.createElement('button'),img=document.createElement('canvas'),s=document.createElement('span'),small=document.createElement('small')
+  if(q===current)b.className='active'
+  plot(img,q.views[0],null,true)
+  if(q.asset||files.has(q.sha256))photo(q).then(p=>{if(p){plot(img,null,p,true);p.close()}})
+  s.textContent=nice(q)+' · '+q.photo
+  small.textContent=[q.view,q.status,q.marks?fmt(q.marks)+(q.asset?' samples':' archive marks'):'',files.has(q.sha256)?'Local match':''].filter(Boolean).join('  ·  ')
+  s.append(small);b.append(img,s)
+  b.onclick=()=>{current=q;selected=0;display();if(innerWidth<=850)$('detail').scrollIntoView({block:'start'})}
+  $('records').append(b)
+ }
+ return detail()
+}
+function refresh(){
+ const words=$('query').value.trim().toLowerCase().split(/\s+/),car=$('car').value,status=$('status').value,kind=$('kind').value
+ found=data.filter(q=>(!car||q.id==car)&&(!status||q.status===status)&&words.every(k=>q.words.includes(k))&&
+   (!kind||(kind==='study'?q.views.length:kind==='links'?!q.sha256:kind==='catalogue'?q.sha256:files.has(q.sha256))))
+ page=0;selected=0;current=found[0]
+ return display()
+}
+for(const k of ['query','car','status','kind'])$(k).oninput=refresh
+$('clear').onclick=()=>{for(const k of ['query','car','status','kind'])$(k).value='';refresh()}
+$('draw').onclick=()=>{overlay=!overlay;$('draw').setAttribute('aria-pressed',overlay);detail()}
+$('prev').onclick=()=>{page--;current=found[per*page];selected=0;display()}
+$('next').onclick=()=>{page++;current=found[per*page];selected=0;display()}
+$('pose').onchange=e=>{selected=+e.target.value;detail()}
+async function verify(list){
+ const say=message=>$('feedback').textContent=message
+ if(!globalThis.crypto?.subtle){say('This browser cannot calculate file digests here. Use a secure local context.');return}
+ let n=0,unread=0
+ for(const f of list){
+  n++
+  if((n-1)%20===0)say('Checking '+fmt(n)+' of '+fmt(list.length))
+  if(!sizes.has(f.size))continue
+  try{
+   const hash=await crypto.subtle.digest('SHA-256',await f.arrayBuffer())
+   const key=Array.from(new Uint8Array(hash)).map(v=>v.toString(16).padStart(2,'0')).join('')
+   if(hashes.has(key))files.set(key,f)
+  }catch{unread++}
+ }
+ say('Checked '+fmt(n)+' files locally. '+fmt(files.size)+' distinct matches available in this tab.'+(unread?' Unable to read '+unread+'.':''))
+ if(files.size){showLatest(false);$('kind').value='restored'}
+ return refresh()
+}
+for(const k of ['files','folder'])$(k).onchange=e=>verify(e.target.files)
+const archiveIntro=$('intro').textContent
+function showLatest(fresh){
+ data=fresh?newRows:archiveRows
+ $('latest').setAttribute('aria-pressed',fresh);$('archive').setAttribute('aria-pressed',!fresh)
+ $('intro').textContent=fresh?'Each current view uses the actual photo pixels. Select a photograph and turn on All points to see every sample. Open Historical source list to browse the older, sparse hand measurements.':archiveIntro
+ for(const k of ['query','car','status','kind'])$(k).value=''
+ $('kind').hidden=fresh;$('status').hidden=fresh
+ overlay=true;$('draw').setAttribute('aria-pressed',true)
+ return refresh()
+}
+$('switch').hidden=!newRows.length
+$('latest').onclick=()=>showLatest(true);$('archive').onclick=()=>showLatest(false)
+$('nodes').onchange=()=>detail()
+window.ready=(async()=>{
+ const name=decodeURIComponent(location.hash.slice(1)),row=archiveRows.find(r=>r.photo===name)
+ await showLatest(!row&&newRows.length>0)
+ if(row){$('query').value=name;await refresh()}
+})()
+</script></html>

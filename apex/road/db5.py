@@ -3,7 +3,7 @@ Working dimensions in mm. Reference set and cross-car differences are
 recorded in docs/DB5.md. Rebuild either mesh without changing CP05.
 """
 from optics import *
-from newport import classic_tail
+import db5_tail
 from scipy.interpolate import PchipInterpolator
 # Arc coordinates follow the upper return as it rolls into the bonnet.
 # Last entry in each row controls the outside seam on the parent wing.
@@ -34,7 +34,7 @@ stations=([0,234,359,475,546,654,751,834,945],971,[
 def setup(b):
  b.db5press=stations
  b.atlas='10r6'
- b.frontFair=fair_sections
+ b.frontFair=lambda mesh,s,h:fair_sections(b,mesh,s,h)
  # The old front fell away rapidly at the top of the arches. Lift the
  # wings and carry the main highlight aft into the scuttle.
  x=b.sash.x
@@ -45,7 +45,8 @@ def setup(b):
  width=b.half(x);width[:6]=[695.,731.,766.,806.,834.,838.]
  b.half=CubicSpline(x,width,bc_type='natural')
  b.deck5=CubicSpline([159.,237.,398.,532.,788.,1001.,1298.,1511.,1701.],[768.,797.,843.,872.,901.,912.,921.,929.,938.],bc_type='natural')
-def fair_sections(q,s,h):
+ db5_tail.setup(b)
+def fair_sections(b,q,s,h):
  # Limit the rate of change of curvature around the exposed wings. Use
  # uniform arc samples for this pass rather than the denser layout at
  # the aperture stations. Keep the derivative at the join to the wing.
@@ -77,7 +78,32 @@ def fair_sections(q,s,h):
  t=(u*alpha)[:,:,None]
  smooth=gaussian_filter(g,[6.25,8.68,0.],mode='mirror')
  g=lerp(g,smooth,t*.89)
- return grid(g,a,f,s,h)
+ # Return the metal between the headlight and the upper corner of the
+ # grille. Carry the opposite side of the bowl out onto the wing. The
+ # two rolls set the rake of the rim, including in profile.
+ U,V=np.meshgrid(a,f)
+ band=soften((V-520.)/78.)*soften((969.-V)/144.)
+ clear=soften((np.hypot(U-357.,V-494.)-171.)/107.)
+ inner=np.exp(-((U-552.)/123.)**2-((V-714.)/97.)**2)*band*clear
+ g[...,0]+=24.*inner
+ g[...,1]-=15.*inner
+ g[...,2]+=6.*np.exp(-((U-754.)/82.)**2-((V-686.)/145.)**2)*band
+ # Continue the elliptical shoulder forward from the wheel arch. The
+ # old loft reversed its slope just behind the light. Project radially
+ # in the YZ plane so the top and the side share one tangent there.
+ g=grid(g,a,f,s,h)
+ x,y,z=g.transpose(2,0,1)
+ join=q[-1,0,0]
+ dx=x-join
+ width=b.half(join)+b.half(join,1)*dx+.001*dx**2
+ radius=(1.-b.spinewidth)*width
+ u=np.maximum(0.,(z-b.spinewidth*width)/radius)
+ v=np.maximum(0.,1.+(y-b.sash(x))/b.shoulder_drop)
+ t=soften((x-274.)/90.)*soften((y-590.)/100.)*soften(u/.44)
+ shift=t*(1./np.maximum(.25,np.hypot(u,v))-1.)
+ g[...,2]+=u*radius*shift+t*(b.flank(x,y)-b.half(x))
+ g[...,1]+=v*b.shoulder_drop*shift
+ return g
 def bonnet_height(b,x,t,ys):
  # Place the joint of each wing in the hollow outside the bonnet.
  # The shoulder tangent is vertical, including at the front cut line.
@@ -87,21 +113,21 @@ def bonnet_height(b,x,t,ys):
  a+=soften((k-.55)/.45)
  u=clamp((t-b.spinewidth)/(1.-b.spinewidth))
  a-=b.shoulder_drop*(1.-np.sqrt(np.maximum(0.,1.-u*u)))
- return lerp(a,ys,soften((x-1284.)/454.))
+ return db5_tail.deck(b,x,t,lerp(a,ys,soften((x-1284.)/454.)))
 
 # Resolve a nonplanar rim by projecting it into a plane inclined to
 # the optical axis. This avoids collinear tubes lying on the glass.
 def fairing(P5):
  t=np.linspace(0,2*pi,97 if P5.b.detail==2 else 65)
  c,s=np.cos(t),np.sin(t)
- z=659.2+105.05*c+.8*s-.91*c*s
- u=140.7*s+4.1*c*c
- m=.574;v=np.sqrt(1.-m*m)
+ z=658.+105.*c
+ u=140.*s+11.*c
+ m=.58;v=np.sqrt(1.-m*m)
  X=z.copy();H=707.+131.*s
  for _ in range(9):
   p=P5.sample(X,H)
   a,d=P5.gradients(X,H)
-  du=m*(p[:,0]-198.)+v*(p[:,1]-694.)-u
+  du=m*(p[:,0]-203.)+v*(p[:,1]-698.)-u
   dz=p[:,2]-z
   b=m*a[:,0]+v*a[:,1];e=m*d[:,0]+v*d[:,1]
   det=a[:,2]*e-b*d[:,2]
@@ -126,7 +152,9 @@ def seal(b,p,path,mats,profile,sg=1):
   return p.offset(sg*u,v,height)
  g=np.stack([at(i,j) for i,j in profile])
  if isinstance(mats,str):mats=[mats]*(len(g)-1)
- normal=unit(np.cross(np.gradient(g,axis=1),np.gradient(g,axis=0)))
+ tang=np.gradient(g,axis=1)
+ tang[:,0]=tang[:,-1]=g[:,1]-g[:,-2]
+ normal=unit(np.cross(tang,np.gradient(g,axis=0)))
  aim=p.normal_at(curve[:,0]*sg,curve[:,1])
  for j in range(len(g)-1):
   if not mats[j]:continue
@@ -135,22 +163,27 @@ def seal(b,p,path,mats,profile,sg=1):
  return at
 def headlamp(b,p,sg,cut):
  from type930 import screw
- p.pocket(cut,187.,sg,'Gunmetal','Shadow',1.025,axis=[-1,0,0],label='Seven inch lamp')
+ p.pocket(cut,214.,sg,'Gunmetal','Shadow',1.155,axis=[-1,0,0],label='Seven inch lamp')
  # Flat stainless ring, thin black rubber packing exposed at each side.
  face=seal(b,p,cut,['Shadow','Shadow','Bright','Bright','Bright','Bright','Bright','Alloy','Shadow','Shadow'],
-   [(-2.9,-1.6),(-2.5,.6),(-1.,1.),(.1,2.7),(1.5,3.3),(5.2,3.8),
-    (7.9,4.06),(9.,3.68),(9.38,2.31),(9.36,1.08),(9.36,-2.)],sg)
- # Optical cover follows the wing contour, with a slight advance. It
- # remains a separate clear shell. Its lip seats beneath the stainless
- # ring and the dark bedding between ring and glass.
- center=np.array([660.,697.])
- v=np.linspace(.001,1.,24 if b.detail>1 else 15)[:,None]
- U=center+v[:,:,None]*(cut-center)
- cover=p.offset(sg*U[...,0],U[...,1],2.05+3.2*(1.-v**2))
- b.sheet('Clear',cover,[-1,.59,sg*.12],loop=[1])
+   [(-5.8,-1.6),(-5.,.6),(-3.4,1.),(-1.9,2.9),(1.5,4.3),(6.3,5.1),
+    (10.4,5.1),(12.7,4.6),(13.5,2.51),(13.5,1.08),(13.5,-2.)],sg)
+ # A convex cover, independent of the hollow beside the grille. Fit an
+ # ellipse to the actual lip and bring back the non-planar part of the
+ # rim towards the edge. The outboard radius tightens into the wing.
+ lip=p.offset(*cut.T,2.05)
+ t=np.linspace(0.,2*pi,len(cut))
+ basis=P(1.,np.cos(t),np.sin(t))
+ center,across,up=np.linalg.lstsq(basis[:-1],lip[:-1],rcond=None)[0]
+ oval=basis[:,1:]@np.stack([across,up])
+ normal=unit(np.cross(across,up))
+ v=np.linspace(.001,1.,24 if b.detail>1 else 15)[:,None,None]
+ sag=30.*(1.-v*v)/(1.-.48*v*np.cos(t[:,None]))
+ cover=center+v*oval+v**3*(lip-center-oval)+sag*normal
+ b.sheet('Clear',cover*[1.,1.,sg],[-1,.59,sg*.12],loop=[1])
  # Pair of slotted retaining screws and one above, deep clip below.
  for j in [0,len(cut)//2,len(cut)//4]:
-  a=face(4.28,3.92)[j]
+  a=face(5.28,5.35)[j]
   normal=p.normal_at(sg*cut[j,0],cut[j,1])
   dx=unit(np.cross(normal,[0.,1.,0.]))
   b.lathe('Gunmetal',a,normal,[(-.28,3.28),(.42,3.1),(.48,1.4)],16)
@@ -163,7 +196,7 @@ def headlamp(b,p,sg,cut):
  latch.plaque('Bright',rim,7.3,2.9,1.25,'Alloy',5)
  latch.seam('Gunmetal',[(u,h+3),(u,h-17)],1.37,10.)
  screw(b,latch,u,h-16,8.,2.27,'Bright')
- d=unit(P(-1.,.105,.015*sg));f=P(227.,681.3,sg*658.)
+ d=unit(P(-1.,.105,.015*sg));f=P(237.,682.,sg*655.)
  # The cylindrical light sits forward of the recessed backing plate.
  # Different axial depths for the fluted glass and the fairing above.
  b.lathe('Gunmetal',f,d,[(-67,14),(-58,78),(-34,98),(-13,100),(0,98)],52)
@@ -389,7 +422,7 @@ def outlet(b,sg):
  F=flank(b,sg)
  # Oblong side opening and single tapered chrome spear. The rear
  # corners are swept forwards in elevation, not a punched rectangle.
- x,y=1444.,700.
+ x,y=1419.,673.
  outline=smooth_loop([(-152,7),(-148,29),(-131,40),(-88,42),(-30,42),(38,42),(68,42),(104,38),
     (130,26),(147,9),(151,-15),(141,-32),(117,-40),(85,-41),(25,-42),(-31,-42),(-101,-42),(-129,-35),(-145,-20)],4,True)+[x,y]
  cut(b,sg,outline,54.,'wing outlet','Shadow',.885)
@@ -397,7 +430,7 @@ def outlet(b,sg):
  F.seam('Gunmetal',[(x-133.,y+17.),(x+125.,y+18.)],2.17,-19.,12.)
  F.seam('Steel',[(x-128.,y-11.),(x+121.,y-11.)],2.19,-29.,12.)
  # The hollow blade projects outside the skin for its full length.
- u=np.linspace(-1.,1.,77);X=x+7.+u*189.;Y=y-2.1*u
+ u=np.linspace(-1.,1.,77);X=x+11.+u*201.;Y=y-2.1*u
  t=np.linspace(0.,pi*2,13)[:,None]
  r=9.4*np.maximum(.024,1.-u**12)**.46
  edge=b.wall(X,Y+r*np.cos(t),sg,8.2+r*np.sin(t)*.84)
@@ -409,13 +442,7 @@ def outlet(b,sg):
  def pos(coords):return np.array([[X-sg*u,Y+v]for u,v in coords])
  wall=cv(pos([[-21.,36.],[21.,36.],[18.,-30.],[0.,-35.],[-18.,-30.]]),3.)
  F.plaque('Gloss',wall,3.4,1.,1.38,'Bright',7)
- def letter(points,r=1.3):
-  F.seam('Bright',pos(points),r,4.63,4.1,7)
- letter([(-14,-6),(-14,29),(-9,29),(-5,28),(-3,25),(-3,-2),(-6,-6),(-14,-6)],1.62)
- letter([(4,-6),(4,29),(10,29),(14,27),(14,15),(11,12),(14,10),(14,-3),(11,-6),(4,-6)],1.57)
- letter([(5,12),(12,12)])
- letter([(13,-11),(-12,-11),(-12,-17),(-4,-16),(6,-16),(11,-18),(13,-21),
-  (11,-24),(6,-26),(-3,-26),(-9,-25),(-13,-22)],1.6)
+ db5_tail.stack_badge(F,pos,4.63)
 def panels(b):
  p=b.press[0]
  cut=fairing(p)
@@ -424,7 +451,7 @@ def panels(b):
  apertures(b,p)
  bumper(b)
  bonnet(b,p)
- classic_tail(b)
+ db5_tail.finish(b)
 def build(path,detail=2):
  from body import Body
  from finish import dress

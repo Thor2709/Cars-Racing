@@ -4,7 +4,7 @@ Then python wheelcheck.py draft verify. Do not read the results as a claim of
 manufacturing accuracy. Deformation under load and the wheel arch are separate.
 """
 import ctypes,os
-from audit import decode,batches,root,np,sys,json,Trace
+from audit import decode,batches,root,np,sys,json,road_spec
 from pathlib import Path
 api=ctypes.CDLL(str(root.parent/'dev/road05/clearance.so')).clearance
 S=ctypes.c_size_t;A=ctypes.c_void_p
@@ -22,11 +22,7 @@ def clearance(x,y):
    print('  bound',round(gap,4),j,'r',np.linalg.norm(t[:,1:],axis=1).round(3),'z',t[:,0].round(3),flush=True)
  return np.floor(gap*1000.)*.001
 def inspect(slot,stage):
- if slot in (15,16):
-  from estate_p2 import P2
-  from estate_vf import VF
-  b=(P2 if slot==15 else VF)()
- else:b=Trace(slot)
+ b=road_spec(slot)
  d,att=decode(stage if isinstance(stage,Path) and stage.suffix=='.glb' else root/stage/f'{slot}.glb')
  origin={q['name']:np.asarray(q['translation'])*1000. for q in d['nodes']}
  groups=d['asset']['extras']['rollingAssembly']

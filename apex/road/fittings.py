@@ -39,7 +39,7 @@ def mirror(b,sg):
  if i==10:return wingmirror(b,sg)
  # Width, height, depth and inboard toe angle of the silvered panel.
  x,y,z,w,h,depth,tuck,expo,baseX={
-  8:(2024.,942.,865.,188.,106.,106.,.121,.368,1933.),
+  8:(1932.,906.,896.,188.,114.,109.,.153,.369,1879.),
   9:(1847.,920.,830.,188.,116.,101.,.066,.433,1783.),
   11:(2041.,977.,867.,149.,88.,119.,.246,.612,1990.),
   12:(1983.,979.,930.,207.,108.,145.,.259,.677,1766.),
@@ -126,7 +126,7 @@ def mirror(b,sg):
 
 def handle(b,s,sg,j):
  i=b.slot
- x,y={8:(2613.,756.),9:(2488.,754.),10:(2750.,819.),11:(2876.,814.),
+ x,y={8:(2547.,747.),9:(2488.,754.),10:(2750.,819.),11:(2876.,814.),
       12:((2558.,778.) if getattr(b,'vh43',False) else (2642.,817.)),13:((2824.,809.) if getattr(b,'am6',False) else (2796.,833.)),14:((2515.,948.) if not j else (3561.,975.))}[i]
  w={8:151.,9:162.,10:134.,11:157.,12:154.,13:157.,14:183.}[i]
  note(b,'door' if not j else 'second',b.wall(x,y,sg,14. if i not in (12,13) else 3.))
@@ -194,9 +194,8 @@ def marker(b,sg):
  note(b,'repeater',b.wall(x,y,sg,9.))
 def fuel(b,sg):
  i=b.slot
- if getattr(b,'vh43',False):
-  if sg>0:return
- elif (sg==1 and i not in (8,10,11,12,13,14)) or (sg==-1 and i not in (9,10)):return
+ if getattr(b,'vh43',False):return  # Flush filler on the visible wing in vh43.py.
+ if (sg==1 and i not in (8,10,11,12,13,14)) or (sg==-1 and i not in (9,10)):return
  if i==9:
   H=hood(b,sg)
   if getattr(b,'nose06',False):
@@ -206,16 +205,19 @@ def fuel(b,sg):
  if i==10:
   # DB5 fuel flaps sit in the painted taper beside the backlight.
   F=Field(b,lambda x,y,h:b.pane_side(x,y,sg,h),[0,0,sg])
+  if hasattr(b,'rear5'):
+   from db5_tail import filler
+   return filler(b,sg)
   F.seam('Shadow',cv([(3350.,912.),(3422.,1011.),(3517.,1003.),(3456.,909.)],14),1.36,.593,7.)
   return
  if i==8:
   # The flap is in the base of the C pillar between the rear quarterlight
   # and the wraparound hatch. Its lower edge nearly meets the wing.
   panel=Field(b,lambda x,y,h:b.pane_side(x,y,sg,h),[0,.31,sg])
-  outline=squircle(3236.,940.,144.,99.,42,.902,-.091)
+  outline=squircle(3232.,916.,133.,100.,52,.933,-.028)
   panel.seam('Shadow',outline,2.07,1.38,7.)
-  panel.seam('Paint',squircle(3236.,940.,137.,92.,42,.902,-.091),1.3,1.36,8.)
-  note(b,'fuel',b.pane_side(3236.,940.,sg,1.38))
+  panel.seam('Paint',squircle(3232.,916.,124.,92.,52,.933,-.028),1.3,1.36,8.)
+  note(b,'fuel',b.pane_side(3232.,916.,sg,1.38))
   return
  if i in (11,13):
   if i==11:
@@ -231,10 +233,10 @@ def fuel(b,sg):
     note(b,'fuel',b.pane_side(3737.,994.,sg,1.38))
    else:f.seam('Shadow',squircle(3509.,1003.,142.,90.,33,.51,.23),1.84,1.,8.)
   return
- x={12:3612. if getattr(b,'vh43',False) else 3517.,14:4153.}[i]
+ x={12:3612. if getattr(b,'vh43',False) else 3517.,14:4095.}[i]
  # Lay the flap over the shoulder in arc length. Keep it out of the
  # quarter glass when the curvature near the haunch changes.
- w={12:145. if getattr(b,'vh43',False) else 134.,14:196.}[i]
+ w={12:145. if getattr(b,'vh43',False) else 134.,14:210.}[i]
  size={12:144.,14:154.}[i]
  fall={12:138. if getattr(b,'vh43',False) else 118.,14:102.}[i]
  def project(x,y,d):

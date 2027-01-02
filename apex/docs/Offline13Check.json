@@ -1,0 +1,42 @@
+{
+ "version": "13 A",
+ "mode": "Only play.html and vehicles.js via Playwright local responses. Network disabled before navigation. Managed browser blocks direct file URLs.",
+ "opened": {
+  "title": "Zandvoort · Apex Run 13 A",
+  "cars": 17,
+  "offline": true,
+  "ready": true
+ },
+ "result": {
+  "start": "race",
+  "id": 10,
+  "grid": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   8
+  ],
+  "wear": 0.8999999761581421,
+  "ticks": 27450,
+  "finishes": [
+   228.745,
+   210.357,
+   196.395,
+   202.795,
+   198.455,
+   209.587,
+   203.605,
+   206.999
+  ]
+ },
+ "files": [
+  "play.html",
+  "vehicles.js"
+ ],
+ "remote": [],
+ "errors": []
+}

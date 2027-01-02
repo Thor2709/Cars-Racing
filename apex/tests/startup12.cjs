@@ -7,7 +7,7 @@ const assert=require("node:assert/strict");
 const web=path.resolve(process.argv[2]),root=path.resolve(__dirname,'..');
 const plans=JSON.parse(fs.readFileSync(path.join(web,'masters/catalogue.json')));
 const held=plans.at(-1).blocks.at(-1)[0].split('?')[0].slice(1);
-const folder=path.resolve(root,'dev/transfer');
+const folder=path.resolve(process.env.APEX_TEST_OUT||path.join(root,'dev/transfer'));
 const list=[],issues=[],later=[],written=[],responses=[],earlySignals=[];
 const tree=base=>fs.readdirSync(base,{withFileTypes:true}).flatMap(r=>{
  const p=path.join(base,r.name);

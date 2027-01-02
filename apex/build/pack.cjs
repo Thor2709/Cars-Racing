@@ -64,6 +64,7 @@ function roadCircuitTyres(doc,bin,wheels,box){
 function pack(id){
  const src=fs.readFileSync("models/"+id+".glb"), len=src.readUInt32LE(12);
  const doc=JSON.parse(src.subarray(20,20+len)), bin=src.subarray(len+28);
+ if(doc.asset.extras?.inspectionOnly) throw Error("Geometry-only review asset, run a full bake before packing "+id);
  // Export dimensions in the same index order as the contact patches in Rust.
  const wheels=['FL','FR','RL','RR'].map(name=>doc.nodes.find(node=>node.name===name));
  const box=(n,d,sign=1)=>Math.max(...doc.meshes[n.mesh].primitives.map(p=>sign*doc.accessors[p.attributes.POSITION][sign>0?'max':'min'][d]));

@@ -2,6 +2,7 @@
 // Keep the exact same texture, UVs, normal vectors, expressions and wheel pivots
 // when drawing cars further down the track. Only the element list changes.
 import * as T from "three";
+import {roadBatches} from "./road-batches";
 import {MeshoptDecoder} from "meshoptimizer";
 import buffers from "./packed/distance.bin";
 import production from './production.json';
@@ -25,21 +26,23 @@ export function prepareLevels(){
  });
  return pending;
 }
-export function reducedFleet(root,id,parser){
+export function reducedFleet(root,id,parser,batch=false){
  const list=batches[id],all=[];
  root.traverse(o=>{
    if(!o.isMesh)return;
    const item=parser.associations.get(o);
-   if(!item)return;
-   const row=list.get(item.meshes*256+item.primitives);
+   const row=item&&list.get(item.meshes*256+item.primitives);
    const g=o.geometry;
-   if(!row||g.index?.count!==row.full||g.getAttribute('position').count!==row.vertices)return;
-   all.push([g,g.index,row[1]||g.index,row[2]||row[1]||g.index]);
+   const ok=row&&g.index?.count===row.full&&g.getAttribute('position').count===row.vertices;
+   const first=ok&&row[1]||g.index;
+   all.push({mesh:o,levels:[g.index,first,ok&&row[2]||first]});
  });
+ const items=batch&&id>=8?roadBatches(all):all;
+ const choices=items.filter(({levels:s})=>s[0]!==s[2]);
  let last=0;
  function switchTo(j){
    if(j===last)return;
-   for(const entry of all)entry[0].setIndex(entry[j+1]);
+   for(const {mesh,levels} of choices)mesh.geometry.setIndex(levels[j]);
    last=j;
  }
  return switchTo;

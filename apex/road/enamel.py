@@ -31,6 +31,7 @@ def trim(b,tag,surface,rect):
  if i==16:
   if tag=='crest':
    diameter=144. if surface[...,0].mean()<b.axis else 104.
+   if getattr(b,"vf_redline",False):diameter=124. if surface[...,0].mean()<b.axis else 87.
    return diameter,diameter,4.,'Bright'
   return {'mBadge':(94.,28.,3.1,'Bright'),'script':(147.,34.,3.1,'Bright'),'mark':(86.,17.,2.4,'Bright')}[tag]
  if i==15:
@@ -155,6 +156,7 @@ def fit(b,tag,g,rect):
  field=b.inlays[-1]
  field['carrier']='Lens' if tag=='lettering' and b.slot==9 else 'Gloss' if abs(V[:,2].mean())>731 and tag in ('lettering','script') else 'Paint'
  if getattr(b,'tail951',False) and tag=='mark':field['carrier']='Rubber'
+ if getattr(b,'rear5',False) and tag=='crest' and V[:,0].mean()>b.axis:field['carrier']='Silvered'
  if b.slot==15 and tag=='mBadge' and V[:,0].mean()<b.axis:field['carrier']='Gloss'
  if b.slot==16:
   field['carrier']='Gloss' if tag=='crest' and V[:,0].mean()<b.axis else 'Paint'

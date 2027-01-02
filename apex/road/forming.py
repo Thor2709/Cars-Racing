@@ -131,7 +131,7 @@ def overhang(b,x,y,z):
   from type951 import offset
   if getattr(b,'tail951',False):
    from type951_tail import bend
-   return x+offset(b,x,np.abs(z))+bend(b,x,z)
+   return x+offset(b,x,np.abs(z))+bend(x,q)
   return x+offset(b,x,np.abs(z))-r*(curl(c)+92.+16.*q*q)
  if b.slot==8:return x+f*(curl(a)+25.)-r*(curl(c)+92.+16.*q*q)
  if b.slot==10:
@@ -193,6 +193,9 @@ def bonnet(b,x,t):
   y-=valley*(3.+8.*approach)
   y+=approach*(8.*bell(.419,.051)-6.*bell(.485,.059))
   y-=tail*valley*7.
+  if getattr(b,'g11_optics',False):
+   # Broad swept crown. Preserve the inboard crease and front seam.
+   y+=approach*(10.*valley-3.6*bell(.419,.051)+3.1*bell(.485,.059))
  u=clamp((a-b.spinewidth)/(1.-b.spinewidth))
  # The rolling shoulder joins the side panel at a vertical tangent.
  ys=y-b.shoulder_drop*(1.-np.sqrt(np.maximum(0.,1.-u*u)))
@@ -211,6 +214,9 @@ def bonnet(b,x,t):
  if getattr(b,'vh43',False):
   from vh43 import channel_height
   ys=channel_height(b,x,a,ys)
+ if getattr(b,'am6',False):
+  from am6 import crown
+  ys=crown(b,x,a,ys)
  if getattr(b,'db5press',False):
   from db5 import bonnet_height
   ys=bonnet_height(b,x,a,ys)
@@ -242,27 +248,64 @@ def flank(b,x,y):
   line=565+12.*(x-b.axis)/b.wb
   edge=8.*soften((line+26-y)/62)+5.*np.exp(-((y-line)/24)**2)
   edge+=9.*soften((240.-y)/50.)
+  if getattr(b,'tail951',False):
+   # Fade the rubbing strip before *both* arches, not underneath them.
+   edge*=soften((x-1114.)/291.)*soften((3020.-x)/328.)
  elif b.slot==9:
   inset=21*t**1.7+55*t**3.3
   edge=4.2*soften((658-y)/117.)+10.*soften((325-y)/58.)
  elif b.slot==10:
   inset=70*t**2.13+18.*t**6
   edge=4.5*np.sin(t*pi)**2
+  if getattr(b,'rear5',False):
+   swage=soften((x-1221.)/365.)*soften((3318.-x)/841.)
+   # A long shallow cove, returned through the door just below the
+   # bright spear. Let the rolling wing take it out before the tub.
+   edge+=9.7*swage*np.exp(-((y-665.+.014*(x-1420.))/64.)**2)
  elif b.slot==11:
   inset=29.*t**1.52+50.*t**4.1
   edge=8*soften((790-y)/54.)-6.*soften((316-y)/52.)
+  if getattr(b,'nose540',False):
+   full*=1.-soften((y-549.)/262.)
+   valley=1.-full
+   edge=6.*soften((813.-y)/99.)-5.*soften((328.-y)/81.)
  elif b.slot==12:
   inset=34*t**1.77+67*t**3.9
   edge=11*soften((688.-y)/79.)-14*soften((346.-y)/108.)
+  if getattr(b,'vh43',False):
+   line=708.+.016*(x-1180.)
+   # Vane runs out through the upper door into the rear haunch.
+   band=soften((x-1059.)/297.)*(1.-soften((x-2430.)/707.))
+   edge+=band*(6.6*soften((line-y)/44.)-6.5*soften((line-37.-y)/123.)
+               -5.5*np.exp(-((line+5.-y)/42.)**2))
+   edge*=1.-.6*soften((x-2892.)/355.)
  elif b.slot==13:
   shape=soften((x-b.fa-217)/315.)*(1.-soften((x-b.ra+931)/769.))
   inset=44.*t**1.38+62*t**4.
   line=718.+42.*(x-b.axis)/b.wb
-  edge=shape*(49*soften((line-y)/121.)-34*soften((line-179.-y)/174.)+11*soften((293-y)/66.))
+  if getattr(b,'am6',False):
+   # The crease rises from the vent and fades into the rear arch.
+   # Form the light above it on an outward convex cheek.
+   line=529.+.133*(x-1510.)
+   shape=soften((x-1185.)/369.)*(1.-soften((x-2760.)/546.))
+   inset=32.*t**1.91+68.*t**4.1
+   edge=shape*(-18.*np.exp(-((y-line-67.)/144.)**2)
+       -7.5*soften((y-line+16.)/42.)*(1.-soften((y-line-45.)/99.))
+       +9.5*soften((340.-y)/96.))
+  else:
+   edge=shape*(49*soften((line-y)/121.)-34*soften((line-179.-y)/174.)+11*soften((293-y)/66.))
  else:
   inset=31*t**1.56+39*t**4.1
   line=853.+.029*(x-b.axis)
   edge=16*soften((line-y)/45.)-8*soften((568-y)/167.)+14.*soften((357-y)/58.)
+  if getattr(b,'g11_optics',False):
+   # Across the two wheelhouses wash out the swage in the direction
+   # of the belt, before the lip starts to pull the shoulder down.
+   fade=soften((x-1030.)/626.)*soften((4211.-x)/678.)
+   full*=1.-soften((y-638.)/239.)
+   valley=1.-full
+   edge=fade*(13.*soften((line-y)/62.)-7.*soften((568.-y)/176.))
+   edge+=11.*soften((357.-y)/63.)
  # Fade the swage into the pressed wheel surrounds, then return the lower
  # panel under the car. Preserve a clean boundary at the base of the wing.
  edge*=soften(t/.11)
@@ -270,7 +313,9 @@ def flank(b,x,y):
  if getattr(b,'lift06',False):
   inset*=lerp(.147,1.,soften((x-b.nose)/416.))
  result=wide-inset*(1.-roll*full)-edge*valley
- if getattr(b,'tail951',False):result=lerp(result,wide-(14.*t*t+8.*t**4),soften((x-3582.)/436.))
+ if getattr(b,'tail951',False):
+  from type951_fit import quarter
+  result=quarter(b,x,y,wide,result)
  return result
 
 def wing_lip(b,j,side):
@@ -317,6 +362,13 @@ def padding(b,side,stations,sill):
  b.tube('Suede',l-P(0.,5.,side*14.),2.1,5,axis=[0.,1.,0])
  if b.slot>=12:
   b.tube('Satin',l-P(0.,35.,side*11.),3.44,6,axis=[0.,1.,0])
+def flank_gradient(b,x):
+ grad=b.half(x,1)
+ if getattr(b,'tail951',False):
+  from type951_fit import station
+  grad=grad/station(x,1)
+ return grad
+
 def top_sheet(b,X,T,side):
  if getattr(b,'lift06',False) and X[0]<100.:
   from type951 import forward
@@ -331,9 +383,12 @@ def top_sheet(b,X,T,side):
  shoulder=np.abs(t)>.99998
  if np.any(shoulder):
   got=n[shoulder];outer=g[shoulder]
-  grad=b.half(x[shoulder],1)
+  grad=flank_gradient(b,x[shoulder])
   sign=np.sign((got[:,2]*side).sum())
   n[shoulder]=P(-grad,0.,side)*sign
+  if getattr(b,'tail951',False):
+   from type951_fit import rail_normal
+   n[shoulder]=rail_normal(b,x[shoulder],side)*sign
  if (b.slot==9 and b.revision>=6 or getattr(b,'tail951',False)) and T[0]>=.54:
   if not hasattr(b,'quarterPatches'):b.quarterPatches=[]
   b.quarterPatches.append(dict(first=sum(len(p[0])for p in b.geo['Shell','Paint']),

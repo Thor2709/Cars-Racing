@@ -6,7 +6,7 @@ and review information is in docs/AM6.md. This file builds both meshes.
 from optics import *
 from db5 import seal
 from scipy.interpolate import CubicSpline
-from housings import cooler,numberplate,outlet,seamtop
+from housings import cooler,numberplate,outlet
 
 # Wheelhouse returns and the outer ends of the lighting units are in
 # different planes. Run the joint across the bonnet behind the lens.
@@ -23,11 +23,11 @@ nose=([0,398,607,771,973,1176],1085,[
  [571,  68,571,  97,566,397, 159,563,595, 243,567,725, 350,570,856, 523],
  [611,  76,608, 112,602,397, 190,595,595, 278,595,725, 370,602,858, 552],
  [657, 103,647, 155,640,397, 247,624,596, 328,621,726, 405,633,860, 578],
- [712, 157,677, 204,670,397, 301,650,597, 384,646,727, 431,653,863, 599],
- [783, 223,708, 265,702,397, 372,685,599, 439,679,730, 451,685,869, 619],
- [855, 287,739, 325,735,397, 432,721,599, 496,714,733, 453,717,874, 640],
- [930, 350,769, 390,768,397, 498,757,603, 558,753,737, 460,754,883, 659],
- [1006,416,790, 470,795,401, 578,793,609, 628,795,748, 503,786,888, 676]])
+ [712, 157,677, 204,670,397, 298,657,597, 373,653,727, 407,642,861, 599],
+ [783, 223,708, 265,702,397, 347,693,599, 405,693,730, 419,663,867, 619],
+ [855, 287,739, 325,735,397, 395,731,599, 435,732,733, 434,685,872, 640],
+ [930, 350,769, 390,768,397, 447,768,603, 482,769,737, 444,703,877, 659],
+ [1006,416,790, 470,795,401, 537,797,609, 557,799,748, 460,716,882, 676]])
 tail=([0,420,651,851,1040,1234],1136,[
  [139, 206,158,226,159,411,267,169,630,342,178,737,407,191,836,216],
  [175, 141,181,178,182,414,219,196,633,309,205,748,382,221,849,233],
@@ -51,29 +51,141 @@ tail=([0,420,651,851,1040,1234],1136,[
 def setup(b):
  b.am6=(nose,tail)
  b.atlas='13r6'
- b.frontFair=lambda mesh,s,q:polish(mesh,s,q,False)
- b.rearFair=lambda mesh,s,q:polish(mesh,s,q,True)
+ b.frontFair=lambda mesh,s,q:polish(b,mesh,s,q,False)
+ b.rearFair=lambda mesh,s,q:polish(b,mesh,s,q,True)
  t=b.sash.x
  high=b.sash(t);high[:7]=[570.,653.,727.,803.,854.,882.,900.]
  b.sash=CubicSpline(t,high,bc_type='natural')
- low=b.bon(t);low[:7]=[607.,667.,773.,831.,857.,883.,901.]
+ low=b.bon(t);low[:7]=[607.,667.,773.,831.,857.,883.,905.]
  b.bon=CubicSpline(t,low,bc_type='natural')
  b.shoulder_drop=73.
- # The black frit starts lower on the cowl than the old daylight cut.
- b.screens=((1482.,2194.,.933,.934,21.,-21.,61.),(3252.,3983.,.867,.697,49.,-77.,119.))
+ # The outer door surface runs out gently to the haunch. Keep its
+ # lateral tangent smooth where the sharp light line fades away.
+ width=b.half(t)
+ width[6:13]=[955.,942.,933.,934.,944.,967.,989.]
+ b.half=CubicSpline(t,width,bc_type='natural')
+ original_flank=b.flank
+ b.flank=lambda x,y:door(b,x,y,original_flank(x,y))
+ # Resolve the two bonnet ridges separately, including on the race mesh.
+ b.bands=22 if b.detail==1 else 32
+ # A curved frit across the cowl, and a stronger taper where the
+ # hatch glass turns into the deck. Keep the roof and pillar widths.
+ b.screens=((1507.,2194.,.928,.934,-4.,-21.,61.),(3220.,4022.,.795,.589,83.,-108.,119.))
  b.wind=np.array([1488.,2210.,3217.,4002.])
  x=b.roof.x;y=b.roof(x);y[1:4]-=[19.,11.,8.]
  b.roof=CubicSpline(x,y,bc_type='natural')
  b.rail0=807.
  b.rail1=621.
+ # The quarterlight continues the lower edge of the door glass. Keep
+ # the visible return above the shoulder and below the rolled roof rail.
+ b.windows=[np.float64(path) for path in (
+  [(1742,910),(2030,1049),(2216,1139),(2359,1181),(2510,1208),
+   (2729,1213),(2924,1203),(3051,1182),(2975,946),(2223,919)],
+  [(3095,1168),(3246,1111),(3402,1035),(3354,1017),(3204,987),(3016,954)])]
  # Move only the end of the top patch, leaving all arch vertices fixed.
  original=b.top
  def hood_join(x,t,rise=0.):
   a=abs(t)
   skew=(1.-soften((x-471.)/538.))*soften((a-.27)/.458)*(1.-soften((a-.84)/.16))
-  return original(x+244.*skew,t,rise)
+  return original(x+197.*skew,t,rise)
  b.top=hood_join
-def polish(g,s,h,rear):
+
+def door(b,x,y,parent):
+ # Roll the shoulder outwards over the strake. Its lower return sweeps
+ # up the door into the haunch. Broad radii keep the highlight continuous
+ # across the vertical stations of the two mesh resolutions.
+ t=clamp((b.crown(x)-y)/(b.crown(x)-b.rock(x)))
+ line=659.+.048*(x-1510.)
+ rise=529.+.085*(x-1510.)
+ body=18.*np.exp(-((y-line)/151.)**2)+6.4*np.exp(-((y-line+11.)/64.)**2)
+ body-=3.5*np.exp(-((y-rise)/64.)**2)
+ body*=soften(1.-(y-line)/212.)*soften(t/.19)
+ body*=1.-soften((x-2680.)/634.)
+ sill=8.*soften((337.-y)/125.)
+ target=b.half(x)-32.*t**1.91-68.*t**4.1+body-sill
+ # Retain the original wheel returns low down, where they start to
+ # turn out further forward than the top of the haunch.
+ high=soften((y-487.)/164.)
+ weight=soften((x-1350.)/224.)*(1.-soften((x-2825.-301.*high)/(371.-177.*high)))
+ return lerp(parent,target,weight)
+
+def shoulder(x,z):
+ # Inboard corner of the wing, running from the turned bonnet shut
+ # line up to the side of the windscreen. A tighter bend on the inner
+ # face, with a long gentle roll back over the wheel.
+ d=z-(.272*x+352.)
+ run=soften((x-117.)/306.)*(1.-soften((x-1150.)/355.))
+ return 12.*run*soften((d+78.)/107.)*np.exp(-((d-17.)/128.)**2)
+
+def fold(x,z):
+ # One continuous step in the pressing from ahead of the lamp to the
+ # inner edge of each bonnet vent. Use physical distance on both patches.
+ d=z-(.146*x+81.)
+ turn=8.6*(1.-soften((d+40.)/89.))+1.4*np.exp(-((d+24.)/38.)**2)
+ return turn*soften((x-147.)/249.)*(1.-soften((x-1045.)/399.))
+
+def crown(b,x,t,parent):
+ # A very shallow convex middle bounded by a turned crease on each
+ # side, extending into the long dark vent cutouts. The old parallel
+ # depressions were deeper at the grille than at the screen.
+ r=clamp(t/b.spinewidth)
+ base=b.bon(x)
+ wing=b.sash(x)
+ apex=base+11.5*(1.-soften((x-1090.)/532.))
+ out=clamp((t-b.spinewidth)/(1.-b.spinewidth))
+ panel=apex+(wing-apex)*r**2*(1.89-.78*r*r-.11*r**4)
+ panel-=b.shoulder_drop*(1.-np.sqrt(np.maximum(0.,1.-out*out)))
+ panel+=fold(x,t*b.half(x))+shoulder(x,t*b.half(x))*(1.-soften((t-.82)/.18))
+ return lerp(parent,panel,1.-soften((x-1388.)/422.))
+
+def hood_return(b,m,u,v):
+ # The lamp end of the join is farther aft than its centre. Fair each
+ # longitudinal section in physical x so that the central stretch has
+ # no dip before the joint. Match the bonnet's tangent at the far end.
+ x,y,z=m.transpose(2,0,1)
+ i=np.searchsorted(v,762.)
+ x0,x1=x[i],x[-1]
+ y0=y[i]
+ width=b.half(x1)
+ t=z[-1]/width
+ def height(a):return b.hood(a,t)-fold(a,t*b.half(a))-shoulder(a,t*b.half(a))
+ y1=height(x1)
+ start=(y[i+1]-y[i-1])/np.maximum(1.,x[i+1]-x[i-1])
+ end=(height(x1+.2)-height(x1-.2))/.4
+ length=np.maximum(1.,x1-x0)
+ k=clamp((x-x0)/length)
+ fair=lerp(y0,y1,soften(k))+length*k*(1.-k)*((1.-k)*start-k*end)
+ weight=soften((v[:,None]-v[i])/56.)*(1.-soften((u-382.)/213.))
+ # The shoulder already enters through the final control row of the
+ # pressing. Avoid applying the rise twice along the swept outer join.
+ carry=1.-soften((v[:,None]-961.)/124.)
+ y[:]=lerp(y+carry*shoulder(x,z),fair+shoulder(x,z),weight)
+ y+=fold(x,z)*soften((v[:,None]-667.)/99.)
+
+def corner(b,m,u,v,rear):
+ # At the turn into the wheelhouse the station lines run nearly
+ # vertically. Continue the sidewall tangent at a fixed height here,
+ # then round it off in plan, outside the lamp and vent openings.
+ from pressing import joints
+ seam=joints(b)[int(rear)]
+ start,band,low,bend=(949.,208.,815.,.0034) if rear else (918.,206.,639.,.0076)
+ x,y,z=m.transpose(2,0,1)
+ anchor=b.wall(seam,y)
+ along=b.wall(seam+.2,y)-b.wall(seam-.2,y)
+ dx=x-anchor[...,0]
+ target=anchor[...,2]+dx*(along[...,2]/along[...,0]-bend*dx)
+ weight=soften((u-start)/band)*soften((v[:,None]-low)/127.)
+ weight*=soften((v[-1]-v[:,None])/38.)
+ # Near the rear wheel the top row is already tangent to the side.
+ # Carry that roll all the way up. Fading it below the join produces
+ # a second crease a few millimetres ahead of the lamp tip.
+ if rear:
+  follow=soften((u-1030.)/164.)*soften((v[:,None]-951.)/127.)
+  weight=lerp(.83*weight,.99,follow)
+ else:weight*=.83
+ z[:]=lerp(z,target,weight)
+
+def polish(b,g,s,h,rear):
  # Smooth reflections around the ends of both lamp pockets. Work on
  # regular stations with linear continuation past the joins, maintaining
  # centreline symmetry. Scales in millimetres of the surface parameters.
@@ -99,14 +211,18 @@ def polish(g,s,h,rear):
   # Open up the volume behind the projectors without a crease on the crown.
   blend=soften((u-483.)/157.)*(1.-soften((u-838.)/205.))*soften((v[:,None]-406.)/281.)*(1.-soften((v[:,None]-830.)/228.))
   m[...,0]+=13.*blend
-  m[...,1]-=7.8*blend
+  m[...,1]-=5.8*blend
+  # Raise the central span and ease its ends over the grille.
+  h0=soften((v[:,None]-601.)/190.)*(1.-soften((v[:,None]-930.)/155.))
+  m[...,1]+=8.5*h0*(1.-soften(u/486.))
+  hood_return(b,m,u,v)
  else:
   # The outer vent is a recessed shoulder under a short horizontal fold.
   blend=soften((u-630.)/295.)*(1.-soften((u-955.)/274.))*soften((v[:,None]-227.)/230.)*(1.-soften((v[:,None]-541.)/118.))
   m[...,0]-=31.*blend
   # Offset the upper badge land inside the loop of the rear guide.
   e=soften((v[:,None]-795.)/43.)*(1.-soften((v[:,None]-864.)/49.))
-  m[...,0]-=27.2*e*(1.-soften((u-130.)/200.))
+  m[...,0]-=21.*e*(1.-soften((u-130.)/200.))
   r=soften((u-498.)/186.)*(1-soften((u-721.)/159.))*soften((v[:,None]-215.)/135.)*(1.-soften((v[:,None]-396.)/119.))
   m[...,0]-=9.4*r
   # The outer pipe is cut on an angle. Ease the exit into the
@@ -118,7 +234,13 @@ def polish(g,s,h,rear):
   lip=np.exp(-((v[:,None]-601.+.0003*(u-848.)**2)/21.)**2)
   m[...,0]+=7.8*lip*band
   m[...,2]+=2.9*lip*band
-  m[...,2]-=16.*blend
+  m[...,2]-=11.*blend
+  # Tight radius along the rear lip, blending into the pointed wing.
+  lip=soften((v[:,None]-856.)/77.)*(1.-soften((v[:,None]-941.)/55.))
+  extent=1.-soften((u-593.)/473.)
+  m[...,1]+=13.7*lip*extent
+  m[...,0]+=11.*lip*extent
+ corner(b,m,u,v,rear)
  return g+interp(m-m0,u,v,s,h)
 def spline(points,spacing=8.,closed=True):
  r=np.float64(points)
@@ -143,10 +265,10 @@ def crosshatch(f,outline,pitch,angle,lift,r,ink='Steel'):
 def lamp(b,p,sg):
  f=p.side(sg)
  # Three refractors above a white blade and two tinted projector barrels.
- shell=spline([(590,618),(571,628),(563,671),(562,729),(572,795),
-   (595,854),(624,906),(667,949),(717,988),(766,1020),(788,1028),(812,1012),
-   (855,959),(889,898),(904,836),(894,775),(871,721),(839,675),
-   (787,646),(717,633),(652,624)])
+ shell=spline([(589,618),(571,626),(562,671),(561,728),(572,794),
+   (597,851),(632,898),(677,938),(724,981),(767,1020),(798,1040),(835,1027),
+   (883,967),(897,898),(896,831),(886,770),(867,718),(842,672),
+   (789,645),(717,633),(651,623)])
  p.pocket(shell,128.,sg,'Gloss','Well',.918,[-1.,.17,sg*.132],'three LED headlight')
  seal(b,p,shell,['Paint','Shadow','Gloss','Gunmetal','Shadow'],
    [(-3.,-.52),(-2.2,.84),(.17,1.33),(3.54,1.19),(5.34,-.55),(7.,-4.3)],sg)
@@ -157,10 +279,10 @@ def lamp(b,p,sg):
  f.seam('Gunmetal',inner,2.36,-5.,8.,7)
  # Long faceted lower return. The individual facets remain visible
  # through the outer clear shell under side lighting.
- out=np.float64([(601,627),(655,641),(719,657),(773,676),(813,702),
-                 (852,743),(880,798),(895,843),(896,868)])
- ins=np.float64([(625,676),(673,672),(725,681),(771,694),(803,720),
-                 (841,759),(871,807),(888,850),(891,867)])
+ out=np.float64([(601,627),(655,637),(719,649),(773,666),(813,691),
+                 (849,730),(871,777),(884,828),(886,862)])
+ ins=np.float64([(614,659),(659,657),(721,667),(770,685),(803,708),
+                 (838,743),(860,786),(879,831),(885,862)])
  def run(c):return CubicSpline(np.arange(len(c)),c)(np.linspace(0,len(c)-1,95))
  ri,ro=run(ins),run(out)
  f.strip('Bead',ro,ri,-1.,-.34,4)
@@ -168,10 +290,10 @@ def lamp(b,p,sg):
  f.seam('Light',ro,1.52,.5,8.,5)
  for i in range(2,len(ri)-2,2 if b.detail==2 else 3):
   f.seam('Steel',[ri[i+1],ro[i-1]],.88,.84,9.,4)
- # Clear sweep up towards the light blade. It starts at the silver tip.
- f.strip('Bead',run([(601,627),(577,652),(578,725),(593,790),(609,802)]),
-        run([(625,676),(610,687),(600,720),(599,780),(609,802)]),-.5,-1.,4)
- for j,(s,h,rx,ry) in enumerate([(672.,741.,45.,41.),(783.,778.,33.,37.)]):
+ # The inner return wraps up to the inboard end of the light guide.
+ f.strip('Bead',run([(601,627),(578,650),(575,722),(585,772),(594,790)]),
+        run([(614,659),(597,671),(590,720),(590,771),(594,790)]),-.5,-1.,4)
+ for j,(s,h,rx,ry) in enumerate([(673.,722.,46.,39.),(784.,761.,34.,36.)]):
   # The black chamfer, polished rim, aperture and front lens use
   # independent materials for switching dipped and main beams.
   for mat,scale,dep,z,form in [('Shadow',1.53,-12.,.1,.73),('Gunmetal',1.23,-10.1,.4,.64),
@@ -181,73 +303,115 @@ def lamp(b,p,sg):
    f.seam(mat,r,1.56,dep+.5,8.,6)
   cut=squircle(s,h,rx*1.89,ry*1.84,43,.69,.16)
   f.fill('Full beam' if not j else 'Lamp',cut,-4.7,.22,6,0.,5.)
-  f.fill('Projector glass',r,-2.5,10.,8,0.,5.)
+  f.fill('Projector glass',r,-2.5,9.1,9,0.,5.)
   f.seam('Steel',cut,1.62,-1.12,6.,6)
-  f.seam('Bead',[(s-.81*rx,h-5),(s-.61*rx,h+5),(s+.31*rx,h+10),(s+.72*rx,h+6)],1.56,3.2,10.,4)
-  f.seam('Gunmetal',[(s-.8*rx,h-4),(s,h-9),(s+.6*rx,h-4)],2.,3.93,9.,5)
+  edge=squircle(s,h,rx*1.72,ry*1.65,43,.72,.16)
+  f.seam('Gunmetal',edge,1.24,-.76,7.,5)
+  # Curved cut-off and rolled lip below the glass, following the
+  # projector rim instead of drawing straight strokes across the lens.
+  f.seam('Bead',edge[25:39],1.03,.6,7.,5)
   if not j:wire(b,True,p.offset(sg*s,h,8.),.061*sg)
- # The white blade nearly touches the outer end, rising toward the wing.
- rail=spline([(587,781),(599,797),(628,805),(683,816),(748,832),(824,851),(869,865),(895,876)],6.,False)
- f.seam('Gloss',rail,14.,-5.,9.,8)
- f.strip('Light',rail-[1.,9.],rail+[1.,9.],-.6,.64,5)
- f.strip('Daylight',rail-[.7,6.],rail+[.7,6.],5.23,6.65,5)
- f.seam('Daylight',rail,5.46,8.03,8.,7)
- f.seam('Bright',rail-[0.,7.],1.32,1.59,6.,6)
- # Three luminous upper cells. The upper edges follow the swept cover.
- for w in range(20):
-  u=677.+w*10.4
-  h=1012.-.0086*(782.-u)**2
-  f.seam('Gunmetal',[(u-8,h-33.),(u,h)],2.,-9.,7.,5)
- for i,face in enumerate([[(624,822),(679,834),(701,879),(650,864)],
-   [(695,839),(759,855),(781,920),(720,906)],
-   [(779,860),(857,881),(874,946),(803,928)]]):
-  strip=cv(face,5.1)
-  f.fill('Steel',strip,-4.1,1.,6,0.,7.)
-  f.seam('Bead',strip,1.83,-1.9,7.)
-  a,c,d,e=np.float64(face)
-  for r in np.linspace(.055,.945,14):
-   f.seam('Gunmetal',[(1.-r)*a+r*c,(1.-r)*e+r*d],1.15,-1.38,12.,5)
-  for r in [.07,.48,.94]:
-   f.seam('Daylight',[(1-r)*a+r*e,(1-r)*c+r*d],2.16,-.37,9.,5)
-  for left,right in [(a,e),(c,d)]:f.seam('Light',[left,right],1.88,-1.1,9.)
+ # One tapering guide between the upper prisms and both projectors.
+ # Seat its opaque return and emitter under the clear outer cover.
+ rail=spline([(583,787),(603,798),(654,812),(713,824),(778,839),(834,864),(874,895),(888,911)],5.,False)
+ width=8.6-6.*np.abs(np.linspace(-1.,1.,len(rail)))**6
+ radius=P(np.zeros_like(width),width)
+ f.strip('Gloss',rail-radius*2.1,rail+radius*1.6,-6.,-7.,5)
+ f.strip('Steel',rail-radius*1.45,rail+radius*1.29,-1.7,-1.8,4)
+ f.strip('Daylight',rail-radius,rail+radius,.25,.75,5)
+ f.seam('Light',rail+radius,1.13,.51,7.,5)
+ # The three separate luminous faces grow deeper towards the outer
+ # edge. The backs are attached to the black carrier under the cover.
+ for face in [[(629,817),(698,838),(714,896),(657,879)],
+              [(712,840),(781,855),(787,929),(727,905)],
+              [(794,861),(861,891),(858,968),(800,940)]]:
+  face=np.float64(face)
+  c=face.mean(0)
+  support=cv(c+1.13*(face-c),8.)
+  f.fill('Gunmetal',support,-7.,.75,4,18.,12.)
+  f.seam('Gloss',support,1.85,-6.7,9.)
+  bezel=cv(face,6.5)
+  f.fill('Steel',bezel,-5.5,1.,5,0.,7.)
+  f.seam('Bead',bezel,1.83,-3.55,7.)
+  cell=c+.905*(face-c)
+  f.fill('Daylight',cv(cell,4.8),-3.,1.23,6,0.,7.)
+  a,c,d,e=cell
+  for r in np.linspace(.07,.93,12):
+   f.seam('Light',[(1.-r)*a+r*c,(1.-r)*e+r*d],.67,-1.72,10.,4)
+  for r in [.06,.5,.94]:
+   f.seam('Daylight',[(1-r)*a+r*e,(1-r)*c+r*d],1.3,-1.26,9.,5)
+ # A dark ribbed shelf above the cells, with its ribs seated at both ends.
+ a=spline([(641,893),(682,922),(751,955),(806,980),(862,982)],7.,False)
+ c=spline([(641,898),(687,936),(752,995),(806,1025),(862,987)],7.,False)
+ c=CubicSpline(np.linspace(0.,1.,len(c)),c)(np.linspace(0.,1.,len(a)))
+ f.strip('Gloss',a,c,-8.,-5.,6)
+ for i in range(1,len(a)-1,2):
+  f.seam('Gunmetal',[a[i],c[i]],1.38,-4.85,8.,5)
+ f.seam('Gloss',a,2.58,-4.,7.,5)
+ f.seam('Gloss',c,2.58,-4.,7.,5)
+
+def bonnet_joint(b,p,sg):
+ # Just behind the light the bonnet stations run across the wing.
+ # Flatten the path in pressing coordinates so it leaves the last
+ # station tangent to the long seam running up to the windscreen.
+ t=np.linspace(0.,1.,14)
+ u=np.linspace(0.,p.max,109)
+ end=np.interp(.795,p.upper_index(u),u)
+ s=lerp(768.,end,t+t*t*(1.-t))
+ nose=p.offset(sg*s,lerp(1021.,p.hi,t),1.41)
+ t=np.linspace(0.,1.,57)
+ hood=b.top(lerp(p.join,b.wind[0]+112.,t),sg*(.795-.043*soften(t)),1.39)
+ b.tube('Shadow',np.vstack([nose[:-1],hood]),1.62,6)
+
+def wing_joint(b,p,sg,x1):
+ # Follow the bumper parting line from the pressed end to the
+ # stamped flange, ending under the rolled edge of the arch.
+ t=np.linspace(0.,1.,29)
+ x=lerp(p.join,x1,t)
+ y0=p.sample(p.max,865. if p.index else 900.)[1]
+ y=lerp(y0,b.underside(x1),t**1.55 if p.index else t**.73)
+ b.tube('Shadow',b.wall(x,y,sg,1.51),1.66,6)
+
 def front(b):
  p=b.press[0];f=p.field
  half=[(0,590),(201,587),(263,580),(316,568),(348,542),(385,524),
-       (522,481),(614,451),(649,426),(673,387),(689,328),(689,303),
-       (677,286),(639,273),(561,263),(379,249),(159,236),(126,233),(98,219),(68,217),(0,217)]
+       (522,481),(614,451),(649,426),(672,389),(684,338),(684,313),
+       (673,295),(636,283),(561,273),(379,258),(159,245),(126,242),(98,228),(68,226),(0,226)]
  aperture=spline(half+[(-s,h)for s,h in half[-2:0:-1]])
  cooler(p,aperture,128.,[],[-648,-562,-454,-341,-217,-98,0.,98,217,341,454,562,648],
-      'Steel','Steel',11.,'Gunmetal',6.16,2.14,'main cooling')
+      'Satin','Steel',11.,'Satin',5.1,2.14,'main cooling')
  seal(b,p,aperture,['Paint','Steel','Gloss','Shadow'],
    [(-3.,-1.),(-1.,1.1),(1.,1.4),(4.,-4.),(6.,-9.)],1)
- # Five thin rolled bars, bright on the face and dark behind.
- for j,(hw,y,sag) in enumerate([(318.,540.,3.),(437.,485.,5.),(588.,426.,13.),
-     (653.,362.,14.),(673.,294.,11.)]):
+ # Seat all five vanes against the inside of the aperture, including
+ # the curved second row where a straight bar would stop short.
+ from housings import intersections
+ for y,sag in [(547.,3.),(492.,5.),(434.,13.),(371.,14.),(305.,11.)]:
+  hw=intersections(aperture,y+sag)[-1]
   s=np.linspace(-hw,hw,75)
   h=y+sag*(s/hw)**2
   edge=np.c_[s,h]
-  for ink,u,v,d,e in [('Gunmetal',-4.3,-3.2,-37.,-9.),('Steel',-3.2,-2.1,-9.,-6.5),
-                      ('Bright',-2.1,2.,-6.5,-6.5),('Steel',2.,4.,-6.5,-8.7),
-                      ('Gunmetal',4.,3.9,-8.7,-36.)]:
+  for ink,u,v,d,e in [('Gunmetal',-4.3,-3.2,-43.,-15.),('Steel',-3.2,-2.1,-15.,-12.5),
+                      ('Alloy',-2.1,2.,-12.5,-12.5),('Steel',2.,4.,-12.5,-14.7),
+                      ('Gunmetal',4.,3.9,-14.7,-42.)]:
    f.strip(ink,edge+[0,u],edge+[0,v],d,e,3)
-  f.seam('Bead',edge+[0.,1.45],.83,-6.,8.,5)
+  f.seam('Satin',edge+[0.,1.45],.83,-12.,8.,5)
  f.fill('Well',aperture,-75.,1.4,11,0.,14.)
  # Radiator cores behind the horizontal planks.
  for j in np.arange(264,535,7 if b.detail>1 else 12):
   x=min(555.,327.+(535.-j)*1.51)
   f.seam('Shadow',[(-x,j),(x,j)],1.55,-65.,39.,5)
  # Satin finish on the rolled lower flange behind the radar.
- c=np.array([[-685.,297.],[-565.,267.],[-370.,247.],[-106.,236.],[0.,221.],[106.,236.],[370.,247.],[565.,267.],[685.,297.]])
- rim=spline(c,10.,False)
+ lower=half[12:]
+ rim=spline(lower+[(-s,h) for s,h in lower[-2::-1]],10.,False)
  f.strip('Shadow',rim,rim+[0.,12.],-4.,-78.,10)
  # Dark lower screen and folded floor close the brightly lit return.
  arch=np.linspace(-1.,1.,101)
  s=664.*arch
- h=236.+42.*arch**2+13.*arch**8
+ h=245.+42.*arch**2+13.*arch**8
  skirt=p.offset(s,h,-12.)
  b.sheet('Well',np.stack([skirt,skirt+P(19.,7.,0.),skirt+P(21.,41.,0.),skirt+P(54.,153.,0.)]),[-1,0,0])
  # Lower radar, central camera, two concealed parking sensors.
- radar=rect(0.,270.,187.,81.,6.)
+ radar=rect(0.,279.,187.,81.,6.)
  f.fill('Gloss',radar,-3.6,.91,5,4.,11.)
  f.seam('Shadow',radar,3.18,-2.31,12.)
  f.fill('Gunmetal',rect(0.,570.,72.,28.,7.),-6.,1.5,5,0.,9.)
@@ -259,7 +423,7 @@ def front(b):
  mid=p.sample(t*p.max,170.)
  lip=np.stack([mid+[21.,10.,0.],mid-[.5,1.,0.],c+[29.,9.,0.],c+[4.,3.,0.],c,c+[7.,-7.,0.],c+[32.,-9.,0.],mid+[59.,-15.,0.]])
  b.sheet('Carbon edge',lip,[-.7,1,0])
- b.tube('Gloss',c+[2.,0.,0.],2.6,7)
+ b.tube('Pinstripe',c+[-1.,0.,0.],3.55,7)
  for sg in [-1.,1.]:
   m=p.side(sg)
   lamp(b,p,sg)
@@ -267,10 +431,10 @@ def front(b):
   m.seam('Gunmetal',squircle(338.,403.,28.,27.,22),4.5,-8.)
   m.fill('Rubber',squircle(338.,403.,20.,19.,22),-9.,1.5,5)
   # Side intake with an extended shoulder and vanes in shadow.
-  air=spline([(515,555),(602,558),(683,557),(759,555),(837,550),(911,539),
-   (948,521),(982,490),(1027,422),(1079,353),(1121,294),(1129,272),(1109,263),
-   (1065,274),(1004,302),(943,356),(885,423),(841,489),(802,516),
-   (772,524),(694,536),(600,545)])
+  air=spline([(506,556),(601,561),(684,561),(760,558),(837,550),(909,536),
+   (944,516),(976,487),(1020,422),(1073,352),(1114,294),(1124,276),(1109,269),
+   (1054,276),(977,296),(910,345),(855,413),(825,486),(797,518),
+   (767,525),(687,533),(593,544)])
   p.pocket(air,102.,sg,'Shadow','Well',.876,[-.72,.051,.68*sg],'front brake duct')
   seal(b,p,air,['Paint','Shadow','Gloss'],[(-1.9,-.7),(.76,1.4),(1.6,.31),(3.3,-4.)],sg)
   for j in range(3):
@@ -279,15 +443,20 @@ def front(b):
    m.seam('Gunmetal',v,2.61,-19.,9.)
   m.seam('Shadow',squircle(757.,433.,21.,23.,24),1.9,1.6,5.)
   m.seam('Paint',squircle(757.,433.,17.,19.,24),1.,1.24,6.)
-  m.seam('Shadow',spline([(0,693),(222,692),(399,687),(475,678),(559,707)],10.,False),1.62,1.4,11.)
-  m.seam('Shadow',open_cv([(872.,778.),(995.,812.),(p.max,874.)],28.),1.65,1.36,11.)
-  seamtop(b,0,788.,1033.,sg,b.wind[0]+3.,.833)
+  m.seam('Shadow',spline([(0,708),(222,704),(359,698),(399,696),(420,687),(475,680),(562,706)],10.,False),1.62,1.4,11.)
+  m.seam('Shadow',open_cv([(889.,777.),(995.,822.),(p.max,900.)],28.),1.65,1.36,11.)
+  wing_joint(b,p,sg,624.)
+  bonnet_joint(b,p,sg)
 
 def upper(b):
  for sg in [-1.,1.]:
   # Sculpted return below each door with a carbon edge disappearing
   # behind the rear wheel. The side crease follows the lower swage.
-  s=flank(b,sg)
+  # Sink the ends of the belt moulding into the wings rather than
+  # leaving a pair of open tube ends on the painted shoulder.
+  t=np.linspace(0.,1.,13)
+  for x in (b.wind[0]+60.-127.*t,b.wind[-1]-119.+168.*t):
+   b.tube('Gloss',b.wall(x,b.sash(x)-26.,sg,2.-6.4*t*t),3.-2.6*t*t,7,axis=[0,0,1])
   x=np.linspace(1351.,3204.,103)
   u=(x-x[0])/(x[-1]-x[0])
   y=b.rock(x)+64.+54.*u**2
@@ -297,7 +466,7 @@ def upper(b):
   z=v+P(0.,-11.,sg*11.)
   b.sheet('Carbon edge',np.stack([a,v,z,z-P(0.,7.,sg*94.)]),[0,0,sg])
   b.tube('Gloss',a,2.82,6)
-  b.tube('Gunmetal',z,2.37,6)
+  b.tube('Pinstripe',z,4.1,6)
   m=hood(b,sg)
   vent=cv([(766,254),(808,239),(1024,258),(1276,295),(1301,312),
     (1294,345),(1255,354),(1057,335),(801,303)],21.)
@@ -311,19 +480,22 @@ def upper(b):
   m.seam('Gloss',[(775.,268.),(859.,262.),(1130.,292.),(1292.,319.)],3.2,4.,15.,6)
 def side_vent(b,f,sg):
  from gills import cut
- aperture=cv([(1381.,698.),(1402.,717.),(1511.,730.),(1665.,739.),(1671.,616.),
-  (1668.,522.),(1642.,506.),(1561.,507.),(1474.,579.),(1403.,665.)],11.6)
+ aperture=cv([(1405.,708.),(1434.,726.),(1519.,738.),(1673.,748.),(1653.,620.),
+  (1648.,545.),(1632.,528.),(1564.,530.),(1478.,597.),(1417.,677.)],14.6)
  cut(b,sg,aperture,55.,'sculpted front wing outlet','Gunmetal',.905)
  f.seam('Paint',aperture,2.5,1.12,9.)
  f.seam('Gloss',aperture,1.44,-1.86,9.)
- f.seam('Gloss',open_cv([(1427.,630.),(1512.,543.),(1572.,512.),(1666.,522.)],15.),4.5,-6.)
+ f.seam('Gloss',open_cv([(1444.,643.),(1532.,554.),(1572.,535.),(1647.,545.)],15.),4.5,-6.)
  # Flush bright insert over a black floating strake.
- blade=cv([(1314.,641.),(1337.,636.),(1642.,644.),(1668.,653.),(1650.,665.),
-   (1391.,655.),(1322.,650.)],6.)
+ blade=cv([(1323.,650.),(1341.,644.),(1637.,660.),(1651.,670.),(1632.,682.),
+   (1387.,664.),(1328.,658.)],6.)
  f.plaque('Steel',blade,14.,1.,3.,'Gloss')
  f.fill('Bright',blade,16.,1.,4)
- f.seam('Light',[(1314.,644.),(1420.,648.),(1664.,658.)],1.33,17.,13.)
- f.seam('Shadow',[(1634.,735.),(1730.,742.),(1841.,751.)],1.21,1.52,9.)
+ f.seam('Light',[(1329.,652.),(1420.,658.),(1648.,671.)],1.33,17.,13.)
+ # The dark top of the outlet narrows to a point above the strake.
+ t=np.linspace(0.,1.,35)
+ s=soften((t-.46)/.54)
+ b.tube('Shadow',b.wall(1637.+317.*t,745.+17.*t-2.*t*t,sg,1.52-2.1*s),1.24-.97*s,6)
 def taillamp(b,p,sg):
  m=p.side(sg)
  # Distinct outer light and the movable inner rail on the tailgate.
@@ -343,7 +515,7 @@ def taillamp(b,p,sg):
  m.seam('Gloss',wave,8.51,-1.34,9.,9)
  i=s<1018.
  b.tube('Lens',m.pts(wave[i],4.3),np.minimum(5.25,r[i]*.36),9,axis=[0,1,0])
- m.seam('Light',wave[i]+[0.,2.3],2.15,9.52,7.,5)
+ m.seam('Garnet cover',wave[i]+[0.,.8],4.36,8.37,7.,7)
  i=(s>=560.)&(s<=930.)
  m.seam('Brake',np.c_[s[i],y[i]+r[i]*.558],3.56,4.31,9.,6)
  i=(s>=581.)&(s<=757.)
@@ -354,8 +526,22 @@ def taillamp(b,p,sg):
  wire(b,False,m.pts(P(624.,807.),16.),.117*sg)
  m.seam('Gloss',[(550.,763.),(559.,828.)],3.64,7.2,9.)
  m.seam('Shadow',spline([(0,804),(271,804),(404,796),(502,779),(552,771)],12.,False),1.88,1.54,8.)
- m.seam('Shadow',open_cv([(557.,829.),(567.,879.),(591.,957.),(603.,1025.),(550.,1136.)],15.),1.93,1.36,9.)
- m.seam('Shadow',[(1092.,824.),(1206.,842.),(1234.,865.)],1.74,1.42,10.)
+ m.seam('Shadow',open_cv([(557.,829.),(567.,879.),(580.,957.),(569.,1025.),(546.,1114.)],21.),1.93,1.36,9.)
+ # Carry the liftback joint up the curved side of the glass. It meets
+ # the rear pressing just as the roof patch rolls under the deck.
+ a,c,w1,w2,h,k,_=b.screens[1]
+ t=np.linspace(.08,1.,45)
+ x=lerp(a+h,c+k,t)
+ width=lerp(w1,w2,t)+.036*soften((t-.08)/.48)
+ q=b.roof_skin(x,width*sg,1.45)
+ turn=b.roof_skin(np.linspace(c+k,4147.,19),sg*np.linspace(width[-1],.619,19),1.45)
+ b.tube('Shadow',np.vstack([q,turn[1:],p.offset(sg*546.,1114.,1.36)]),1.76,6)
+ m.seam('Shadow',spline([(1092.,824.),(1156.,842.),(1206.,856.),(1234.,865.)],9.,False),1.74,1.42,10.)
+ wing_joint(b,p,sg,3801.)
+# Centre, height and cutout size shared by the opening, the dark
+# valance skin, the rolled tip and the particle emitter in the game.
+TIPS=[(553.,378.,123.,103.),(697.,378.,137.,103.)]
+
 def back(b):
  import shapely
  from upper import region
@@ -368,7 +554,7 @@ def back(b):
  f.strip('Brake',center-[0.,4.],center+[0.,4.],14.24,14.24,6)
  f.seam('Clear',center,6.84,9.04,7.,8)
  f.seam('Steel',center+[0.,6.3],1.31,14.8,9.)
- f.art('crest',0.,844.,201.,133.,3.,29)
+ f.art('crest',0.,840.,201.,133.,3.,29)
  f.art('lettering',0.,776.,508.,45.,2.85,34)
  # Numeral panel just below the overhang.
  pocket=cv([(-415.,557.),(-306.,422.),(-280.,406.),(-245.,404.),(245.,404.),
@@ -384,27 +570,37 @@ def back(b):
  edge=spline([(-a,c)for a,c in curve[:0:-1]]+curve,9.,False)
  cut=shapely.Polygon(np.vstack([edge,[1190.,158.],[-1190.,158.]]))
  for sg in (-1.,1.):
-  for x0,y0 in [(550.,381.),(695.,377.)]:
-   cut=cut-shapely.Polygon(squircle(x0,y0,116. if x0<600 else 141.,91.,49,.974,-.012)*[sg,1.])
+  for x0,y0,w,h in TIPS:
+   cut=cut-shapely.Polygon(squircle(x0,y0,w,h,49,.974,-.012)*[sg,1.])
  region(b,'Gloss',cut,lambda s,h:p.offset(s,h,7.),p.normal,step=21 if b.detail==1 else 14)
  v=np.linspace(0.,1.,10)[:,None]
- wid=17.+32.*soften((abs(edge[:,0])-302.)/259.)
+ wid=19.+24.*soften((abs(edge[:,0])-302.)/259.)
  q=edge[:,1]-v*wid
  d=9.+np.sin(v*pi)*10.+v*8.
  blade=p.offset(edge[:,0],q,d)
  b.sheet('Gloss',blade,[1,0,0]);b.tube('Gunmetal',blade[0],2.3,6)
- b.tube('Steel',blade[-1],1.68,6)
+ b.tube('Satin',blade[-1],2.88,6)
  # Diffuser floor tapers in plan and turns under the valance.
  z=np.linspace(-1.,1.,99)
  q=np.array([[112.,260.,872.],[82.,223.,886.],[74.,210.,905.],[85.,185.,907.],[117.,166.,898.],
              [353.,145.,767.],[483.,153.,699.]])
  floor=np.stack([P(b.L-x-156.*z*z-99*z**10,y+21.*z**8,z*w)for x,y,w in q])
+ # Sweep the outer lip in behind the valance. Its last three
+ # stations turn under the rolled trim at the rear wheel.
+ fold=np.array([[-43.,-24.,20.],[-71.,-12.,11.],[-73.,-14.,-5.],
+                [-57.,-2.,-6.],[-14.,3.,-5.]])
+ floor[:5]+=fold[:,None,:]*P(z**6,z**6,z**5)
  from tubs import tray
  floor=tray(b,floor,1)
  b.sheet('Gloss',floor,[1,-.22,0])
  for k,sg in [(0,-1.),(-1,1.)]:
   end=floor[:,k];inner=end-P(0.,0.,sg*121.)
   b.sheet('Rubber',np.stack([end,inner]),[0,-1,0])
+  # The valance turns under behind the tyre. Close the exposed section
+  # of its rolled lip, then sweep under the corner to the diffuser floor.
+  rim=blade[:,k]
+  heel=lerp(end[0],end[1],clamp(1.5*v))+(end[2]-end[1])*clamp(3.*v-2.)
+  b.sheet('Gloss',np.stack([rim,heel]),[-1.,0.,sg])
   m=p.side(sg)
   taillamp(b,p,sg)
   # Deep, screened air exit behind the wheel. Two separate sensors.
@@ -425,10 +621,10 @@ def back(b):
   m.fill('Garnet cover',patch,19.,1.43,5,1.,7.)
   for j in np.arange(626,753,3 if b.detail>1 else 5):
    m.seam('Garnet cover',[(j,462.),(j,487.-.38*max(j-707,0))],.82,19.81,6.,4)
-  for a,k in [(549.,381.),(691.,383.)]:
-   outlet(p,a,k,116. if a<600. else 133.,99.,sg,'Bright',136.,-.012,.974)
-   frame=squircle(a,k,121.,103.,49,.974,-.012)
-   m.seam('Gloss',frame,6.3,6.,8.)
+  for a,k,w,h in TIPS:
+   outlet(p,a,k,w,h,sg,'Alloy',136.,-.012,.974)
+   frame=squircle(a,k,w+5.,h+5.,49,.974,-.012)
+   m.seam('Gloss',frame,4.1,6.,8.)
    tip=p.offset(a*sg,k,2.)
    b.rig['jets'].append([*((tip-b.origins['Shell'])[[2,1,0]]*.001),.084*sg,-.046,.995,.041])
   # Blanked mesh between each exhaust pair and the centre exit.
@@ -439,13 +635,14 @@ def back(b):
     m.fill('Well',squircle(x+k*10.,y,5.,5.,6),9.2,.3,2,0.,7.)
   lip=spline([(369.,296.),(485.,300.),(667.,302.),(819.,318.),(861.,324.)],12.,False)
   m.seam('Gloss',lip,9.5,13.,12.)
-  m.seam('Gunmetal',lip+[0,6.2],1.81,19.,13.)
+  m.seam('Satin',lip+[0,6.2],2.52,19.,13.)
   # Lower central tunnel with two lifting strakes.
   if sg>0:
    ch=np.linspace(-1.,1.,92)
    t=np.linspace(0.,1.,16)[:,None]
    spread=390.+20.*t
-   a=P(4430.-16.*ch*ch-19.*t,302.-134.*t-24.*ch**12,spread*ch)
+   # Stand clear of the folded diffuser floor at its widest section.
+   a=P(4440.-16.*ch*ch-19.*t,302.-134.*t-24.*ch**12,spread*ch)
    b.sheet('Rubber',a,[1,0,0])
    b.tube('Gloss',a[0],5.6,7)
    b.tube('Gloss',a[-1],6.9,7)
@@ -454,7 +651,7 @@ def back(b):
     b.sheet('Gloss',a[:,j]+u*np.array([-172.,6.,10.*np.sign(j+.5)]),[0,0,1])
     b.tube('Gloss',a[:,j],10.,9)
   for x0 in (422.,563.,706.):
-   b.box('Gloss',P(b.L-255,177.,x0*sg),[345.,81.,10.],4.,rot(2,.063))
+   b.box('Gloss',P(b.L-301,186.,x0*sg),[287.,86.,14.],4.,rot(2,.063))
 
 def forged(q):
  from alloys import spoke,casting,cup

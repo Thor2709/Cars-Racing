@@ -102,7 +102,12 @@ class Body(Forms):
   return P(x,y,z)
  def top(self,x,t,rise=0):
   x=clamp(x,self.nose,self.tail)
-  return self.wrap(x,self.hood(x,t)+rise,t*self.half(x))
+  y=self.hood(x,t)+rise
+  z=t*self.half(x)
+  if getattr(self,'tail951',False):
+   from type951_fit import deck_width
+   z=deck_width(self,x,t,y)
+  return self.wrap(x,y,z)
  def wall(self,x,y,side=1,rise=0):
   xx=clamp(x,self.nose,self.tail)
   q=clamp(1.-(self.sash(xx)-y)/self.shoulder_drop)
@@ -142,6 +147,10 @@ class Body(Forms):
   if getattr(self,'tail951',False):
    pressure=self.tail-np.float64([2.6,6.,15.,26.,34.,47.,52.,56.,62.,69.,78.,96.,112.,144.,176.])
    xi=np.unique(np.r_[xi[xi<self.tail-179.],pressure,self.tail])
+  if hasattr(self,'rear5'):
+   # Resolve the narrow transverse roll on the DB5 lid.
+   extra=np.arange(3690.,3962.,9. if dense else 13.)
+   xi=np.sort(np.r_[xi,extra[np.min(abs(extra[:,None]-xi),axis=1)>1.]])
   import pressing
   bounds=pressing.joints(self)
   if bounds:xi=np.unique(np.r_[bounds,xi[(xi>bounds[0]+.12)&(xi<bounds[1]-.12)]])
@@ -163,7 +172,10 @@ class Body(Forms):
    normals=np.cross(dx,-dh)
    if self.detail:
     # Match the wing edge normal to the first row of the sidewall.
-    normals[0]=P(self.half(x[0],1)*side,0,-1)
+    normals[0]=P(forming.flank_gradient(self,x[0])*side,0,-1)
+   if getattr(self,'tail951',False):
+    from type951_fit import rail_normal
+    normals[0]=-side*rail_normal(self,x[0],side)
    self.flanges[side]=len(self.geo['Shell','Paint'])
    self.sheet('Paint',g,[0,0,side],norm=normals)
    # Carry the undertray outward to the returns at both sills.
@@ -220,7 +232,10 @@ class Body(Forms):
   if getattr(self,'tail951',False):
    self.box("Well",[(self.tail+self.nose)*.5-73.,285,0],[self.tail-self.nose-699,51,self.W*.483],19)
   else:self.box('Well',[(self.tail+self.nose)*.5,265,0],[self.tail-self.nose-537,67,self.W*.495],18)
-  self.box('Well',[self.axis,259,0],[self.wb-self.rad.sum()-131,140,self.W*.699],21)
+  # The undertray can sit above the visible sill. Keep its top attached
+  # to the floorpan when adjusting the return depth for an individual car.
+  floor=getattr(self,'tray_floor',189.)
+  self.box('Well',[self.axis,(329.+floor)*.5,0],[self.wb-self.rad.sum()-131,329.-floor,self.W*.699],21)
   if bounds:
    pressing.attach(self,t)
    if not pressing.front_only(self):return
