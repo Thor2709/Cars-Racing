@@ -121,34 +121,37 @@ def fuchs(q):
  q.ring('Gloss',[(C-20.,164.),(C-18.,174.),(C,178.),(C+4.1,174.),(C+5.3,170.),(C+4.2,166.),(C-1.,162.),(C-14.,162.),(C-22.,164.)])
  q.ring('Alloy',[(C+3.,172.),(C+6.6,172.),(C+11.,175.),(C+17.,179.),(z-12.,R-13.),(z-7.,R-10.),(z-5.,R-6.)],inside=True)
  cup(q,C+5.,'Gunmetal',67.)
-def newport_gkn(q):
- # 1977 casting. Broad webs, paired radial slots with a narrow rib,
- # five recessed seats, and a proud aluminium hub. Wheel coordinates
- # use the same offset and disc clearance as the released assembly.
+def lattice77(q):
+ # Silver car in the oblique reference. Two families of swept webs
+ # cross in the same dish. Let light pass through to the brake rotor.
+ # Keep the measured 15 inch bead seats, offset and five studs.
  C=q.c;R=q.R;z=q.lip
- openings=[]
+ q.ring('Bright',[(C-25.,R-10.),(C-22.,R-23.),(C-11.,R-29.),(C+5.,R-29.),
+    (C+8.,R-28.),(C+10.,R-23.),(z-9.,R-16.),(z-4.,R-12.),(z-4.,R-5.)],inside=True)
+ q.ring('Alloy',[(C-33.,39.),(C-32.,71.),(C-21.,76.),(C+3.,72.),(C+5.,67.),
+           (C+4.,59.),(C+6.,49.),(C+8.,38.),(C+4.,31.),(C-25.,31.)])
+ spokes=21
+ for a in np.arange(spokes)*2*pi/spokes:
+  for sign in (-1.,1.):
+   # A shared root, then one and a half pitches to the next rim point.
+   # Straight tangents and taper make the triangular windows at the lip.
+   t=np.linspace(0.,1.,8 if q.full else 5)
+   d=3.*pi/spokes
+   x=lerp(65.,(R-24.)*np.cos(d),t);y=t*(R-24.)*np.sin(d)
+   spoke(q,a,np.hypot(x,y),np.interp(t,[0.,.24,.68,1.],[5.9,3.4,2.97,4.6]),
+         C+np.interp(t,[0.,.27,.67,.89,1.],[4.,2.,-1.,.5,5.]),
+         curve=sign*np.arctan2(y,x),thick=13.,metal='Alloy',taper=1.08)
  for a in np.arange(5)*2*pi/5.:
-  for side in [-1.,1.]:
-   rim=smooth_loop([[5.,127.],[21.,126.],[43.,121.],[51.,136.],
-      [46.,140.],[25.,146.],[5.,148.]],4 if q.full else 3,True,2.7)
-   openings.append(rotate(rim*[side,1.],a+pi/5.))
- casting(q,'Alloy',[0.,39.,71.,96.,119.,153.,R-20.],[C+3.,C+3.,C-4.,C-14.,C-10.,C-10.,C-1.],
-   pi/5.,openings,16.,bore=29.,lip=15.)
- for a in np.arange(5)*2*pi/5.:
-  spoke(q,a,[28.,43.,68.,95.,116.,139.,149.],[16.,23.,31.,36.,39.,34.,27.],
-     [C+8.,C+11.,C+9.,C+1.,C-5.,C-8.,C-11.],thick=16.,metal='Alloy',channel=-3.,taper=1.09)
-  ang=a+pi/5.
-  q.pin('Gloss',ang,q.pcd,C-14.,5.,28.,13)
-  q.pin('Gunmetal',ang,q.pcd,C-9.,4.,25.,14)
-  q.pin('Bright',ang,q.pcd,C-6.,13.,21.8,6)
-  q.pin('Steel',ang,q.pcd,C+7.,.95,15.,11)
-  q.b.ball('Bright',q.face(C+7.,q.pcd,ang),[8.1,8.1,4.15],10,4)
- q.ring('Alloy',[(C-10.,R-40.),(C-7.,R-37.),(C-5.,R-33.),(C-2.,R-22.),(C-3.,R-21.)])
- q.ring('Steel',[(C-7.,R-22.),(C-2.,R-20.),(C+4.,R-21.)])
- q.ring('Bright',[(C-4.,R-23.),(C+5.,R-22.),(z-5.,R-9.),(z-4.,R-3.5)],inside=True)
- cup(q,C+13.,'Bright',61.)
+  q.pin('Gloss',a,q.pcd,C+1.,5.5,25.,16)
+  q.pin('Steel',a,q.pcd,C+4.,4.,20.,14)
+  q.pin('Bright',a,q.pcd,C+6.,11.,18.4,6)
+  q.pin('Gunmetal',a,q.pcd,C+17.,.8,12.,10)
+ q.ring('Bright',[(C+5.,43.),(C+9.,42.),(C+12.,39.),(C+13.,35.)])
+ q.ring('Gloss',[(C+4.,36.),(C+13.,35.),(C+15.,33.),(C+16.,29.),(C+16.,.01)],48)
+ q.b.badge('hub',q.face(C+16.4,0.,0.),[38.*q.sign,0.,0.],[0.,38.,0.])
+
 def gkn(q):
- if getattr(q.b,"nose540",False):return newport_gkn(q)
+ if getattr(q.b,"nose540",False):return lattice77(q)
  C=q.c;z=q.lip;R=q.R
  holes=[]
  for k in range(5):

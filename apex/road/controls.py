@@ -299,6 +299,7 @@ def dashboard(b,seat,centre):
  eye=P(seat-[123.,100.,89.,121.,122.,140.,136.][b.a],b.H-[161,160,171,171,147,149,189][b.a],col)
  b.rig['cockpit']=dict(eye=((eye-b.origins['Shell'])[::-1]*.001).round(6).tolist(),rightHand=bool(col>0))
  clusterX=b.wind[0]+[273.,248.,253.,335.,377.,427.,416.][b.a]
+ if getattr(b,'tail951',False):clusterX=1802.
  height=bl+[-13.,-11.,-2.,-9.,4.,4.,14.][b.a]
  top=height+21.
  cut=b.rail0*.951

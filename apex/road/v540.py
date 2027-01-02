@@ -37,13 +37,38 @@ def setup(b):
  b.nose540=stations
  b.shoulder_drop=59.
  b.atlas='11r6'
- b.frontFair=finish_corners
+ b.press_knots=press_knots
+ b.frontFair=lambda q,s,h:finish_corners(b,q,s,h)
+ b.rearFair=lambda q,s,h:wing_return(b,q,s,h)
  k=b.sash.x
  high=b.sash(k)
  high[:6]=[735.,783.,841.,880.,897.,906.]
  b.sash=CubicSpline(k,high,bc_type='natural')
- width=b.half(k);width[:4]=[792.,823.,874.,901.]
+ width=b.half(k);width[:4]=[805.,849.,884.,901.]
+ # Carry the rear quarter nearly level to the start of the return.
+ # An early taper forces the panel to bow back out under the lights.
+ width[-4:]=[910.,904.,893.,867.]
  b.half=CubicSpline(k,width,bc_type='natural')
+ # The lower sill sits higher than the trailing corner of the front
+ # air dam. Carry the bright stainless trim on the same sill.
+ k=b.rock.x
+ rocker=b.rock(k)+34.*soften((k-812.)/484.)*soften((3476.-k)/452.)
+ b.rock=CubicSpline(k,rocker,bc_type='natural')
+ # The steel floor is visible under the bright sill in the low views.
+ b.tray_floor=214.
+ # Ease from the roof into the backlight earlier, then keep the
+ # descent shallow into the boot. Both profiles show a long slope.
+ x=b.roof.x
+ b.roof=CubicSpline(x,b.roof(x)+np.interp(x,[2740.,2977.,3205.,3471.,3729.,3950.,4120.,4248.,4355.],
+   [0.,-4.,-13.,-20.,-14.,9.,31.,25.,8.],left=0.),bc_type='natural')
+ b.windows=[np.float64([(1769,911),(1887,1007),(2116,1174),(2202,1223),
+          (2319,1238),(2524,1235),(2722,1224),(2989,1199),(2947,912),(2220,907)]),
+       np.float64([(3046,1196),(3185,1164),(3324,1124),(3390,1087),
+          (3396,988),(3367,955),(3253,931),(3000,923)])]
+ # The leading door cut drops almost vertically from the foot of
+ # the quarter light. Keep the rear edge behind the handle.
+ b.sides[0]=np.float64([(1798,902),(1778,731),(1773,547),(1806,323),
+                        (2927,325),(2987,531),(3027,777),(3014,908)])
  b.deck77=CubicSpline([213.,326.,442.,589.,812.,1062.,1332.,1638.,1842.],
    [795.,821.,839.,859.,880.,899.,916.,935.,946.],bc_type='natural')
 def deck(b,x,a,ys):
@@ -54,7 +79,89 @@ def deck(b,x,a,ys):
  u=clamp((a-b.spinewidth)/(1.-b.spinewidth))
  q-=b.shoulder_drop*(1.-np.sqrt(np.maximum(0.,1.-u*u)))
  return lerp(q,ys,soften((x-1249.)/454.))
-def finish_corners(q,xs,ys):
+def press_knots(index,q):
+ # Regular wing-height intervals skip most of the rolled shoulder
+ # and give the reflection a zigzag. Retain the common seam nodes,
+ # splitting only the long intervals as the pressing turns upward.
+ extra=[q]
+ for u,v in zip(q,q[1:]):
+  if u>=(843. if index else 719.) and v-u>17.:
+   extra.append(np.linspace(u,v,1+int(np.ceil((v-u)/17.)))[1:-1])
+ return np.sort(np.concatenate(extra))
+
+def lower_return(g,s,rear):
+ # Continue the valance into the side on a single curved section,
+ # from just outboard of the cooling ducts or exhaust panel.
+ # Preserve the end tangents and remove the double bend under the
+ # bumper. Use separate lengths along the two faces of the corner.
+ j=np.searchsorted(s,718. if rear else 740.)
+ t=((s[j:]-s[j])/(s[-1]-s[j]))[None,:,None]
+ a=g[:,j:j+1]
+ d=g[:,-1:]
+ u=unit(g[:,j+1:j+2]-g[:,j-1:j])
+ v=unit(d-g[:,-2:-1])
+ b=a+u*(d-a)[...,2:]*.56
+ c=d-v*np.abs(d-a)[...,:1]*.49
+ section=a*(1.-t)**3+3.*t*(1.-t)*(b*(1.-t)+c*t)+d*t**3
+ weight=1.-soften((g[:,j:,1:2]-(371. if rear else 352.))/211.)
+ g[:,j:]=lerp(g[:,j:],section,weight)
+ return g
+
+def roll_wing(b,g,rear):
+ # Trim the outer corner against one rolled section in *physical*
+ # space. The station lines run diagonally across the fillet and
+ # crowd together at the bonnet and wing joint. Smoothing those
+ # lines in isolation leaves a dent at the end of the shoulder.
+ x,y,z=g.transpose(2,0,1)
+ if rear:
+  # The quarter turns in under the lip. Start at the wrapped body
+  # joint and follow its tangent, then round into the lamp panel.
+  seam=4258.
+  d=np.maximum(0.,x-b.wall(seam,b.crown(seam))[0])
+  dx=b.wall(seam+1.,b.crown(seam+1.))[0]-b.wall(seam-1.,b.crown(seam-1.))[0]
+  run=2.*d/dx
+  width=b.half(seam)+b.half(seam,1)*run-.00027*d*d
+  shoulder=b.sash(seam)+b.sash(seam,1)*run+.000154*d*d
+  drop=b.sash(seam)-shoulder
+  side=width+b.flank(seam,y+drop)-b.half(seam)
+  fade=soften((z-772.)/70.)*soften((4535.-x)/181.)
+  # The deck joint lies aft of the wing joint towards the centre.
+  fade*=soften((x-b.top(seam,clamp(z/b.half(seam)))[...,0])/54.)
+ else:
+  width=b.half(x)
+  shoulder=b.sash(x)
+  side=b.flank(x,y)
+  fade=soften((x-213.)/195.)*soften((z-638.)/129.)
+ # Continue the elliptic outer bend of the main top sheet. The wall
+ # below it and the nearly level band just inside it are tangent.
+ radius=width*(1.-b.spinewidth)
+ centre=shoulder-b.shoulder_drop
+ u=(z-width+radius)/radius
+ v=(y-centre)/b.shoulder_drop
+ r=np.maximum(.01,np.hypot(np.maximum(0.,u),np.maximum(0.,v)))
+ outer=np.where(v<0.,side,np.where(u<0.,z,width+radius*(u/r-1.)))
+ top=np.where(v<0.,y,centre+b.shoulder_drop*v/r)
+ if not rear:
+  top=np.where((u<0.)&(v>=0.),b.hood(x,z/width),top)
+ fade*=soften((y-323.)/252.)
+ return lerp(g,P(x,top,outer),fade[...,None])
+
+def wing_return(b,g,s,h):
+ # Turn both outside corners under the spoiler. Work on the uncut
+ # panel so neither the sockets nor the badge need floating offsets.
+ from scipy.ndimage import gaussian_filter
+ from scipy.interpolate import RectBivariateSpline
+ a,t=np.linspace(0.,s[-1],168),np.linspace(h[0],h[-1],143)
+ def grid(g,s,h,a,t):
+  return np.stack([RectBivariateSpline(h,s,d)(t,a)for d in g.transpose(2,0,1)],axis=-1)
+ q=grid(g,s,h,a,t)
+ w=soften((a-624.)/163.)*soften((1088.-a)/129.)
+ k=soften((t-290.)/126.)*soften((1096.-t)/163.)
+ q[...,0]-=w*(15.*k[:,None]+26.*soften((535.-t[:,None])/147.))
+ smooth=gaussian_filter(q,[4.2,4.3,0.],mode='nearest')
+ result=lerp(q,smooth,(w*k[:,None])[...,None])
+ return grid(lower_return(roll_wing(b,result,True),a,True),a,t,s,h)
+def finish_corners(b,q,xs,ys):
  from scipy.interpolate import RectBivariateSpline
  from scipy.ndimage import gaussian_filter
  # Sharper raised centre panel inboard of the two outer buckets.
@@ -87,7 +194,32 @@ def finish_corners(q,xs,ys):
  lip=(1.-soften((t[:,None]-254.)/78.))*soften((a-616.)/255.)*(1.-soften((a-1006.)/97.))
  g=lerp(g,gaussian_filter(g,[1.42,4.,0],mode='nearest'),lip[...,None]*.77)
 
- return res(g,a,t,xs,ys)
+ # Reverse rake. Measure the lamp plane in elevation. The top of
+ # the blank leads the bottom, the bumper curls underneath and the
+ # valance comes forward again only at its narrow bottom flange.
+ h=t[:,None]
+ depth=CubicSpline([185.,242.,351.,452.,508.,610.,678.,734.,847.,1031.],
+                   [79.,58.,48.,50.,47.,19.,2.,-6.,-4.,0.],
+                   bc_type=((1,0.),(1,0.)))(h)
+ across=1.-soften((a-776.)/335.)
+ g[...,0]+=depth*across
+ # Drop the shelf under the chrome, round the demarcation at the
+ # wings and leave the common edge at 442 mm unchanged.
+ g[...,1]-=(12.+9.*soften((h-579.)/122.))*across*(1.-soften((h-750.)/242.))
+ # Carry the outer bowls a little farther aft than the sealed
+ # centre panel. Ease back into the upper and lower leading edges.
+ setback=soften((a-425.)/217.)*soften((1027.-a)/203.)
+ g[...,0]+=43.*setback*soften((h-426.)/109.)*soften((870.-h)/177.)
+ # Blend over the turnover of the light bucket and the front wing.
+ smooth=gaussian_filter(g,[5.1,5.4,0.],mode='nearest')
+ blend=soften((a-727.)/143.)*soften((1105.-a)/98.)*soften((h-318.)/238.)*soften((1000.-h)/133.)
+ g=lerp(g,smooth,blend[...,None])
+ # Fair the approach to the seam along the tangent of the side.
+ k=soften((a-990.)/(a[-1]-990.))
+ vec=(g[:,-1:]-g[:,-3:-2])/(a[-1]-a[-3])
+ edge=g[:,-1:]+vec*(a-a[-1])[None,:,None]
+ g=lerp(g,edge,(.65*k*soften((h-405.)/150.)*soften((940.-h)/135.))[...,None])
+ return res(lower_return(roll_wing(b,g,False),a,False),a,t,xs,ys)
 
 def open_blank(b,p):
  # Shallow scallop at both ends, a short step above each driving light,
@@ -96,41 +228,41 @@ def open_blank(b,p):
        [417,667],[479,662],[501,656],[511,637],[513,572],[512,544],
        [505,528],[492,521],[465,519],[0,514]]
  cut=smooth_loop(half+[[-a,d]for a,d in half[-2:0:-1]],6,True,12.)
- p.pocket(cut,34.,1,'Paint','Paint',.929,[-1,0,0],'sealed radiator panel')
+ p.pocket(cut,83.,1,'Paint','Paint',.929,[-1,0,0],'sealed radiator panel')
  seal(b,p,cut,['Shadow','Shadow','Bright','Bright','Bright','Steel','Shadow'],
    [(-6.8,-1.9),(-5.9,.85),(-3.,1.14),(-1.9,4.3),(1.8,5.7),(4.9,4.4),(6.3,-2.),(5.46,-7.6)])
  # The two auxiliary lights sit on feet pressed into the bumper.
  for sg in (-1.,1.):
-  centre=P(41.,603.,sg*303.5)
+  centre=P(100.,590.,sg*319.)
   axis=unit(P(-1.,.012,.019*sg))
   b.lathe('Gloss',centre,axis,[(-69,19),(-62,55),(-49,71),(-27,85),(-12,91),(-4,89)],49)
   b.lathe('Bright',centre,axis,[(-57,64),(-44,78),(-23,87),(-17,91),(-9,91)],54)
   b.lathe('Steel',centre,axis,[(-68,1),(-68,41),(-62,55)],38)
-  b.lathe('Bright',P(62.,491.,sg*302.),P(0.,1.,0.),
+  b.lathe('Bright',P(98.,479.,sg*318.),P(0.,1.,0.),
      [(-7,36),(0,35),(5,34),(8,19),(15,17),(22,17),(25,28),(32,28),(33,7)],26)
-  b.lathe('Gloss',P(62.,490.,sg*302.),P(0.,1.,0.),[(-8,40),(1,40),(4,32)],25)
+  b.lathe('Gloss',P(98.,478.,sg*318.),P(0.,1.,0.),[(-8,40),(1,40),(4,32)],25)
   roundlamp(b,centre,axis,85.05,'Full beam','Bright')
 def bucket(b,p,sg):
  # One aperture in the wing. Behind the painted return is a long
  # cylindrical cup and a recessed main beam. Retaining screws sit
  # in the return where they can be seen in the elevated view.
- ring=squircle(659.,614.,221.,204.,84,.927)
+ ring=squircle(684.,621.,223.,205.,84,.938)
  p.pocket(ring,116.,sg,'Paint','Well',.906,[-1.,0,0.],'main beam tunnel')
  seal(b,p,ring,'Paint',[(-7.,-1.6),(-4.,1.1),(-1.,2.6),(1.,2.8),(3.6,.9),(5.,-4.),(4.82,-17.)],sg)
- c=P(154.,614.2,sg*660.)
+ c=P(195.,610.,sg*689.)
  n=unit(P(-1.,.04,.025*sg))
  b.lathe('Gloss',c,n,[(-38,76),(-21,94),(-13,97),(5,97),(7,94),(6,84)],62)
  roundlamp(b,c,n,87.7,True,'Steel')
  for a in (-1.15,1.15,pi):
   h=unit(P(0.,np.cos(a),sg*np.sin(a)))
   u=unit(np.cross(h,n))
-  x=P(130.,613.,sg*659.)+h*101.
+  x=P(174.,608.,sg*684.)+h*101.
   b.rod('Steel',x+h*7.,x-h*5.,3.55,10)
   b.tube('Shadow',[x-5.45*h-2*u,x-5.45*h+2*u],.52,4)
 def side_light(b,sg):
  p=b.press[0]
  f=p.side(sg)
- x,y=1025.,678.
+ x,y=989.,673.
  c=squircle(x,y,58.,22.,31,.784)
  f.plaque('Shadow',c,3.2,.7,1.6,'Gloss')
  f.plaque('Amber',squircle(x,y,55.,21.,32,.707),5.8,2.9,1.2,'Amber')
@@ -152,7 +284,7 @@ def air_dam(b,p):
  for sg in [-1.,1.]:
   f=p.side(sg)
   # A pair of metal support straps holds the plate clear of the core.
-  b.rod('Steel',P(125.,283.,sg*131.),P(124.,464.,sg*131.),5.6,8)
+  b.rod('Steel',P(165.,283.,sg*131.),P(164.,454.,sg*131.),5.6,8)
   h=rect(466.,360.,174.,104.,15.,7)
   p.pocket(h,187.,sg,'Shadow','Well',.78,[-1.,0,0],'outboard cooling duct')
   seal(b,p,h,'Paint',[(-6.,-1.4),(-2.7,1.),(-.8,1.32),(2.,-.6),(3.6,-4.2),(4.,-11.)],sg)
@@ -172,66 +304,56 @@ def air_dam(b,p):
    b.tube('Shadow',[pt+n*.31+P(0,-1.9,0),pt+n*.31+P(0,1.9,0)],.53,4)
  # The steel number plate sits on separate brackets. Match the dark
  # treatment without copying a specific registered car's number.
- flat=Field(b,lambda z,y,d:P(15.-d,y,z-11.),[-1,0,0])
+ flat=Field(b,lambda z,y,d:P(128.-d,y,z),[-1,0,0])
  flat.plaque('Gloss',rect(0,359.,513.,113.,5.),4.5,.1,1.9,'Steel')
  flat.art('front',0.,359.,511.,107.,6.6,19)
  for sg in (-1.,1.):
-  b.rod('Steel',[32.,355.,sg*244.-6.],[7.,355.,sg*244.-6.],2.83,10)
-  b.box('Gloss',P(72.,356.,sg*131.),[116.,17.,27.],4.)
-  b.box('Steel',P(21.,356.,sg*131.),[15.,93.,34.],5.)
+  b.rod('Steel',[155.,355.,sg*244.],[120.,355.,sg*244.],2.83,10)
+  b.box('Gloss',P(154.,356.,sg*131.),[64.,17.,27.],4.)
+  b.box('Steel',P(135.,356.,sg*131.),[15.,93.,34.],5.)
  lip=np.linspace(-1109.,1109.,159)
  b.tube('Paint',p.sample(lip,208.),3.25,7)
  b.tube('Shadow',p.sample(lip,191.),3.,7)
 
-def bumper(b,p):
- # Narrow chrome blade, tightly curled outer face. The wrap climbs
- # onto the lower part of the wing on both sides of the car.
- s=np.linspace(-1104.,1104.,201 if b.detail>1 else 127)
- corner=soften((abs(s)-664.)/343.)
- ends=soften((abs(s)-1048.)/61.)
- width=(1.-ends)**.5
- a=soften((abs(s)-355.)/355.)
- height=474.-1.*corner-2.8*ends
- outside=56.+a*10.-corner*55.
- def edge(r,y):
-  return p.offset(s,height+width*y*.88,6+width*(r*(outside-6)))
- g=np.array([edge(r,y)for r,y in [(-.21,7.),(-.11,17.),(.27,20.),(.71,20.),
-            (.9,16.),(.987,11.),(1.,5.),(.973,-5.),(.89,-12.),(.74,-16.),
-            (.36,-19.),(-.1,-18.),(-.22,-6.),(-.21,7.)]])
+def chrome_blade(b,p,guide,level,rise):
+ # Sweep a rolled chrome blade horizontally round the corner.
+ # Taking the full 3D normal at every offset instead gave it a
+ # wave as the sheet metal above and below changed inclination.
+ knots,x,z=np.float64(guide).T
+ span=np.linspace(-knots[-1],knots[-1],201 if b.detail>1 else 139)
+ s=abs(span)
+ plan=CubicSpline(knots,np.c_[x,z],bc_type=((1,[0.,1.]),'natural'))(s)
+ bend=soften((s-590.)/408.)
+ height=level+rise*bend
+ foot=p.sample(span,height+(12.-5.*bend if not p.index else 0.))
+ width=np.sqrt(soften((knots[-1]-s)/52.))
+ # Bury the inside edge in the return. Form a rounded end into
+ # the wing, keeping both ends closed at the surface.
+ inside=P(foot[:,0],height,foot[:,2])
+ outer=P(plan[:,0],height,np.sign(span)*plan[:,1])
+ def edge(t,h):
+  return lerp(inside,outer,(t*width)[:,None])+P(0.,h*width*(1.-.23*bend),0.)
+ profile=[(-.20,7.),(-.11,17.),(.26,20.),(.67,20.),(.85,17.),
+          (.96,12.),(1.,5.),(.982,-4.),(.92,-11.),(.80,-15.),
+          (.59,-18.),(.27,-19.),(-.15,-17.),(-.20,-6.),(-.20,7.)]
+ g=np.stack([edge(*r) for r in profile])
  b.sheet('Bright',g,g-g.mean(axis=0),loop=[0])
- b.tube('Steel',edge(.932,-9.),1.05,5)
- # Narrow fittings like those mounted on the blue production manual.
+ b.tube('Steel',edge(.948,-8.),1.14,5)
+def bumper(b,p):
+ chrome_blade(b,p,[(0,44,0),(319,48,319),(518,56,525),(659,68,685),
+   (738,81,764),(801,107,825),(866,155,859),(930,222,874),
+   (995,303,882),(1054,374,887),(1105,429,890)],453.,5.)
+ # The feet disappear behind the blade under each driving lamp.
  for sg in (-1.,1.):
-  h=np.float64([348.,351.,361.,378.,432.,485.,500.,505.,508.,510.])
-  x=np.float64([32.,26.,24.,22.,16.,13.,14.,19.,29.,44.])
-  width=np.float64([21.,27.,30.,32.,34.,36.,35.,32.,28.,23.])
-  phi=np.linspace(0.,2.*pi,33);sx=np.cos(phi);sy=np.sin(phi)
-  def flatten(a):return np.sign(a)*np.abs(a)**.466
-  depth=51.-(h-352.)*.071
-  z=540.
-  g=P(x[:,None]+depth[:,None]*(1.032+flatten(sx)),h[:,None],
-     sg*z+width[:,None]*flatten(sy))
-  b.sheet('Bright',g,g-g.mean(1)[:,None,:],loop=[1])
-  for row,sign in [(0,-1),(-1,1)]:
-   rim=g[row]
-   b.sheet('Bright',np.stack([rim,rim*.0001+rim.mean(0)*.9999]),[0,sign,0])
-  s=np.linspace(-1.,1.,17)
-  h=np.array([351.,354.,360.,380.,420.,458.,478.,487.])
-  x=np.array([20.,15.,13.,10.,4.8,0.,2.,8.])
-  width=np.array([13.,18.,20.,21.,22.,23.,22.,16.])
-  face=P(x[:,None]+7.*s**5*s,h[:,None],sg*z+width[:,None]*s)
-  b.sheet('Rubber',face,[-1,0,0])
-  for k,axis in [(-1,1),(0,-1)]:
-   b.sheet('Rubber',np.stack([face[:,k],face[:,k]+[22.,0.,0.]]),[0,0,axis])
-   b.sheet('Rubber',np.stack([face[k],face[k]+[22.,0.,0.]]),[0,axis,0])
+  b.box('Steel',P(109.,460.,sg*302.),[67.,17.,41.],5.)
 
 def lower_shell(b):
  # Rear contours in local station coordinates. Setbacks measured from
  # the rearmost point of the bumper. End heights meet the quarter panels.
  return ([0,315,481,610,716,780,851,953,1088],1102,[
- [283,367,267, 370,264,313,343,273,464,314,289,565,311,301,637,333,301,709,349,292,757,369,297,804,301],
- [317,207,315, 215,315,315,208,315,480,216,316,604,233,321,695,251,323,737,279,317,774,333,323,827,328],
- [350,112,353, 115,353,315,120,353,481,126,354,610,142,360,714,170,363,766,214,369,807,296,368,848,359],
+ [283,220,279, 227,280,313,239,281,464,254,285,565,278,290,637,308,294,709,343,297,757,369,299,804,301],
+ [317,122,315, 126,315,315,132,315,480,143,316,604,170,320,695,208,323,737,272,325,774,333,327,827,328],
+ [350,94,353, 97,353,315,103,353,481,113,354,610,137,357,714,170,361,766,214,364,807,296,362,848,359],
  [405,78,405, 80,405,315,85,405,481,91,405,610,102,409,716,126,415,780,165,418,823,268,419,867,411],
  [463,64,463, 65,463,315,69,463,481,74,463,610,86,463,716,104,463,780,147,464,833,244,465,880,458],
  [513,58,513, 59,513,315,63,513,481,68,513,610,78,513,716,98,513,780,140,513,833,244,513,880,506],
@@ -287,21 +409,28 @@ def bolt_lip(b,p):
  a=abs(u)
  def band(x,y,w):
   fold=soften((a-.705)/.295)
-  return P(x-14.*a*a-55.*a**12,y-fold*36.-5.1*a*a,u*w)
- prof=[(4349.,831.,756.),(4394.,840.,789.),(4478.,856.,796.),(4543.,875.,798.),
+  return P(x-71.*a*a-76.*a**8,y-fold*34.-5.1*a*a-44.*a**28,u*w)
+ prof=[(4349.,817.,756.),(4394.,839.,789.),(4478.,856.,796.),(4543.,875.,798.),
        (4593.,894.,799.),(4628.,900.,800.),(4638.,899.,800.),(4646.,891.,798.),
        (4647.,879.,797.),(4635.,844.,797.),(4632.,833.,797.),(4628.,830.,797.),
        (4613.,829.,796.),(4592.,818.,796.),(4530.,812.,753.)]
  g=np.stack([band(*r)for r in prof])
+ # Turn the tip into the body. Sink the lower face into the
+ # end of the rear wing as the plan curvature tightens.
+ tip=soften((a-.67)/.33)
+ g[...,0]-=tip*np.array([0,0,0,0,0,0,0,0,1,5,7,8,8,8,8])[:,None]
+ g[...,1]-=tip*np.array([0,0,0,0,0,0,0,0,0,3,6,9,12,13,13])[:,None]
  norm=unit(np.cross(np.gradient(g,axis=1),np.gradient(g,axis=0)))
  b.sheet('Paint',g,norm=norm)
  for s,k in [(-1.,0),(1.,-1)]:
   rim=np.concatenate([g[:,k],g[:1,k]])
-  b.sheet('Paint',np.stack([rim,rim*.0001+rim.mean(0)*.9999]),[0,0,s])
+  r=np.linspace(0.,1.,7)[:,None,None]
+  cap=lerp(rim,rim.mean(0),r)+P(0.,0.,s*4.2*np.sin(r[:,:,0]*pi*.5))
+  b.sheet('Paint',cap,[0,0,s],loop=[1])
   b.tube('Shadow',np.vstack([g[1:13,19 if s<0 else -20],p.sample(s*579.,803.)]),1.8,6)
  b.tube('Shadow',g[11],1.6,6)
  p.field.seam('Shadow',[(-578.,804.),(-578.,798.),(0.,798.),(578.,798.),(578.,804.)],2.,1.,12.,6)
- rear=Field(b,lambda z,y,d:P(4646.+.147*(y-876.)-14.*(z/799.)**2+d,y,z),[1.,.076,0.])
+ rear=Field(b,lambda z,y,d:P(4646.+.147*(y-876.)-71.*(z/799.)**2+d,y,z),[1.,.076,0.])
  rear.art('crest',0.,867.5,172.,51.,1.9,29)
  p.field.art('mark',312.,813.,199.,21.,1.04,27)
 def rear_apron(b,p):
@@ -354,22 +483,9 @@ def rear_apron(b,p):
  tag.art('back',0,409.,515.,107.,6.4,20)
  for sg in [-1.,1.]:
   b.rod('Steel',P(4565.,406.,sg*225.),P(4613.,406.,sg*225.),4.4,11)
- # An almost horizontal bright blade curling round the painted corner.
- span=np.linspace(-1057.,1057.,157)
- end=soften((abs(span)-1000.)/61.)
- over=58.+19.*soften((abs(span)-502.)/276.)-65.*soften((abs(span)-766.)/249.)
- def edge(w,h):
-  return p.offset(span,543.5+h*.893*(1.-end),w*over*(1.-end))
- rows=[(-.25,9),(.03,17),(.62,19),(.9,14),(.99,9),(1,4),(.91,-9),(.78,-13),(.41,-17),(.02,-17),(-.24,-9),(-.25,9)]
- g=np.stack([edge(*pt)for pt in rows])
- b.sheet('Bright',g,g-g.mean(0),loop=[0])
- b.tube('Steel',edge(.93,-9.),1.,6)
- # Overriders were fitted to the early production car. The prototype
- # has continuous chrome on this same line.
- for sg in [-1.,1.]:
-  q=p.offset(sg*646.,541.,54.)
-  b.box('Bright',q-P(27.,24.,0.),[91.,149.,65.],16.,cuts=6)
-  b.box('Rubber',q+P(16.,-37.,0.),[14.,115.,44.],5.,cuts=4)
+ chrome_blade(b,p,[(0,4653,0),(315,4651,315),(520,4647,519),(660,4636,661),
+   (747,4613,752),(817,4574,824),(877,4525,868),(936,4459,888),
+   (990,4380,895),(1030,4310,897),(1072,4234,898)],539.,3.)
 def tail(b):
  p=b.press[1]
  rear_lamps(b,p)
@@ -412,7 +528,9 @@ def bonnet(b,p):
  x=391.+42.*s**14+1045.*t
  floor=hoodline(b,p,x,z,.75)
  w=clamp(1.-s**14)**.63
- h=(71.-3.*s**2)*w*(1-t)**1.69*(1.+.88*t)
+ # Hold the centre of the closed scoop up through the middle of
+ # the bonnet. Its ridge fades just ahead of the scuttle.
+ h=(71.-3.*s**2)*w*(1-t)**1.69*(1.+.88*t+2.18*t*t)
  hump=floor+P(14.*clamp(h/62.),h,0.)
  b.sheet('Paint',hump,[0,1,0])
  d=np.linspace(0.,1.,23)[:,None,None]

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Photo mesh · Apex Run</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10141a;color:#ebf1f5;font:15px/1.48 system-ui,sans-serif}
+main{margin:24px auto 48px;width:min(1800px,95vw)}.flex,nav,.actions,.legend,.numbers{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flex{justify-content:space-between}small,.eyebrow,.tag{font:650 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#93d6d5}
+h1{font-size:clamp(23px,2.55vw,37px);line-height:1.15;letter-spacing:-.04em;margin:6px 0}.tag{color:#a0b0c0}
+button,select{font:600 14px/1.3 system-ui;padding:8px 12px;border-radius:6px;background:#232d39;border:1px solid #314254;color:#dae6f1;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{outline:2px solid #7ce2db;outline-offset:1px}
+[aria-pressed=true]{background:#b4e8e1;color:#102423;border-color:#b4e8e1}button:disabled{opacity:.4;pointer-events:none}
+header{margin-bottom:18px}nav{padding:0 0 17px;border-bottom:1px solid #2c3844}select{max-width:100%;background:#14252e}
+.actions{margin:14px 0}.actions .gap{flex:auto}h2{font-size:16px;letter-spacing:-.015em;margin:0;line-height:1.28}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{background:#192129;border:1px solid #303e4c;border-radius:10px;overflow:hidden}
+.cap{padding:13px 16px}canvas{width:100%;display:block;cursor:crosshair;touch-action:none;background:#222b35}
+.legend{margin:12px 0 4px;gap:18px;color:#d2dee8;font-size:14px}.legend i{width:23px;height:3px;display:inline-block;vertical-align:middle;margin-right:6px}
+p{margin:6px 0;color:#acbdcc}#hint{color:#d4e3ed}#cursor{min-height:22px;color:#bbdfe2;font:14px/1.4 ui-monospace,monospace}
+.numbers{border-top:1px solid #2c3844;margin:16px 0 8px;padding-top:12px;gap:30px}
+.numbers div{white-space:nowrap;color:#b4c5d5;font-size:13px}.numbers b{display:block;font-size:22px;font-weight:550;letter-spacing:-.015em;color:#edf1f8;font-variant-numeric:tabular-nums}
+details{margin:14px 0;color:#bbcede}summary{cursor:pointer;font-weight:600}a{color:#9ed7da}
+table{border-collapse:collapse;font-size:14px;width:100%;text-align:left}td,th{padding:9px 12px 9px 0;border-bottom:1px solid #2b3745}td:last-child{color:#9acecb}
+#ref{font-size:13px}.table{overflow-x:auto}.print .interactive,.print #cursor,.print details{display:none}.print main{margin:0 auto;padding:25px 0;width:96%}
+#local{background:#1c2c37;border:1px solid #2a434f;border-radius:8px;padding:10px 14px;margin-bottom:14px}
+#local input{max-width:100%}#local label{display:inline-block;max-width:100%;margin:4px 12px 4px 0}
+#local small{display:block;letter-spacing:0;text-transform:none;font:14px/1.35 system-ui}
+#camera{color:#9bcbcd;font-size:14px}.print #local,[hidden]{display:none!important}
+.print canvas{max-height:655px}.print #panel{break-inside:avoid}.print .legend{margin-top:18px}.print .numbers{margin-bottom:14px}
+@media(max-width:780px){section{grid-template-columns:1fr}.legend,.numbers{gap:12px}main{margin-top:12px}.cap{padding:9px 11px}.numbers b{font-size:18px}button,select{font-size:13px;padding:7px 9px}h2{font-size:14px}.tag{font-size:10px}nav{gap:6px}.actions .gap{display:none}}
+</style>
+<main>
+<header class="flex"><div><div class="eyebrow" id="series">Apex Run &nbsp; / &nbsp; Body inspection</div><h1 id="title"></h1></div><span class="tag" id="count"></span></header>
+<nav class="interactive"><button id="prev">Previous</button><select id="views" aria-label="Choose view"></select><button id="next">Next</button><select id="feature" aria-label="Fit a feature"></select><button id="earlier" aria-pressed="false">Show original game car</button></nav>
+<div class="actions interactive"><button id="clean">Clean</button><button id="bound" aria-pressed="true">Outlines</button><button id="nodes" aria-pressed="true">Points</button><button id="wire" aria-pressed="true">Mesh</button><button id="links" aria-pressed="false">Offsets</button><button id="old" aria-pressed="false">Earlier outline</button><button id="invalid" aria-pressed="false">Rejected cells</button><div class="gap"></div><button id="minus" aria-label="Zoom out">−</button><button id="reset">Fit both</button><button id="plus" aria-label="Zoom in">+</button></div>
+<div id="layers" class="actions interactive"><button id="detail" aria-pressed="false">Detail traces</button><select id="group" aria-label="View a feature family"></select><label><input id="solo" type="checkbox"> Hide other outlines</label><span id="coverage" class="tag"></span></div>
+<div class="interactive" id="local" hidden>
+<label>Overlay the original in this tab &nbsp;<input type="file" accept="image/*" id="picture"></label>
+<button id="detach" hidden>Remove photo</button>
+<small id="filehint" aria-live="polite"></small>
+</div>
+<div id="panel">
+<section>
+<article><div class="flex cap"><h2 id="leftheading">Reference photograph</h2><span id="lefttag" class="tag"></span></div><canvas id="photo" aria-label="Photograph with reference mesh"></canvas></article>
+<article><div class="flex cap"><h2 id="gameheading">Game model + reference outline</h2><span class="tag" id="sourcekind">Matched camera</span></div><canvas id="game" aria-label="Game mesh with both outlines"></canvas></article>
+</section>
+<div class="legend"><span><i style="background:#ffd149"></i>Reference</span><span><i style="background:#55efff"></i>Game</span><span id="dot">Solid point · image edge</span><span id="hollow">Open point · uncertain</span><span id="keyold" hidden>Pink · earlier marks</span><span id="keybad" hidden>Red · excluded</span></div>
+<p id="hint"></p>
+<p id="camera" hidden></p>
+<p id="detail-key" hidden>Thin lines show detail. Dashed yellow segments need visual review. Short cyan segments show possible material edges, excluded from scores. Lavender marks equipment differences.</p>
+<p id="repeat" hidden></p>
+<div class="numbers" id="numbers"></div>
+<p id="ref"></p>
+</div>
+<p id="cursor"></p>
+<details><summary>Feature measurements and limitations</summary>
+<p>A point on the photo is eligible only when the image supports an edge and the matching part is identifiable on the car. A painted recess may need a separate test of its 3D boundary. Gaps are normal distances in reference pixels, sensitive to pose, crop and model year. Values describe this view only.</p>
+<div class="table"><table><thead><tr><th>Feature</th><th>Seeds</th><th>Points</th><th>Edge hits</th><th>Paired</th><th>Median</th><th>95th percentile</th><th>Review</th><th>Same points · original → current</th></tr></thead><tbody></tbody></table></div>
+<p>The last column compares median gaps at locations visible in both versions. Switch between the original 12 A game car and the current one without moving the camera. Earlier outline shows the initial hand marks on the reference. Detail traces can cross the main mesh. Decorative strips, panel joints and partly hidden edges are drawn independently of the triangles. Fitted ovals use a centre, radii and angle.</p>
+<p>Each displayed triangle has matching indices on the two sides. Internal vertices carry interpolated displacement. They give no evidence about dents, panel depth or reflections. Missing or folded triangles are excluded from both grids. Choose Rejected cells to inspect them. The game view is a diagnostic render from the uncompressed driving model.</p>
+</details>
+<p class="interactive">Use the wheel or zoom buttons to inspect both panels. Drag either image to pan. Select a feature to frame it, double-click to reset, or use the arrow keys to switch views.</p>
+</main>
+<script id="data" type="application/json">[]</script>
+<script>
+const $=s=>document.querySelector(s),all=JSON.parse($('#data').textContent)
+const canvases=[$('#photo'),$('#game')],legend=['#ffd149','#55efff']
+const localFiles=new Map()
+let d,index=0,canvasImages=[],z=1,cx=.5,cy=.5,hover=null,drag=null,focus=-1,serial=0
+const pressed=k=>$('#'+k).getAttribute('aria-pressed')==='true'
+function button(k,v){$('#'+k).setAttribute('aria-pressed',v)}
+const clear=()=>{hover=null;focus=-1;$('#feature').selectedIndex=0}
+function reset(){
+ cx=cy=.5;z=1
+ if(d.sourceFrame){
+   const [w,h]=d.size
+   let l=w,t=h,r=0,b=0
+   for(const p of d.parts)for(const [x,y]of p.source){
+     l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)
+   }
+   const rect=canvases[0].getBoundingClientRect()
+   const s=Math.min(rect.width/w,rect.height/h)
+   const q=.92*Math.min(rect.width/(r-l),rect.height/(b-t))/s
+   if(q>1.03&&Number.isFinite(q)){cx=(l+r)/(2*w);cy=(t+b)/(2*h);z=Math.min(3,q)}
+ }
+ clear();draw()
+}
+function visible(q,k){
+ if(focus===k)return true
+ if($('#solo').checked&&focus>=0)return false
+ if(!pressed('detail'))return d.sourceFrame?q.key==='s'||q.key==='g'||q.key==='t':!q.detail
+ const type=$('#group').value
+ return !type||q.kind===type
+}
+function metric(n){return Number.isFinite(n)?(n*d.scale).toFixed(1)+' px':'–'}
+const num=n=>n.toLocaleString('en-US')
+function line(c,pts,colour,width,close=false,border=false){
+ if(!pts?.length)return
+ c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i])
+ if(close)c.closePath()
+ if(border){c.lineWidth=width+1.7*c.px;c.strokeStyle='#111a24df';c.stroke()}
+ c.lineWidth=width;c.strokeStyle=colour;c.stroke()
+}
+function transform(i){
+ const el=canvases[i],r=el.getBoundingClientRect(),[w,h]=d.size
+ const s=Math.min(r.width/w,r.height/h)*z
+ return {el,r,s,dx:r.width*.5-cx*w*s,dy:r.height*.5-cy*h*s}
+}
+function pathset(c,edges,vertices){
+ c.beginPath()
+ for(const [a,b] of edges){c.moveTo(...vertices[a]);c.lineTo(...vertices[b])}
+}
+function draw(){
+ if(!d||!canvasImages[1])return
+ const zoom=Math.min(2.2,z**.28)
+ for(let i=0;i<2;i++){
+  const {el,r,s,dx,dy}=transform(i)
+  if(!r.width)continue
+  const dp=Math.max(1.5,Math.min(3,devicePixelRatio))
+  const a=Math.round(r.width*dp),b=Math.round(r.height*dp)
+  if(el.width!==a||el.height!==b){el.width=a;el.height=b}
+  const c=el.getContext('2d'),p=1/s
+  c.setTransform(dp,0,0,dp,0,0);c.fillStyle='#202933';c.fillRect(0,0,r.width,r.height)
+  c.setTransform(dp*s,0,0,dp*s,dp*dx,dp*dy)
+  c.px=p;c.lineCap='round';c.lineJoin='round';c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high'
+  if(!i&&canvasImages[i]&&d.manual&&d.sourceFrame)
+   c.drawImage(canvasImages[i],d.sourceFrame[0],d.sourceFrame[1],...d.size,0,0,...d.size)
+  else if(canvasImages[i])c.drawImage(canvasImages[i],0,0,...d.size)
+  const points=i?d.game:d.photo
+  if(pressed('wire')&&points){
+   pathset(c,d.edges,points)
+   c.strokeStyle='rgba(10,28,45,.22)';c.lineWidth=1.2*p;c.stroke()
+   c.strokeStyle=i?'rgba(104,223,251,.53)':'rgba(184,232,249,.50)';c.lineWidth=.58*p;c.stroke()
+  }
+  if(pressed('invalid')&&points){
+   c.fillStyle='#ff505594'
+   for(const f of d.bad){line(c,f.map(j=>points[j]),'#ff5b5b',1*p,true);c.fill()}
+  }
+  for(let k=0;k<d.parts.length;k++){
+   const part=d.parts[k], good=!part.reason
+   if(!visible(part,k))continue
+   const active=focus<0||k===focus
+   c.globalAlpha=active?1:.19
+   if(pressed('bound')){
+    const width=part.detail&&focus<0?.73:1
+    if(i&&good)line(c,part.game,legend[1],2.1*p*zoom*width,part.closed,true)
+    if(i&&part.strokes)for(const run of part.strokes)line(c,run,legend[1],1.7*p*zoom*width,false,true)
+    if(!good&&(!d.manual||part.key==='x'))c.setLineDash([5*p,2*p])
+    line(c,part.source,part.key==='x'?'#d5b2fa':legend[0],1.55*p*zoom*width,part.closed,true)
+    c.setLineDash([])
+   }
+   if(pressed('links')&&i&&good){
+    c.lineWidth=p;c.strokeStyle='#fcffffb5';c.beginPath()
+    const interval=Math.max(1,Math.ceil(17/(z*2.5)))
+    for(let j=0;j<part.source.length;j+=interval)if(d.manual||part.eligible?.[j]){
+     c.moveTo(...part.source[j]);c.lineTo(...part.game[j])
+    }
+    c.stroke()
+   }
+   if(pressed('nodes')&&active){
+    for(let j=0;j<part.source.length;j++){
+     const [x,y]=part.source[j],filled=part.measured[j]||(d.manual&&!part.ellipse&&part.original.includes(j))
+     const rad=(d.manual&&filled?Math.min(4.6,2.7*z**.38):Math.min(3.4,1.55*z**.42))*p*(part.detail&&focus<0?.68:1)
+     c.beginPath();c.arc(x,y,rad,0,2*Math.PI)
+     const uncertain=part.unstable?.includes(j)
+     c.lineWidth=1.05*p;c.strokeStyle=uncertain?'#fff':filled?'#211a0c':'#ffc665'
+     c.fillStyle=uncertain?'#da3067':filled?'#ffda4e':'#263344';c.fill();c.stroke()
+     if(uncertain){c.beginPath();c.arc(x,y,rad+2.4*p,0,2*Math.PI);c.strokeStyle='#ff5482';c.stroke()}
+    }
+   }
+   c.globalAlpha=1
+  }
+  if(pressed('old')){
+   c.setLineDash([6*p,3*p])
+   for(const pts of d.old||[]){line(c,pts,'#ff73c7',1.4*p,false,true)}
+   c.setLineDash([])
+  }
+  if(hover){
+   const q=d.parts[hover.k],point=(i&&!q.reason?q.game:q.source)[hover.j]
+   c.strokeStyle='#142331';c.lineWidth=4*p;c.beginPath();c.arc(...point,6*p,0,2*Math.PI);c.stroke()
+   c.strokeStyle='#fff';c.lineWidth=1.7*p;c.stroke()
+  }
+ }
+ $('#keyold').hidden=!pressed('old');$('#keybad').hidden=!pressed('invalid')
+ $('#detail-key').hidden=!(pressed('detail')&&d.parts.some(q=>q.detail))
+ $('#cursor').textContent=hover?hitInfo():''
+}
+function hitInfo(){
+ const part=d.parts[hover.k],i=hover.j
+ const info=d.manual?(part.ellipse?'Fitted oval':part.original.includes(i)?'Hand mark':'Between hand marks'):part.unstable?.includes(i)?'Unstable edge · excluded':!part.measured[i]?'Uncertain photo edge':part.eligible?.[i]?'Normal gap '+Math.abs(part.normal[i]).toFixed(2)+' px':'Source only'
+ const check=part.repeat?.[i]
+ return part.name+'   /   '+(i+1)+' of '+part.source.length+'   ·   '+info+(check>=0?'   ·   Shift at double density '+check.toFixed(2)+' px':'')
+}
+function focusOn(k){
+ if(k<0){reset();return}
+ focus=k;$('#feature').selectedIndex=k+1
+ const part=d.parts[k],pts=[...part.source,...(part.game||[])], [w,h]=d.size
+ if(part.detail)button('detail',true)
+ const bounds=j=>[Math.min(...pts.map(v=>v[j])),Math.max(...pts.map(v=>v[j]))]
+ const [x0,x1]=bounds(0),[y0,y1]=bounds(1)
+ cx=(x0+x1)/(2*w);cy=(y0+y1)/(2*h);z=Math.min(11,Math.max(1,.82*Math.min(w/(x1-x0),h/(y1-y0))))
+ draw()
+}
+function compareGaps(k){
+ const now=all[index],a=now.before?.parts[k],b=now.parts[k]
+ if(!a?.eligible||!b.eligible)return '–'
+ const ids=[]
+ b.eligible.forEach((v,i)=>{if(v&&a.eligible[i])ids.push(i)})
+ if(!ids.length)return '–'
+ function median(q){
+  const v=ids.map(i=>Math.abs(q.normal[i])).sort((x,y)=>x-y)
+  return ((v[(v.length-1)>>1]+v[v.length>>1])/2).toFixed(1)
+ }
+ return median(a)+' → '+median(b)+' px · '+ids.length+' points'
+}
+function swap(){return view(index,true)}
+const localKey=d=>d.id.startsWith('guide77')?'montage':d.id
+function updateSource(){
+ const local=localFiles.get(localKey(d))
+ $('#local').hidden=!(d.manual&&d.sourceFrame)
+ $('#detach').hidden=!local
+ $('#leftheading').textContent=d.manual?(local?'Local image + hand trace':'Hand trace · no embedded photo'):d.kind
+ $('#sourcekind').textContent=d.exclude?'Comparison only':d.manual?'Estimated pose':'Matched camera'
+ if(d.sourceFrame){
+  const [x,y,w,h]=d.sourceFrame
+  $('#filehint').textContent=(local?local.name+' · check framing. ':'Use the matching '+w+' × '+h+' px '+(d.id.startsWith('guide77')?'four-view sheet. ':'original. '))+'Display only. No upload or pixel score.'
+ }
+}
+$('#picture').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ const owner=d,key=localKey(owner)
+ if(!file||!owner.sourceFrame)return
+ const [x,y,w,h]=owner.sourceFrame
+ try{
+   const image=await createImageBitmap(file)
+   if(image.width!==w||image.height!==h){image.close();throw Error('Expected '+w+' × '+h+' px. Check the crop and the view.')}
+   localFiles.get(key)?.image.close()
+   localFiles.set(key,{name:file.name,image})
+   if(localKey(d)===key){canvasImages[0]=image;updateSource();draw()}
+ }catch(err){if(d===owner)$('#filehint').textContent=err.message}
+}
+$('#detach').onclick=()=>{
+ const key=localKey(d)
+ localFiles.get(key)?.image.close();localFiles.delete(key);canvasImages[0]=null
+ updateSource();draw()
+}
+async function view(j,swapBuild=false){
+ const turn=++serial
+ index=(j+all.length)%all.length
+ const base=all[index]
+ const previous=!!(swapBuild&&base.before&&!pressed('earlier'))
+ d=previous?base.before:base
+ hover=null;drag=null
+ if(!swapBuild)focus=-1
+ button('earlier',previous)
+ $('#earlier').disabled=!base.before
+ $('#earlier').textContent=previous?'Show current game car':'Show original game car'
+ $('#gameheading').textContent=previous?'Original game car · 12 A':base.before?'Current game car + reference outline':'Game model + reference outline'
+ $('#views').selectedIndex=index
+ $('#title').textContent=d.title;$('#count').textContent=(index+1)+' / '+all.length+'   ·   '+d.label
+ updateSource()
+ $('#lefttag').textContent=d.size.join(' × ')+' px'
+ $('#dot').textContent=d.manual?'Solid point · hand mark':'Solid point · image edge'
+ $('#hollow').textContent=d.manual?'Open point · interpolated or oval':'Open point · uncertain'
+ $('#hollow').hidden=!!d.manual&&!d.sourceFrame
+ for(const k of ['wire','invalid'])$('#'+k).disabled=!d.photo
+ $('#links').disabled=!d.parts.some(p=>!p.reason)
+ const reg=d.registration
+ $('#detail-key').textContent=d.manual?
+   'Yellow lines follow hand marks. Short cyan sections show possible game edges. Lavender marks excluded equipment. These traces have no pixel scores.':
+   'Thin lines show detail. Dashed yellow segments need visual review. Short cyan segments show possible material edges, excluded from scores. Lavender marks equipment differences.'
+ $('#camera').hidden=!reg
+ if(reg){
+   const [short,long]=reg.lensTests||[]
+   $('#camera').textContent=reg.mode+(reg.focalPx?' · estimated focal length '+Math.round(reg.focalPx)+' image pixels':'')+
+     (short?' · refitting distance and pose at 0.7× and 1.4× focal length moved a landmark by up to '+Math.max(short.maxShift,long.maxShift).toFixed(1)+' px.':'')
+ }
+ $('#hint').textContent=d.note
+ const delta=d.parts.flatMap(q=>q.repeat||[]).filter(v=>v>=0).sort((a,b)=>a-b)
+ const changes=d.parts.reduce((n,p)=>n+(p.unstable?.length||0),0)
+ $('#repeat').hidden=!delta.length
+ if(delta.length)$('#repeat').textContent='At twice the point density, 95% of '+num(delta.length)+' repeat measurements moved by '+delta[Math.ceil(.95*delta.length)-1].toFixed(2)+' px or less.'+(changes?' Magenta rings mark '+changes+' with shifts above 1 px, excluded from scores.':'')
+ $('#ref').textContent=d.credit
+ if(d.url){
+  const a=document.createElement('a');a.textContent='Source';a.href=d.url;a.target='_blank';a.rel='noreferrer';$('#ref').append('  ·  ',a)
+ }
+ $('#old').disabled=!d.old?.length
+ if($('#old').disabled)button('old',false)
+ $('#feature').replaceChildren(new Option('Fit a feature','-1'))
+ const priorGroup=$('#group').value,types=[...new Set(d.parts.filter(q=>q.kind).map(q=>q.kind))].sort()
+ $('#group').replaceChildren(new Option('All feature types',''))
+ for(const t of types)$('#group').add(new Option(t,t))
+ if(swapBuild&&types.includes(priorGroup))$('#group').value=priorGroup
+ $('#layers').style.display=types.length&&!document.body.classList.contains('print')?'flex':'none'
+ $('#coverage').textContent=d.parts.length+' traces · '+d.parts.filter(p=>p.detail).length+' details'
+ $('tbody').replaceChildren()
+ let n=0,picks=0,hits=0,eligible=0
+ d.parts.forEach((q,k)=>{
+  $('#feature').add(new Option((q.kind?q.kind+' · ':'')+q.name,k))
+  let l=q.source.length,b=q.anchors??q.original.length,m=q.measured.filter(Boolean).length,e=(q.eligible||[]).filter(Boolean).length
+  n+=l;picks+=b;hits+=m;eligible+=e
+  const tr=document.createElement('tr')
+  for(const v of [q.name,q.ellipse?'Oval':b,l,d.manual?'–':m,d.manual?'–':e,metric(q.median),metric(q.p95),q.reason||'Matched',compareGaps(k)]){
+   const td=document.createElement('td');td.textContent=v;tr.append(td)
+  }
+  $('tbody').append(tr)
+ })
+ const stats=[[d.parts.length,'feature traces'],...(d.manual?[[picks,'hand marks'],[d.parts.filter(p=>p.ellipse).length,'fitted ovals'],[n,'display points']]:[[picks,'starting marks'],[n,'boundary points'],[hits,'image edges'],[eligible,'paired for scoring']])]
+ if(d.photo)stats.push([d.used,'shared triangles'],[d.bad.length,'excluded cells'])
+ $('#numbers').replaceChildren()
+ for(const [quantity,what] of stats){let div=document.createElement('div'),b=document.createElement('b');b.textContent=num(quantity);div.append(b,what);$('#numbers').append(div)}
+ const images=await Promise.all([base.input,d.shaded].map(async src=>{if(!src)return null;const img=new Image();img.src=src;await img.decode();return img}))
+ if(turn!==serial)return
+ canvasImages=images
+ if(d.manual&&localFiles.has(localKey(d)))canvasImages[0]=localFiles.get(localKey(d)).image
+ const [w,h]=d.size
+ for(const canvas of canvases)canvas.style.aspectRatio= Math.max(1.32, Math.min(w/h,2.7))+' / 1'
+ if(swapBuild){$('#feature').selectedIndex=focus+1;draw()}else reset()
+}
+function zoom(f,x=.5,y=.5,i=0){
+ const t=transform(i),last=z
+ z=Math.min(15,Math.max(1,z*f))
+ cx+=(x-.5)*t.r.width/t.s/d.size[0]*(1-last/z);cy+=(y-.5)*t.r.height/t.s/d.size[1]*(1-last/z)
+ if(z===1){cx=cy=.5}
+ draw()
+}
+for(const [i,c] of canvases.entries()){
+ c.onwheel=e=>{e.preventDefault();let r=c.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.0018),(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height,i)}
+ c.ondblclick=reset
+ c.onpointerdown=e=>{drag=[e.clientX,e.clientY,cx,cy];c.setPointerCapture(e.pointerId)}
+ c.onpointerup=c.onpointercancel=()=>drag=null
+ c.onpointerleave=()=>{if(!drag){hover=null;draw()}}
+ c.onpointermove=e=>{
+  const {r,s,dx,dy}=transform(i)
+  if(drag){
+   cx=Math.min(1,Math.max(0,drag[2]-(e.clientX-drag[0])/s/d.size[0]));cy=Math.min(1,Math.max(0,drag[3]-(e.clientY-drag[1])/s/d.size[1]))
+  }else{
+   const x=(e.clientX-r.left-dx)/s,y=(e.clientY-r.top-dy)/s
+   let nearest=18/s;hover=null
+   d.parts.forEach((q,k)=>{
+    if(!visible(q,k))return
+    if(focus>=0&&k!==focus)return
+    const pts=i&&!q.reason?q.game:q.source
+    pts.forEach(([a,b],j)=>{const dist=Math.hypot(a-x,b-y);if(dist<nearest){hover={k,j};nearest=dist}})
+   })
+  }
+  draw()
+ }
+}
+all.forEach((v,i)=>$('#views').add(new Option(v.label+' · '+v.title,i)))
+$('#views').onchange=e=>view(+e.target.value)
+$('#earlier').onclick=swap
+$('#group').onchange=()=>{button('detail',true);reset()}
+$('#solo').onchange=draw
+$('#detail').onclick=()=>{button('detail',!pressed('detail'));$('#group').selectedIndex=0;clear();draw()}
+$('#feature').onchange=e=>focusOn(+e.target.value)
+$('#prev').onclick=()=>view(index-1);$('#next').onclick=()=>view(index+1)
+$('#plus').onclick=()=>zoom(1.6);$('#minus').onclick=()=>zoom(1/1.6);$('#reset').onclick=reset
+for(const k of ['wire','nodes','bound','links','old','invalid'])$('#'+k).onclick=()=>{button(k,!pressed(k));draw()}
+$('#clean').onclick=()=>{const on=!pressed('wire')&&!pressed('bound')&&!pressed('nodes');for(const k of ['bound','wire','nodes'])button(k,on);for(const k of ['links','old','invalid'])button(k,false);hover=null;draw()}
+document.onkeydown=e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))view(index+(e.key==='ArrowLeft'?-1:1))}
+window.onresize=draw
+if(location.hash!=='#mesh'){button('detail',true);button('wire',false);button('nodes',false)}
+window.ready=view(Math.max(0,all.findIndex(q=>q.id===location.hash.slice(1))))
+</script></html>

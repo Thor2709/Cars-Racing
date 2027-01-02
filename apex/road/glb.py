@@ -8,6 +8,7 @@ from forms import *
 from scipy.sparse import csr_matrix
 from PIL import Image
 MATS={
+'Pinstripe':('adc728',.268,.326,.695),
 'Moulded letters':('ee1722',.151,.273,.98),
 'Fog well':('460207',.18,.52,.88),
 'Ruby':('8a030d',.196,.413,.83),
@@ -92,6 +93,10 @@ def visibility(parts,b):
 
 def export(b,path):
  d=dict(asset=dict(version='2.0',generator='Apex Run • coachwork',extras=dict(title=b.spec['title'],colour=b.spec['paint'],units='metres',dimensions_mm=b.spec['dimensions'],wheels=b.spec['tyres'])),scene=0,scenes=[dict(nodes=[],name=b.spec['name'])],meshes=[],nodes=[],materials=[],textures=[],images=[],accessors=[],bufferViews=[],extensionsUsed=['KHR_materials_clearcoat','KHR_materials_emissive_strength'])
+ # A private geometry review gets the *same* fully fitted mesh. Neither
+ # the light bake nor the decals influence projected material boundaries.
+ review=os.getenv('APEX_SHAPE_OUTPUT')==str(Path(path).resolve())
+ if review:d['asset']['extras']['inspectionOnly']=True
  meshes=defaultdict(list);data=bytearray();mats={};images={}
  def add(key,obj):
   d[key].append(obj);return len(d[key])-1
@@ -141,10 +146,11 @@ def export(b,path):
   elif getattr(b,'lift06',False) and mat=='Bead':val=('d4d1cc',.233,.623,.351)
   elif getattr(b,'tail951',False) and mat=='Amber':val=('df6908',.219,.447,.84)
   elif getattr(b,'tail951',False) and mat=='Amber glass':val=('ee6e07',.129,.266,.89,.253)
+  elif getattr(b,'tail951',False) and mat=='Fog well':val=('990811',.172,.507,.79)
   elif getattr(b,'tail951',False) and mat=='Privacy':val=('092437',.087,.172,.925,.845)
-  elif getattr(b,'tail951',False) and mat=='Brake':val=('520412',.165,.437,.774)
-  elif getattr(b,'tail951',False) and mat=='Lens':val=('790615',.135,.363,.823)
-  elif getattr(b,'tail951',False) and mat=='Red glass':val=('890315',.124,.214,.91,.296)
+  elif getattr(b,'tail951',False) and mat=='Brake':val=('b30a14',.171,.485,.81)
+  elif getattr(b,'tail951',False) and mat=='Lens':val=('ae0913',.163,.477,.811)
+  elif getattr(b,'tail951',False) and mat=='Red glass':val=('c50710',.102,.04,.53,.314)
   elif getattr(b,'lift06',False) and mat=='Glass':val=('152d39',.116,.183,.841,.681)
   elif getattr(b,'lift06',False) and mat=='Lamp':val=('979fa5',.156,.776,.576)
   elif getattr(b,'lift06',False) and mat in ('Full beam','Fog lamp'):val=('b7b8af',.157,.781,.498)
@@ -160,15 +166,15 @@ def export(b,path):
   elif b.slot==9 and b.revision>=6 and mat=='Amber':val=('ef7912',.215,.524,.77)
   elif b.slot==9 and b.revision>=6 and mat=='Dual':val=('a9000e',.18,.312,.95)
   elif b.slot==9 and b.revision>=6 and mat=='Reverse':val=('d9dfdf',.173,.513,.676)
-  elif getattr(b,'vh43',False) and mat in ('Lamp','Full beam'):val=('223046',.099,.653,.634)
-  elif getattr(b,'vh43',False) and mat=='Projector lens':val=('243856',.087,.327,.94,.451)
-  elif getattr(b,'vh43',False) and mat=='Clear':val=('819cc3',.086,.082,.86,.132)
+  elif getattr(b,'vh43',False) and mat in ('Lamp','Full beam'):val=('4c5261',.102,.73,.68)
+  elif getattr(b,'vh43',False) and mat=='Projector lens':val=('476585',.075,.286,.94,.342)
+  elif getattr(b,'vh43',False) and mat=='Clear':val=('bdc8d4',.066,.072,.92,.128)
   elif getattr(b,'vh43',False) and mat=='Garnet cover':val=('ce0416',.115,.173,.957,.39)
   elif getattr(b,'vh43',False) and mat=='Reverse':val=('ebe7d9',.137,.543,.824)
   elif getattr(b,'am6',False) and mat=='Carbon edge':val=('16191f',.297,.43,.418)
   elif getattr(b,'am6',False) and mat=='Privacy':val=('121b27',.161,.127,.78,.87)
   elif getattr(b,'am6',False) and mat=='Glass':val=('121e39',.134,.167,.853,.741)
-  elif getattr(b,'am6',False) and mat=='Clear':val=('243157',.089,.105,.93,.135)
+  elif getattr(b,'am6',False) and mat=='Clear':val=('697fa0',.078,.094,.963,.12)
   elif getattr(b,'am6',False) and mat=='Daylight':val=('fbfffc',.126,.284,.71)
   elif getattr(b,'am6',False) and mat=='Garnet cover':val=('e30814',.134,.116,.824,.51)
   elif getattr(b,'am6',False) and mat=='Bright':val=('eeeef6',.159,.867,.52)
@@ -179,6 +185,9 @@ def export(b,path):
   elif b.slot==16 and mat=='Reflector':val=('d31115',.207,.49,.82)
   elif b.slot==16 and mat=='Rear guides':val=('ef2924',.151,.21,.91)
   elif b.slot==16 and mat=='Brake':val=('d10911',.169,.252,.9)
+  elif b.slot==14 and mat in ('Lamp','Full beam'):val=('223144',.094,.49,.82)
+  elif b.slot==14 and mat=='Clear':val=('ccd7dd',.052,.11,.96,.117)
+  elif b.slot==14 and mat=='Projector glass':val=('253b51',.072,.276,.956,.32)
   elif b.slot==16 and mat=='Daylight':val=('999b9c',.141,.611,.49)
   elif b.slot==16 and mat=='Amber':val=('bc690d',.245,.411,.53)
   elif b.slot==16 and mat=='Clear':val=('aab9c7',.083,.154,.91,.146)
@@ -203,10 +212,10 @@ def export(b,path):
    if mat=='Paint':coat=(.119,.117,.152,.145,.114,.097,.106,.105,.111)[b.slot-8]
    ex['KHR_materials_clearcoat']=dict(clearcoatFactor=extra[0],clearcoatRoughnessFactor=coat)
   if alpha<1:m.update(alphaMode='BLEND')
-  if mat in ('Art','Letters','Gauges'):
+  if not review and mat in ('Art','Letters','Gauges'):
    p.update(baseColorTexture=texture(root/'textures'/f'{getattr(b,"atlas",b.slot)}.png',4096 if b.detail>1 else 2048))
    m.update(alphaMode='MASK',alphaCutoff=.43)
-  if mat=='Gauges':
+  if not review and mat=='Gauges':
    m.update(emissiveFactor=[1.,.98,.89],emissiveTexture=p['baseColorTexture'])
    ex['KHR_materials_emissive_strength']=dict(emissiveStrength=.14)
   if mat in ('Needle','Ivory','Halo'):
@@ -272,7 +281,7 @@ def export(b,path):
   if hasattr(b,'rails'):
    base=sum(len(batch[0])for batch in b.geo['Shell','Paint'][:b.railBatch])
    d['asset']['extras']['roofRailJoin']=[[base+i,k,g]for i,k,g in b.rails]
- shade=visibility(parts,b)
+ shade={} if review else visibility(parts,b)
  tri=0
  for j,(node,mat,p,n,uv,indices) in enumerate(parts):
   v=(p-b.origins[node])[:,[2,1,0]]*.001

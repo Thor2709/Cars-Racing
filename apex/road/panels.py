@@ -102,7 +102,7 @@ def exterior(b):
    b.sheet(mat,line,[0,0,sg]);b.tube('Gloss' if idx in (9,13,14) else 'Steel',line[0],8,6,axis=[0,0,1])
    b.tube('Shadow',line[-1],2,5,axis=[0,0,1])
    if idx==13:b.tube("Gloss",line[0]+[0,-3,sg*5],4,7,axis=[0,0,1])
-   if idx==14:
+   if idx==14 and not getattr(b,'g11_optics',False):
     s.seam('Bright',np.c_[x,y+91],7.6,12,23,6)
     s.seam('Gloss',np.c_[x,y+77],6.,11.,23,6)
   if getattr(b,'lift06',False):
@@ -118,7 +118,7 @@ def exterior(b):
   intakes(b,sg)
   marker(b,sg)
   fuel(b,sg)
-  if getattr(b,'tail951',False):continue
+  if getattr(b,'tail951',False) or getattr(b,'vh43',False):continue
   x=np.linspace(b.wind[0]+60,b.wind[-1]-119,60)
   b.tube(bright,b.wall(x,b.sash(x)-26,sg,2),4.9 if idx in (11,14) else 3.,7,axis=[0,0,1])
  # Bonnet panel divisions.

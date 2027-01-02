@@ -51,6 +51,15 @@ def prism(b,F,mat,left,right,bot,top,d,nx,ny,raise_mm,diagonal=0.):
  u3=unit(F.project(st,y,1)-F.project(st,y,0))
  slope=(.235+.051*diagonal)*np.cos(pi*u)+.073*np.sin(1.12*pi*v+.31*u)
  tilt=.109*np.cos(pi*v)+.055*osc
+ if getattr(b,'tail951',False) and F.normal[0]>0.:
+  # A circular reflector sits behind each service bulb. Preserve the
+  # prismatic return in the central unlit reflex tile.
+  if mat!='Ruby facets':
+   dx=(st-(left+right)*.5)/((right-left)*.43)
+   dy=(y-(bot+top)*.5)/((top-bot)*.55)
+   dish=np.exp(-.59*(dx*dx+dy*dy))
+   slope=slope*.62-.64*dx*dish
+   tilt=tilt*.63-.71*dy*dish
  n=unit(u3+slope[...,None]*u1+tilt[...,None]*u2)
  if np.sum(dot(np.cross(np.gradient(g,axis=1),np.gradient(g,axis=0)),u3))<0:g=g[:,::-1];n=n[:,::-1]
  b.sheet(mat,g,F.normal,norm=n)

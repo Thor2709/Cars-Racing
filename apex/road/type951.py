@@ -18,9 +18,9 @@ def setup(b):
   join=CubicSpline(np.r_[knots,meet],np.r_[y,source(meet)],bc_type=('natural',(1,float(source(meet,1)))))
   return lambda x,nu=0:np.where(x<meet,join(np.minimum(x,meet),nu),source(x,nu))
  b.bon=local(b.bon,[(64.,534.),(103.,564.),(161.,620.),(210.,651.),
-   (305.,689.),(445.,726.),(689.,777.),(965.,821.),(1421.,867.)],1660.)
+   (305.,689.),(445.,723.),(689.,762.),(965.,804.),(1421.,862.)],1660.)
  b.sash=local(b.sash,[(64.,535.),(103.,563.),(161.,615.),(217.,653.),
-   (315.,684.),(441.,724.),(659.,796.),(840.,839.),(1040.,858.)],1420.)
+   (315.,684.),(441.,717.),(659.,775.),(840.,808.),(1040.,837.)],1420.)
  b.half=local(b.half,[(64.,793.),(150.,798.),(292.,818.),(438.,833.),(660.,854.)],879.)
  b.screens=((1529.,2147.,.963,.944,20.,9.,46.),b.screens[1])
  b.wind[:2]=b.screens[0][:2]
@@ -29,7 +29,7 @@ def setup(b):
 
 def offset(b,x,z):
  t=clamp(z/b.half(x))
- return (39.*t**2+189.*t**10)*soften((458.-x)/394.)
+ return (40.*t**2+168.*t**10)*soften((458.-x)/394.)
 
 def cut(x):return 649.+62.*soften((x-294.)/1196.)
 def surface(b,x,t,ys):
@@ -47,7 +47,7 @@ def surface(b,x,t,ys):
  h=lerp(h,shoulder,soften((z-edge+33.)/98.)*soften((x-201.)/264.))
  a=clamp((z-edge)/(b.half(x)-edge))
  roll=1.-np.sqrt(np.maximum(0.,1.-a*a))
- h-=(33.+56.*soften((x-108.)/408.))*roll
+ h-=(33.+38.*soften((x-108.)/419.))*roll
  return lerp(h,ys,soften((x-927.)/547.))
 
 # Parameters before the plan-view curl. The closing perimeter has one
@@ -207,11 +207,11 @@ def lamp(b,sg):
  wire(b,True,p+n*21.6,.018*sg)
 def nose(b):
  # Front bumper moulding. At z=0, x=0 is the forwardmost point of
- # the number plate. Form both long intake slots around a rounded edge.
+ # the bracket. Form both long intake slots around a rounded edge.
  def face(z,y,d=0.):
   t=abs(z)/775.
   X=16.4+79.*t*t+10.*t**4+76.*t**10
-  base=39.*soften((351.-y)/195.)+3.*soften((y-464.)/26.)
+  base=89.*soften((409.-y)/252.)+3.*soften((y-464.)/26.)
   return P(X+base-d,y+4.6*t**4-2.3*(1.-soften((y-409.)/47.)),z)
  f=Field(b,face,[-1.,0.,0.])
  # Let the upper ledge roll back into the central seam and wrap it
@@ -252,12 +252,18 @@ def nose(b):
   f.seam('Shadow',[(-252.,h),(252.,h)],1.1,-57.,15.,5)
  for x in [-149.,0.,149.]:f.bar('Charcoal',x,385.,6.9 if x else 32.,179.,2.,-30.)
  f.fill('Paint',rect(0.,383.,531.,96.,7.),-8.,0.,4,24.)
- # The front plate is flat, with thin folded edges, a fictional identity
- # and no real registration copied from the reference.
- G=Field(b,lambda z,y,d:P(3.1-d,y,z),[-1.,0.,0.])
- G.fill('Ink',rect(0.,383.5,520.,110.,6.),2.,.0,6,23.)
- G.seam('Alloy',rect(0.,383.5,519.,109.,5.),.97,2.16,16.,6)
- G.art('front',0.,383.5,514.,105.,3.1,16)
+ # The left reference shows the bare European mounting bridge.
+ # A small pressed plate bracket leaves both cooling slots unobstructed.
+ if getattr(b,'tail951',False):
+  G=Field(b,lambda z,y,d:P(2.8-d,y,z),[-1.,0.,0.])
+  b.box('Shadow',[14.,380.,0.],[23.,28.,274.],3.7)
+  G.plaque('Gunmetal',rect(0.,380.,282.,30.,4.),1.,1.,.92,'Alloy',5)
+  for bolt in [-123.,123.]:screw(b,G,bolt,380.,2.5,5.1)
+ else:
+  G=Field(b,lambda z,y,d:P(3.1-d,y,z),[-1.,0.,0.])
+  G.fill('Ink',rect(0.,383.5,520.,110.,6.),2.,.0,6,23.)
+  G.seam('Alloy',rect(0.,383.5,519.,109.,5.),.97,2.16,16.,6)
+  G.art('front',0.,383.5,514.,105.,3.1,16)
  # Each insert has an upper signal and an optically shared lower
  # cover over two distinct reflectors. No US bumper covers.
  for s in [-1.,1.]:

@@ -97,14 +97,14 @@ def rear_lamp(b,p,m,sg):
 def inner_guides(m):
  # Inboard kink under each eyebrow. Two lens stacks are visible
  # through the cover. The main light cutline is kept from 05.
- rail=open_cv([(469,669),(485,701),(550,702),(585,681),(612,671)],10.)
- m.seam('Steel',rail,9.2,-.4,8.,7)
- m.seam('Daylight',rail,5.8,4.2,9.,7)
- m.seam('Gloss',[(470.,660.),(558.,656.),(582.,664.)],4.2,1.,9.)
- for s,y,w in ((650.,705.,121.),(813.,717.,132.)):
+ rail=open_cv([(434,648),(454,680),(502,682),(544,659),(573,654)],10.)
+ m.seam('Steel',rail,8.4,-4.5,8.,7)
+ m.seam('Daylight',rail,4.45,-.3,9.,7)
+ m.seam('Gloss',[(451.,644.),(531.,647.),(560.,653.)],4.2,1.,9.)
+ for s,y,w in ((614.,694.,140.),(787.,708.,149.)):
   # A horizontal shade and a narrow strip of bright metal on the
   # upper edge of each projector. Keep clear of the halo below.
-  shape=cv([(s-.46*w,y+24.),(s+.42*w,y+28.),(s+.35*w,y+10.),(s-.35*w,y+8.)],5.)
+  shape=cv([(s-.46*w,y+24.),(s+.42*w,y+28.),(s+.35*w,y+15.),(s-.35*w,y+13.)],5.)
   m.fill('Gloss',shape,3.7,2.,5)
-  m.seam('Bright',[(s-.34*w,y+7.),(s+.32*w,y+10.)],1.84,9.,8.,5)
+  m.seam('Bright',[(s-.34*w,y+12.),(s+.32*w,y+15.)],1.84,9.,8.,5)
   m.seam('Steel',[(s-.21*w,y-13.),(s+.21*w,y-13.)],1.3,8.,9.,6)

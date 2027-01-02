@@ -97,8 +97,8 @@ def intakes(b,sg):
  if getattr(b,'nose540',False):
   # The early wing outlet is a simple canted slot crossed by one
   # blade. The narrow tablet is inset into its polished face.
-  x,y=1425.,687.
-  opening=cv([(1272.,646.),(1309.,728.),(1586.,728.),(1549.,646.)],9.)
+  x,y=1424.,693.
+  opening=cv([(1301.,650.),(1241.,735.),(1563.,735.),(1604.,650.)],9.)
   cut(b,sg,opening,49.,'wing gill','Shadow',.909)
   F.seam('Paint',opening,1.66,.42,7.)
   F.plaque('Bright',rect(x,y,385.,15.8,4.),14.,2.,1.,'Steel')
@@ -134,12 +134,34 @@ def intakes(b,sg):
   F.bar('Gloss',1548.,684.,373.,22.,8.,17.1)
   F.art('lettering',1539.,685.,167.,12.9,19.7,26)
  if i==14:
-  # M Sport corner moulding joins onto the lower longitudinal strip.
-  opening=cv([(1322.,251.),(1323.,534.),(1334.,558.),(1357.,554.),(1396.,361.),(1412.,319.),(1457.,284.),(1510.,262.),(1454.,246.)],12.)
-  opening[:,0]+=64.
+  # The breather sits in the crook of the chrome rocker moulding.
+  # Leave the dark diagonal outlet visible behind the swept leading
+  # edge of the moulding, ending just short of the door joint.
+  opening=cv([(1410.,321.),(1398.,453.),(1422.,478.),(1442.,461.),
+              (1513.,364.),(1558.,327.),(1503.,308.),(1430.,299.)],10.)
   cut(b,sg,opening,27.,'air breather','Gloss',.882)
-  F.seam('Gloss',opening,3.2,1.93,12.)
-  F.seam('Gunmetal',open_cv([(1348.,537.),(1384.,368.),(1410.,304.),(1452.,274.),(1507.,260.)],25.)+[64.,0.],2.76,4.7,11.)
+  F.seam('Gloss',opening,2.8,1.93,10.)
+  # Sweep a tapered face between the traced edges. Connect it to the
+  # horizontal rail with a real elbow and a dark gasket underneath.
+  leading=np.array([[1353.,485.],[1381.,499.],[1416.,445.],[1468.,365.],
+       [1506.,335.],[1570.,322.],[1662.,321.],[2760.,332.],[3413.,344.]])
+  trailing=np.array([[1353.,485.],[1346.,471.],[1371.,414.],[1416.,304.],
+       [1442.,272.],[1515.,276.],[1662.,279.],[2760.,294.],[3413.,306.]])
+  from scipy.interpolate import PchipInterpolator
+  station=.5*(leading+trailing)
+  d=np.r_[0.,np.cumsum(mag(np.diff(station,axis=0)))]
+  run=np.unique(np.r_[d,np.arange(0.,d[5],9.),np.arange(d[5],d[-1],18.)])
+  a,c=[PchipInterpolator(d,k)(run) for k in [leading,trailing]]
+  F.strip('Bright',a,c,14.2,16.4,4)
+  # Return the exposed top and bottom edges into the sill.
+  upper=np.stack([F.pts(a,-1.),F.pts(a,14.2)])
+  lower=np.stack([F.pts(c,-1.),F.pts(c,16.4)])
+  b.sheet('Gloss',upper,[0,1,0])
+  b.sheet('Gloss',lower,[0,-1,0])
+  b.sheet('Gloss',np.stack([upper[:,-1],lower[:,-1]]),[1,0,0])
+  F.seam('Alloy',a,2.4,14.5,19.)
+  F.seam('Steel',c,2.27,16.5,19.)
+  F.seam('Gloss',c-[0.,4.2],2.8,16.,19.)
   F.art('mBadge',1501.,757.,61.,26.,4.93)
   x,y=1414.,403.
  note(b,'vent',b.wall(x,y,sg,8.))

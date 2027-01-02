@@ -21,7 +21,7 @@ def chrome_bar(b,front):
  # past the body. Its thickness tapers behind the torpedo-shaped corner.
  direction=-1. if front else 1.
  centre=67 if front else b.L-69
- level=410. if front else 421.
+ level=410. if front else 392. if hasattr(b,"rear5") else 421.
  v=np.linspace(-1.,1.,181);q=abs(v)
  W=795. if front else 802.
  r=327. if front else 484.
@@ -44,7 +44,7 @@ def chrome_bar(b,front):
   k=np.argmin(abs(z-z0))
   return path[k],out[k]
  for sg in [-1,1]:
-  center,n=at(sg*(468 if front else 463))
+  center,n=at(sg*(468 if front else 500 if hasattr(b,"rear5") else 463))
   p=center+P(6*direction,19.,0.)
   b.rod('Steel',p,p-P(direction*163.,0,0),19,12)
   # Tapered vertical bumper protection pieces, each with a chrome bead.
@@ -58,11 +58,15 @@ def chrome_bar(b,front):
   if not front:
    position,n=at(655*sg)
    # A small rear reflector in a turned chrome housing.
-   p=position+P(93,-3,0.)
+   # The rolled corner has already turned outboard here. Keep the
+   # socket, spindle and reflector coaxial on the revised DB5 bumper.
+   revised=hasattr(b,'rear5')
+   socket=position+P(0.,-7.,0.) if revised else position
+   p=socket+89.*n if revised else position+P(93,-3,0.)
    b.lathe('Bright',p,n,[(-105,14),(-51,33),(-14,28),(-2,25),(0,24),(-3,21)],36)
    b.lathe('Reflector',p,n,[(-12,18),(-4,21),(-1,21),(3,15),(4,.001)],32)
    b.lathe('Red glass',p,n,[(0,21),(5,14),(6,.001)],35)
-   b.rod('Steel',p-P(27,0,0),position,17,12)
+   b.rod('Steel',p-(27.*n if revised else P(27,0,0)),socket,17,12)
 def classic(b):
  # Continuous front pressing all the way from the lower air inlet up
  # to the leading edge of the bonnet. The lower corners are round in

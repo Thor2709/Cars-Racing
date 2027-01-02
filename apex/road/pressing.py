@@ -10,10 +10,13 @@ from scipy.interpolate import PchipInterpolator,RectBivariateSpline
 from scipy.optimize import least_squares
 from stampings import data
 def front_only(b):
- return getattr(b,"db5press",None)
+ return getattr(b,"db5press",None) and not hasattr(b,"rear5")
 def joints(b):
  if getattr(b,'vh43',False):return [421.,3895.]
  if getattr(b,"nose540",False):return [442.,4258.]
+ if hasattr(b,"rear5"):
+  from db5_tail import JOIN
+  return [398.,JOIN]
  if getattr(b,"db5press",False):return [398.,b.tail]
  if not b.detail or b.slot not in data:return None
  return [float(b.fa-b.arch[0]-54),max(float(b.ra+b.arch[1]+54),float(b.wind[-1]+32.))]
@@ -28,7 +31,8 @@ class Press:
   if getattr(b,'am6',False):grid,upper,rows=b.am6[index]
   elif getattr(b,'vh43',False):grid,upper,rows=b.vh43[index]
   elif getattr(b,"nose540",None):grid,upper,rows=(b.nose540,b.tail540)[index]
-  else:grid,upper,rows=front_only(b) or data[b.slot][index]
+  elif hasattr(b,"db5press"):grid,upper,rows=(b.rear5 if index else b.db5press)
+  else:grid,upper,rows=data[b.slot][index]
   S=self.max=grid[-1]
   grid=np.asarray(grid,dtype='d')
   controls=np.asarray(rows,dtype='d')
@@ -123,6 +127,11 @@ class Press:
   L=np.interp(sideY,self.sideH(a),a)
   count=3 if b.detail==1 else 4
   q=np.interp(np.linspace(0.,sideN-1,(sideN-1)*count+1),np.arange(sideN),L)
+  if hasattr(b,'rear5') and self.index:
+   # Uniform steps in wing height can skip the radius where the
+   # raised boot meets the deck. Sample along the lid as well.
+   extra=np.arange(875.,1305.,6. if b.detail==1 else 4.)
+   q=np.sort(np.r_[q,extra[np.min(abs(extra[:,None]-q),axis=1)>.62]])
   if getattr(b,'nose540',False) and self.index:
    # The Vantage script sits on the narrow return above the lock. The
    # normal run of wing stations skips this bevel in the race mesh.
@@ -139,6 +148,11 @@ class Press:
    # G11 roundel. Keep the wing stations and sample the bend itself.
    extra=np.r_[np.arange(944.,1024.,10.),np.arange(1024.,1075.,4.),1086.,1101.,1121.,1167.]
    q=np.sort(np.r_[q,extra[np.min(abs(extra[:,None]-q),axis=1)>.42]])
+  # Tight corner rolls can span a long panel arc at nearly constant
+  # height. Keep the existing wing stations when adding local samples.
+  if hasattr(b,'press_knots'):
+   q=b.press_knots(self.index,q)
+   assert np.all(np.diff(q)>0) and q[0]>=self.lo and q[-1]<=self.hi
   self.sideKnots=np.searchsorted(q,L)
   assert np.allclose(q[self.sideKnots],L)
   rowParameter=np.interp(q,L,np.arange(sideN))

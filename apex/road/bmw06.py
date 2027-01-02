@@ -38,6 +38,16 @@ def finisher(b,side,windows,casting):
   def face(x,y):return casting(x,y)+P(np.zeros_like(x),np.zeros_like(x),np.full_like(x,amount*side))
   region(b,material,poly,face,[0,0,side],step=15.)
  patch(border,1.7,'Gloss')
+ if getattr(b,'g11_optics',False):
+  # Bright outer frame. The belt crosses the two gloss black uprights.
+  from panels import open_cv,refine
+  outline=open_cv([(1741.,985.),(1980.,1173.),(2218.,1300.),(2411.,1375.),
+    (2582.,1408.),(2792.,1421.),(3104.,1422.),(3328.,1407.),(3545.,1359.),
+    (3690.,1323.),(3780.,1283.),(3847.,1227.),(3875.,1179.),(3870.,1138.),
+    (3798.,1043.),(3498.,1036.),(2812.,1019.),(2164.,1001.),(1741.,985.)],22.)
+  x,y=refine(outline,14.).T
+  rail=casting(x,y)+[0.,0.,7.6*side]
+  b.tube('Bright',rail,7.3,7,axis=[0,0,side])
  patch(edge.intersection(frame),.88,'Rubber')
  x=np.linspace(3509.,3535.,23)
  y=np.linspace(1047.,1348.,23)

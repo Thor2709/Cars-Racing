@@ -74,7 +74,7 @@ def check(p,tri,h,poses,minimum=-3.,slop=.16):
  lib.sweep(p.ctypes.data,len(p),tri.ctypes.data,len(tri),h.ctypes.data,len(h),poses.ctypes.data,len(poses),minimum,slop,out.ctypes.data)
  return out
 def analysis(slot,stage):
- spec=Trace(slot)
+ spec=road_spec(slot)
  doc,att=decode(root/stage/f'{slot}.glb')
  batch=list(batches(doc,att))
  names={q['name']:np.asarray(q['translation'])*1000. for q in doc['nodes']}

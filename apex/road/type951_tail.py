@@ -5,50 +5,35 @@ controls of the fitted surfaces, not factory measurements.
 from optics import *
 from type930 import prism,screw
 from type951 import setup
-from scipy.interpolate import PchipInterpolator
 
 def tune(b):
  b.tail951=True
  old=b.rock
  b.rock=lambda x:old(x)+(396.-old(x))*soften((x-3477.)/306.)
  b.atlas='8r6'
- b.screens=(b.screens[0],(2981.,3951.,.985,.976,123.,-11.,83.))
- b.wind[2:]=b.screens[1][:2]
- b.aft=44.
- # Flatten the upper hinge edge, then a single smooth section under the spoiler.
- x,y=np.float64([(2820.,b.roof(2820.)),(3032.,1222.),(3180.,1198.),
-  (3390.,1154.),(3610.,1093.),(3850.,1012.),(3980.,956.),(4058.,891.)]).T
- source=b.roof
- r=CubicSpline(x,y,bc_type=((1,float(source(x[0],1))),'natural'))
- b.roof=lambda x,nu=0:np.where(x>=2820.,r(np.maximum(2820.,x),nu),source(x,nu))
- # The quarter light and hatch have a common rear post.
- b.windows[1]=np.float64([(2849.,1195.),(2972.,1178.),(3050.,1150.),
-  (3156.,998.),(3130.,964.),(3058.,937.),(2920.,912.),(2727.,892.)])
-def edge_drop(b,x,a):
- extra=np.maximum(0.,b.roof(x)-b.crown_drop-(942.+13.*soften((x-3200.)/500.)))
- return extra*soften((x-3083.)/229.)*(.068*a**3+.932*clamp((a-.791)/.209)**2.33)
-def bend(b,x,z):
- # Use transverse distance in mm rather than a fraction of the varying
- # width. This keeps dx/dstation positive throughout the tight corner.
- q=np.abs(z)/b.half(b.tail)
- p=np.minimum(1.,q)
- setback=-9.+28.*p*p+88.*p**9+123.*p**17
- beyond=np.maximum(0.,q-1.)
- setback+=106.*np.tanh(24.*beyond)
- distance=np.maximum(0.,x-3592.)
- length=distance-np.minimum(distance,132.)+np.minimum(distance,132.)**2/264.
- return -setback*length/(b.tail-3658.)
+ from type951_fit import fit
+ fit(b)
+
+def bend(x,q):
+ from type951_fit import station
+ # A monotone convex return in plan. q=1 on the whole outer wall.
+ t=clamp(q)
+ return (station(x)-x)*(-.045+.131*t*t+.914*t**7)
+
 def shoulder(b,x,a,h):
  # Fold the flange directly out of the deck. The cross-section is
  # continuous from rear glass to the cut above the lamps. Use a
  # near-vertical radius where the crease reaches the sidewall.
  s=soften((x-3470.)/502.)
  f=softrise(b.tail-x)
- t=clamp((a-.86)/.14)
- u=soften((a-.754)/.201)
- deck=819.-1.6*a*a+f
- edge=822.+39.*soften((b.tail-x)/284.)+18.*soften((b.tail-x)/106.)
- curve=lerp(deck,edge,u)-lerp(7.,46.,soften((b.tail-x)/280.))*(1.-np.sqrt(np.maximum(0.,1.-t*t)))
+ t=clamp((a-.743)/.257)
+ # Roll down once from the deck to the shoulder. A second smoothstep
+ # that flattened at the lip made a trough directly above each lens.
+ radius=1.-np.sqrt(np.maximum(0.,1.-t*t))
+ # In the rear photo the deck falls decisively outside the glass
+ # before levelling across the lamp recess. Keep a small rolled edge.
+ curve=819.-1.6*a*a+f*(1.-.33*t*t-.565*(1.-(1.-t*t)**3))
+ curve-=(7.+21.*soften((b.tail-x)/216.))*radius
  return lerp(h,curve,s)
 def softrise(d):
  return 1.49*np.minimum(d,56.)+22.*np.tanh(np.maximum(0.,d-56.)*.06772727)
@@ -64,7 +49,7 @@ def wiper(b):
    t+=(z-p[...,2])*.00133
   return b.roof_skin(x,t,h)
  def pick(t,h):
-  return skin(3158.+t*489.,-515.+t*35.,h)
+  return skin(3192.+t*455.,-515.+t*35.,h)
  grid=np.linspace(0.,1.,45)
  g=pick(grid,1.2)
  b.tube('Rubber',g,3.45,7)
@@ -97,11 +82,11 @@ def duck(b):
  z=np.linspace(-1,1,129 if b.detail>1 else 85);a=np.abs(z)
  # Extrude the short rubber lip around both shoulders and carry it
  # forward in a continuously diminishing section along the glass.
- rows=[(3942.,947.,646.),(3968.,965.,646.),(3995.,974.,646.),
-  (4086.,981.,647.),(4202.,1004.,646.),(4221.,1004.,643.),
-  (4225.,1001.,643.),(4226.,979.,642.),(4224.,976.,642.),
-  (4203.,971.,641.),(4162.,951.,640.),(4123.,925.,637.),
-  (4114.,919.,634.),(4088.,916.,630.),(4006.,911.,630.),(3942.,947.,646.)]
+ rows=[(3974.,931.,641.),(3990.,947.,642.),(4016.,955.,644.),
+  (4086.,962.,646.),(4202.,981.,645.),(4221.,981.,643.),
+  (4225.,978.,643.),(4226.,960.,642.),(4224.,954.,642.),
+  (4203.,950.,641.),(4162.,933.,640.),(4123.,918.,637.),
+  (4114.,919.,634.),(4088.,916.,630.),(4006.,911.,630.),(3974.,931.,641.)]
  lip=np.stack([P(x-(20.+74.*soften((x-3950.)/240.))*a**5,
    y+7.1-6.*a*a-5.*a**8,z*(r+2.7)-z*1.7*a**12)for x,y,r in rows])
  b.sheet('Rubber',lip,[0,1,0],loop=(0,))
@@ -110,18 +95,18 @@ def duck(b):
  for sg,k in [(-1.,0),(1.,-1)]:
   end=lip[:,k]
   fade=np.linspace(0.,1.,43)[:,None,None]
-  target=b.roof_skin(3242.,sg,2.)
+  target=b.roof_skin(3410.,sg,2.)
   g=lerp(end,target,fade)
   # Roll onto the low outer part of the pane, away from the sweep arm.
-  g[:,:,1]+=18.*np.sin(fade[:,:,0]*pi)-7.*np.sin(fade[:,:,0]*2*pi)
-  g[:,:,2]+=sg*30.*np.sin(fade[:,:,0]*pi)
+  g[:,:,1]+=8.*np.sin(fade[:,:,0]*pi)
+  g[:,:,2]+=sg*22.*np.sin(fade[:,:,0]*pi)
   side=end.copy()
   side[:,0]=np.minimum(side[:,0],4008.)
-  side[:,2]=sg*(667.+(side[:,1]-944.)*.026)
-  side[:,1]=938.+(side[:,1]-904.)*.51
+  side[:,2]=sg*(650.+(side[:,1]-944.)*.026)
+  side[:,1]=916.+(side[:,1]-904.)*.68
   g=lerp(g,lerp(side,target,fade),np.sin(fade*pi)**.82)
   b.sheet('Rubber',g,[0,0,sg],loop=(1,))
-  x=np.linspace(3098.,3959.,98)
+  x=np.linspace(3123.,3998.,98)
   e=b.roof_skin(x,sg*.998,1.84)
   radius=7.6+7.8*soften((x-3220.)/300.)-4.*soften((x-3720.)/220.)
   b.tube('Rubber',e,radius,9)
@@ -130,7 +115,7 @@ def duck(b):
   x=np.linspace(3214.,3849.,30)
   b.tube('Heater',b.roof_skin(x,sg*.939,-2.6),1.28,5)
  stamp=Field(b,lambda z,y,d:P(4225.55+d,y,z),[1,0,0])
- stamp.art('mark',0.,997.7,272.,21.,1.42,32)
+ stamp.art('mark',0.,974.7,272.,19.,1.42,32)
 
 # Engineering coordinates on the curved rear panel. A small stretch at
 # the last corner lets the perimeter be radiused in arc distance.
@@ -180,7 +165,15 @@ def optical(b,sg):
    prism(b,face,mat,lo+1.36,curved-1.36,bot+1.36,top-1.36,
      .51,nx*size,ny*size,.94,1.3 if j==1 and not k else .04)
    cover='Red glass' if not k or j==0 else 'Clear' if j==1 else 'Amber glass'
-   face.fill(cover,outline,2.25,1.51,steps=14,samples=12)
+   # Roll a shallow pillow onto the entire cover, using continuous
+   # curvature across both diagonals of each rectangular cell.
+   u=np.linspace(0.,1.,15)[:,None]
+   v=np.linspace(0.,1.,29 if j==2 else 15)
+   cut=3.41-np.sqrt(np.maximum(0.,3.41**2-np.maximum(0.,3.41-np.minimum(u,1.-u)*(top-bot))**2))
+   sx=lerp(lo+cut,curved-cut,v)
+   sy=lerp(bot,top,u)
+   convex=2.32+3.35*(1.-(2.*u-1.)**2)+1.91*(1.-(2.*v-1.)**2)
+   b.sheet(cover,face.project(sx,sy,convex),[1.,0.,sg*.25])
    face.seam('Gloss',outline,1.05,2.38,11.)
    if j==0 and k==0:wire(b,False,face.project(364.5,672.,4.),.054*sg)
    if j==2:
@@ -275,8 +268,8 @@ def impact(b,base):
  b.tube('Shadow',base+[1.,2.,0.],2.,6)
  u=np.linspace(-801.,801.,143)
  parts=[]
- for y,d in [(518.,.51),(517.,10.),(511.,22.),(508.,24.),(481.,25.5),
-   (464.,25.),(460.,23.),(454.,11.),(453.,.42)]:
+ for y,d in [(526.,.51),(525.,10.),(519.,22.),(516.,24.),(488.,25.5),
+   (471.,25.),(467.,23.),(461.,11.),(460.,.42)]:
   parts.append(mount(u,y,d-np.minimum(6.,d)*soften((abs(u)-776.)/24.)))
  strip=np.stack(parts)
  b.sheet('Rubber',strip,[1.,0.,0.])
@@ -299,80 +292,71 @@ def impact(b,base):
  socket.plaque('Rubber',rect(498.,481.,42.,36.,4.3),26.4,.61,1.27,'Gloss')
  return g[-1]
 
+def lower_return(b,sg):
+ # One continuous moulding sweeps around the corner. The earlier loft
+ # reversed its section at a common endpoint, leaving a folded tip.
+ start=-436. if sg<0. else -263.
+ z=np.linspace(start,sg*586.,39 if sg<0. else 126)
+ x=4162.-10.*(z/595.)**2
+ notch=soften(1.-abs(z-start)/52.)
+ bot=343.+59.*notch
+ top=388.+22.*notch
+ centre=P(x,z*sg,bot,top)
+ # Use the measured sidewall for the upper reveal. Every section has
+ # the same winding all the way from the pipe to the wheel opening.
+ turn=[[4146.,630.,342.,391.],[4133.,667.,340.,404.],
+   [4111.,699.,339.,423.],[4078.,721.,336.,436.],[4032.,740.,333.,440.]]
+ from type951_fit import station
+ for u,v in [(4176.,328.),(4118.,322.),(4030.,314.),(3910.,305.),
+    (3835.,298.),(3740.,292.),(3687.,291.),(3648.,296.),(3636.,306.)]:
+  turn.append([station(u),b.flank(u,433.)+7.5,v,441.-8.*soften((3770.-u)/125.)])
+ path=np.vstack([centre,turn])
+ arc=np.r_[0.,np.cumsum(mag(np.diff(path[:,:2],axis=0)))]
+ spline=CubicSpline(arc,path,bc_type='natural')
+ t=np.linspace(0.,arc[-1],int(arc[-1]/(5. if b.detail==2 else 8.)))
+ x,z,lo,hi=spline(t).T
+ tangent=spline(t,1)[:,:2]
+ normal=unit(P(tangent[:,1],-tangent[:,0]))
+ def at(depth,alpha):
+  return P(x-depth*normal[:,0],lerp(lo,hi,alpha),sg*(z-depth*normal[:,1]))
+ # Roll the front and back radii into the undertray. Leave the upper
+ # joint flush with the quarter pressing and a thin, dark part line.
+ roll=soften((t-arc[len(centre)+2])/176.)
+ rows=[(57.,-.04),(28.,0.),(11.,.018),(5.1,.061),(2.,.123),(.57,.214),
+  (0.,.401),(.15,.702),(.8,.833),(2.,.911),(4.,.962),(7.,.988),
+  (12.,1.),(28.,1.),(55.,.963)]
+ face=np.stack([at(d+roll*19.*max(0.,1.-a)**2,a) for d,a in rows])
+ b.sheet('Paint',face,[1.,0.,sg*.56])
+ seam=face[11,t>=arc[len(centre)+3]]
+ b.tube('Shadow',seam+[0.,.32,sg*.69],1.52,7)
+ for k,side in [(0,[0.,0.,-sg]),(-1,[-1.,0.,0.])]:
+  end=face[:,k]
+  b.sheet('Paint',np.stack([end,np.tile(end.mean(0),(len(end),1))]),side)
+ from tubs import tray
+ under=tray(b,at(151.,.083),1)
+ b.sheet('Well',np.stack([face[0],under]),[0.,-1.,0.])
+ back=at(108.,.8)
+ back[:,1]=np.maximum(438.,hi+3.)
+ b.sheet('Well',np.stack([face[-1],back]),[1.,0.,sg])
+ b.sheet('Well',np.stack([back,under]),[1.,0.,sg])
+ return face[:,0]
+
 def valance(b,top):
- # Two open sections either side of the plume. The cutout walls turn up
- # to the underside of the bumper. A separate thin stay runs mid-way
- # along the longer inlet.
- for out,sg in [(True,-1.),(False,1.)]:
-  x0=-473. if out else -249.
-  n=81 if out else 177
-  z=np.linspace(x0,732.*sg,n)
-  shoulder=soften((np.abs(z)-607.)/144.)
-  tip=clamp((np.abs(z)-686.)/46.)
-  exit=soften(1.-abs(z-x0)/57.)
-  x=4168.-9.*(z/605.)**2-90.*shoulder-53.*tip**2.04
-  y=363.+10.*shoulder+30.*shoulder-3.*tip+51.*exit
-  fold=[]
-  for k,(d,h)in enumerate([(-89.,-23.),(-36.,-10.),(-16.,-6.),(-3.,-1.),
-    (.0,4.),(-2.,8.),(-17.,10.),(-51.,9.),(-89.,8.)]):
-   # Deeper fillet over the last part of the side return.
-   v=k/8.
-   side=tip**.67
-   height=y+h+(61.*v-34.)*side
-   width=z*(1.-(.008*(1.-v)+.002*v)*side)
-   fold.append(P(x+d*(1.-.72*tip)+19.*tip*(v-.5),height,width))
-  lip=np.stack(fold)
-  b.sheet('Paint',lip,[1,-.12,sg*.182])
-  tipwall=lip[:,0]
-  b.sheet('Paint',np.stack([tipwall,np.tile(tipwall.mean(0),(len(tipwall),1))]),[0.,0.,-sg])
-  # Radius the outer end into a separate quarter extension with a
-  # taper toward the front and a small black joint around its perimeter.
-  # Fair in plan and elevation independently so the top of the fairing
-  # reaches the sidewall before the lower flange curls underneath.
-  t=np.linspace(0.,1.,43)
-  t0=[0.,.22,.43,.61,.86,1.]
-  g=[]
-  for j,(off,r) in enumerate([(56.,-6.),(16.,-3.),(5.,-.74),(.41,0.),(0.,7.),
-     (0.,60.),(1.8,108.),(6.,117.),(27.,123.)]):
-   rel=clamp(r/123.)
-   p=lip[8-j,-1]
-   far=np.float64([[p[0],p[1],p[2]*sg],
-    [4001.-off*.74-23.*rel,431.-r*.61,767.-off*.59-rel*7.],
-    [3958.-off*.56-15.*rel,433.-r*.68,799.-off*.86-rel*11.],
-    [3888.-off*.33,430.-r*.842,819.-off-rel*14.],
-    [3740.,419.-r,844.-off-rel*15.],
-    [3669.+18.*rel,413.-r*1.074,849.-off-rel*19.]])
-   a=PchipInterpolator(t0,far)(t)
-   a[:,2]*=sg
-   g.append(a)
-  skirt=np.stack(g)
-  b.sheet('Paint',skirt,[0,0,sg])
-  b.tube('Shadow',skirt[1,3:],1.42,7)
-  b.tube('Paint',skirt[3,1:],1.62,7)
-  # Fold the leading corner back around the lower sill.
-  cap=skirt[:,-1]
-  b.sheet('Paint',np.stack([cap,np.tile(cap.mean(0),(len(cap),1))]),[-1,0,0])
-  away=skirt[-1]-[37.,-31.,sg*97.]
-  b.sheet('Paint',np.stack([skirt[-1],away]),[0,-1,0])
-  # Close the forward edge of the mouth where it meets the side
-  # extension, keeping the well behind the curved painted edge.
-  ramp=skirt[1].copy()
-  ramp[:,1]-=6.;ramp[:,2]-=sg*3.5
-  b.sheet('Paint',np.stack([ramp,skirt[2]]),[0.,1.,sg])
-  b.sheet('Well',np.stack([skirt[0]+[-81.,0.,-67.*sg],away]),[0.,0.,-sg])
-  # Undertray closes behind the edge. Leave the port unobstructed.
-  from tubs import tray
-  underside=tray(b,lip[0]+[-205.,5.,0.],1)
-  b.sheet('Well',np.stack([lip[0],underside]),[0.,-1.,0.])
-  m=abs(z)<740.
-  high=P(x[m]-157.,np.maximum(424.,y[m]+35.),z[m]*.96)
-  b.sheet('Well',np.stack([lip[-1,m],high]),[1.,.3,0.])
-  b.sheet('Well',np.stack([high,P(x[m]-90.,np.maximum(443.,y[m]+48.),z[m]*.966)]),[0.,-1.,0.])
+ ends=[lower_return(b,sg) for sg in (-1.,1.)]
+ # Run a radiused return over the exhaust, using the same moulding at
+ # both ends. The small reveal continues around the whole opening.
+ t=np.linspace(0.,1.,41)
+ arch=lerp(ends[0][:,None,:],ends[1][:,None,:],t[None,:,None])
+ arch[:,:,1]+=5.*np.sin(pi*t)**2
+ b.sheet('Paint',arch,[1.,0.,0.])
+ b.sheet('Well',np.stack([arch[0],arch[0]+[-103.,0.,0.]]),[0.,-1.,0.])
  b.sheet('Well',np.stack([top,top+[-155.,32.,0.]]),[0.,-1.,0.])
  p=[4081.,397.,206.]
  b.box('Shadow',p,[92.,70.,8.3],3.)
- b.box('Well',[3848.,359.,115.],[437.,104.,463.],46.,cuts=3)
- b.ball('Anodized',[3835.,326.,51.],[249.,82.,215.],21,8,pow=.791)
+ b.box('Well',[3799.,397.,115.],[358.,103.,463.],37.,cuts=3)
+ # Only a dark curved shield is visible through the scallop. The
+ # throat stays open to the actual pipe and the pressed silencer.
+ b.ball('Gunmetal',[3774.,355.,51.],[249.,82.,215.],21,8,pow=.791)
  # A single pressed silencer behind the elliptical brightwork. Each rim
  # and the internal soot layer share one continuous section.
  a=np.linspace(0.,2*pi,57 if b.detail==2 else 35)
@@ -382,20 +366,20 @@ def valance(b,top):
   # The outer wall points radially away from the axis of the can.
   b.sheet(m,g,flip=not inward,loop=(1,))
   return g
- can=tube('Steel',-352.,338.,[(3630.,0.,56.,92.),(3649.,0.,73.,112.),
-   (3904.,0.,74.,114.),(3950.,0.,71.,112.),(3955.,0.,63.,105.),
-   (3959.,0.,32.,47.),(3959.,0.,.1,.1)])
- b.tube('Satin',can[3,:-1],3.7,8,True)
- for s in [-1.,1.]:
-  z=-352.+s*73.
-  b.rod('Satin',[3953.,338.,z],[3964.,338.,z],12.6,16)
-  b.rod('Gunmetal',[3964.,338.,z],[3968.,338.,z],7.4,6)
-  b.tube('Gunmetal',[[3954.,338.,z],[3953.,339.,-352.+s*47.],
-   [3954.,369.,-352.+s*29.],[3957.,376.,-352.]],5.56,7)
- tube('Gunmetal',-368.,326.,[(3947.,14.,29.,38.),(4051.,7.,33.,46.),(4168.,.6,34.,47.)])
- ring=tube('Satin',-368.,326.,[(4141.,2.,34.6,47.),(4164.,.7,34.9,48.),(4169.,0.,33.,46.),(4168.,0.,30.6,43.),(4163.,.4,30.2,42.7)])
- b.tube('Bright',ring[2,:-1],1.37,7,True)
- tube('Well',-368.,326.,[(4166.,0.,30.4,43.),(4147.,1.,30.,42.),(4096.,3.,25.6,36.),(4080.,3.,.1,.1)],True)
+ # The pressed silencer is suspended inboard of the cutout and the
+ # terminal has a rolled, double-sided rim and a soot-lined throat.
+ can=tube('Gunmetal',-358.,366.,[(3564.,0.,47.,80.),(3588.,0.,64.,98.),
+  (3865.,0.,65.,102.),(3892.,0.,62.,99.),(3897.,0.,55.,95.),(3900.,0.,.5,.5)])
+ b.tube('Steel',can[3,:-1],2.4,7,True)
+ tube('Well',-350.,349.,[(3943.,12.,59.,94.),(3982.,8.,64.,94.),
+  (4025.,5.,57.,85.),(4031.,3.,36.,48.)])
+ tube('Gunmetal',-350.,349.,[(3890.,16.,30.,38.),(4038.,1.,34.,46.),(4122.,0.,35.,49.)])
+ ring=tube('Satin',-350.,349.,[(4096.,1.,34.,49.),(4143.,.2,36.,52.),
+  (4184.,0.,36.,52.),(4188.,0.,35.,51.),(4189.,0.,33.,49.),(4187.,0.,31.,47.),(4182.,0.,31.,47.)])
+ b.tube('Bright',ring[3,:-1],1.14,7,True)
+ tube('Well',-350.,349.,[(4184.,0.,31.1,47.1),(4165.,0.,30.8,46.8),
+  (4070.,1.,29.,42.),(4056.,1.,.1,.1)],True)
+ b.rig['jets'].append([-.35,.349,(4189.-b.axis)*.001,0.,-.021,.9998,.041])
 
 def rear(b):
  duck(b)
