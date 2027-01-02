@@ -1,0 +1,901 @@
+{
+ "checkpoint": "13 A",
+ "units": "Trace median and p95 in normal gap per 1000 pixels of photo width. Null indicates an unscored path. Detail samples and manual guides are not independent measurements. Convergence at shared stations in source pixels. Timings in milliseconds.",
+ "pixelPairs": {
+  "car8": {
+   "car": 8,
+   "sourceSha256": "48c904d1925f05ff3a72222b68f14fe9d9668c4d872969d4034d95a296014f5a",
+   "carSha256": "9a6e68e1c9d5d29c9ac9d2ad6c8f9aca8b7337470309a30045fce566c5ce14ef",
+   "faces": 2973,
+   "accepted": 2911,
+   "detailPaths": 96,
+   "detailSamples": 5366,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 457,
+     "eligible": 387,
+     "median": 4.327427,
+     "p95": 17.493946,
+     "reason": null
+    },
+    {
+     "name": "Screen",
+     "samples": 178,
+     "eligible": 115,
+     "median": 19.68289,
+     "p95": 24.015136,
+     "reason": null
+    },
+    {
+     "name": "Near beam",
+     "samples": 66,
+     "eligible": 54,
+     "median": 6.740221,
+     "p95": 15.317951,
+     "reason": null
+    },
+    {
+     "name": "Far beam",
+     "samples": 62,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    },
+    {
+     "name": "Fog",
+     "samples": 60,
+     "eligible": 51,
+     "median": 6.914618,
+     "p95": 13.890756,
+     "reason": null
+    },
+    {
+     "name": "Indicator",
+     "samples": 53,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    },
+    {
+     "name": "Side quarter",
+     "samples": 50,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    }
+   ]
+  },
+  "car9": {
+   "car": 9,
+   "sourceSha256": "6460078aecde3ee0d13a705f83532b72fd8899b7cf8eb34a3718cb505465451d",
+   "carSha256": "d14064bc9d7fd1179fd6b15a06c87af385bde1259972c65bf0d41cc25ce7da67",
+   "faces": 3526,
+   "accepted": 3307,
+   "detailPaths": 106,
+   "detailSamples": 6216,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 514,
+     "eligible": 386,
+     "median": 6.065284,
+     "p95": 16.1587,
+     "reason": null
+    },
+    {
+     "name": "Screen",
+     "samples": 218,
+     "eligible": 171,
+     "median": 7.543899,
+     "p95": 14.822086,
+     "reason": null
+    },
+    {
+     "name": "Near beam",
+     "samples": 76,
+     "eligible": 54,
+     "median": 6.01745,
+     "p95": 8.057698,
+     "reason": null
+    },
+    {
+     "name": "Far beam",
+     "samples": 73,
+     "eligible": 58,
+     "median": 3.864622,
+     "p95": 5.886967,
+     "reason": null
+    },
+    {
+     "name": "Indicator",
+     "samples": 36,
+     "eligible": 29,
+     "median": 1.330871,
+     "p95": 6.846983,
+     "reason": null
+    },
+    {
+     "name": "Fog",
+     "samples": 32,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    }
+   ]
+  },
+  "car10": {
+   "car": 10,
+   "sourceSha256": "8865661926727050b9f00f1c1dac1b6e05d96bf071d93d7a165f48fb32e6d930",
+   "carSha256": "f275d94b97839a84c1127ef4f418b1c4e77b3d6ced2cdac0263c4294a78a39d0",
+   "faces": 3626,
+   "accepted": 3559,
+   "detailPaths": 116,
+   "detailSamples": 6753,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 486,
+     "eligible": 370,
+     "median": 6.270789,
+     "p95": 15.55984,
+     "reason": null
+    },
+    {
+     "name": "Screen",
+     "samples": 188,
+     "eligible": 123,
+     "median": 3.613947,
+     "p95": 28.550399,
+     "reason": null
+    },
+    {
+     "name": "Door glass",
+     "samples": 64,
+     "eligible": 33,
+     "median": 11.461559,
+     "p95": 13.295538,
+     "reason": null
+    },
+    {
+     "name": "Quarter",
+     "samples": 44,
+     "eligible": 20,
+     "median": 2.241354,
+     "p95": 6.742324,
+     "reason": null
+    },
+    {
+     "name": "Near light",
+     "samples": 84,
+     "eligible": 74,
+     "median": 7.054996,
+     "p95": 11.642778,
+     "reason": null
+    },
+    {
+     "name": "Far light",
+     "samples": 82,
+     "eligible": 71,
+     "median": 8.025733,
+     "p95": 15.379701,
+     "reason": null
+    },
+    {
+     "name": "Grille",
+     "samples": 157,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    }
+   ]
+  },
+  "car11": {
+   "car": 11,
+   "sourceSha256": "1cc0da6d655e739ed3cc1f4e52e9c9b09e973fcd308e32b244e14b2fe1c737ec",
+   "carSha256": "60af0f5b7fcb06fad38230b0c4a7c769b7bd32cedfe7a9d973064bf191866f69",
+   "faces": 2940,
+   "accepted": 2892,
+   "detailPaths": 97,
+   "detailSamples": 6086,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 482,
+     "eligible": 372,
+     "median": 7.206993,
+     "p95": 15.908433,
+     "reason": null
+    },
+    {
+     "name": "Screen",
+     "samples": 209,
+     "eligible": 160,
+     "median": 5.306351,
+     "p95": 11.654839,
+     "reason": null
+    },
+    {
+     "name": "Door glass",
+     "samples": 61,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "outside correspondence range"
+    },
+    {
+     "name": "Auxiliary",
+     "samples": 63,
+     "eligible": 46,
+     "median": 6.380461,
+     "p95": 32.244118,
+     "reason": null
+    },
+    {
+     "name": "Far auxiliary",
+     "samples": 64,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    },
+    {
+     "name": "Headlight",
+     "samples": 64,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    },
+    {
+     "name": "Indicator",
+     "samples": 23,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    }
+   ]
+  },
+  "car12": {
+   "car": 12,
+   "sourceSha256": "3aa8119ce3611288e73736c8e6354f47678e164aa7c9a17b80ea35131f781dca",
+   "carSha256": "bbe0616e5302c036c6aadfa2f927d8eda414f2de12c25eac12f25e4a06ac3bf1",
+   "faces": 2975,
+   "accepted": 2940,
+   "detailPaths": 117,
+   "detailSamples": 4936,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 437,
+     "eligible": 322,
+     "median": 4.144893,
+     "p95": 17.365503,
+     "reason": null
+    },
+    {
+     "name": "Screen",
+     "samples": 167,
+     "eligible": 151,
+     "median": 7.150869,
+     "p95": 13.531512,
+     "reason": null
+    },
+    {
+     "name": "Door glass",
+     "samples": 75,
+     "eligible": 32,
+     "median": 5.459329,
+     "p95": 13.460282,
+     "reason": null
+    },
+    {
+     "name": "Near light",
+     "samples": 75,
+     "eligible": 52,
+     "median": 3.890062,
+     "p95": 11.530225,
+     "reason": null
+    },
+    {
+     "name": "Far light",
+     "samples": 60,
+     "eligible": 44,
+     "median": 8.422207,
+     "p95": 13.927078,
+     "reason": null
+    },
+    {
+     "name": "Grille",
+     "samples": 116,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    }
+   ]
+  },
+  "car13": {
+   "car": 13,
+   "sourceSha256": "1b13ca1e2bd8bca0ccd0f0ca9fd6a219969c3bb238bcbe5aacaed1ac8ab82850",
+   "carSha256": "a916667e2c48aa9b958c60efa0bbdfd4d9e155e22b6711e5f04516efa10a3388",
+   "faces": 2717,
+   "accepted": 2686,
+   "detailPaths": 107,
+   "detailSamples": 5580,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 437,
+     "eligible": 329,
+     "median": 6.416438,
+     "p95": 15.006998,
+     "reason": null
+    },
+    {
+     "name": "Hatch",
+     "samples": 135,
+     "eligible": 110,
+     "median": 4.667412,
+     "p95": 22.126475,
+     "reason": null
+    },
+    {
+     "name": "Door glass",
+     "samples": 80,
+     "eligible": 56,
+     "median": 4.532765,
+     "p95": 11.992559,
+     "reason": null
+    },
+    {
+     "name": "Quarter",
+     "samples": 39,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    },
+    {
+     "name": "Near lamp",
+     "samples": 60,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    },
+    {
+     "name": "Plate",
+     "samples": 64,
+     "eligible": 61,
+     "median": 2.325365,
+     "p95": 19.285736,
+     "reason": null
+    }
+   ]
+  },
+  "car14": {
+   "car": 14,
+   "sourceSha256": "34f358d30230b30ef4e05f5376b1a3e665daa2b622a5d0518fe36a4a4db1c31a",
+   "carSha256": "4efc0bb6dc53ca4b4ac552a50ebb14d9897508cad1caadf54db8d93deaecb757",
+   "faces": 3201,
+   "accepted": 3146,
+   "detailPaths": 123,
+   "detailSamples": 5776,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 425,
+     "eligible": 341,
+     "median": 4.183217,
+     "p95": 12.184678,
+     "reason": null
+    },
+    {
+     "name": "Screen",
+     "samples": 137,
+     "eligible": 131,
+     "median": 4.084086,
+     "p95": 12.429599,
+     "reason": null
+    },
+    {
+     "name": "Front glass",
+     "samples": 72,
+     "eligible": 36,
+     "median": 6.031016,
+     "p95": 9.597194,
+     "reason": null
+    },
+    {
+     "name": "Rear glass",
+     "samples": 63,
+     "eligible": 14,
+     "median": 2.904324,
+     "p95": 8.399269,
+     "reason": null
+    },
+    {
+     "name": "Near light",
+     "samples": 78,
+     "eligible": 57,
+     "median": 5.052044,
+     "p95": 20.389704,
+     "reason": null
+    },
+    {
+     "name": "Kidney",
+     "samples": 68,
+     "eligible": 41,
+     "median": 4.743651,
+     "p95": 13.745817,
+     "reason": null
+    },
+    {
+     "name": "Far kidney",
+     "samples": 58,
+     "eligible": 0,
+     "median": null,
+     "p95": null,
+     "reason": "no unique visible rim"
+    }
+   ]
+  },
+  "view05": {
+   "car": 13,
+   "sourceSha256": "f8d5fbcae6cbb091aac545bb50fb4117637f9a39f6953d03d39531fab1a88dc2",
+   "carSha256": "a916667e2c48aa9b958c60efa0bbdfd4d9e155e22b6711e5f04516efa10a3388",
+   "faces": 5556,
+   "accepted": 5520,
+   "detailPaths": 70,
+   "detailSamples": 4229,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 642,
+     "eligible": 379,
+     "median": 8.473465,
+     "p95": 16.791087,
+     "reason": null
+    },
+    {
+     "name": "Windscreen",
+     "samples": 278,
+     "eligible": 137,
+     "median": 7.414853,
+     "p95": 17.644387,
+     "reason": null
+    },
+    {
+     "name": "Left lamp",
+     "samples": 84,
+     "eligible": 50,
+     "median": 1.032755,
+     "p95": 3.942589,
+     "reason": null
+    },
+    {
+     "name": "Right lamp",
+     "samples": 85,
+     "eligible": 66,
+     "median": 2.830017,
+     "p95": 8.32196,
+     "reason": null
+    },
+    {
+     "name": "Intake",
+     "samples": 307,
+     "eligible": 234,
+     "median": 1.895391,
+     "p95": 5.606878,
+     "reason": null
+    }
+   ]
+  },
+  "view14": {
+   "car": 16,
+   "sourceSha256": "b352a13e1c04a4ebeb94b3da011d14c29aa915f1e4903f32e830cfdcd78d4f3b",
+   "carSha256": "66ad35bf09e7a3c74bb0542cc8361ca75891ac2bee7aee612054b9b58bbc1af6",
+   "faces": 7101,
+   "accepted": 7057,
+   "detailPaths": 59,
+   "detailSamples": 3800,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 633,
+     "eligible": 590,
+     "median": 8.405683,
+     "p95": 21.080959,
+     "reason": null
+    },
+    {
+     "name": "Windscreen",
+     "samples": 270,
+     "eligible": 177,
+     "median": 4.614447,
+     "p95": 7.774949,
+     "reason": null
+    },
+    {
+     "name": "Left lamp",
+     "samples": 105,
+     "eligible": 89,
+     "median": 3.378815,
+     "p95": 8.017803,
+     "reason": null
+    },
+    {
+     "name": "Right lamp",
+     "samples": 99,
+     "eligible": 84,
+     "median": 3.833568,
+     "p95": 9.637693,
+     "reason": null
+    },
+    {
+     "name": "Upper grille",
+     "samples": 200,
+     "eligible": 187,
+     "median": 5.257678,
+     "p95": 7.572066,
+     "reason": null
+    },
+    {
+     "name": "Lower grille",
+     "samples": 274,
+     "eligible": 269,
+     "median": 5.504638,
+     "p95": 9.27412,
+     "reason": null
+    },
+    {
+     "name": "Vent",
+     "samples": 35,
+     "eligible": 23,
+     "median": 5.296953,
+     "p95": 12.090649,
+     "reason": null
+    },
+    {
+     "name": "Opposite vent",
+     "samples": 36,
+     "eligible": 23,
+     "median": 8.297701,
+     "p95": 11.887501,
+     "reason": null
+    },
+    {
+     "name": "Running light",
+     "samples": 48,
+     "eligible": 46,
+     "median": 3.089833,
+     "p95": 5.692904,
+     "reason": null
+    }
+   ]
+  },
+  "view16": {
+   "car": 16,
+   "sourceSha256": "779fede8323f54ea687543ec0b6127659042de9472523e656dd9143dad9afcf5",
+   "carSha256": "66ad35bf09e7a3c74bb0542cc8361ca75891ac2bee7aee612054b9b58bbc1af6",
+   "faces": 6794,
+   "accepted": 6676,
+   "detailPaths": 72,
+   "detailSamples": 6295,
+   "trace": [
+    {
+     "name": "Body",
+     "samples": 626,
+     "eligible": 423,
+     "median": 8.56373,
+     "p95": 24.416183,
+     "reason": null
+    },
+    {
+     "name": "Backlight",
+     "samples": 334,
+     "eligible": 235,
+     "median": 2.833391,
+     "p95": 11.098284,
+     "reason": null
+    },
+    {
+     "name": "Plate well",
+     "samples": 196,
+     "eligible": 165,
+     "median": 2.004347,
+     "p95": 6.397741,
+     "reason": null
+    },
+    {
+     "name": "Left lamp",
+     "samples": 91,
+     "eligible": 58,
+     "median": 3.047766,
+     "p95": 6.781257,
+     "reason": null
+    },
+    {
+     "name": "Right lamp",
+     "samples": 94,
+     "eligible": 66,
+     "median": 1.573007,
+     "p95": 4.476487,
+     "reason": null
+    },
+    {
+     "name": "Bright bar",
+     "samples": 313,
+     "eligible": 241,
+     "median": 1.955033,
+     "p95": 4.112877,
+     "reason": null
+    }
+   ]
+  }
+ },
+ "manualGuides": {
+  "guide01": {
+   "car": 11,
+   "paths": 71,
+   "marks": 287,
+   "ovals": 12,
+   "samples": 4550
+  },
+  "guide02": {
+   "car": 11,
+   "paths": 76,
+   "marks": 355,
+   "ovals": 11,
+   "samples": 4039
+  },
+  "guide03": {
+   "car": 12,
+   "paths": 83,
+   "marks": 330,
+   "ovals": 14,
+   "samples": 5447
+  },
+  "guide04": {
+   "car": 12,
+   "paths": 75,
+   "marks": 469,
+   "ovals": 7,
+   "samples": 5736
+  },
+  "guide06": {
+   "car": 13,
+   "paths": 71,
+   "marks": 330,
+   "ovals": 6,
+   "samples": 3190
+  },
+  "guide07": {
+   "car": 13,
+   "paths": 51,
+   "marks": 279,
+   "ovals": 7,
+   "samples": 4035
+  },
+  "guide08moving": {
+   "car": 14,
+   "paths": 63,
+   "marks": 243,
+   "ovals": 7,
+   "samples": 3274
+  },
+  "guide09": {
+   "car": 14,
+   "paths": 64,
+   "marks": 321,
+   "ovals": 6,
+   "samples": 4137
+  },
+  "guide10": {
+   "car": 14,
+   "paths": 79,
+   "marks": 445,
+   "ovals": 5,
+   "samples": 5194
+  },
+  "guide11": {
+   "car": 15,
+   "paths": 47,
+   "marks": 300,
+   "ovals": 3,
+   "samples": 5366
+  },
+  "guide12": {
+   "car": 15,
+   "paths": 45,
+   "marks": 245,
+   "ovals": 6,
+   "samples": 3547
+  },
+  "guide13p3": {
+   "car": 15,
+   "paths": 61,
+   "marks": 334,
+   "ovals": 5,
+   "samples": 5517
+  },
+  "guide14alt": {
+   "car": 16,
+   "paths": 49,
+   "marks": 199,
+   "ovals": 5,
+   "samples": 4564
+  },
+  "guide15crop": {
+   "car": 16,
+   "paths": 68,
+   "marks": 325,
+   "ovals": 8,
+   "samples": 5752
+  },
+  "guide17": {
+   "car": 8,
+   "paths": 60,
+   "marks": 340,
+   "ovals": 2,
+   "samples": 2883
+  },
+  "guide18": {
+   "car": 8,
+   "paths": 55,
+   "marks": 248,
+   "ovals": 8,
+   "samples": 3349
+  },
+  "guide20": {
+   "car": 8,
+   "paths": 65,
+   "marks": 454,
+   "ovals": 2,
+   "samples": 5847
+  },
+  "guide21": {
+   "car": 10,
+   "paths": 45,
+   "marks": 284,
+   "ovals": 13,
+   "samples": 3811
+  },
+  "guide22": {
+   "car": 10,
+   "paths": 60,
+   "marks": 461,
+   "ovals": 4,
+   "samples": 6199
+  },
+  "guide23": {
+   "car": 10,
+   "paths": 71,
+   "marks": 339,
+   "ovals": 9,
+   "samples": 3181
+  },
+  "guide24": {
+   "car": 8,
+   "paths": 49,
+   "marks": 272,
+   "ovals": 3,
+   "samples": 5863
+  },
+  "guide25": {
+   "car": 10,
+   "paths": 96,
+   "marks": 555,
+   "ovals": 21,
+   "samples": 5364
+  },
+  "guide77a": {
+   "car": 11,
+   "paths": 33,
+   "marks": 133,
+   "ovals": 8,
+   "samples": 2848
+  },
+  "guide77b": {
+   "car": 11,
+   "paths": 28,
+   "marks": 135,
+   "ovals": 4,
+   "samples": 2713
+  },
+  "guide77c": {
+   "car": 11,
+   "paths": 21,
+   "marks": 85,
+   "ovals": 4,
+   "samples": 2229
+  },
+  "guide77d": {
+   "car": 11,
+   "paths": 22,
+   "marks": 81,
+   "ovals": 2,
+   "samples": 1937
+  }
+ },
+ "convergence": {
+  "synthetic": {
+   "chord": {
+    "median": 1.709714,
+    "p95": 3.692665,
+    "maximum": 4.246769
+   },
+   "dense4": {
+    "median": 1.709714,
+    "p95": 3.692665,
+    "maximum": 4.246769
+   },
+   "fit4": {
+    "median": 0.073497,
+    "p95": 0.193781,
+    "maximum": 0.427416
+   },
+   "dense8": {
+    "median": 1.709714,
+    "p95": 3.692665,
+    "maximum": 4.246769
+   },
+   "fit8": {
+    "median": 0.066332,
+    "p95": 0.190861,
+    "maximum": 0.278288
+   }
+  },
+  "view05": {
+   "samples": [
+    1396,
+    2706
+   ],
+   "comparable": 810,
+   "median": 0.0,
+   "p95": 0.230299,
+   "overOne": 0
+  },
+  "view14": {
+   "samples": [
+    1700,
+    3297
+   ],
+   "comparable": 1517,
+   "median": 0.0,
+   "p95": 0.169435,
+   "overOne": 0
+  },
+  "view16": {
+   "samples": [
+    1654,
+    3231
+   ],
+   "comparable": 1301,
+   "median": 0.0,
+   "p95": 0.158871,
+   "overOne": 3
+  }
+ },
+ "caseTiming": {
+  "path": {
+   "samples": 631,
+   "controlMs": 13.509492,
+   "nativeMs": 0.373606,
+   "speedup": 36.15973
+  },
+  "rim": {
+   "samples": 633,
+   "controlMs": 78.083427,
+   "nativeMs": 7.764998,
+   "speedup": 10.055821
+  }
+ }
+}
