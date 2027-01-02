@@ -1,0 +1,5 @@
+Apex Run 13 A
+
+Extract everything. Open ThreeJS/play.html to play. Keep vehicles.js beside it.
+In the garage choose Load 4K to select the optional GLBs from Masters.
+Hosted contains the static web build. Only the web build has a date limit.

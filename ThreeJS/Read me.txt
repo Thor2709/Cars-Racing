@@ -1,0 +1,20 @@
+APEX RUN 13 A    /    ZANDVOORT
+
+1. Right-click the ZIP and choose Extract All. Open the extracted folder.
+2. Keep vehicles.js beside play.html. Double-click play.html to launch the game
+   in a current version of Microsoft Edge or Google Chrome.
+3. Choose a car with the left and right arrows. Press Enter to race or
+   Space to start with Auto driving.
+
+Use WASD or the arrows to drive. Press Q for reverse, E for the handbrake
+and Shift for boost. Space toggles Auto. C changes the camera. Hold V to look
+back. Use F to recover or Esc to pause. O opens settings and M toggles sound.
+
+All 17 driving models, the circuit, lighting and sound work locally.
+No installation, internet connection or local server is required. The files
+in this folder have no expiry. If the game opens without any cars, check
+that you extracted both files and kept the file names unchanged.
+
+To view the optional full-detail models in the garage, extract the 4K ZIP
+separately. In the garage select Load 4K and select the files from Masters.
+These models are for inspection. You can race without them.
